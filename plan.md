@@ -12,7 +12,7 @@
 - [ ] S08 Vòng đề xuất sửa, diff, snapshot mới, xác nhận lại và kiểm tra lại.
 - [ ] S09 Hoàn thiện nâng cấp lịch sử, báo cáo, điều hướng bằng chứng và kiểm tra giao diện end-to-end. (Đã xong một phần: giao diện có phê duyệt và chạy CrossHair, nhập hợp đồng pre/post, hiển thị api_checks, grammar_coverage, thụt lề theo parent_id; API end-to-end đã chạy bằng HTTP thật. Chưa kiểm tra bằng trình duyệt tự động; còn mở: nâng cấp lịch sử/báo cáo, điều hướng từ finding tới mã, kiểm thử giao diện trong trình duyệt.)
 - [ ] S10 Thực nghiệm baseline và nâng cấp, ablation, precision, pass@1, token, thời gian, lưu cấu hình và kết quả thô.
-- [ ] S11 Đồng bộ SRS, README, implementation notes, báo cáo kết quả và giới hạn đã kiểm chứng.
+- [ ] S11 Đồng bộ SRS, README, implementation notes, báo cáo kết quả và giới hạn đã kiểm chứng. (Đã xong một phần: docs/traceability.md với ma trận bài báo, requirements, FR; README và SRS trỏ tới ma trận, sửa chỗ lệch về CrossHair. Còn mở: báo cáo kết quả, đồng bộ lại sau S03/S05/S08/S10, quyết định FR-10 (nâng mã hay sửa SRS).)
 
 Thực hiện tuần tự S02–S11, chạy kiểm thử liên quan ở mỗi bước. Chỉ đánh dấu hoàn tất khi tiêu chí của bước đã được kiểm chứng. Thiếu dịch vụ hoặc dữ liệu thực nghiệm phải ghi rõ trạng thái và tiếp tục phần độc lập có thể thực hiện.
 
@@ -318,3 +318,53 @@ Khi soạn báo cáo đầy đủ, phải theo hướng dẫn PDF: trang bìa th
 
 Đề cương nội dung báo cáo thực nghiệm sẽ tổ chức theo RQs: (1) bối cảnh và hiện trạng tại BKplusSoft; (2) bài báo VLP và nghiên cứu liên quan; (3) RQs, phương pháp và đóng góp; (4) thiết kế CodeTrust, gồm ngôn ngữ tài liệu và trace links; (5) cài đặt; (6) thiết kế pilot/dataset/đối chứng và thước đo; (7) kết quả theo từng RQ; (8) thảo luận, giới hạn, quyền riêng tư và hiệu lực; (9) kết luận. Cần trích dẫn bài VLP và mọi nguồn liên quan theo đúng định dạng hướng dẫn; không khẳng định kết quả chưa đo được.
 
+
+## Phân công đề xuất (cần nhóm xác nhận)
+
+Phân công dựa trên việc còn mở theo checklist; chưa dựa trên năng lực từng người. Mỗi việc cần có test hoặc dữ liệu chạy được trước khi tick. Thành viên chỉnh phần của người khác phải báo trước để tránh xung đột.
+
+| Thành viên | MSHV | Phụ trách chính | Bước | Sản phẩm bàn giao | Phụ thuộc |
+|---|---|---|---|---|---|
+| Phạm Văn Chí | 20252776M | Điều phối, tích hợp, review PR, S11 phần SRS/README, chốt phạm vi nghiệm thu | S11 | Ma trận yêu cầu → bài báo → thành phần → bằng chứng; SRS/README khớp mã | Cần kết quả của mọi người |
+| Trần Duy Mẫn | 20252638M | Prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, ca unit không liên kết; chạy benchmark LLM khi API khả dụng | S05, S03 (phần chạy LLM) | Test có mô hình giả lập và có mô hình thật; `reports/s03_llm.json` | Quota OpenAI hết lỗi 429 |
+| Nguyễn Minh Phương | 20252637M | Mở rộng corpus S03 (thêm ca, ca nhiều file), kiểm tra không rò oracle, chấm điểm | S03 | Corpus lớn hơn, báo cáo precision/recall theo nhóm Bảng II | Không |
+| Nguyễn Nhật Minh | 20252093M | API knowledge base: mở rộng mục, đối chiếu từng mục theo phiên bản Python đích, đo precision/recall verifier API | S06 | KB có nguồn/phiên bản đã kiểm chứng, test mở rộng | Không |
+| Lê Tuấn Đạt | 20252796M | CrossHair: sinh pre/post từ mệnh đề đã xác nhận, hỗ trợ phương thức trong lớp, sandbox (container) và giới hạn tài nguyên | S07 | Worker cô lập, test counterexample/timeout/unknown | Không |
+| Bùi Tú Hoàng | 20252581M | Vòng đề xuất sửa, diff, snapshot mới, xác nhận lại và kiểm tra lại | S08 | Endpoint và giao diện vòng sửa, test end-to-end | S07 (kết quả CrossHair), S05 |
+| Lê Văn Lợi | 20252781M | Giao diện: lịch sử, báo cáo, điều hướng từ finding tới mã, kiểm thử trình duyệt tự động | S09 | Kiểm thử giao diện trong trình duyệt, báo cáo xuất được | Không |
+
+Việc chung:
+- S04 còn lại (decorator, f-string, đánh giá bản dịch với người dùng): Nguyễn Minh Phương và Lê Văn Lợi.
+- S10 (thực nghiệm baseline, ablation, pass@1, token, thời gian): Trần Duy Mẫn và Nguyễn Minh Phương chạy; Phạm Văn Chí tổng hợp. Cần S03, S05 xong và API khả dụng.
+- Nghiên cứu người dùng và báo cáo tiểu luận (RQ, khảo sát, Likert): cả nhóm; Phạm Văn Chí tổng hợp báo cáo. Cần người tham gia và chấp thuận dữ liệu.
+
+## Giải thích các bước S01–S11 (dành cho thành viên mới)
+
+Bối cảnh: bài báo VLP đề xuất cho AI sinh mã, rồi dịch mã thành mô tả ngôn ngữ tự nhiên có cấu trúc (tài liệu literate). Người dùng đọc mô tả, so với yêu cầu ban đầu (prompt), xác nhận hoặc sửa. Phần đã xác nhận được dùng để kiểm tra mã bằng công cụ. CodeTrust làm lại quy trình đó cho mã Python trong một PR hoặc commit.
+
+Luồng của CodeTrust: prompt + mã Python → mô tả hành vi tiếng Việt → nối từng ý trong prompt với từng mô tả mã → nêu câu hỏi ở chỗ có thể lệch → người dùng xác nhận → kiểm tra API và CrossHair → (đề xuất) sửa mã.
+
+| Bước | Nói đơn giản | Ví dụ cụ thể | Trạng thái |
+|---|---|---|---|
+| S01 | Đối chiếu bài báo với mã: mục nào của bài báo đã có, đã giản lược hay chưa có | Bảng I của bài báo tương ứng `LiterateVisitor` trong `server.py` | Xong |
+| S02 | Tái tạo Hình 3 của bài báo: ví dụ AI sao chép tệp nhưng làm mất tệp nguồn khi trùng tên | `reproduction/figure3.py` và `tests/test_figure3.py` | Xong |
+| S03 | Có bộ ca thử để đo bộ phát hiện sai lệch. Có 7 loại sai (Bảng II): thiếu bước, thừa bước, prompt thiếu đặc tả, thiếu kiến thức miền, sai thao tác, sai giá trị, sai luồng | `benchmark/cases.py` có mã `min(scores)` trong khi prompt nói "highest"; đáp án ở `oracle.py`, tách khỏi dữ liệu đưa cho bộ phát hiện | Một phần, chưa chạy với LLM thật |
+| S04 | Dịch mã Python thành câu mô tả theo quy tắc cố định (không dùng AI), và có cấu trúc cha-con | `if x < 0: raise ValueError` thành "Nếu `x < 0` thì ...", "Phát sinh `ValueError`" | Một phần |
+| S05 | Chia prompt thành các ý nhỏ, tìm 3 mô tả mã giống nhất cho mỗi ý (embedding), nhờ LLM xác nhận có thật sự liên quan không | Ý "convert to lowercase" không nối được với mô tả nào, thì nghi ngờ thiếu bước | Mã có, chưa kiểm chứng (cần API) |
+| S06 | Kho kiến thức về cách dùng đúng API và bộ kiểm tra tự động | `math.sqrt(-4)` hoặc `open(f, 'rw')` bị báo sai theo tài liệu Python | Một phần |
+| S07 | Chạy CrossHair (công cụ tìm đầu vào làm mã sai) trên khẳng định mà người dùng đã xác nhận | `assert x != 7` thì CrossHair tìm ra x = 7 | Một phần |
+| S08 | Khi tìm thấy lỗi, đề xuất sửa mã, hiện diff, kiểm tra lại | Chưa có | Chưa làm |
+| S09 | Giao diện web dùng được từ đầu đến cuối: lịch sử, báo cáo, điều hướng, nút chạy kiểm tra | Bước 4 trên giao diện đã có nút phê duyệt và chạy CrossHair | Một phần |
+| S10 | Thực nghiệm đo hiệu quả: so với baseline (không dùng CodeTrust), ablation (tắt từng thành phần), precision, pass@1, token, thời gian | Chưa có số liệu | Chưa làm |
+| S11 | Đồng bộ tài liệu: SRS, README, ghi chú triển khai, báo cáo kết quả và giới hạn | Tài liệu phải khớp với mã chạy thật | Chưa làm |
+
+Thuật ngữ:
+- Mismatch: chỗ mã không khớp prompt. Detector là bộ phát hiện mismatch.
+- Trace link: liên kết một ý của prompt với một mô tả mã.
+- Oracle: đáp án chuẩn dùng để chấm điểm; tuyệt đối không đưa cho detector.
+- Precision: trong các cảnh báo, bao nhiêu phần trăm đúng. Recall: trong các lỗi thật, bao nhiêu phần trăm được phát hiện.
+- Counterexample: đầu vào cụ thể làm khẳng định sai. "Không tìm thấy counterexample" không có nghĩa là mã đúng.
+- Ablation: tắt từng thành phần để xem thành phần đó đóng góp bao nhiêu.
+- pass@1: tỷ lệ mã đúng ngay lần sinh đầu tiên.
+
+Cách bắt đầu: chạy `make test`, rồi `make run` và mở http://127.0.0.1:8000. Bấm "Tải ví dụ Hình 3" và đi qua các bước trên giao diện. Đọc `docs/implement_notes.md` để biết từng phần được làm thế nào và giới hạn ra sao.

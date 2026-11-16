@@ -4,6 +4,10 @@
 
 Đặc tả căn cứ mục IV-B, IV-C, IV-D và Bảng II của papers/2607.02333v1.pdf. CodeTrust hiện là prototype tái tạo một phần. Các yêu cầu triển khai cloud và nghiệp vụ doanh nghiệp trong bản cũ là hướng phát triển, cần được đánh giá sau khi hoàn tất pipeline nghiên cứu.
 
+## Trạng thái thực tế
+
+Trạng thái từng FR, từng mục bài báo và điểm lệch giữa SRS với mã nằm ở [traceability.md](traceability.md). SRS dưới đây mô tả đích; nhiều FR (đăng nhập, cloud, kiểm thử động) chưa triển khai. FR-10 yêu cầu 7 trạng thái kết quả, mã hiện có 3 (`counterexample`, `no_counterexample_found`, `unknown`).
+
 ## Yêu cầu nghiệm thu chi tiết
 
 | ID | Yêu cầu | Đầu vào và đầu ra | Trường hợp lỗi và nghiệm thu |

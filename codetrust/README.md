@@ -28,17 +28,18 @@ LLM analysis is off unless the reviewer checks the explicit consent box. When en
 - Builds intra-snapshot call references. Without consent, trace candidates use lexical overlap only.
 - With consent and a configured API key, decomposes the original prompt into exact quoted hierarchical units, retrieves documentation candidates with embeddings (top k=3), applies an LLM link judge, and detects potential mismatches using the paper's taxonomy.
 - Highlights untraced requirements/behavior as reviewer questions; saves confirm/edit/reject/unclear decisions in memory.
-- Prepares existing confirmed assertion candidates for a future CrossHair worker.
+- Runs CrossHair (bounded symbolic checks) on reviewer-approved assertions and reviewer-written pre/post contracts, in a temp dir with CPU and time limits. This is not a security sandbox.
+- Runs a local static API-usage check against a small hand-curated knowledge base (`apikb/python_stdlib.json`).
 - Enforces file-count, payload and source-size limits; binds the server to loopback; does not log request bodies.
 
 ## Prototype limitations
 
-- This is only a partial reproduction: it does not implement code generation/repair loops, the full VLP grammar, API knowledge-base verifier, or CrossHair execution. LLM findings are suggestions requiring human validation.
+- This is only a partial reproduction: it does not implement code generation or repair loops, the full VLP grammar, or LLM-assisted API selection. The API knowledge base has 10 entries. CrossHair properties are written by the reviewer, not derived automatically. LLM findings are suggestions requiring human validation. No LLM result has been measured yet.
 - The user supplies the changed-file snapshot; Git base/head diff ingestion is not implemented yet.
 - The Vietnamese literate converter is a small AST rule set, not the complete VLP grammar; Python-level API calls are flagged rather than explained using retrieved API documentation.
-- CrossHair is not installed or run. The UI explicitly reports `not_run`; uploaded code is never executed.
+- CrossHair runs only after the reviewer approves a check; it imports and executes the submitted code. Install it with `python3 -m venv .venv && .venv/bin/pip install crosshair-tool==0.0.113` in `codetrust/`; without it the checks report `unknown` and CrossHair tests are skipped. `no_counterexample_found` is not a proof.
 - There is no authentication, durable database, SSO, tenant isolation, production-grade archive upload, or cloud deployment. Use only the fictional sample or non-sensitive code you are authorized to share. Do not expose this server to a public or company network.
 
-The next engineering step is to review the workflow with BKplusSoft, then add a separately isolated worker for CrossHair and an approved identity/cloud setup. This repository contains the prototype; the current project plan and SRS are maintained in the original workspace.
+The next engineering steps are in `plan.md`; the requirement-to-evidence matrix is in `docs/traceability.md`. This repository contains the prototype; the current project plan and SRS are maintained in the original workspace.
 
 Choose **Tải ví dụ Hình 3** to review the paper-inspired file conflict case. The app submits the buggy fragment for static review. The local test suite checks the in-memory reproduction and its clarified variant with `python3 -m unittest discover -s tests`.

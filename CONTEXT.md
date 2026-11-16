@@ -12,3 +12,4 @@ Mục tiêu là tái tạo VLP, áp dụng cho rà soát Python và đánh giá 
 
 - S04 một phần: LiterateVisitor mở rộng (xem plan.md), item có parent_id, review.grammar_coverage. Thử gọi OpenAI lần nữa vẫn HTTP 429 sau retry (không có số liệu LLM); S03/S05 chờ API khả dụng.
 - S09 một phần: UI Bước 4 có checkbox phê duyệt, nút Chạy kiểm tra, form hợp đồng, khối api_checks/grammar_coverage. Đã kiểm tra bằng node --check và luồng HTTP analyze, validation, propose, run (ra counterexample thật); chưa có người hoặc trình duyệt tự động xác nhận hiển thị.
+- S11 một phần: docs/traceability.md là nguồn trạng thái chi tiết; cập nhật nó sau mỗi mốc. requirements.md vẫn ghi 10 kiểm thử (đã cũ, hiện 37).
