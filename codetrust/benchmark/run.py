@@ -1,0 +1,76 @@
+"""Score a detector on the corpus. Usage: python -m benchmark.run --detector null|llm [--allow-external-ai]."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from benchmark.cases import CASES
+from benchmark.oracle import ORACLE
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+KINDS = sorted({item["kind"] for item in ORACLE.values()})
+
+
+def marker_line(case, marker):
+    for number, line in enumerate(case["files"][0]["content"].splitlines(), 1):
+        if marker in line:
+            return number
+    raise ValueError(marker)
+
+
+def evaluate(detector, cases=CASES):
+    """detector(payload) -> [{'kind': str, 'line': int | None}]. Payload is a deep copy without labels."""
+    stats = {kind: {"tp": 0, "fp": 0, "fn": 0, "localized": 0} for kind in KINDS}
+    rows = []
+    for case in cases:
+        truth = ORACLE[case["id"]]
+        found = detector(json.loads(json.dumps(case)))
+        kind = truth["kind"]
+        hits = [f for f in found if f["kind"] == kind]
+        if truth["label"] == "positive":
+            if hits:
+                stats[kind]["tp"] += 1
+                target = marker_line(case, truth["marker"])
+                stats[kind]["localized"] += any(f.get("line") == target for f in hits)
+            else:
+                stats[kind]["fn"] += 1
+            stats[kind]["fp"] += sum(1 for f in found if f["kind"] != kind)
+        else:
+            stats[kind]["fp"] += len(found)
+        rows.append({"id": case["id"], "label": truth["label"], "kind": kind, "found": [f["kind"] for f in found]})
+    for item in stats.values():
+        item["precision"] = item["tp"] / (item["tp"] + item["fp"]) if item["tp"] + item["fp"] else None
+        item["recall"] = item["tp"] / (item["tp"] + item["fn"]) if item["tp"] + item["fn"] else None
+    return {"per_kind": stats, "cases": rows}
+
+
+def null_detector(payload):
+    return []
+
+
+def llm_detector(payload):
+    import server
+    review = server.analyze({**payload, "allow_external_ai": True})
+    lines = {item["id"]: item["line"] for item in review["statements"]}
+    return [{"kind": f["kind"], "line": lines.get(f.get("statement_id"))} for f in review.get("findings", [])]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--detector", choices=["null", "llm"], default="null")
+    parser.add_argument("--allow-external-ai", action="store_true")
+    parser.add_argument("--out")
+    args = parser.parse_args()
+    if args.detector == "llm" and not args.allow_external_ai:
+        sys.exit("Detector llm gửi prompt/mã corpus tới dịch vụ ngoài; cần --allow-external-ai.")
+    result = evaluate(null_detector if args.detector == "null" else llm_detector)
+    result["detector"] = args.detector
+    text = json.dumps(result, indent=2, ensure_ascii=False)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()

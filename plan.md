@@ -4,13 +4,13 @@
 
 - [x] S01 Đối chiếu mục III–V, Bảng I–II và Hình 3 với kiến trúc hiện tại.
 - [x] S02 Tái tạo Hình 3, kiểm thử trùng tên và không trùng tên, ghi giả định quy tắc đặt tên sau làm rõ.
-- [ ] S03 Bổ sung ca kiểm chứng cho đủ bảy nhóm mismatch, giữ oracle ngoài dữ liệu gửi detector.
-- [ ] S04 Hoàn thiện tài liệu phân cấp, grammar và kiểm tra giới hạn cú pháp Python.
+- [ ] S03 Bổ sung ca kiểm chứng cho đủ bảy nhóm mismatch, giữ oracle ngoài dữ liệu gửi detector. (Đã xong: corpus 21 ca = 7 nhóm x 2 dương + 1 âm, oracle tách riêng, harness tính precision/recall/định vị, test chống rò oracle. Còn mở: chạy detector LLM thật, cần --allow-external-ai và API khả dụng; chưa có số liệu detector.)
+- [ ] S04 Hoàn thiện tài liệu phân cấp, grammar và kiểm tra giới hạn cú pháp Python. (Đã xong một phần: thêm with, augassign, walrus, del, import, global/nonlocal, break/continue, await, yield, lambda, ifexp, comprehension, match, try-else/TryStar; parent_id phân cấp; review.grammar_coverage liệt kê câu lệnh chưa hỗ trợ như TypeAlias; 5 test. Còn mở: chưa có đánh giá chất lượng bản dịch với người dùng, câu lệnh type/def generic, decorator và f-string chưa mô tả riêng, giao diện chưa hiển thị cây phân cấp và grammar_coverage, chưa kiểm tra trên mã thực tế.)
 - [ ] S05 Kiểm chứng prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, xử lý unit không có liên kết.
-- [ ] S06 Xây API knowledge base có nguồn và phiên bản, truy hồi ba lựa chọn, verifier sử dụng API.
-- [ ] S07 Worker CrossHair chạy thực, thuộc tính được xác nhận, counterexample, timeout và trạng thái unknown.
+- [ ] S06 Xây API knowledge base có nguồn và phiên bản, truy hồi ba lựa chọn, verifier sử dụng API. (Đã xong một phần: codetrust/apikb.py + apikb/python_stdlib.json, 10 mục có URL nguồn, truy hồi top-3 từ vựng, verifier tĩnh phân giải qua import, kết quả ở review.api_checks, 8 test. Còn mở: KB nhỏ, soạn tay chưa kiểm chứng từng mục theo phiên bản Python đích; bước LLM chọn trong ba ứng viên chưa làm; chưa có giao diện hiển thị.)
+- [ ] S07 Worker CrossHair chạy thực, thuộc tính được xác nhận, counterexample, timeout và trạng thái unknown. (Đã xong: codetrust/verifier.py + POST /api/reviews/<id>/checks/run, chạy thật CrossHair 0.0.113, chỉ assert đã xác nhận và được phê duyệt, counterexample/no_counterexample_found/unknown, timeout; 7 test. Đã thêm hợp đồng pre/post/raises do reviewer hình thức hóa từ mệnh đề đã xác nhận (POST /checks/contract), 24 test. Còn mở: chưa tự suy ra pre/post từ tài liệu (cần LLM hoặc quy tắc), chỉ hàm cấp module, chưa có nút giao diện, chưa sandbox thật.)
 - [ ] S08 Vòng đề xuất sửa, diff, snapshot mới, xác nhận lại và kiểm tra lại.
-- [ ] S09 Hoàn thiện nâng cấp lịch sử, báo cáo, điều hướng bằng chứng và kiểm tra giao diện end-to-end.
+- [ ] S09 Hoàn thiện nâng cấp lịch sử, báo cáo, điều hướng bằng chứng và kiểm tra giao diện end-to-end. (Đã xong một phần: giao diện có phê duyệt và chạy CrossHair, nhập hợp đồng pre/post, hiển thị api_checks, grammar_coverage, thụt lề theo parent_id; API end-to-end đã chạy bằng HTTP thật. Chưa kiểm tra bằng trình duyệt tự động; còn mở: nâng cấp lịch sử/báo cáo, điều hướng từ finding tới mã, kiểm thử giao diện trong trình duyệt.)
 - [ ] S10 Thực nghiệm baseline và nâng cấp, ablation, precision, pass@1, token, thời gian, lưu cấu hình và kết quả thô.
 - [ ] S11 Đồng bộ SRS, README, implementation notes, báo cáo kết quả và giới hạn đã kiểm chứng.
 

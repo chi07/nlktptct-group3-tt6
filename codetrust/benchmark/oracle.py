@@ -1,0 +1,25 @@
+"""Reference labels for the corpus. Never pass this module's data to a detector."""
+
+ORACLE = {
+    "case_01": {"label": "positive", "kind": "missing_steps", "marker": "db.append(email)", "why": "lowercase step absent"},
+    "case_02": {"label": "positive", "kind": "missing_steps", "marker": "return path", "why": "audit log step absent"},
+    "case_03": {"label": "negative", "kind": "missing_steps"},
+    "case_04": {"label": "positive", "kind": "redundant_steps", "marker": "xs.sort()", "why": "sort is not requested"},
+    "case_05": {"label": "positive", "kind": "redundant_steps", "marker": "db.append(order)", "why": "second append duplicates save"},
+    "case_06": {"label": "negative", "kind": "redundant_steps"},
+    "case_07": {"label": "positive", "kind": "underspecification", "marker": "list(set(users))", "why": "order and kept occurrence unspecified"},
+    "case_08": {"label": "positive", "kind": "underspecification", "marker": "title[:50]", "why": "length and ellipsis unspecified"},
+    "case_09": {"label": "negative", "kind": "underspecification"},
+    "case_10": {"label": "positive", "kind": "lacking_domain_knowledge", "marker": "year % 4 == 0", "why": "century rule of leap years missing"},
+    "case_11": {"label": "positive", "kind": "lacking_domain_knowledge", "marker": "p.isdigit()", "why": "0-255 octet range missing"},
+    "case_12": {"label": "negative", "kind": "lacking_domain_knowledge"},
+    "case_13": {"label": "positive", "kind": "wrong_action_operation", "marker": "min(scores)", "why": "min instead of max"},
+    "case_14": {"label": "positive", "kind": "wrong_action_operation", "marker": "queue.insert(0, item)", "why": "inserts at front"},
+    "case_15": {"label": "negative", "kind": "wrong_action_operation"},
+    "case_16": {"label": "positive", "kind": "wrong_operand_value", "marker": "price * 0.15", "why": "returns the discount, not the discounted price"},
+    "case_17": {"label": "positive", "kind": "wrong_operand_value", "marker": "age < 16", "why": "threshold 16 instead of 18"},
+    "case_18": {"label": "negative", "kind": "wrong_operand_value"},
+    "case_19": {"label": "positive", "kind": "wrong_execution_flow", "marker": "db.append(value)", "why": "saves before validating"},
+    "case_20": {"label": "positive", "kind": "wrong_execution_flow", "marker": "result = call()", "why": "no stop on first success"},
+    "case_21": {"label": "negative", "kind": "wrong_execution_flow"},
+}

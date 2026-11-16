@@ -16,6 +16,9 @@ function translateKind(kind) {
     function: 'Hàm', class: 'Lớp', return: 'Giá trị trả về', assignment: 'Phép gán',
     condition: 'Điều kiện', loop: 'Vòng lặp', call: 'Lời gọi hàm', assertion: 'Khẳng định',
     import: 'Lệnh nhập', module: 'Mô-đun', exception: 'Ngoại lệ',
+    context: 'Ngữ cảnh', comprehension: 'Biểu thức tạo tập', lambda: 'Hàm ẩn danh', yield: 'Sinh giá trị',
+    await: 'Chờ bất đồng bộ', delete: 'Xóa', scope: 'Phạm vi biến', flow: 'Điều khiển vòng lặp',
+    contract: 'Hợp đồng pre/post',
     untraced_requirement: 'Yêu cầu chưa truy vết', untraced_behavior: 'Hành vi chưa truy vết',
     existing_assertion: 'Khẳng định hiện có',
     missing_steps: 'Thiếu bước xử lý', redundant_steps: 'Bước xử lý thừa',
@@ -209,6 +212,7 @@ function renderFiles() {
 function renderStatements() {
   const target = $('document-list');
   const groups = new Map();
+  const byId = new Map(state.review.statements.map((item) => [item.id, item]));
   for (const item of state.review.statements) {
     const key = `${item.path}::${item.class_context || ''}::${item.function_context || ''}`;
     if (!groups.has(key)) groups.set(key, []);
@@ -219,10 +223,11 @@ function renderStatements() {
     const context = first.function_context
       ? `Hàm ${first.function_context}()`
       : first.class_context ? `Lớp ${first.class_context}` : 'Mã ở cấp mô-đun';
+    const depthOf = (item) => { let depth = 0; let parent = byId.get(item.parent_id); while (parent && depth < 8) { depth += 1; parent = byId.get(parent.parent_id); } return depth; };
     const cards = items.map((item) => {
     const status = item.validation?.status || 'pending';
     const text = item.revised_text || item.text;
-    return `<article class="document-item${status === 'confirmed' ? ' confirmed' : ''}" data-statement-card="${escapeHtml(item.id)}">
+    return `<article class="document-item${status === 'confirmed' ? ' confirmed' : ''}" data-statement-card="${escapeHtml(item.id)}" data-depth="${Math.min(depthOf(item), 6)}">
       <div class="document-top"><span class="kind-pill">${escapeHtml(translateKind(item.kind))}</span><span class="scope-mini ${item.ai_generated_scope ? 'scope-mini-ai' : ''}">${item.ai_generated_scope ? 'PHẦN AI TẠO' : 'NGỮ CẢNH'}</span><span class="validation-pill ${status === 'confirmed' ? 'confirmed' : ''}">${escapeHtml(translateStatus(status))}</span></div>
       <div class="doc-location">${escapeHtml(item.path)}:${item.line}${item.end_line !== item.line ? `–${item.end_line}` : ''}</div>
       <p class="doc-text">${renderLiterateText(text)}</p>
@@ -245,12 +250,74 @@ function renderCallGraph() {
     : '<div class="call-edge">Không phát hiện lời gọi hàm giữa các tệp trong bộ mã nguồn này.</div>';
 }
 
+const CHECK_STATUS = { awaiting_reviewer_approval: 'Chờ phê duyệt', approved: 'Đã phê duyệt', needs_formalization: 'Cần hình thức hóa',
+  unsupported: 'Chưa hỗ trợ', counterexample: 'Có phản ví dụ', no_counterexample_found: 'Không tìm thấy phản ví dụ (không phải chứng minh)', unknown: 'Không kết luận (unknown)', ran: 'Đã chạy' };
+
+function renderResult(result) {
+  if (!result) return '';
+  const detail = result.status === 'counterexample'
+    ? `<br>Phản ví dụ: <code>${escapeHtml(result.call || '')}</code>${result.assertion_line ? ` · assert dòng ${result.assertion_line}` : ''}${result.violation ? ` · ${escapeHtml(result.violation)}` : ''}`
+    : result.reason ? `<br>${escapeHtml(result.reason)}` : '';
+  return `<div class="field-help"><b>${escapeHtml(CHECK_STATUS[result.status] || result.status)}</b> · ${escapeHtml(result.tool)} ${escapeHtml(result.tool_version)}, tối đa ${result.per_condition_timeout}s/điều kiện${detail}</div>`;
+}
+
 function renderChecks() {
   const checks = state.review.derived_checks || [];
-  $('crosshair-state').textContent = `CrossHair · ${translateStatus(state.review.crosshair?.status || 'not_run')}`;
-  $('checks-list').innerHTML = checks.length
-    ? checks.map((check) => `<div class="check-card"><strong>Khẳng định từ mô tả đã xác nhận</strong><br><code>${escapeHtml(check.path)}:${check.line}</code><br>${escapeHtml(check.property)}<br><span class="score-tag">${escapeHtml(translateStatus(check.status))}</span></div>`).join('')
+  $('crosshair-state').textContent = `CrossHair · ${CHECK_STATUS[state.review.crosshair?.status] || translateStatus(state.review.crosshair?.status || 'not_run')}`;
+  $('checks-list').innerHTML = checks.map((check) => {
+    const runnable = ['awaiting_reviewer_approval', 'approved'].includes(check.status);
+    const title = check.kind === 'contract' ? 'Hợp đồng pre/post' : 'Khẳng định từ mô tả đã xác nhận';
+    return `<div class="check-card"><label>${runnable ? `<input type="checkbox" data-approve="${escapeHtml(check.id)}" /> Phê duyệt chạy · ` : ''}<strong>${title}</strong></label><br><code>${escapeHtml(check.path)}:${check.line}${check.function ? ` · ${escapeHtml(check.function)}()` : ''}</code><br>${escapeHtml(check.property)}<br><span class="score-tag">${escapeHtml(CHECK_STATUS[check.status] || check.status)}</span>${check.reason ? `<div class="field-help">${escapeHtml(check.reason)}</div>` : ''}${renderResult(check.result)}</div>`;
+  }).join('');
+  const confirmed = state.review.statements.filter((item) => item.validation?.status === 'confirmed' && item.function_context && !item.class_context);
+  $('contract-statement').innerHTML = confirmed.length
+    ? confirmed.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.path)}:${item.line} · ${escapeHtml(item.text.slice(0, 70))}</option>`).join('')
+    : '<option value="">Chưa có mệnh đề đã xác nhận trong hàm cấp mô-đun</option>';
+  renderStaticChecks();
+}
+
+function renderStaticChecks() {
+  const api = state.review.api_checks;
+  $('api-checks').innerHTML = api
+    ? `<div class="field-help">${escapeHtml(api.kb)} · ${api.entries} mục · đã kiểm tra ${api.checked_calls} lời gọi · ${api.violations.length} vi phạm · ${api.unresolved.length} lời gọi chưa phân giải (chỉ có ứng viên top-3, chưa kiểm tra). ${escapeHtml(api.note)}</div>`
+      + api.violations.map((v) => `<div class="check-card"><code>${escapeHtml(v.path)}:${v.line}</code> ${escapeHtml(v.message)}<br><a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer">Nguồn tài liệu</a></div>`).join('')
     : '';
+  const grammar = state.review.grammar_coverage;
+  $('grammar-coverage').innerHTML = grammar
+    ? `<div class="field-help">Đã mô tả ${grammar.described}/${grammar.statements} câu lệnh. ${grammar.unsupported.length ? 'Chưa hỗ trợ: ' + grammar.unsupported.map((u) => `${escapeHtml(u.node)} (${escapeHtml(u.path)}:${u.line})`).join(', ') : 'Không có câu lệnh nào ngoài bộ quy tắc.'}</div>`
+    : '';
+}
+
+async function runChecks() {
+  if (!state.review) return;
+  const approved = [...document.querySelectorAll('[data-approve]:checked')].map((box) => box.dataset.approve);
+  if (!approved.length) { toast('Hãy tích phê duyệt ít nhất một kiểm tra trước khi chạy.', true); return; }
+  if (!window.confirm('CrossHair sẽ thực thi mã đã tải lên trên máy này. Chỉ tiếp tục nếu bạn tin cậy mã. Chạy?')) return;
+  $('run-checks').disabled = true;
+  try {
+    const result = await api(`/api/reviews/${state.review.id}/checks/run`, { method: 'POST', body: JSON.stringify({ approved_check_ids: approved }) });
+    state.review.derived_checks = result.checks;
+    state.review.crosshair = result.crosshair;
+    renderChecks();
+    toast('CrossHair đã chạy xong; kết quả không phải chứng minh hình thức.');
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    $('run-checks').disabled = false;
+  }
+}
+
+async function addContract() {
+  if (!state.review) return;
+  const raises = $('contract-raises').value.split(',').map((x) => x.trim()).filter(Boolean);
+  try {
+    await api(`/api/reviews/${state.review.id}/checks/contract`, { method: 'POST', body: JSON.stringify({
+      statement_id: $('contract-statement').value, pre: $('contract-pre').value, post: $('contract-post').value, raises }) });
+    await prepareChecks();
+    toast('Đã thêm hợp đồng; hãy phê duyệt rồi chạy kiểm tra.');
+  } catch (error) {
+    toast(error.message, true);
+  }
 }
 
 async function saveDecision(button) {
@@ -284,6 +351,8 @@ async function saveDecision(button) {
       const finding = review.findings.find((item) => item.id === itemId);
       if (finding) finding.validation = result.validation;
     }
+    delete review.derived_checks;
+    review.crosshair = { status: 'not_run' };
     renderReview();
     toast('Đã lưu quyết định rà soát cho phiên thử nghiệm này.');
   } catch (error) {
@@ -339,6 +408,8 @@ $('choose-files').addEventListener('click', () => $('file-input').click());
 $('file-input').addEventListener('change', (event) => readSelectedFiles(event.target.files));
 $('analyze-button').addEventListener('click', analyzeChange);
 $('propose-checks').addEventListener('click', prepareChecks);
+$('run-checks').addEventListener('click', runChecks);
+$('add-contract').addEventListener('click', addContract);
 $('delete-review').addEventListener('click', deleteReview);
 $('copy-code').addEventListener('click', async () => {
   const file = state.review?.files.find((entry) => entry.path === state.activeFile);

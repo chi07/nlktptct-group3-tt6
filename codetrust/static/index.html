@@ -95,9 +95,17 @@
             </div>
 
             <section class="verification-panel panel">
-              <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Chỉ các khẳng định đã được người rà soát xác nhận mới được đề xuất cho CrossHair. Môi trường chạy cách ly chưa được cấu hình nên bản thử nghiệm không thực thi mã đã tải lên.</p></div>
-              <div class="verification-actions"><span id="crosshair-state" class="status-pill neutral-pill">CrossHair · chưa chạy</span><button class="button button-secondary" id="propose-checks">Chuẩn bị kiểm tra</button></div>
+              <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Chỉ khẳng định (assert) hoặc hợp đồng gắn với mệnh đề đã xác nhận mới được đề xuất. Mỗi kiểm tra cần bạn tích chọn phê duyệt trước khi chạy CrossHair. CrossHair import và thực thi mã đã tải lên trong thư mục tạm có giới hạn thời gian và CPU, không phải sandbox bảo mật; chỉ chạy mã bạn tin cậy. Kết quả “không tìm thấy phản ví dụ” không phải chứng minh.</p></div>
+              <div class="verification-actions"><span id="crosshair-state" class="status-pill neutral-pill">CrossHair · chưa chạy</span><button class="button button-secondary" id="propose-checks">Chuẩn bị kiểm tra</button><button class="button button-primary" id="run-checks">Chạy kiểm tra đã phê duyệt</button></div>
               <div id="checks-list" class="checks-list"></div>
+              <div class="contract-form"><strong>Thêm hợp đồng pre/post cho mệnh đề đã xác nhận</strong>
+                <select id="contract-statement"></select>
+                <input id="contract-pre" placeholder="pre (tùy chọn), VD: hi >= 0" />
+                <input id="contract-post" placeholder="post (bắt buộc), VD: __return__ <= hi" />
+                <input id="contract-raises" placeholder="raises (tùy chọn), VD: ValueError, KeyError" />
+                <button class="button button-secondary" id="add-contract">Thêm hợp đồng</button>
+              </div>
+              <div class="static-checks"><strong>Kiểm tra API cục bộ</strong><div id="api-checks"></div><strong>Phạm vi cú pháp</strong><div id="grammar-coverage"></div></div>
             </section>
             <div class="prototype-footnote"><span>ⓘ</span> Bản thử nghiệm cục bộ dùng độ trùng lặp từ vựng để gợi ý liên kết truy vết. Bản này chưa triển khai bộ đánh giá bằng mô hình ngôn ngữ lớn của bài báo và không tuyên bố đã kiểm chứng hình thức.</div>
           </section>

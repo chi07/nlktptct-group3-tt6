@@ -1,4 +1,4 @@
-"""Local-only CodeTrust research prototype (stdlib-only; no untrusted code execution)."""
+"""Local-only CodeTrust research prototype (stdlib-only server; code runs only in the approved CrossHair worker, see verifier.py)."""
 
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ from typing import Any
 from urllib.parse import urlparse
 
 from vlp import VLPError, configured_model, run_vlp
+import apikb
+import verifier
 
 HOST = "127.0.0.1"
 PORT = 8000
@@ -42,6 +44,10 @@ def safe_path(raw_path: str) -> str:
     if not normalized.endswith(".py"):
         raise ValueError(f"Chỉ nhận tệp Python (.py): {normalized}")
     return normalized
+
+
+BINARY_OPERATORS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.FloorDiv: "//", ast.Mod: "%", ast.Pow: "**", ast.MatMult: "@",
+                    ast.LShift: "<<", ast.RShift: ">>", ast.BitOr: "|", ast.BitXor: "^", ast.BitAnd: "&"}
 
 
 class LiterateVisitor(ast.NodeVisitor):
@@ -172,9 +178,124 @@ class LiterateVisitor(ast.NodeVisitor):
             error = self.render(handler.type) if handler.type else "mọi ngoại lệ"
             alias = f" dưới tên `{handler.name}`" if handler.name else ""
             self.add(handler, "exception", f"Khi gặp {error}{alias}, thực hiện nhánh xử lý ngoại lệ.")
+        if node.orelse:
+            self.add(node.orelse[0], "condition", "Nếu khối `try` không phát sinh ngoại lệ thì thực hiện khối `else`.")
         if node.finalbody:
             self.add(node.finalbody[0], "condition", "Sau các nhánh trên, luôn thực hiện khối `finally`.")
         self.generic_visit(node)
+
+    visit_TryStar = visit_Try  # noqa: N815
+
+    def _with(self, node: ast.With | ast.AsyncWith, prefix: str) -> None:
+        items = ", ".join(self.render(i.context_expr) + (f" as {self.render(i.optional_vars)}" if i.optional_vars else "") for i in node.items)
+        self.add(node, "context", f"{prefix}Mở ngữ cảnh `{items}`, thực hiện thân khối rồi đóng ngữ cảnh khi kết thúc khối.")
+        self.generic_visit(node)
+
+    def visit_With(self, node: ast.With) -> None:  # noqa: N802
+        self._with(node, "")
+
+    def visit_AsyncWith(self, node: ast.AsyncWith) -> None:  # noqa: N802
+        self._with(node, "Bất đồng bộ: ")
+
+    def visit_AugAssign(self, node: ast.AugAssign) -> None:  # noqa: N802
+        op = BINARY_OPERATORS.get(type(node.op), type(node.op).__name__)
+        self.add(node, "assignment", f"Cập nhật `{self.render(node.target)}` bằng phép `{op}=` với `{self.render(node.value)}`.")
+        self.generic_visit(node)
+
+    def visit_NamedExpr(self, node: ast.NamedExpr) -> None:  # noqa: N802
+        self.add(node, "assignment", f"Gán `{self.render(node.value)}` cho `{self.render(node.target)}` ngay trong biểu thức.")
+        self.generic_visit(node)
+
+    def visit_Delete(self, node: ast.Delete) -> None:  # noqa: N802
+        self.add(node, "delete", f"Xóa `{', '.join(self.render(t) for t in node.targets)}`.")
+        self.generic_visit(node)
+
+    def visit_Import(self, node: ast.Import) -> None:  # noqa: N802
+        self.add(node, "import", f"Nhập module `{', '.join(a.name + (f' as {a.asname}' if a.asname else '') for a in node.names)}`.")
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:  # noqa: N802
+        names = ", ".join(a.name + (f" as {a.asname}" if a.asname else "") for a in node.names)
+        self.add(node, "import", f"Nhập `{names}` từ module `{'.' * node.level}{node.module or ''}`.")
+
+    def visit_Global(self, node: ast.Global) -> None:  # noqa: N802
+        self.add(node, "scope", f"Khai báo biến toàn cục `{', '.join(node.names)}`.")
+
+    def visit_Nonlocal(self, node: ast.Nonlocal) -> None:  # noqa: N802
+        self.add(node, "scope", f"Khai báo biến nonlocal `{', '.join(node.names)}`.")
+
+    def visit_Break(self, node: ast.Break) -> None:  # noqa: N802
+        self.add(node, "flow", "Thoát khỏi vòng lặp gần nhất.")
+
+    def visit_Continue(self, node: ast.Continue) -> None:  # noqa: N802
+        self.add(node, "flow", "Bỏ qua phần còn lại của lần lặp hiện tại.")
+
+    def visit_Await(self, node: ast.Await) -> None:  # noqa: N802
+        self.add(node, "await", f"Chờ `{self.render(node.value)}` hoàn tất.")
+        self.generic_visit(node)
+
+    def visit_Yield(self, node: ast.Yield) -> None:  # noqa: N802
+        self.add(node, "yield", f"Sinh ra giá trị `{self.render(node.value)}`." if node.value else "Sinh ra giá trị rỗng.")
+        self.generic_visit(node)
+
+    def visit_YieldFrom(self, node: ast.YieldFrom) -> None:  # noqa: N802
+        self.add(node, "yield", f"Sinh ra lần lượt các giá trị từ `{self.render(node.value)}`.")
+        self.generic_visit(node)
+
+    def visit_Lambda(self, node: ast.Lambda) -> None:  # noqa: N802
+        self.add(node, "lambda", f"Khai báo hàm ẩn danh `{self.render(node)}`.")
+        self.generic_visit(node)
+
+    def visit_IfExp(self, node: ast.IfExp) -> None:  # noqa: N802
+        self.add(node, "condition", f"Biểu thức điều kiện: lấy `{self.render(node.body)}` nếu `{self.render(node.test)}` đúng, ngược lại lấy `{self.render(node.orelse)}`.")
+        self.generic_visit(node)
+
+    def _comprehension(self, node: ast.AST, label: str) -> None:
+        parts = []
+        for gen in node.generators:
+            part = f"với mỗi `{self.render(gen.target)}` trong `{self.render(gen.iter)}`"
+            if gen.ifs:
+                part += " thỏa " + " và ".join(f"`{self.render(c)}`" for c in gen.ifs)
+            parts.append(part)
+        element = f"`{self.render(node.key)}: {self.render(node.value)}`" if isinstance(node, ast.DictComp) else f"`{self.render(node.elt)}`"
+        self.add(node, "comprehension", f"Tạo {label} gồm {element}, {'; '.join(parts)}.")
+        self.generic_visit(node)
+
+    def visit_ListComp(self, node: ast.ListComp) -> None:  # noqa: N802
+        self._comprehension(node, "danh sách")
+
+    def visit_SetComp(self, node: ast.SetComp) -> None:  # noqa: N802
+        self._comprehension(node, "tập hợp")
+
+    def visit_DictComp(self, node: ast.DictComp) -> None:  # noqa: N802
+        self._comprehension(node, "từ điển")
+
+    def visit_GeneratorExp(self, node: ast.GeneratorExp) -> None:  # noqa: N802
+        self._comprehension(node, "bộ sinh giá trị")
+
+    def visit_Match(self, node: ast.Match) -> None:  # noqa: N802
+        self.add(node, "condition", f"So khớp `{self.render(node.subject)}` lần lượt với các mẫu `case`.")
+        for case in node.cases:
+            guard = f" và điều kiện `{self.render(case.guard)}` đúng" if case.guard else ""
+            self.add(case.pattern, "condition", f"Nếu khớp mẫu `{self.render(case.pattern)}`{guard}, thực hiện nhánh này.")
+        self.generic_visit(node)
+
+    def finalize(self, tree: ast.Module) -> dict[str, Any]:
+        """Attach hierarchy (parent_id) and report syntax the grammar does not describe."""
+        containers = {"function", "class", "condition", "loop", "context"}
+        for index, item in enumerate(self.items):
+            enclosing = [c for c in self.items[:index] if c["kind"] in containers and c["line"] <= item["line"] and c["end_line"] >= item["end_line"] and not (c["line"] == item["line"] and c["kind"] == item["kind"])]
+            item["parent_id"] = min(enclosing, key=lambda c: c["end_line"] - c["line"])["id"] if enclosing else None
+        unsupported = []
+        total = described = 0
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.stmt) or isinstance(node, (ast.Pass, ast.Expr)):
+                continue
+            total += 1
+            if hasattr(self, f"visit_{type(node).__name__}"):
+                described += 1
+            else:
+                unsupported.append({"path": self.path, "line": node.lineno, "node": type(node).__name__})
+        return {"statements": total, "described": described, "unsupported": unsupported}
 
     def render(self, node: ast.AST | None) -> str:
         if node is None:
@@ -204,6 +325,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("Danh sách AI-generated files không hợp lệ.")
 
     parsed: list[tuple[str, str, ast.Module, LiterateVisitor]] = []
+    coverage: list[dict[str, Any]] = []
     total_chars = 0
     seen_paths: set[str] = set()
     for entry in files:
@@ -227,6 +349,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"Không phân tích được {path}: {exc}") from exc
         visitor = LiterateVisitor(path, source)
         visitor.visit(tree)
+        coverage.append(visitor.finalize(tree))
         parsed.append((path, source, tree, visitor))
 
     statements = [item for _, _, _, visitor in parsed for item in visitor.items]
@@ -316,8 +439,15 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
                 "validation": {"status": "pending", "note": ""},
             })
 
+    api_checks = apikb.verify_review_files([{"path": path, "content": source} for path, source, _, _ in parsed], sorted(normalized_scope))
     review_id = str(uuid.uuid4())
     review = {
+        "api_checks": api_checks,
+        "grammar_coverage": {
+            "statements": sum(c["statements"] for c in coverage), "described": sum(c["described"] for c in coverage),
+            "unsupported": [u for c in coverage for u in c["unsupported"]],
+            "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính.",
+        },
         "id": review_id,
         "title": title,
         "prompt": prompt,
@@ -429,6 +559,15 @@ class Handler(BaseHTTPRequestHandler):
                 result = propose_checks(review_id)
                 self.respond(200, result)
                 return
+            if route.startswith("/api/reviews/") and route.endswith("/checks/contract"):
+                self.respond(201, add_contract(route.split("/")[3], payload))
+                return
+            if route.startswith("/api/reviews/") and route.endswith("/checks/run"):
+                approved = payload.get("approved_check_ids")
+                if not isinstance(approved, list):
+                    raise ValueError("Cần danh sách approved_check_ids.")
+                self.respond(200, run_checks(route.split("/")[3], [str(x) for x in approved]))
+                return
             self.respond(404, {"error": "Không tìm thấy API."})
         except ValueError as exc:
             self.respond(400, {"error": str(exc)})
@@ -508,28 +647,85 @@ def propose_checks(review_id: str) -> dict[str, Any]:
         review = REVIEWS.get(review_id)
         if not review:
             raise ValueError("Không tìm thấy phiên.")
-        confirmed = [
-            statement for statement in review["statements"]
-            if statement["validation"]["status"] in {"confirmed", "edited"}
-        ]
         checks = []
-        for statement in confirmed:
-            if statement["kind"] == "assertion":
-                checks.append({
-                    "id": f"check-{statement['id']}",
-                    "kind": "existing_assertion",
-                    "path": statement["path"],
-                    "line": statement["line"],
-                    "property": statement.get("revised_text", statement["text"]),
-                    "source_statement": statement["id"],
-                    "status": "awaiting_reviewer_approval",
-                })
+        for statement in review["statements"]:
+            status = statement["validation"]["status"]
+            if statement["kind"] != "assertion" or status not in {"confirmed", "edited"}:
+                continue
+            check = {
+                "id": f"check-{statement['id']}",
+                "kind": "existing_assertion",
+                "path": statement["path"],
+                "line": statement["line"],
+                "function": statement.get("function_context"),
+                "property": statement.get("revised_text", statement["text"]),
+                "source_statement": statement["id"],
+                "status": "awaiting_reviewer_approval",
+            }
+            if status == "edited":
+                check["status"] = "needs_formalization"
+                check["reason"] = "Bản sửa là ngôn ngữ tự nhiên; chưa tự động chuyển thành thuộc tính nên không chạy trên assert gốc."
+            elif not check["function"] or statement.get("class_context"):
+                check["status"] = "unsupported"
+                check["reason"] = "Assertion không nằm trong hàm cấp module; worker prototype chưa hỗ trợ."
+            checks.append(check)
+        for contract in review.get("contracts", []):
+            statement = next(x for x in review["statements"] if x["id"] == contract["source_statement"])
+            if statement["validation"]["status"] == "confirmed":
+                checks.append({**contract, "status": "awaiting_reviewer_approval"})
         review["derived_checks"] = checks
-        review["crosshair"] = {
-            "status": "not_run",
-            "reason": "CrossHair phải được chạy trong worker/container cô lập; prototype hiện chỉ chuẩn bị các assertion đã xác nhận.",
-        }
+        review["crosshair"] = {"status": "not_run", "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."}
         return {"checks": checks, "crosshair": review["crosshair"]}
+
+def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    raises = payload.get("raises", [])
+    if not isinstance(raises, list):
+        raise ValueError("raises phải là danh sách.")
+    contract = verifier.validate_contract(str(payload.get("pre", "")), str(payload.get("post", "")), [str(x) for x in raises])
+    with LOCK:
+        review = REVIEWS.get(review_id)
+        if not review:
+            raise ValueError("Không tìm thấy phiên.")
+        statement = next((x for x in review["statements"] if x["id"] == str(payload.get("statement_id", ""))), None)
+        if not statement or statement["validation"]["status"] != "confirmed":
+            raise ValueError("Hợp đồng phải gắn với một mệnh đề đã được xác nhận nguyên văn.")
+        if not statement.get("function_context") or statement.get("class_context"):
+            raise ValueError("Mệnh đề phải nằm trong hàm cấp module.")
+        contracts = [c for c in review.setdefault("contracts", []) if c["source_statement"] != statement["id"]]
+        contracts.append({
+            "id": f"contract-{statement['id']}", "kind": "contract", "path": statement["path"],
+            "line": statement["line"], "function": statement["function_context"],
+            "property": f"pre: {contract['pre'] or 'True'}; post: {contract['post']}",
+            "contract": contract, "source_statement": statement["id"],
+        })
+        review["contracts"] = contracts
+        review.pop("derived_checks", None)
+        return {"contract": contracts[-1]}
+
+
+def run_checks(review_id: str, approved: list[str]) -> dict[str, Any]:
+    with LOCK:
+        review = REVIEWS.get(review_id)
+        if not review:
+            raise ValueError("Không tìm thấy phiên.")
+        checks = review.get("derived_checks")
+        if checks is None:
+            raise ValueError("Hãy đề xuất kiểm tra sau lần xác nhận mới nhất trước khi chạy.")
+        todo = [c for c in checks if c["id"] in approved and c["status"] in {"awaiting_reviewer_approval", "approved"}]
+        files = copy.deepcopy(review["files"])
+    if not todo:
+        raise ValueError("Chưa có kiểm tra nào được phê duyệt và đủ điều kiện chạy.")
+    results = {c["id"]: verifier.run_check(files, c["path"], c["function"], c["line"], c.get("contract")) for c in todo}
+    with LOCK:
+        if review.get("derived_checks") is not checks:
+            raise ValueError("Xác nhận đã thay đổi trong lúc chạy; hãy đề xuất lại kiểm tra.")
+        for c in todo:
+            c["status"] = "approved"
+            c["result"] = results[c["id"]]
+        outcomes = {r["status"] for r in results.values()}
+        review["crosshair"] = {"status": "ran", "outcomes": sorted(outcomes), "snapshot_sha256": review["snapshot_sha256"]}
+        return {"checks": checks, "crosshair": review["crosshair"]}
+
 
 def figure3_payload() -> dict[str, Any]:
     fixture = Path(__file__).parent / "reproduction" / "figure3.py"

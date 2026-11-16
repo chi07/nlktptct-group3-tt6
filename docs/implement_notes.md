@@ -78,3 +78,45 @@ File này ghi nhận các phần đã thực sự hoàn tất, các quyết đ�
 ## Tích hợp Hình 3
 
 CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấp prompt diễn giải và hàm lỗi, oracle ở bộ kiểm thử. Đã chạy 11 kiểm thử, kiểm tra cú pháp JavaScript và git diff --check. Phần đánh giá bằng mô hình thật và kiểm tra trình duyệt còn mở.
+
+## Benchmark mismatch (S03, một phần)
+
+- Corpus 21 ca tự soạn (giả định: đại diện minh họa, không phải benchmark của tác giả bài báo) trong `codetrust/benchmark/cases.py`; nhãn trong `oracle.py`. Mỗi nhóm trong 7 nhóm taxonomy có 2 ca lỗi và 1 ca đối chứng đúng.
+- `python3 -m benchmark.run --detector null` chấm điểm detector rỗng để kiểm tra harness (recall 0). `--detector llm` bị chặn nếu thiếu `--allow-external-ai`.
+- Test `tests/test_benchmark.py` kiểm tra tính đủ nhóm, mã parse được, không rò nhãn/lý do vào dữ liệu detector và công thức điểm. 15 kiểm thử đạt.
+- Chưa có số liệu detector LLM; cần quyền gửi dữ liệu và API. Cỡ mẫu nhỏ, không đủ kết luận thống kê.
+
+## Worker CrossHair (S07, một phần)
+
+- `codetrust/verifier.py` chạy `crosshair check` (0.0.113, Python 3.14.7, z3-solver 5.4.1.0) trong thư mục tạm, env tối giản, rlimit CPU/file, timeout `per_condition_timeout=5s`, tường 60s. Đây không phải sandbox bảo mật: CrossHair import và thực thi mã được phân tích.
+- Phát hiện khi tích hợp: `--analysis_kind=asserts` coi các assert dẫn đầu hàm là tiền điều kiện (báo "Confirmed over all paths" sai ngữ cảnh), và không kiểm tra hàm có assert ở giữa. Giải pháp: sinh harness PEP316 (`post: True`) gọi hàm, chỉ ném lại AssertionError; ngoại lệ khác (ví dụ ValueError xác thực đầu vào) bị bỏ qua. Dòng assert gây lỗi lấy từ traceback `--report_verbose`.
+- Trạng thái: `counterexample`, `no_counterexample_found` (giới hạn, không phải chứng minh), `unknown` (hết giờ, thiếu CrossHair, hàm không hỗ trợ, đầu ra lạ). Không gộp unknown với pass.
+- Luồng: xác nhận assertion, `POST /checks/propose`, reviewer phê duyệt qua `POST /checks/run` với `approved_check_ids`. Assertion đã sửa thành ngôn ngữ tự nhiên chỉ được đánh dấu `needs_formalization` và không chạy. Mọi lần xác nhận lại xóa `derived_checks`.
+- Giới hạn: chỉ assert có sẵn trong hàm cấp module; chưa sinh pre/post từ tài liệu; chưa có nút giao diện; chưa có API verifier (S06). 21 kiểm thử đạt (CrossHair test cần `.venv`).
+
+### Hợp đồng pre/post (S07, bổ sung)
+
+- `POST /api/reviews/<id>/checks/contract` nhận `statement_id`, `pre`, `post`, `raises`. Mệnh đề phải ở trạng thái `confirmed`, nằm trong hàm cấp module. Biểu thức Python một dòng, kiểm tra cú pháp bằng `ast`, tối đa 300 ký tự; `__return__` dùng được trong `post`.
+- Harness gắn docstring `pre:`/`post:`/`raises:` (PEP316) lên hàm bọc; ngoại lệ không khai báo trong `raises` bị CrossHair báo là phản ví dụ. Hợp đồng bị loại khỏi `/checks/propose` khi mệnh đề nguồn không còn `confirmed`.
+- Giả định: reviewer hình thức hóa thuộc tính; CodeTrust chưa tự sinh. Đây là giản lược so với bài báo (IV-D), chưa đánh giá độ khả thi (RQ3). Biểu thức do reviewer nhập được thực thi trong worker sau khi phê duyệt, cùng mức cô lập best-effort. 24 kiểm thử đạt.
+
+## API knowledge base và verifier (S06, một phần)
+
+- Mục IV-D của bài báo (API usage checks): bản tái tạo giản lược, hoàn toàn cục bộ. `apikb/python_stdlib.json` có 10 mục (open, int, range, os.remove, random.randint/choice, time.sleep, math.sqrt, json.loads, shutil.copyfile), mỗi mục có chữ ký, mô tả, quy tắc, `source_url` tới docs.python.org và `doc_version`. Giả định: nhóm soạn tay từ tài liệu, chưa đối chiếu từng mục theo một phiên bản Python cố định; không khẳng định đầy đủ.
+- `apikb.verify_file` phân giải tên qua `import`/`from ... import`, loại tên bị che bóng (hàm, biến, tham số cùng tên) và lời gọi phương thức trên đối tượng cục bộ. Chỉ báo vi phạm khi bằng chứng là hằng số (ví dụ `math.sqrt(-4)`, `open(f, 'rw')`) hoặc sai số đối số/từ khóa; đối số `*args/**kw` không bị kiểm tra.
+- Truy hồi top-3 dùng độ chồng lấn từ vựng (Jaccard), không phải embedding. Lời gọi không phân giải chỉ nhận ứng viên `candidate_unselected`; bước chọn bằng LLM như bài báo chưa triển khai.
+- `analyze()` luôn chạy verifier này (không gửi dữ liệu ra ngoài) và lưu `review.api_checks`, chỉ cho tệp trong phạm vi AI. 32 kiểm thử đạt. Chưa đo precision/recall trên corpus, chưa hiển thị trên giao diện.
+
+## Grammar và phân cấp (S04, một phần)
+
+- Mục IV-B/Bảng I của bài báo (dịch theo cú pháp, phần lớn xác định): `LiterateVisitor` nay mô tả thêm with/async with, `+=` và toán tử khác, walrus, del, import, global/nonlocal, break/continue, await, yield, lambda, biểu thức điều kiện, comprehension, match/case, try-else và try*. Mỗi mẫu câu là chuỗi cố định có chèn mã gốc bằng `ast.unparse`; test xác nhận kết quả xác định (chạy hai lần giống nhau).
+- Phân cấp: sau khi duyệt, `finalize()` gán `parent_id` là đơn vị bao nhỏ nhất (hàm, lớp, điều kiện, vòng lặp, ngữ cảnh) theo khoảng dòng.
+- Giới hạn cú pháp: `review.grammar_coverage` đếm câu lệnh và liệt kê câu lệnh không có quy tắc (hiện là `TypeAlias`, và mọi nút mới của Python sau này). Pass và Expr không tính. Chưa mô tả riêng decorator, f-string, tham số kiểu của hàm generic.
+- Giả định: tiếng Việt và cách diễn đạt do nhóm chọn, không phải ngôn ngữ literate của tác giả (bài báo không công bố đủ chi tiết). Chưa đánh giá độ dễ hiểu với người dùng. 37 kiểm thử đạt.
+- Thử chạy benchmark LLM (S03) lần thứ hai: vẫn HTTP 429 sau retry, nên chưa có số liệu LLM; key có trong `.env` nhưng quota/giới hạn tốc độ của tài khoản chặn.
+
+## Giao diện kiểm chứng (S09, một phần)
+
+- Bước 4 hiển thị trạng thái từng kiểm tra (chờ phê duyệt, có phản ví dụ, không tìm thấy phản ví dụ, unknown), cảnh báo không phải chứng minh, hộp xác nhận trước khi chạy mã, form hợp đồng pre/post, kết quả `api_checks` kèm liên kết nguồn tài liệu và độ phủ cú pháp. Mệnh đề được thụt lề theo `parent_id`.
+- Khi đổi quyết định xác nhận, giao diện xóa danh sách kiểm tra cũ cho khớp server. CSP không cho style nội tuyến nên thụt lề dùng `data-depth` và CSS.
+- Kiểm chứng: `node --check`, 37 test, và luồng HTTP thật qua server local (analyze, validation, propose, run). Chưa chạy trong trình duyệt tự động; cần người dùng mở giao diện xem thử.
