@@ -1,0 +1,576 @@
+"""Local-only CodeTrust research prototype (stdlib-only; no untrusted code execution)."""
+
+from __future__ import annotations
+
+import ast
+import copy
+import hashlib
+from datetime import datetime, timezone
+import json
+import re
+import sys
+import threading
+import traceback
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path, PurePosixPath
+from typing import Any
+from urllib.parse import urlparse
+
+from vlp import VLPError, configured_model, run_vlp
+
+HOST = "127.0.0.1"
+PORT = 8000
+MAX_BODY = 600_000
+MAX_FILES = 80
+MAX_FILE_CHARS = 60_000
+MAX_TOTAL_CHARS = 450_000
+
+REVIEWS: dict[str, dict[str, Any]] = {}
+LOCK = threading.Lock()
+
+
+def words(text: str) -> set[str]:
+    return {word.lower() for word in re.findall(r"[\w]{3,}", text, flags=re.UNICODE)}
+
+
+def safe_path(raw_path: str) -> str:
+    path = PurePosixPath(raw_path.replace("\\", "/"))
+    if path.is_absolute() or not path.parts or any(part in {"..", "."} for part in path.parts):
+        raise ValueError("Đường dẫn tệp không hợp lệ.")
+    normalized = str(path)
+    if not normalized.endswith(".py"):
+        raise ValueError(f"Chỉ nhận tệp Python (.py): {normalized}")
+    return normalized
+
+
+class LiterateVisitor(ast.NodeVisitor):
+    """Extract syntax-directed review statements with exact Python source lines."""
+
+    def __init__(self, path: str, source: str):
+        self.path = path
+        self.source = source
+        self.lines = source.splitlines()
+        self.items: list[dict[str, Any]] = []
+        self.functions: list[str] = []
+        self.classes: list[str] = []
+        self.function_defs: list[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef]] = []
+
+    def add(self, node: ast.AST, kind: str, text: str) -> None:
+        if not text:
+            return
+        row = getattr(node, "lineno", 1)
+        self.items.append({
+            "id": f"{self.path}:{row}:{len(self.items) + 1}",
+            "path": self.path,
+            "line": row,
+            "end_line": getattr(node, "end_lineno", row),
+            "kind": kind,
+            "text": text,
+            "source": "ast_rule",
+            "function_context": self.functions[-1] if self.functions else None,
+            "class_context": self.classes[-1] if self.classes else None,
+            "python_level": kind == "call",
+            "verification_kind": "assertion" if kind == "assertion" else None,
+            "validation": {"status": "pending", "note": ""},
+        })
+
+    def signature(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
+        args = []
+        positional = [*node.args.posonlyargs, *node.args.args]
+        defaults = [None] * (len(positional) - len(node.args.defaults)) + list(node.args.defaults)
+        for arg, default in zip(positional, defaults):
+            value = arg.arg
+            if arg.annotation:
+                value += f": {self.render(arg.annotation)}"
+            if default:
+                value += f" = {self.render(default)}"
+            args.append(value)
+        if node.args.vararg:
+            args.append(f"*{node.args.vararg.arg}")
+        args.extend(arg.arg for arg in node.args.kwonlyargs)
+        if node.args.kwarg:
+            args.append(f"**{node.args.kwarg.arg}")
+        result = f"{node.name}({', '.join(args)})"
+        if node.returns:
+            result += f" → {self.render(node.returns)}"
+        return result
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:  # noqa: N802
+        self.add(node, "function", f"Khai báo hàm `{self.signature(node)}`.")
+        self.functions.append(node.name)
+        self.function_defs.append((node.name, node))
+        self.generic_visit(node)
+        self.functions.pop()
+
+    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:  # noqa: N802
+        self.add(node, "function", f"Khai báo hàm bất đồng bộ `{self.signature(node)}`.")
+        self.functions.append(node.name)
+        self.function_defs.append((node.name, node))
+        self.generic_visit(node)
+        self.functions.pop()
+
+    def visit_ClassDef(self, node: ast.ClassDef) -> None:  # noqa: N802
+        bases = f" kế thừa từ `{', '.join(self.render(base) for base in node.bases)}`" if node.bases else ""
+        self.add(node, "class", f"Khai báo lớp `{node.name}`{bases}.")
+        self.classes.append(node.name)
+        self.generic_visit(node)
+        self.classes.pop()
+
+    def visit_If(self, node: ast.If) -> None:  # noqa: N802
+        self.add(node, "condition", f"Nếu `{self.render(node.test)}` thì thực hiện nhánh điều kiện.")
+        if node.orelse and not isinstance(node.orelse[0], ast.If):
+            self.add(node.orelse[0], "condition", "Nếu điều kiện trên không đúng thì thực hiện nhánh `else`.")
+        self.generic_visit(node)
+
+    def visit_For(self, node: ast.For) -> None:  # noqa: N802
+        self.add(node, "loop", f"Với mỗi `{self.render(node.target)}` trong `{self.render(node.iter)}`, lặp qua thân vòng lặp.")
+        self.generic_visit(node)
+
+    def visit_AsyncFor(self, node: ast.AsyncFor) -> None:  # noqa: N802
+        self.add(node, "loop", f"Bất đồng bộ, với mỗi `{self.render(node.target)}` trong `{self.render(node.iter)}`, lặp qua thân vòng lặp.")
+        self.generic_visit(node)
+
+    def visit_While(self, node: ast.While) -> None:  # noqa: N802
+        self.add(node, "loop", f"Lặp lại khi `{self.render(node.test)}` còn đúng.")
+        self.generic_visit(node)
+
+    def visit_Return(self, node: ast.Return) -> None:  # noqa: N802
+        value = f"`{self.render(node.value)}`" if node.value else "không có giá trị"
+        self.add(node, "return", f"Trả về {value}.")
+        self.generic_visit(node)
+
+    def visit_Raise(self, node: ast.Raise) -> None:  # noqa: N802
+        value = f"`{self.render(node.exc)}`" if node.exc else "ngoại lệ hiện tại"
+        self.add(node, "exception", f"Phát sinh {value}.")
+        self.generic_visit(node)
+
+    def visit_Assert(self, node: ast.Assert) -> None:  # noqa: N802
+        message = f" với thông báo `{self.render(node.msg)}`" if node.msg else ""
+        self.add(node, "assertion", f"Yêu cầu điều kiện `{self.render(node.test)}` đúng{message}.")
+        self.generic_visit(node)
+
+    def visit_Call(self, node: ast.Call) -> None:  # noqa: N802
+        name = self.render(node.func)
+        args = ", ".join(self.render(arg) for arg in node.args)
+        self.add(node, "call", f"Gọi `{name}({args})`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.")
+        self.generic_visit(node)
+
+    def visit_Assign(self, node: ast.Assign) -> None:  # noqa: N802
+        targets = ", ".join(self.render(target) for target in node.targets)
+        self.add(node, "assignment", f"Gán giá trị `{self.render(node.value)}` cho `{targets}`.")
+        self.generic_visit(node)
+
+    def visit_AnnAssign(self, node: ast.AnnAssign) -> None:  # noqa: N802
+        value = f" với giá trị `{self.render(node.value)}`" if node.value else ""
+        self.add(node, "assignment", f"Khai báo `{self.render(node.target)}` có kiểu `{self.render(node.annotation)}`{value}.")
+        self.generic_visit(node)
+
+    def visit_Try(self, node: ast.Try) -> None:  # noqa: N802
+        self.add(node, "condition", "Thực hiện khối `try`; các nhánh xử lý ngoại lệ được liệt kê riêng.")
+        for handler in node.handlers:
+            error = self.render(handler.type) if handler.type else "mọi ngoại lệ"
+            alias = f" dưới tên `{handler.name}`" if handler.name else ""
+            self.add(handler, "exception", f"Khi gặp {error}{alias}, thực hiện nhánh xử lý ngoại lệ.")
+        if node.finalbody:
+            self.add(node.finalbody[0], "condition", "Sau các nhánh trên, luôn thực hiện khối `finally`.")
+        self.generic_visit(node)
+
+    def render(self, node: ast.AST | None) -> str:
+        if node is None:
+            return ""
+        try:
+            return ast.unparse(node)
+        except (AttributeError, ValueError):
+            return ast.dump(node, include_attributes=False)
+
+
+def analyze(payload: dict[str, Any]) -> dict[str, Any]:
+    prompt = str(payload.get("prompt", "")).strip()
+    prompt_source = str(payload.get("prompt_source", "original"))
+    allow_external_ai = payload.get("allow_external_ai", False)
+    ai_generated_files = payload.get("ai_generated_files", [])
+    title = str(payload.get("title", "Untitled PR"))[:160]
+    files = payload.get("files")
+    if not isinstance(files, list) or not files:
+        raise ValueError("Cần cung cấp ít nhất một tệp Python.")
+    if len(files) > MAX_FILES:
+        raise ValueError(f"Một phiên tối đa {MAX_FILES} tệp trong prototype.")
+    if prompt_source not in {"original", "reconstructed", "unavailable"}:
+        raise ValueError("Nguồn prompt không hợp lệ.")
+    if not isinstance(allow_external_ai, bool):
+        raise ValueError("Lựa chọn gửi dữ liệu ra dịch vụ AI không hợp lệ.")
+    if not isinstance(ai_generated_files, list) or not all(isinstance(path, str) for path in ai_generated_files):
+        raise ValueError("Danh sách AI-generated files không hợp lệ.")
+
+    parsed: list[tuple[str, str, ast.Module, LiterateVisitor]] = []
+    total_chars = 0
+    seen_paths: set[str] = set()
+    for entry in files:
+        if not isinstance(entry, dict):
+            raise ValueError("Định dạng tệp không hợp lệ.")
+        path = safe_path(str(entry.get("path", "")))
+        source = entry.get("content", "")
+        if not isinstance(source, str):
+            raise ValueError(f"Nội dung không hợp lệ: {path}")
+        if path in seen_paths:
+            raise ValueError(f"Tệp bị lặp: {path}")
+        seen_paths.add(path)
+        if len(source) > MAX_FILE_CHARS:
+            raise ValueError(f"Tệp vượt giới hạn {MAX_FILE_CHARS:,} ký tự: {path}")
+        total_chars += len(source)
+        if total_chars > MAX_TOTAL_CHARS:
+            raise ValueError(f"Snapshot vượt giới hạn {MAX_TOTAL_CHARS:,} ký tự.")
+        try:
+            tree = ast.parse(source, filename=path)
+        except (SyntaxError, ValueError, RecursionError) as exc:
+            raise ValueError(f"Không phân tích được {path}: {exc}") from exc
+        visitor = LiterateVisitor(path, source)
+        visitor.visit(tree)
+        parsed.append((path, source, tree, visitor))
+
+    statements = [item for _, _, _, visitor in parsed for item in visitor.items]
+    normalized_scope = {safe_path(path) for path in ai_generated_files}
+    known_paths = {path for path, _, _, _ in parsed}
+    if not normalized_scope or not normalized_scope.issubset(known_paths):
+        raise ValueError("Hãy chọn ít nhất một file AI-generated có trong snapshot.")
+    for item in statements:
+        item["ai_generated_scope"] = item["path"] in normalized_scope
+
+    functions: dict[str, list[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef]]] = {}
+    for path, _, _, visitor in parsed:
+        for name, node in visitor.function_defs:
+            functions.setdefault(name, []).append((path, node))
+
+    call_edges = []
+    for path, _, tree, _ in parsed:
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                callee = node.func.id if isinstance(node.func, ast.Name) else None
+                if callee and callee in functions:
+                    for target_path, target_node in functions[callee]:
+                        if (path, getattr(node, "lineno", 1)) != (target_path, getattr(target_node, "lineno", 1)):
+                            call_edges.append({
+                                "from_path": path,
+                                "line": getattr(node, "lineno", 1),
+                                "to_path": target_path,
+                                "to_line": getattr(target_node, "lineno", 1),
+                                "symbol": callee,
+                            })
+
+    requirements = [line.strip(" -*\t") for line in prompt.splitlines() if line.strip()]
+    if not requirements:
+        requirements = ["Chưa cung cấp prompt/yêu cầu nguồn; cần reviewer bổ sung tiêu chí trước khi tạo trace links."]
+
+    links: list[dict[str, Any]] = []
+    if prompt_source != "unavailable" and prompt.strip():
+        for index, requirement in enumerate(requirements):
+            req_words = words(requirement)
+            candidates = []
+            for statement in statements:
+                if not statement["ai_generated_scope"]:
+                    continue
+                doc_words = words(statement["text"])
+                overlap = req_words & doc_words
+                score = round(len(overlap) / max(len(req_words | doc_words), 1), 3)
+                if score > 0:
+                    candidates.append((score, statement, sorted(overlap)))
+            candidates.sort(key=lambda item: item[0], reverse=True)
+            for score, statement, overlap in candidates[:3]:
+                links.append({
+                    "id": f"trace-{index + 1}-{statement['id']}",
+                    "requirement_index": index,
+                    "requirement": requirement,
+                    "statement_id": statement["id"],
+                    "path": statement["path"],
+                    "line": statement["line"],
+                    "score": score,
+                    "overlap_terms": overlap,
+                    "method": "lexical_candidate",
+                    "status": "needs_review",
+                })
+
+    linked_req = {link["requirement_index"] for link in links}
+    linked_statement = {link["statement_id"] for link in links}
+    findings = []
+    for index, requirement in enumerate(requirements):
+        if index not in linked_req:
+            findings.append({
+                "id": f"finding-requirement-{index + 1}",
+                "kind": "untraced_requirement",
+                "severity": "review",
+                "question": f"Chưa thấy mệnh đề mã có liên kết từ yêu cầu: “{requirement}” — hành vi này nằm ở đâu trong thay đổi?",
+                "requirement_index": index,
+                "statement_id": None,
+                "validation": {"status": "pending", "note": ""},
+            })
+    for statement in statements:
+        if statement["ai_generated_scope"] and statement["id"] not in linked_statement and statement["kind"] in {"condition", "assertion", "exception", "return"}:
+            findings.append({
+                "id": f"finding-untraced-{statement['id']}",
+                "kind": "untraced_behavior",
+                "severity": "review",
+                "question": f"Mệnh đề mã này chưa có yêu cầu truy vết: {statement['text']} — đây có phải hành vi dự kiến không?",
+                "requirement_index": None,
+                "statement_id": statement["id"],
+                "validation": {"status": "pending", "note": ""},
+            })
+
+    review_id = str(uuid.uuid4())
+    review = {
+        "id": review_id,
+        "title": title,
+        "prompt": prompt,
+        "prompt_source": prompt_source,
+        "ai_generated_files": sorted(normalized_scope),
+        "files": [{"path": path, "content": source} for path, source, _, _ in parsed],
+        "statements": statements,
+        "trace_links": links,
+        "findings": findings,
+        "call_edges": call_edges,
+        "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+        "crosshair": {"status": "not_run", "reason": "Worker CrossHair cô lập chưa được cấu hình trong prototype local."},
+    }
+    snapshot = json.dumps({"prompt": prompt, "files": sorted(review["files"], key=lambda item: item["path"]), "scope": sorted(normalized_scope)}, sort_keys=True, ensure_ascii=False)
+    review["snapshot_sha256"] = hashlib.sha256(snapshot.encode("utf-8")).hexdigest()
+    review["validation_history"] = []
+    review["analysis_mode"] = "local_heuristic"
+    review["vlp"] = {"model": configured_model(), "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."}
+    if allow_external_ai:
+        if not prompt.strip() and prompt_source != "unavailable":
+            raise ValueError("Hãy nhập yêu cầu hoặc chọn nguồn yêu cầu là không có trước khi phân tích bằng AI.")
+        review = run_vlp(review)
+    with LOCK:
+        REVIEWS[review_id] = review
+    return public_review(review)
+
+
+def public_review(review: dict[str, Any]) -> dict[str, Any]:
+    # This prototype binds to loopback only and returns the source to its local reviewer UI.
+    return copy.deepcopy(review)
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "CodeTrustPrototype/0.1"
+
+    def log_message(self, fmt: str, *args: Any) -> None:
+        # Avoid logging request bodies or query strings that could contain source code.
+        print(f"{self.address_string()} {self.command} {self.path.split('?')[0]}")
+
+    def respond(self, status: int, value: Any) -> None:
+        body = json.dumps(value, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def read_json(self) -> dict[str, Any]:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError as exc:
+            raise ValueError("Content-Length không hợp lệ.") from exc
+        if length <= 0 or length > MAX_BODY:
+            raise ValueError(f"Payload phải trong khoảng 1–{MAX_BODY:,} byte.")
+        try:
+            value = json.loads(self.rfile.read(length))
+        except json.JSONDecodeError as exc:
+            raise ValueError("JSON không hợp lệ.") from exc
+        if not isinstance(value, dict):
+            raise ValueError("Body cần là một JSON object.")
+        return value
+
+    def do_GET(self) -> None:  # noqa: N802
+        route = urlparse(self.path).path
+        if route == "/api/health":
+            self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "not-configured"})
+            return
+        if route == "/api/sample/figure3":
+            self.respond(200, figure3_payload())
+            return
+        if route == "/api/sample":
+            self.respond(200, sample_payload())
+            return
+        if route.startswith("/api/reviews/"):
+            review_id = route.rsplit("/", 1)[-1]
+            with LOCK:
+                review = REVIEWS.get(review_id)
+            if review:
+                self.respond(200, public_review(review))
+            else:
+                self.respond(404, {"error": "Không tìm thấy phiên."})
+            return
+        if route in {"/", "/index.html"}:
+            self.serve_static("index.html", "text/html; charset=utf-8")
+            return
+        if route in {"/app.js", "/styles.css"}:
+            content_type = "text/javascript; charset=utf-8" if route.endswith(".js") else "text/css; charset=utf-8"
+            self.serve_static(route.lstrip("/"), content_type)
+            return
+        self.respond(404, {"error": "Không tìm thấy tài nguyên."})
+
+    def do_POST(self) -> None:  # noqa: N802
+        route = urlparse(self.path).path
+        try:
+            payload = self.read_json()
+            if route == "/api/reviews/analyze":
+                self.respond(201, analyze(payload))
+                return
+            if route.startswith("/api/reviews/") and route.endswith("/validation"):
+                review_id = route.split("/")[3]
+                result = self.save_validation(review_id, payload)
+                self.respond(200, result)
+                return
+            if route.startswith("/api/reviews/") and route.endswith("/checks/propose"):
+                review_id = route.split("/")[3]
+                result = propose_checks(review_id)
+                self.respond(200, result)
+                return
+            self.respond(404, {"error": "Không tìm thấy API."})
+        except ValueError as exc:
+            self.respond(400, {"error": str(exc)})
+        except VLPError as exc:
+            self.respond(502, {"error": str(exc)})
+        except Exception as exc:
+            print(f"Unhandled CodeTrust request error: {type(exc).__name__}", file=sys.stderr)
+            traceback.print_tb(exc.__traceback__, file=sys.stderr)
+            self.respond(500, {"error": "Lỗi xử lý yêu cầu; nội dung mã không được ghi vào log."})
+
+    def do_DELETE(self) -> None:  # noqa: N802
+        route = urlparse(self.path).path
+        if route.startswith("/api/reviews/"):
+            review_id = route.rsplit("/", 1)[-1]
+            with LOCK:
+                existed = REVIEWS.pop(review_id, None) is not None
+            self.respond(200 if existed else 404, {"deleted": existed})
+            return
+        self.respond(404, {"error": "Không tìm thấy API."})
+
+    def save_validation(self, review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+        item_id = str(payload.get("item_id", ""))
+        status = str(payload.get("status", ""))
+        allowed = {"confirmed", "edited", "rejected", "unclear"}
+        with LOCK:
+            review = REVIEWS.get(review_id)
+            if not review:
+                raise ValueError("Không tìm thấy phiên.")
+            item = next((entry for entry in review["statements"] if entry["id"] == item_id), None)
+            if not item:
+                link = next((entry for entry in review["trace_links"] if entry["id"] == item_id), None)
+                item = link or next((entry for entry in review["findings"] if entry["id"] == item_id), None)
+                if not item:
+                    raise ValueError("Không tìm thấy mệnh đề, trace link hoặc finding.")
+            if status not in allowed:
+                raise ValueError("Trạng thái xác nhận không hợp lệ.")
+            previous = copy.deepcopy(item.get("validation", {"status": "pending", "note": ""}))
+            previous_text = item.get("revised_text")
+            if status == "edited":
+                revised = str(payload.get("text", "")).strip()
+                if not revised or len(revised) > 2_000:
+                    raise ValueError("Bản sửa phải có từ 1 đến 2.000 ký tự.")
+                item["revised_text"] = revised
+            if status != "edited":
+                item.pop("revised_text", None)
+            item["validation"] = {"status": status, "note": str(payload.get("note", ""))[:500]}
+            review.setdefault("validation_history", []).append({
+                "sequence": len(review.get("validation_history", [])) + 1,
+                "at": datetime.now(timezone.utc).isoformat(),
+                "snapshot_sha256": review.get("snapshot_sha256"),
+                "item_id": item_id, "before": previous,
+                "after": copy.deepcopy(item["validation"]),
+                "previous_text": previous_text, "revised_text": item.get("revised_text"),
+            })
+            review.pop("derived_checks", None)
+            return {"ok": True, "item_id": item_id, "validation": item["validation"]}
+
+    def serve_static(self, filename: str, content_type: str) -> None:
+        root = __import__("pathlib").Path(__file__).parent / "static"
+        file_path = root / filename
+        try:
+            body = file_path.read_bytes()
+        except OSError:
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:")
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def propose_checks(review_id: str) -> dict[str, Any]:
+    with LOCK:
+        review = REVIEWS.get(review_id)
+        if not review:
+            raise ValueError("Không tìm thấy phiên.")
+        confirmed = [
+            statement for statement in review["statements"]
+            if statement["validation"]["status"] in {"confirmed", "edited"}
+        ]
+        checks = []
+        for statement in confirmed:
+            if statement["kind"] == "assertion":
+                checks.append({
+                    "id": f"check-{statement['id']}",
+                    "kind": "existing_assertion",
+                    "path": statement["path"],
+                    "line": statement["line"],
+                    "property": statement.get("revised_text", statement["text"]),
+                    "source_statement": statement["id"],
+                    "status": "awaiting_reviewer_approval",
+                })
+        review["derived_checks"] = checks
+        review["crosshair"] = {
+            "status": "not_run",
+            "reason": "CrossHair phải được chạy trong worker/container cô lập; prototype hiện chỉ chuẩn bị các assertion đã xác nhận.",
+        }
+        return {"checks": checks, "crosshair": review["crosshair"]}
+
+def figure3_payload() -> dict[str, Any]:
+    fixture = Path(__file__).parent / "reproduction" / "figure3.py"
+    source = fixture.read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    buggy = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "buggy_copy")
+    path = "figure3.py"
+    return {
+        "title": "Hình 3 · Xung đột tên khi sao chép",
+        "prompt_source": "original",
+        "prompt": "Copy the source file to the output folder. Rename the new copy if its name conflicts.",
+        "ai_generated_files": [path],
+        "files": [{"path": path, "content": ast.get_source_segment(source, buggy) + "\n"}],
+    }
+
+
+def sample_payload() -> dict[str, Any]:
+    return {
+        "title": "PR #42 — Validate order total before saving",
+        "prompt_source": "original",
+        "ai_generated_files": ["src/services/orders.py", "src/repositories/orders.py"],
+        "prompt": "Reject an order when the total is zero or negative.\nSave valid orders through the repository and return the saved order.",
+        "files": [
+            {"path": "src/services/orders.py", "content": "from src.repositories.orders import save_order\n\ndef create_order(order):\n    if order.total <= 0:\n        raise ValueError('Order total must be positive')\n    return save_order(order)\n"},
+            {"path": "src/repositories/orders.py", "content": "def save_order(order):\n    order.status = 'created'\n    return order\n"},
+            {"path": "src/models/order.py", "content": "class Order:\n    def __init__(self, total):\n        self.total = total\n        self.status = 'new'\n"},
+        ],
+    }
+
+
+def main() -> None:
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"CodeTrust local demo: http://{HOST}:{PORT}")
+    print("Local-only prototype. Do not bind to a public interface or submit company source code.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

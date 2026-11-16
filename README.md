@@ -12,7 +12,7 @@ make run
 
 Mở [CodeTrust](http://127.0.0.1:8000), chọn **Tải ví dụ Hình 3** hoặc **Tải PR mẫu**, rồi chọn **Phân tích thay đổi**. Chế độ cục bộ sử dụng thư viện chuẩn Python và chạy được khi thiếu API key. Dùng `Ctrl+C` để dừng. Chạy bộ kiểm thử bằng `make test`.
 
-Workspace gồm ba repo Git độc lập. Khi lấy mới workspace, đặt bản clone CodeTrust ở `codetrust/` cạnh Makefile. Repo demo đặt ở `demo-repo/` khi cần dùng bộ mã ví dụ riêng. Xem [hướng dẫn CodeTrust](codetrust/README.md) để cấu hình phân tích LLM tùy chọn.
+Repo nhóm chứa cả ứng dụng và mã minh họa. Clone repo rồi chạy `make run` từ thư mục gốc. Xem [hướng dẫn CodeTrust](codetrust/README.md) để cấu hình phân tích LLM tùy chọn.
 
 ## Cấu trúc
 
@@ -24,4 +24,4 @@ Workspace gồm ba repo Git độc lập. Khi lấy mới workspace, đặt bả
 | [papers/](papers/) | Bài báo VLP và tài liệu nghiên cứu |
 | `reports/`, `assets/` | Kết quả thực nghiệm và tài sản minh họa khi phát sinh |
 | `codetrust/` | Máy chủ Python, pipeline VLP, giao diện, ca tái tạo và kiểm thử |
-| `demo-repo/` | Repo Python độc lập dùng làm dữ liệu minh họa |
+| `demo-repo/` | Mã Python dùng làm dữ liệu minh họa |

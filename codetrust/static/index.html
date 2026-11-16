@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>CodeTrust — Rà soát mã AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Trang chủ CodeTrust">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>code<span class="brand-light">trust</span></span>
+        </a>
+        <div class="workspace-label">KHÔNG GIAN LÀM VIỆC</div>
+        <button class="workspace-switcher"><span class="workspace-icon">B</span><span><strong>BKplusSoft</strong><small>Kỹ thuật</small></span><span class="chevron">⌄</span></button>
+        <div class="sidebar-group">
+          <div class="nav-label">RÀ SOÁT</div>
+          <button class="nav-item active"><span class="nav-icon">◈</span> Rà soát PR <span class="nav-count">1</span></button>
+          <button class="nav-item" id="new-review-nav"><span class="nav-icon">＋</span> Rà soát mới</button>
+        </div>
+        <div class="sidebar-group recent-group">
+          <div class="nav-label">GẦN ĐÂY</div>
+          <button class="recent-item selected"><span class="status-dot"></span><span>Kiểm tra tổng đơn hàng</span></button>
+          <button class="recent-item muted"><span class="status-dot gray"></span><span>Xử lý thử lại hoàn tiền</span></button>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="local-notice"><span class="notice-dot"></span><span><strong>Bản thử nghiệm cục bộ</strong><small>Chỉ dùng dữ liệu mẫu</small></span></div>
+          <div class="profile-row"><div class="avatar">DV</div><div><strong>Người rà soát mẫu</strong><small>Lập trình viên</small></div><button class="more-button" aria-label="Thêm tùy chọn">···</button></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Rà soát PR</span><span class="crumb-slash">/</span><strong id="crumb-title">Rà soát mới</strong></div>
+          <div class="top-actions"><span class="prototype-badge"><i></i> Bản thử nghiệm</span><button class="icon-button" title="Trợ giúp">?</button><div class="avatar small-avatar">DV</div></div>
+        </header>
+
+        <section class="page-content">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-icon">✳</span> XÁC THỰC MÃ CÓ HƯỚNG DẪN CỦA CON NGƯỜI</div><h1>Rà soát mã do AI tạo</h1><p>Đối chiếu thay đổi với ý định ban đầu và hành vi của mã, sau đó xác thực những phần quan trọng.</p></div>
+            <button class="button button-secondary" id="sample-button"><span>✦</span> Tải PR mẫu</button>
+            <button class="button button-secondary" id="figure3-button">Tải ví dụ Hình 3</button>
+          </div>
+
+          <section class="setup-card" id="setup-card">
+            <div class="section-title-row"><div><span class="step-number">01</span><div class="section-title-copy"><h2>Thông tin rà soát</h2><p>Một yêu cầu gộp · Kho mã Python</p></div></div><span class="saved-indicator"><i></i> Bản nháp</span></div>
+            <div class="form-grid">
+              <label class="field field-wide"><span>Yêu cầu gộp hoặc thay đổi</span><div class="input-with-icon"><span class="input-icon">⑂</span><input id="review-title" placeholder="VD: PR #42 — Kiểm tra tổng đơn hàng trước khi lưu" value="" /></div></label>
+              <label class="field"><span>Nguồn yêu cầu</span><select id="prompt-source"><option value="original">Yêu cầu ban đầu cho AI</option><option value="reconstructed">Yêu cầu được dựng lại</option><option value="unavailable">Không có yêu cầu ban đầu</option></select></label>
+              <div class="field field-wide"><span>Tệp được AI tạo hoặc chỉnh sửa</span><div class="scope-list" id="scope-list"><span class="scope-placeholder">Tải PR hoặc chọn tệp Python để đánh dấu phần do AI tạo.</span></div></div>
+              <label class="field field-wide"><span>Yêu cầu ban đầu hoặc tiêu chí nghiệm thu</span><textarea id="prompt" rows="3" placeholder="Dán yêu cầu ban đầu dùng để tạo mã. Mỗi yêu cầu riêng biệt đặt trên một dòng."></textarea><small class="field-help">Nếu không có yêu cầu ban đầu, hãy đánh dấu nội dung là yêu cầu được dựng lại. CodeTrust sẽ không xem đó là yêu cầu gốc.</small></label>
+              <div class="field field-wide"><span>Ảnh chụp kho mã</span><div class="drop-zone" id="drop-zone"><div class="drop-icon">↥</div><div><strong>Chọn các tệp Python thuộc thay đổi này</strong><small id="file-summary">Bản demo hỗ trợ tệp .py. Dữ liệu mẫu gồm mô-đun dịch vụ, kho dữ liệu và mô hình.</small></div><button class="button button-small" id="choose-files">Chọn tệp</button><input type="file" id="file-input" accept=".py,text/x-python" multiple hidden /></div></div>
+            </div>
+            <div class="ai-consent-block"><label><input id="ai-consent" type="checkbox" /> Gửi yêu cầu và mã nguồn đã chọn đến OpenAI API để phân tích bằng GPT-5.4.</label><small>Chỉ bật nếu bạn được phép chia sẻ nội dung này với nhà cung cấp. Bỏ chọn để chạy phân tích cục bộ bằng heuristic; mã khách hàng/BKplusSoft không được gửi khi chưa có phê duyệt.</small></div>
+            <div class="form-footer"><span class="privacy-hint"><span>♧</span> Mặc định, mã chỉ được xử lý cục bộ; nội dung không được ghi vào log.</span><button class="button button-primary" id="analyze-button"><span>✧</span> Phân tích thay đổi <span class="arrow">→</span></button></div>
+          </section>
+
+          <section id="analysis-section" class="analysis-section hidden">
+            <div class="analysis-header"><div><div class="eyebrow">RÀ SOÁT KHÔNG GIAN LÀM VIỆC <span class="hash-tag" id="review-short-id"></span></div><h2 id="analysis-title">Rà soát PR</h2><span id="analysis-mode" class="analysis-mode"></span></div><div class="analysis-controls"><span class="status-pill pending-pill"><i></i> Cần xác thực</span><button class="button button-quiet" id="export-review">Xuất báo cáo JSON</button><button class="button button-quiet" id="delete-review">Xóa phiên rà soát</button></div></div>
+
+            <div class="summary-strip">
+              <div class="summary-item"><span class="summary-icon blue">⑂</span><div><strong id="summary-files">0</strong><small>tệp đã phân tích</small></div></div>
+              <div class="summary-item"><span class="summary-icon violet">≋</span><div><strong id="summary-statements">0</strong><small>mô tả hành vi</small></div></div>
+              <div class="summary-item"><span class="summary-icon amber">◎</span><div><strong id="summary-findings">0</strong><small>câu hỏi rà soát</small></div></div>
+              <div class="summary-item"><span class="summary-icon green">◇</span><div><strong id="summary-links">0</strong><small>liên kết truy vết tiềm năng</small></div></div>
+            </div>
+
+            <div class="workspace-grid">
+              <section class="panel intent-panel">
+                <div class="panel-heading"><div><div class="panel-kicker">BƯỚC 1</div><h3>Ý định và câu hỏi</h3></div><span class="counter" id="question-count">0</span></div>
+                <div class="panel-subtitle">Yêu cầu được tách riêng khỏi các liên kết tiềm năng.</div>
+                <div id="findings-list" class="findings-list"></div>
+                <div class="panel-divider"></div>
+                <div class="subsection-heading"><strong>Liên kết truy vết tiềm năng</strong><span class="mini-badge">ĐỐI CHIẾU TỪ VỰNG · CẦN RÀ SOÁT</span></div>
+                <div id="trace-list" class="trace-list"></div>
+                <div id="empty-trace" class="empty-state small-empty hidden">Chưa có liên kết tiềm năng từ yêu cầu đến mã. Hãy kiểm tra nguồn yêu cầu và cách diễn đạt.</div>
+              </section>
+
+              <section class="panel code-panel">
+                <div class="panel-heading"><div><div class="panel-kicker">BƯỚC 2</div><h3>Tệp đã thay đổi</h3></div><span class="counter" id="file-count">0</span></div>
+                <div class="file-tabs" id="file-tabs"></div>
+                <div class="code-window"><div class="code-titlebar"><span class="traffic-lights"><i></i><i></i><i></i></span><span id="active-file-name">—</span><button class="copy-button" id="copy-code">Sao chép</button></div><pre class="code-block" id="code-block"><code>Tải PR mẫu để xem mã đã phân tích.</code></pre></div>
+                <div class="callgraph-card"><div class="callgraph-title"><span>⌘</span> Tham chiếu giữa các tệp</div><div id="callgraph-list" class="callgraph-list"></div></div>
+              </section>
+
+              <section class="panel docs-panel">
+                <div class="panel-heading"><div><div class="panel-kicker">BƯỚC 3</div><h3>Mô tả hành vi dễ đọc</h3></div><span class="source-badge"><span class="source-dot"></span> Trích xuất từ AST</span></div>
+                <div class="panel-subtitle">Mô tả được trích xuất theo cú pháp kèm vị trí trong mã. Liên kết tiềm năng chưa phải là xác nhận.</div>
+                <div class="document-list" id="document-list"></div>
+                <div class="docs-footer"><span class="lock-icon">▣</span><span>Bản thử nghiệm này chưa tích hợp phát hiện sai lệch bằng mô hình ngôn ngữ lớn.</span></div>
+              </section>
+            </div>
+
+            <section class="verification-panel panel">
+              <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Chỉ các khẳng định đã được người rà soát xác nhận mới được đề xuất cho CrossHair. Môi trường chạy cách ly chưa được cấu hình nên bản thử nghiệm không thực thi mã đã tải lên.</p></div>
+              <div class="verification-actions"><span id="crosshair-state" class="status-pill neutral-pill">CrossHair · chưa chạy</span><button class="button button-secondary" id="propose-checks">Chuẩn bị kiểm tra</button></div>
+              <div id="checks-list" class="checks-list"></div>
+            </section>
+            <div class="prototype-footnote"><span>ⓘ</span> Bản thử nghiệm cục bộ dùng độ trùng lặp từ vựng để gợi ý liên kết truy vết. Bản này chưa triển khai bộ đánh giá bằng mô hình ngôn ngữ lớn của bài báo và không tuyên bố đã kiểm chứng hình thức.</div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

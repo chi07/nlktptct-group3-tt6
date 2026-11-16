@@ -5,4 +5,4 @@
 - Giữ oracle ngoài payload gửi mô hình. Chạy cục bộ mặc định và chỉ dùng dịch vụ ngoài khi có quyền.
 - Cập nhật plan.md, CONTEXT.md và docs/implement_notes.md sau mỗi mốc đã kiểm chứng.
 - Từ thư mục gốc, chạy make run để mở ứng dụng và make test để kiểm thử. Chạy node --check codetrust/static/app.js để kiểm tra cú pháp giao diện.
-- Kiểm tra git -C codetrust status --short trước và sau khi sửa. Bảo toàn thay đổi đang có.
+- Kiểm tra git status --short trước và sau khi sửa. Bảo toàn thay đổi đang có.

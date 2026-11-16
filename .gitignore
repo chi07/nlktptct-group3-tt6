@@ -8,7 +8,3 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
-
-# Independent Git repositories
-/codetrust/
-/demo-repo/
