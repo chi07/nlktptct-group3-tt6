@@ -16,10 +16,10 @@ Trước khi sửa mã, hãy đọc:
 - requirements.md.
 - CONTEXT.md, nếu có.
 - Checklist hiện hành trong plan.md.
-- srs.md và implement_notes.md.
+- docs/srs.md và docs/implement_notes.md.
 - codetrust/README.md, mã nguồn và kiểm thử hiện có.
 - papers/2607.02333v1.pdf.
-- HuongDanTieuLuan 2026.pdf để xác định yêu cầu báo cáo và đánh giá.
+- docs/course/HuongDanTieuLuan 2026.pdf để xác định yêu cầu báo cáo và đánh giá.
 
 Đối chiếu thông tin trong tài liệu với mã nguồn và kết quả chạy thực tế. Khi có mâu thuẫn, ghi nhận và sửa tài liệu theo yêu cầu người dùng, bài báo và bằng chứng hiện có. Những nội dung kế hoạch cũ chưa được xác nhận phải được đánh dấu rõ.
 
@@ -84,8 +84,8 @@ Tạo hoặc cập nhật các tệp sau:
 - AGENTS.md chứa hướng dẫn ổn định, nguồn chuẩn, quy ước và lệnh kiểm tra.
 - CONTEXT.md chứa trạng thái bàn giao ngắn gọn.
 - plan.md chứa checklist hiện hành và tiêu chí nghiệm thu.
-- srs.md chứa đặc tả tương ứng với phạm vi hiện hành.
-- implement_notes.md chứa thay đổi, quyết định kỹ thuật và bằng chứng kiểm chứng.
+- docs/srs.md chứa đặc tả tương ứng với phạm vi hiện hành.
+- docs/implement_notes.md chứa thay đổi, quyết định kỹ thuật và bằng chứng kiểm chứng.
 
 CONTEXT.md phải ghi:
 - Mục tiêu và phạm vi.

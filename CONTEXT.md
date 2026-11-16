@@ -1,6 +1,6 @@
 # Bàn giao CodeTrust
 
-Mục tiêu là tái tạo VLP, áp dụng cho rà soát Python và đánh giá cải tiến. Nguồn chuẩn gồm requirements.md, papers/2607.02333v1.pdf và HuongDanTieuLuan 2026.pdf. Theo dõi tiêu chí tại plan.md và đặc tả tại srs.md.
+Mục tiêu là tái tạo VLP, áp dụng cho rà soát Python và đánh giá cải tiến. Nguồn chuẩn gồm requirements.md, papers/2607.02333v1.pdf và docs/course/HuongDanTieuLuan 2026.pdf. Theo dõi tiêu chí tại plan.md và đặc tả tại docs/srs.md.
 
 - S01–S02 đã có bằng chứng. Mẫu Hình 3 qua GET /api/sample/figure3 tải riêng hàm lỗi, mô hình tệp trong bộ nhớ. Oracle và bản sửa ở reproduction/figure3.py và tests/test_figure3.py. Hậu tố tăng dần là giả định minh họa.
 - Bước tiếp theo S03. Bổ sung corpus có ca dương và âm, có oracle độc lập cho từng nhóm Bảng II, sau đó đo kết quả detector. Bộ lọc đã loại finding thiếu cả hai ID bằng chứng hoặc có nhãn ngoài taxonomy.

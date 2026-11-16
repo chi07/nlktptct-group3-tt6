@@ -244,7 +244,7 @@ Hướng dẫn IT5440 bố trí tiểu luận trong ba tuần. Do đó, bảng d
 
 | Tuần | Công việc trọng tâm | Sản phẩm bàn giao | Tiêu chí hoàn tất |
 |---|---|---|---|
-| 1 — Khảo sát, nghiên cứu, đặc tả | Khảo sát quy trình BKplusSoft; chọn use case/PR Python; đọc VLP và tài liệu liên quan; chốt ≥3 RQs, baseline/metrics; review `srs.md`; chốt grammar literate và thuộc tính kiểm tra; xác nhận dữ liệu/cloud/LLM | Biên bản khảo sát; RQs/phương pháp; SRS và wireframe đã chỉnh; bộ fixture nhiều file | Có xác nhận phạm vi/use case; nguồn dữ liệu và prompt được cho phép hoặc thay bằng dữ liệu tổng hợp; giới hạn CrossHair được định nghĩa |
+| 1 — Khảo sát, nghiên cứu, đặc tả | Khảo sát quy trình BKplusSoft; chọn use case/PR Python; đọc VLP và tài liệu liên quan; chốt ≥3 RQs, baseline/metrics; review `docs/srs.md`; chốt grammar literate và thuộc tính kiểm tra; xác nhận dữ liệu/cloud/LLM | Biên bản khảo sát; RQs/phương pháp; SRS và wireframe đã chỉnh; bộ fixture nhiều file | Có xác nhận phạm vi/use case; nguồn dữ liệu và prompt được cho phép hoặc thay bằng dữ liệu tổng hợp; giới hạn CrossHair được định nghĩa |
 | 2 — Xây dựng prototype cốt lõi | Dựng app tối thiểu; Python AST và literate converter; trace links prompt–tài liệu–mã; mismatch questions; UI review/confirm; lưu version/provenance | Luồng end-to-end từ một PR/commit mẫu tới tài liệu và xác nhận của người dùng | Câu tài liệu có line references; câu hỏi có bằng chứng; trạng thái chỉ đổi sau thao tác người dùng; case lỗi được hiển thị |
 | 3 — Kiểm chứng, đánh giá, báo cáo | API checks/properties; CrossHair với giới hạn; sandbox; so sánh tác vụ baseline/CodeTrust nếu có người tham gia; phân tích kết quả, threats/limitations; hoàn thiện báo cáo, slide, mã nguồn và hướng dẫn | Prototype demo; dữ liệu/fixture hợp lệ; kết quả theo RQs; báo cáo đầy đủ và ngắn; slide; hướng dẫn chạy | Có kết quả có thể lặp lại, nêu rõ counterexample/không tìm thấy trong lượt chạy/inconclusive; có xác nhận công ty nếu báo cáo tuyên bố pilot tại BKplusSoft |
 
@@ -304,7 +304,7 @@ Trong khi chờ các quyết định này, phát triển và demo chỉ dùng d�
 
 1. Xin BKplusSoft xác nhận các quyết định trong mục 14 và chọn một use case pilot.
 2. Chuyển mục tiêu/phạm vi/câu hỏi nghiên cứu thành đề cương được giảng viên và công ty duyệt.
-3. Rà soát bản SRS nháp tại [`srs.md`](srs.md) với BKplusSoft/giảng viên; chốt use case, nguồn PR Python, cloud/data policy và các giới hạn CrossHair; sau đó hoàn thiện wireframe.
+3. Rà soát bản SRS nháp tại [`docs/srs.md`](docs/srs.md) với BKplusSoft/giảng viên; chốt use case, nguồn PR Python, cloud/data policy và các giới hạn CrossHair; sau đó hoàn thiện wireframe.
 4. Tiếp tục prototype local trong [`codetrust/`](codetrust/) bằng repository Python nhiều file tại [`demo-repo/`](demo-repo/); hiện chưa có xác thực hoặc lưu trữ bền vững.
 5. Chuyển spike HTML/JS + Python stdlib sang stack sản phẩm đã chọn (React + Node API, Python AST/CrossHair worker), sau khi luồng trải nghiệm được góp ý; bổ sung Git base/head diff ingestion và nâng trace links từ lexical candidate thành retrieval/judge theo thiết kế VLP.
 6. Triển khai API checks và CrossHair bounded model checking trên thuộc tính đã xác nhận; bổ sung test sandbox.
@@ -312,7 +312,7 @@ Trong khi chờ các quyết định này, phát triển và demo chỉ dùng d�
 
 ## 17. Tuân thủ hướng dẫn tiểu luận IT5440
 
-Kế hoạch này thuộc hướng **đánh giá triển khai thực tế** tại BKplusSoft theo phân loại trong `HuongDanTieuLuan 2026.pdf`; cần xác nhận chính thức mã hướng/đề tài với giảng viên. Hướng dẫn yêu cầu nghiên cứu bài báo và tài liệu liên quan, xác định từ khóa, khảo sát hiện trạng công ty, xây dựng tối thiểu ba RQs, phương án và đo lường đánh giá, nêu đóng góp cùng triết lý nghiên cứu, và báo cáo thực nghiệm có đủ chi tiết để thấy hiệu quả triển khai tại doanh nghiệp. Cần có xác nhận/cho phép của công ty đối với dữ liệu và pilot. Vì vậy, chỉ xây demo phần mềm mà không khảo sát, thử nghiệm và đánh giá sẽ chưa đáp ứng hướng triển khai thực tế.
+Kế hoạch này thuộc hướng **đánh giá triển khai thực tế** tại BKplusSoft theo phân loại trong `docs/course/HuongDanTieuLuan 2026.pdf`; cần xác nhận chính thức mã hướng/đề tài với giảng viên. Hướng dẫn yêu cầu nghiên cứu bài báo và tài liệu liên quan, xác định từ khóa, khảo sát hiện trạng công ty, xây dựng tối thiểu ba RQs, phương án và đo lường đánh giá, nêu đóng góp cùng triết lý nghiên cứu, và báo cáo thực nghiệm có đủ chi tiết để thấy hiệu quả triển khai tại doanh nghiệp. Cần có xác nhận/cho phép của công ty đối với dữ liệu và pilot. Vì vậy, chỉ xây demo phần mềm mà không khảo sát, thử nghiệm và đánh giá sẽ chưa đáp ứng hướng triển khai thực tế.
 
 Khi soạn báo cáo đầy đủ, phải theo hướng dẫn PDF: trang bìa theo mẫu; cam kết trung thực; mục lục; danh sách bảng, hình và từ viết tắt; nội dung; phụ lục nếu có; tài liệu tham khảo. Quy cách gồm Times New Roman Unicode 13 pt (hoặc tương đương LaTeX), giãn dòng 1.5, lề trên 3.5 cm, dưới 3 cm, trái/phải 2.5 cm; tiêu đề chương/mục đúng cỡ và kiểu chữ hướng dẫn; đánh số đề mục tối đa bốn cấp, bảng/hình theo chương; viết tắt được giải nghĩa ở lần đầu; trích dẫn nguồn trong ngoặc vuông và chỉ liệt kê tài liệu thực sự được trích dẫn. Báo cáo ngắn cần theo cấu trúc bài báo khoa học gồm giới thiệu/đóng góp, nghiên cứu liên quan, cơ sở lý thuyết, giải pháp, cài đặt-thực nghiệm-đánh giá, kết luận.
 
