@@ -110,7 +110,9 @@
                 <input id="contract-pre" placeholder="pre (tùy chọn), VD: hi >= 0" />
                 <input id="contract-post" placeholder="post (bắt buộc), VD: __return__ <= hi" />
                 <input id="contract-raises" placeholder="raises (tùy chọn), VD: ValueError, KeyError" />
+                <button class="button button-secondary" id="suggest-local-contract" type="button">Gợi ý hợp đồng (cục bộ)</button>
                 <button class="button button-secondary" id="add-contract">Thêm hợp đồng</button>
+                <div id="contract-suggestion-note" class="field-help"></div>
               </div>
               <div class="static-checks"><strong>Kiểm tra API cục bộ</strong><div id="api-checks"></div><strong>Phạm vi cú pháp</strong><div id="grammar-coverage"></div></div>
             </section>
