@@ -727,6 +727,9 @@ class Handler(BaseHTTPRequestHandler):
             if route.startswith("/api/reviews/") and route.endswith("/checks/suggest_contract"):
                 self.respond(200, suggest_contract_for(route.split("/")[3], payload))
                 return
+            if route.startswith("/api/reviews/") and route.endswith("/checks/suggest_local_contract"):
+                self.respond(200, suggest_local_contract_for(route.split("/")[3], payload))
+                return
             if route.startswith("/api/reviews/") and route.endswith("/repair/propose"):
                 self.respond(201, propose_repair_for(route.split("/")[3], payload))
                 return
@@ -831,7 +834,7 @@ def propose_checks(review_id: str) -> dict[str, Any]:
                 "kind": "existing_assertion",
                 "path": statement["path"],
                 "line": statement["line"],
-                "function": statement.get("function_context"),
+                "function": _statement_target(statement),
                 "property": statement.get("revised_text", statement["text"]),
                 "source_statement": statement["id"],
                 "status": "awaiting_reviewer_approval",
@@ -839,9 +842,9 @@ def propose_checks(review_id: str) -> dict[str, Any]:
             if status == "edited":
                 check["status"] = "needs_formalization"
                 check["reason"] = "Bản sửa là ngôn ngữ tự nhiên; chưa tự động chuyển thành thuộc tính nên không chạy trên assert gốc."
-            elif not check["function"] or statement.get("class_context"):
+            elif not check["function"]:
                 check["status"] = "unsupported"
-                check["reason"] = "Assertion không nằm trong hàm cấp module; worker prototype chưa hỗ trợ."
+                check["reason"] = "Assertion không nằm trong hàm hoặc phương thức lớp cấp module; worker prototype chưa hỗ trợ."
             checks.append(check)
         for contract in review.get("contracts", []):
             statement = next(x for x in review["statements"] if x["id"] == contract["source_statement"])
@@ -861,14 +864,15 @@ def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         if not review:
             raise ValueError("Không tìm thấy phiên.")
         statement = next((x for x in review["statements"] if x["id"] == str(payload.get("statement_id", ""))), None)
+        target = _statement_target(statement) if statement else None
         if not statement or statement["validation"]["status"] != "confirmed":
             raise ValueError("Hợp đồng phải gắn với một mệnh đề đã được xác nhận nguyên văn.")
-        if not statement.get("function_context") or statement.get("class_context"):
-            raise ValueError("Mệnh đề phải nằm trong hàm cấp module.")
+        if not target:
+            raise ValueError("Mệnh đề phải nằm trong hàm hoặc phương thức lớp cấp module.")
         contracts = [c for c in review.setdefault("contracts", []) if c["source_statement"] != statement["id"]]
         contracts.append({
             "id": f"contract-{statement['id']}", "kind": "contract", "path": statement["path"],
-            "line": statement["line"], "function": statement["function_context"],
+            "line": statement["line"], "function": target,
             "property": f"pre: {contract['pre'] or 'True'}; post: {contract['post']}",
             "contract": contract, "source_statement": statement["id"],
         })
@@ -877,8 +881,31 @@ def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         return {"contract": contracts[-1]}
 
 
+def _statement_target(statement: dict[str, Any]) -> str | None:
+    fn_name = statement.get("function_context")
+    cls_name = statement.get("class_context")
+    if not fn_name or not str(fn_name).isidentifier():
+        return None
+    if cls_name:
+        if "." in str(cls_name) or not str(cls_name).isidentifier():
+            return None
+        return f"{cls_name}.{fn_name}"
+    return str(fn_name)
+
+
+def find_function_node(source: str, target: str) -> ast.FunctionDef | None:
+    body = ast.parse(source).body
+    if "." not in target:
+        return next((n for n in body if isinstance(n, ast.FunctionDef) and n.name == target), None)
+    cls_name, fn_name = target.split(".", 1)
+    cls_node = next((n for n in body if isinstance(n, ast.ClassDef) and n.name == cls_name), None)
+    if cls_node is None:
+        return None
+    return next((n for n in cls_node.body if isinstance(n, ast.FunctionDef) and n.name == fn_name), None)
+
+
 def top_level_function(source: str, name: str) -> ast.FunctionDef | None:
-    return next((n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == name), None)
+    return find_function_node(source, name)
 
 
 def function_span(source: str, node: ast.FunctionDef) -> tuple[int, int]:
@@ -897,21 +924,44 @@ def require_consent(review: dict[str, Any]) -> None:
         raise ValueError("Phiên này chưa được đồng ý gửi dữ liệu tới dịch vụ AI; hãy phân tích lại với lựa chọn gửi dữ liệu.")
 
 
+def _confirmed_top_level_function(review: dict[str, Any], statement_id: str) -> tuple[dict[str, Any], ast.FunctionDef, str]:
+    statement = next((x for x in review["statements"] if x["id"] == statement_id), None)
+    if not statement or statement["validation"]["status"] != "confirmed":
+        raise ValueError("Chỉ đề xuất hợp đồng cho mệnh đề đã được xác nhận nguyên văn.")
+    target = _statement_target(statement)
+    if not target:
+        raise ValueError("Mệnh đề phải nằm trong hàm hoặc phương thức lớp cấp module.")
+    source = next(f["content"] for f in review["files"] if f["path"] == statement["path"])
+    node = find_function_node(source, target)
+    if node is None:
+        raise ValueError("Không tìm thấy hàm hoặc phương thức lớp chứa mệnh đề.")
+    return statement, node, ast.get_source_segment(source, node) or ""
+
+
+def suggest_local_contract_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Local AST-based contract draft: requires no external AI and is never saved automatically."""
+    with LOCK:
+        review = get_review(review_id)
+        statement, node, function_source = _confirmed_top_level_function(review, str(payload.get("statement_id", "")))
+        start_line = node.lineno
+    draft = verifier.suggest_local_contract(function_source, statement, start_line)
+    return {
+        "statement_id": statement["id"],
+        "valid": True,
+        "source": "local_ast",
+        "contract": draft["contract"],
+        "rationale": draft["rationale_vi"],
+        "status": "draft_not_saved",
+    }
+
+
 def suggest_contract_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     """Draft only: nothing is saved or run until the reviewer submits it through /checks/contract and approves the check."""
     with LOCK:
         review = get_review(review_id)
         require_consent(review)
-        statement = next((x for x in review["statements"] if x["id"] == str(payload.get("statement_id", ""))), None)
-        if not statement or statement["validation"]["status"] != "confirmed":
-            raise ValueError("Chỉ đề xuất hợp đồng cho mệnh đề đã được xác nhận nguyên văn.")
-        if not statement.get("function_context") or statement.get("class_context"):
-            raise ValueError("Mệnh đề phải nằm trong hàm cấp module.")
-        source = next(f["content"] for f in review["files"] if f["path"] == statement["path"])
-        node = top_level_function(source, statement["function_context"])
-        if node is None:
-            raise ValueError("Không tìm thấy hàm cấp module chứa mệnh đề.")
-        function_source, prompt, text = ast.get_source_segment(source, node) or "", review["prompt"], statement["text"]
+        statement, _, function_source = _confirmed_top_level_function(review, str(payload.get("statement_id", "")))
+        prompt, text = review["prompt"], statement["text"]
     draft = suggest_contract(prompt, function_source, text)
     try:
         contract = verifier.validate_contract(str(draft["pre"]), str(draft["post"]), [str(x) for x in draft["raises"]])

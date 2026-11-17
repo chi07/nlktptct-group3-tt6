@@ -337,10 +337,10 @@ function renderChecks() {
     const title = check.kind === 'contract' ? 'Hợp đồng pre/post' : 'Khẳng định từ mô tả đã xác nhận';
     return `<div class="check-card"><label>${runnable ? `<input type="checkbox" data-approve="${escapeHtml(check.id)}" /> Phê duyệt chạy · ` : ''}<strong>${title}</strong></label><br><code>${escapeHtml(check.path)}:${check.line}${check.function ? ` · ${escapeHtml(check.function)}()` : ''}</code><br>${escapeHtml(check.property)}<br><span class="score-tag">${escapeHtml(CHECK_STATUS[check.status] || check.status)}</span>${check.reason ? `<div class="field-help">${escapeHtml(check.reason)}</div>` : ''}${renderResult(check.result)}</div>`;
   }).join('');
-  const confirmed = state.review.statements.filter((item) => item.validation?.status === 'confirmed' && item.function_context && !item.class_context);
+  const confirmed = state.review.statements.filter((item) => item.validation?.status === 'confirmed' && item.function_context && (!item.class_context || !item.class_context.includes('.')));
   $('contract-statement').innerHTML = confirmed.length
-    ? confirmed.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.path)}:${item.line} · ${escapeHtml(item.text.slice(0, 70))}</option>`).join('')
-    : '<option value="">Chưa có mệnh đề đã xác nhận trong hàm cấp mô-đun</option>';
+    ? confirmed.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.path)}:${item.line} · ${escapeHtml((item.class_context ? `${item.class_context}.` : '') + item.function_context)}() · ${escapeHtml(item.text.slice(0, 60))}</option>`).join('')
+    : '<option value="">Chưa có mệnh đề đã xác nhận trong hàm/phương thức</option>';
   renderStaticChecks();
 }
 
@@ -375,12 +375,36 @@ async function runChecks() {
   }
 }
 
+async function suggestLocalContract() {
+  if (!state.review) return;
+  const statementId = $('contract-statement').value;
+  if (!statementId) { toast('Hãy xác nhận ít nhất một mệnh đề trong hàm cấp mô-đun trước.', true); return; }
+  $('suggest-local-contract').disabled = true;
+  try {
+    const result = await api(`/api/reviews/${state.review.id}/checks/suggest_local_contract`, {
+      method: 'POST',
+      body: JSON.stringify({ statement_id: statementId }),
+    });
+    const contract = result.contract || {};
+    $('contract-pre').value = contract.pre || '';
+    $('contract-post').value = contract.post || '';
+    $('contract-raises').value = (contract.raises || []).join(', ');
+    $('contract-suggestion-note').textContent = result.rationale || '';
+    toast('Đã tạo bản nháp hợp đồng cục bộ; hãy kiểm tra rồi bấm Thêm hợp đồng.');
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    $('suggest-local-contract').disabled = false;
+  }
+}
+
 async function addContract() {
   if (!state.review) return;
   const raises = $('contract-raises').value.split(',').map((x) => x.trim()).filter(Boolean);
   try {
     await api(`/api/reviews/${state.review.id}/checks/contract`, { method: 'POST', body: JSON.stringify({
       statement_id: $('contract-statement').value, pre: $('contract-pre').value, post: $('contract-post').value, raises }) });
+    $('contract-suggestion-note').textContent = '';
     await prepareChecks();
     toast('Đã thêm hợp đồng; hãy phê duyệt rồi chạy kiểm tra.');
   } catch (error) {
@@ -480,6 +504,7 @@ $('file-input').addEventListener('change', (event) => readSelectedFiles(event.ta
 $('analyze-button').addEventListener('click', analyzeChange);
 $('propose-checks').addEventListener('click', prepareChecks);
 $('run-checks').addEventListener('click', runChecks);
+$('suggest-local-contract').addEventListener('click', suggestLocalContract);
 $('add-contract').addEventListener('click', addContract);
 $('delete-review').addEventListener('click', deleteReview);
 $('copy-code').addEventListener('click', async () => {

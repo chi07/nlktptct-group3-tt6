@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 from pathlib import Path
 from typing import Any
 
@@ -87,25 +88,198 @@ def validate_contract(pre: str, post: str, raises: list[str]) -> dict[str, Any]:
     return clean
 
 
+_SAFE_CALLS = {"len", "abs", "min", "max", "isinstance", "bool", "int", "float", "str", "all", "any"}
+_BASIC_TYPES = {"int", "float", "bool", "str", "list", "dict", "set", "tuple"}
+
+
+def _is_pure_expr(node: ast.AST, allowed_names: set[str]) -> bool:
+    if isinstance(node, ast.Constant):
+        return True
+    if isinstance(node, ast.Name):
+        return node.id in allowed_names
+    if isinstance(node, ast.Attribute):
+        return isinstance(node.value, ast.Name) and node.value.id in allowed_names
+    if isinstance(node, ast.UnaryOp):
+        return _is_pure_expr(node.operand, allowed_names)
+    if isinstance(node, ast.BinOp):
+        return _is_pure_expr(node.left, allowed_names) and _is_pure_expr(node.right, allowed_names)
+    if isinstance(node, ast.BoolOp):
+        return all(_is_pure_expr(v, allowed_names) for v in node.values)
+    if isinstance(node, ast.Compare):
+        return _is_pure_expr(node.left, allowed_names) and all(_is_pure_expr(c, allowed_names) for c in node.comparators)
+    if isinstance(node, ast.IfExp):
+        return _is_pure_expr(node.test, allowed_names) and _is_pure_expr(node.body, allowed_names) and _is_pure_expr(node.orelse, allowed_names)
+    if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+        return all(_is_pure_expr(e, allowed_names) for e in node.elts)
+    if isinstance(node, ast.Subscript):
+        return _is_pure_expr(node.value, allowed_names) and _is_pure_expr(node.slice, allowed_names)
+    if isinstance(node, ast.Call):
+        return (isinstance(node.func, ast.Name) and node.func.id in _SAFE_CALLS and not node.keywords
+                and all(_is_pure_expr(a, allowed_names) for a in node.args))
+    return False
+
+
+def _exc_name(exc: ast.AST | None) -> str | None:
+    if isinstance(exc, ast.Call):
+        exc = exc.func
+    name = ast.unparse(exc) if isinstance(exc, (ast.Name, ast.Attribute)) else None
+    return name if name and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", name) else None
+
+
+def _return_post(fn: ast.FunctionDef, target_node: ast.AST | None) -> tuple[str, str]:
+    if isinstance(fn.returns, ast.Constant) and fn.returns.value is None:
+        return "__return__ is None", "hàm chú thích trả về None"
+    if isinstance(fn.returns, ast.Name) and fn.returns.id in _BASIC_TYPES:
+        return f"isinstance(__return__, {fn.returns.id})", f"hàm chú thích kiểu trả về `{fn.returns.id}`"
+    if isinstance(target_node, ast.Return):
+        if target_node.value is None or (isinstance(target_node.value, ast.Constant) and target_node.value.value is None):
+            return "__return__ is None", "câu lệnh return trả về None"
+        return "__return__ is not None", "câu lệnh return trả về giá trị khác None"
+    returns = [n for n in ast.walk(fn) if isinstance(n, ast.Return)]
+    if returns and all(r.value is None or (isinstance(r.value, ast.Constant) and r.value.value is None) for r in returns):
+        return "__return__ is None", "các nhánh return đều trả về None"
+    return "__return__ is not None" if returns else "True", "hậu điều kiện mặc định theo nhánh return"
+
+
+def _parse_function_source(function_source: str) -> ast.FunctionDef | None:
+    try:
+        tree = ast.parse(function_source)
+    except IndentationError:
+        lines = function_source.splitlines()
+        body_indents = [len(ln) - len(ln.lstrip(" ")) for ln in lines[1:] if ln.strip()]
+        pad = " " * max(0, min(body_indents) - 4) if body_indents else ""
+        tree = ast.parse(textwrap.dedent(pad + function_source))
+    return next((n for n in tree.body if isinstance(n, ast.FunctionDef)), None)
+
+
+def suggest_local_contract(function_source: str, statement: dict[str, Any], function_start_line: int = 1) -> dict[str, Any]:
+    """Deterministic AST-based PEP316 draft for a confirmed statement; never saved or run automatically."""
+    fn = _parse_function_source(function_source)
+    if fn is None:
+        raise ValueError("Không phân tích được hàm để gợi ý hợp đồng.")
+    params = {a.arg for a in fn.args.posonlyargs + fn.args.args + fn.args.kwonlyargs}
+    if fn.args.vararg:
+        params.add(fn.args.vararg.arg)
+    if fn.args.kwarg:
+        params.add(fn.args.kwarg.arg)
+    rel_line = max(1, int(statement.get("line") or function_start_line) - function_start_line + 1)
+    target_node = next((n for n in ast.walk(fn) if isinstance(n, ast.stmt) and getattr(n, "lineno", None) == rel_line), None)
+
+    raises: list[str] = []
+    guards: list[tuple[int, str, str]] = []
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Raise):
+            name = _exc_name(node.exc)
+            if name and name not in raises:
+                raises.append(name)
+        if isinstance(node, ast.If) and len(node.body) == 1 and isinstance(node.body[0], ast.Raise) and not node.orelse:
+            name = _exc_name(node.body[0].exc)
+            if name and _is_pure_expr(node.test, params):
+                guards.append((node.lineno, ast.unparse(node.test), name))
+
+    pre_parts: list[str] = []
+    notes: list[str] = []
+    post, post_note = _return_post(fn, target_node)
+    notes.append(post_note)
+
+    if isinstance(target_node, ast.Assert) and _is_pure_expr(target_node.test, params):
+        expr = ast.unparse(target_node.test)
+        if len(expr) <= 280:
+            pre_parts.append(expr)
+            notes.append("suy từ assert trên tham số")
+    elif statement.get("kind") in {"raise", "exception"} or isinstance(target_node, ast.Raise):
+        matched = [g for g in guards if g[0] == rel_line or g[0] == rel_line - 1]
+        if matched:
+            notes.append(f"giữ ngoại lệ {', '.join(g[2] for g in matched)} từ nhánh bảo vệ")
+    else:
+        for _, cond, exc_name in guards:
+            cand = f"not ({cond})"
+            if len(cand) <= 200:
+                pre_parts.append(cand)
+                notes.append(f"loại điều kiện gây {exc_name}")
+        if pre_parts:
+            raises = [r for r in raises if r not in {g[2] for g in guards}]
+
+    pre = " and ".join(dict.fromkeys(pre_parts))
+    if len(pre) > 300:
+        pre = pre_parts[0][:300]
+    contract = validate_contract(pre, post, raises[:5])
+    return {
+        "contract": contract,
+        "rationale_vi": "Bản nháp suy diễn cục bộ từ AST (" + "; ".join(notes) + "). Hãy kiểm tra/chỉnh sửa trước khi thêm hợp đồng.",
+    }
+
+
+def _find_target(source: str, function: str) -> tuple[ast.FunctionDef, str | None] | None:
+    body = ast.parse(source).body
+    if "." not in function:
+        node = next((n for n in body if isinstance(n, ast.FunctionDef) and n.name == function), None)
+        return (node, None) if node is not None else None
+    class_name, method_name = function.split(".", 1)
+    cls_node = next((n for n in body if isinstance(n, ast.ClassDef) and n.name == class_name), None)
+    if cls_node is None:
+        return None
+    node = next((n for n in cls_node.body if isinstance(n, ast.FunctionDef) and n.name == method_name), None)
+    return (node, class_name) if node is not None else None
+
+
+def _method_kind(node: ast.FunctionDef) -> str:
+    names = {d.id for d in node.decorator_list if isinstance(d, ast.Name)}
+    if "staticmethod" in names:
+        return "staticmethod"
+    if "classmethod" in names:
+        return "classmethod"
+    return "instance"
+
+
+def _call_arguments(a: ast.arguments, skip_first: bool = False) -> list[str]:
+    pos = [*a.posonlyargs, *a.args]
+    if skip_first and pos:
+        pos = pos[1:]
+    call = [p.arg for p in pos]
+    call += [f"*{a.vararg.arg}"] if a.vararg else []
+    call += [f"{k.arg}={k.arg}" for k in a.kwonlyargs]
+    call += [f"**{a.kwarg.arg}"] if a.kwarg else []
+    return call
+
+
 def build_harness(source: str, function: str, contract: dict[str, Any] | None = None) -> str | None:
     """Module-level wrapper that re-raises only AssertionError so CrossHair reports failing asserts.
 
     CrossHair's own `asserts` analysis treats leading asserts as preconditions, so it cannot be used here.
     """
-    node = next((n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == function), None)
-    if node is None:
+    found = _find_target(source, function)
+    if found is None:
         return None
+    node, class_name = found
     a = node.args
-    call = [*(p.arg for p in a.posonlyargs + a.args)]
-    call += [f"*{a.vararg.arg}"] if a.vararg else []
-    call += [f"{k.arg}={k.arg}" for k in a.kwonlyargs]
-    call += [f"**{a.kwarg.arg}"] if a.kwarg else []
+    if class_name is None:
+        call_expr = f"{function}({', '.join(_call_arguments(a))})"
+    else:
+        kind = _method_kind(node)
+        method_name = node.name
+        if kind == "staticmethod":
+            call_expr = f"{class_name}.{method_name}({', '.join(_call_arguments(a))})"
+        elif kind == "classmethod":
+            if a.posonlyargs:
+                a.posonlyargs = a.posonlyargs[1:]
+            elif a.args:
+                a.args = a.args[1:]
+            call_expr = f"{class_name}.{method_name}({', '.join(_call_arguments(a))})"
+        else:
+            first = a.posonlyargs[0] if a.posonlyargs else (a.args[0] if a.args else None)
+            if first is None:
+                return None
+            if first.annotation is None:
+                first.annotation = ast.Name(id=class_name, ctx=ast.Load())
+            call_expr = f"{first.arg}.{method_name}({', '.join(_call_arguments(a, skip_first=True))})"
+
     if contract:
         doc = "".join(f"    {k}: {contract[k]}\n" for k in ("pre", "post") if contract[k])
         doc += f"    raises: {', '.join(contract['raises'])}\n" if contract["raises"] else ""
-        return f"\n\ndef {HARNESS}({ast.unparse(a)}):\n    \"\"\"\n{doc}    \"\"\"\n    return {function}({', '.join(call)})\n"
+        return f"\n\ndef {HARNESS}({ast.unparse(a)}):\n    \"\"\"\n{doc}    \"\"\"\n    return {call_expr}\n"
     return (f"\n\ndef {HARNESS}({ast.unparse(a)}):\n    \"\"\"\n    post: True\n    \"\"\"\n    try:\n"
-            f"        {function}({', '.join(call)})\n    except AssertionError:\n        raise\n    except Exception:\n        pass\n")
+            f"        {call_expr}\n    except AssertionError:\n        raise\n    except Exception:\n        pass\n")
 
 
 def run_check(files: list[dict[str, str]], path: str, function: str, line: int | None = None,
@@ -115,8 +289,10 @@ def run_check(files: list[dict[str, str]], path: str, function: str, line: int |
     command = crosshair_command()
     if not command:
         return {**base, "status": "error", "reason": "CrossHair chưa được cài (pip install crosshair-tool==" + CROSSHAIR_VERSION + ")."}
-    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", function) or not all(p.isidentifier() for p in Path(path).with_suffix("").parts):
-        return {**base, "status": "unsupported", "reason": "Tên hàm không phải hàm cấp module đơn giản; CrossHair chưa được chạy."}
+    parts = function.split(".")
+    if len(parts) not in (1, 2) or not all(p.isidentifier() for p in parts) or not all(p.isidentifier() for p in Path(path).with_suffix("").parts):
+        return {**base, "status": "unsupported", "reason": "Tên hàm không phải hàm hoặc phương thức lớp cấp module đơn giản; CrossHair chưa được chạy."}
+    method_short_name = parts[-1]
     with tempfile.TemporaryDirectory(prefix="codetrust-") as tmp:
         root = Path(tmp).resolve()
         for file in files:
@@ -151,7 +327,7 @@ def run_check(files: list[dict[str, str]], path: str, function: str, line: int |
                 "violation": why.group(1)[:300] if why else None, "contract": contract}
     if not contract and done.returncode == 1 and "AssertionError" in output and "when calling" in output:
         call = re.search(r"when calling (.*)", output)
-        frames = [int(n) for n in re.findall(rf'File "[^"]*{re.escape(Path(path).name)}", line (\d+), in {re.escape(function)}\b', output)]
+        frames = [int(n) for n in re.findall(rf'File "[^"]*{re.escape(Path(path).name)}", line (\d+), in {re.escape(method_short_name)}\b', output)]
         asserted = frames[-1] if frames else None
         return {**base, "status": "counterexample", "call": call.group(1).replace(HARNESS, function)[:300] if call else None,
                 "assertion_line": asserted, "on_confirmed_line": None if line is None or asserted is None else asserted == line}
