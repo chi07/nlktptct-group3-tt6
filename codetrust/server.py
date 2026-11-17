@@ -17,7 +17,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlparse
 
-from vlp import VLPError, configured_model, run_vlp
+from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 import apikb
 import verifier
 
@@ -27,13 +27,16 @@ MAX_BODY = 600_000
 MAX_FILES = 80
 MAX_FILE_CHARS = 60_000
 MAX_TOTAL_CHARS = 450_000
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 REVIEWS: dict[str, dict[str, Any]] = {}
 LOCK = threading.Lock()
 
 
 def words(text: str) -> set[str]:
-    return {word.lower() for word in re.findall(r"[\w]{3,}", text, flags=re.UNICODE)}
+    """Lowercase word set; snake_case and camelCase identifiers are split so `order_total` matches "order total"."""
+    text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
+    return {word.lower() for word in re.findall(r"[^\W_]{3,}", text)}
 
 
 def safe_path(raw_path: str) -> str:
@@ -82,35 +85,47 @@ class LiterateVisitor(ast.NodeVisitor):
         })
 
     def signature(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
-        args = []
-        positional = [*node.args.posonlyargs, *node.args.args]
-        defaults = [None] * (len(positional) - len(node.args.defaults)) + list(node.args.defaults)
-        for arg, default in zip(positional, defaults):
-            value = arg.arg
-            if arg.annotation:
-                value += f": {self.render(arg.annotation)}"
-            if default:
-                value += f" = {self.render(default)}"
-            args.append(value)
-        if node.args.vararg:
-            args.append(f"*{node.args.vararg.arg}")
-        args.extend(arg.arg for arg in node.args.kwonlyargs)
-        if node.args.kwarg:
-            args.append(f"**{node.args.kwarg.arg}")
+        a = node.args
+
+        def fmt(arg: ast.arg, default: ast.expr | None = None) -> str:
+            value = arg.arg + (f": {self.render(arg.annotation)}" if arg.annotation else "")
+            return value + (f" = {self.render(default)}" if default is not None else "")
+
+        positional = [*a.posonlyargs, *a.args]
+        defaults = [None] * (len(positional) - len(a.defaults)) + list(a.defaults)
+        args: list[str] = []
+        for index, (arg, default) in enumerate(zip(positional, defaults)):
+            args.append(fmt(arg, default))
+            if a.posonlyargs and index == len(a.posonlyargs) - 1:
+                args.append("/")
+        if a.vararg:
+            args.append("*" + fmt(a.vararg))
+        elif a.kwonlyargs:
+            args.append("*")
+        args.extend(fmt(arg, default) for arg, default in zip(a.kwonlyargs, a.kw_defaults))
+        if a.kwarg:
+            args.append("**" + fmt(a.kwarg))
         result = f"{node.name}({', '.join(args)})"
         if node.returns:
             result += f" → {self.render(node.returns)}"
         return result
 
+    def decorators(self, node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef) -> str:
+        return f" Được trang trí bởi {', '.join(f'`@{self.render(d)}`' for d in node.decorator_list)}." if node.decorator_list else ""
+
+    def loop_else(self, node: ast.For | ast.AsyncFor | ast.While) -> None:
+        if node.orelse:
+            self.add(node.orelse[0], "condition", "Nếu vòng lặp kết thúc mà không gặp `break` thì thực hiện khối `else` của vòng lặp.")
+
     def visit_FunctionDef(self, node: ast.FunctionDef) -> None:  # noqa: N802
-        self.add(node, "function", f"Khai báo hàm `{self.signature(node)}`.")
+        self.add(node, "function", f"Khai báo hàm `{self.signature(node)}`.{self.decorators(node)}")
         self.functions.append(node.name)
         self.function_defs.append((node.name, node))
         self.generic_visit(node)
         self.functions.pop()
 
     def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:  # noqa: N802
-        self.add(node, "function", f"Khai báo hàm bất đồng bộ `{self.signature(node)}`.")
+        self.add(node, "function", f"Khai báo hàm bất đồng bộ `{self.signature(node)}`.{self.decorators(node)}")
         self.functions.append(node.name)
         self.function_defs.append((node.name, node))
         self.generic_visit(node)
@@ -118,7 +133,7 @@ class LiterateVisitor(ast.NodeVisitor):
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:  # noqa: N802
         bases = f" kế thừa từ `{', '.join(self.render(base) for base in node.bases)}`" if node.bases else ""
-        self.add(node, "class", f"Khai báo lớp `{node.name}`{bases}.")
+        self.add(node, "class", f"Khai báo lớp `{node.name}`{bases}.{self.decorators(node)}")
         self.classes.append(node.name)
         self.generic_visit(node)
         self.classes.pop()
@@ -131,14 +146,17 @@ class LiterateVisitor(ast.NodeVisitor):
 
     def visit_For(self, node: ast.For) -> None:  # noqa: N802
         self.add(node, "loop", f"Với mỗi `{self.render(node.target)}` trong `{self.render(node.iter)}`, lặp qua thân vòng lặp.")
+        self.loop_else(node)
         self.generic_visit(node)
 
     def visit_AsyncFor(self, node: ast.AsyncFor) -> None:  # noqa: N802
         self.add(node, "loop", f"Bất đồng bộ, với mỗi `{self.render(node.target)}` trong `{self.render(node.iter)}`, lặp qua thân vòng lặp.")
+        self.loop_else(node)
         self.generic_visit(node)
 
     def visit_While(self, node: ast.While) -> None:  # noqa: N802
         self.add(node, "loop", f"Lặp lại khi `{self.render(node.test)}` còn đúng.")
+        self.loop_else(node)
         self.generic_visit(node)
 
     def visit_Return(self, node: ast.Return) -> None:  # noqa: N802
@@ -148,7 +166,8 @@ class LiterateVisitor(ast.NodeVisitor):
 
     def visit_Raise(self, node: ast.Raise) -> None:  # noqa: N802
         value = f"`{self.render(node.exc)}`" if node.exc else "ngoại lệ hiện tại"
-        self.add(node, "exception", f"Phát sinh {value}.")
+        cause = "" if node.cause is None else " và loại bỏ ngữ cảnh ngoại lệ trước đó (`from None`)" if isinstance(node.cause, ast.Constant) and node.cause.value is None else f", với nguyên nhân `{self.render(node.cause)}`"
+        self.add(node, "exception", f"Phát sinh {value}{cause}.")
         self.generic_visit(node)
 
     def visit_Assert(self, node: ast.Assert) -> None:  # noqa: N802
@@ -158,7 +177,7 @@ class LiterateVisitor(ast.NodeVisitor):
 
     def visit_Call(self, node: ast.Call) -> None:  # noqa: N802
         name = self.render(node.func)
-        args = ", ".join(self.render(arg) for arg in node.args)
+        args = ", ".join([*(self.render(arg) for arg in node.args), *(f"{k.arg}={self.render(k.value)}" if k.arg else f"**{self.render(k.value)}" for k in node.keywords)])
         self.add(node, "call", f"Gọi `{name}({args})`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.")
         self.generic_visit(node)
 
@@ -306,6 +325,62 @@ class LiterateVisitor(ast.NodeVisitor):
             return ast.dump(node, include_attributes=False)
 
 
+def module_name(path: str) -> str:
+    parts = path[:-3].split("/")
+    return ".".join(parts[:-1] if parts[-1] == "__init__" else parts)
+
+
+def import_table(path: str, tree: ast.Module) -> dict[str, tuple[str, str | None]]:
+    """name -> (module, original name or None for a module alias); relative imports resolve against the file's package."""
+    package = module_name(path).split(".")[:-1] if not path.endswith("__init__.py") else module_name(path).split(".")
+    table: dict[str, tuple[str, str | None]] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                table[(a.asname or a.name).split(".")[0]] = (a.name if a.asname else a.name.split(".")[0], None)
+        elif isinstance(node, ast.ImportFrom):
+            base = package[:len(package) - node.level + 1] if node.level else []
+            module = ".".join([*base, *([node.module] if node.module else [])])
+            for a in node.names:
+                table[a.asname or a.name] = (module, a.name)
+    return table
+
+
+def resolve_call_edges(parsed: list[tuple[str, str, ast.Module, "LiterateVisitor"]], functions: dict[str, list[tuple[str, ast.AST]]]) -> list[dict[str, Any]]:
+    """Cross-function call edges. Prefers same-file definitions, then the imported module; falls back to a unique name elsewhere."""
+    edges: list[dict[str, Any]] = []
+    modules = {module_name(p) for p, _, _, _ in parsed}
+    for path, _, tree, _ in parsed:
+        table = import_table(path, tree)
+        table = {k: ((f"{m}.{o}" if o and f"{m}.{o}" in modules else m), None if o and f"{m}.{o}" in modules else o) for k, (m, o) in table.items()}
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            module = symbol = None
+            if isinstance(node.func, ast.Name):
+                symbol = node.func.id
+                imported = table.get(symbol)
+                module, symbol = (imported[0], imported[1]) if imported and imported[1] else (None, symbol)
+            elif isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id in table and table[node.func.value.id][1] is None:
+                module, symbol = table[node.func.value.id][0], node.func.attr
+            candidates = functions.get(symbol or "", [])
+            if not candidates:
+                continue
+            same_file = [c for c in candidates if c[0] == path] if module is None and isinstance(node.func, ast.Name) else []
+            by_import = [c for c in candidates if module and module_name(c[0]) == module]
+            if same_file:
+                chosen, how = same_file, "same_file"
+            elif by_import:
+                chosen, how = by_import, "import"
+            elif module is None and isinstance(node.func, ast.Name) and len(candidates) == 1:
+                chosen, how = candidates, "name_only"
+            else:
+                continue
+            for target_path, target in chosen:
+                edges.append({"from_path": path, "line": node.lineno, "to_path": target_path, "to_line": target.lineno, "symbol": symbol, "resolution": how})
+    return edges
+
+
 def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     prompt = str(payload.get("prompt", "")).strip()
     prompt_source = str(payload.get("prompt_source", "original"))
@@ -365,21 +440,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         for name, node in visitor.function_defs:
             functions.setdefault(name, []).append((path, node))
 
-    call_edges = []
-    for path, _, tree, _ in parsed:
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Call):
-                callee = node.func.id if isinstance(node.func, ast.Name) else None
-                if callee and callee in functions:
-                    for target_path, target_node in functions[callee]:
-                        if (path, getattr(node, "lineno", 1)) != (target_path, getattr(target_node, "lineno", 1)):
-                            call_edges.append({
-                                "from_path": path,
-                                "line": getattr(node, "lineno", 1),
-                                "to_path": target_path,
-                                "to_line": getattr(target_node, "lineno", 1),
-                                "symbol": callee,
-                            })
+    call_edges = resolve_call_edges(parsed, functions)
 
     requirements = [line.strip(" -*\t") for line in prompt.splitlines() if line.strip()]
     if not requirements:
@@ -443,6 +504,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     review_id = str(uuid.uuid4())
     review = {
         "api_checks": api_checks,
+        "external_ai_consent": allow_external_ai,
         "grammar_coverage": {
             "statements": sum(c["statements"] for c in coverage), "described": sum(c["described"] for c in coverage),
             "unsupported": [u for c in coverage for u in c["unsupported"]],
@@ -459,7 +521,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         "findings": findings,
         "call_edges": call_edges,
         "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
-        "crosshair": {"status": "not_run", "reason": "Worker CrossHair cô lập chưa được cấu hình trong prototype local."},
+        "crosshair": {"status": "not_run", "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."},
     }
     snapshot = json.dumps({"prompt": prompt, "files": sorted(review["files"], key=lambda item: item["path"]), "scope": sorted(normalized_scope)}, sort_keys=True, ensure_ascii=False)
     review["snapshot_sha256"] = hashlib.sha256(snapshot.encode("utf-8")).hexdigest()
@@ -513,10 +575,23 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("Body cần là một JSON object.")
         return value
 
+    def trusted_request(self, needs_json: bool = False) -> bool:
+        """Block DNS rebinding (Host) and cross-site requests (Origin, simple-request content types) to the loopback server."""
+        host = self.headers.get("Host", "")
+        if urlparse(f"//{host}").hostname not in LOCAL_HOSTS:
+            return False
+        origin = self.headers.get("Origin")
+        if origin is not None and urlparse(origin).netloc != host:
+            return False
+        return not needs_json or self.headers.get("Content-Type", "").split(";")[0].strip().lower() == "application/json"
+
     def do_GET(self) -> None:  # noqa: N802
+        if not self.trusted_request():
+            self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận từ giao diện cục bộ."})
+            return
         route = urlparse(self.path).path
         if route == "/api/health":
-            self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "not-configured"})
+            self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "available" if verifier.crosshair_command() else "not-installed"})
             return
         if route == "/api/sample/figure3":
             self.respond(200, figure3_payload())
@@ -543,6 +618,9 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(404, {"error": "Không tìm thấy tài nguyên."})
 
     def do_POST(self) -> None:  # noqa: N802
+        if not self.trusted_request(needs_json=True):
+            self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận JSON từ giao diện cục bộ."})
+            return
         route = urlparse(self.path).path
         try:
             payload = self.read_json()
@@ -562,6 +640,15 @@ class Handler(BaseHTTPRequestHandler):
             if route.startswith("/api/reviews/") and route.endswith("/checks/contract"):
                 self.respond(201, add_contract(route.split("/")[3], payload))
                 return
+            if route.startswith("/api/reviews/") and route.endswith("/checks/suggest_contract"):
+                self.respond(200, suggest_contract_for(route.split("/")[3], payload))
+                return
+            if route.startswith("/api/reviews/") and route.endswith("/repair/propose"):
+                self.respond(201, propose_repair_for(route.split("/")[3], payload))
+                return
+            if route.startswith("/api/reviews/") and route.endswith("/repair/apply"):
+                self.respond(201, apply_repair(route.split("/")[3], payload))
+                return
             if route.startswith("/api/reviews/") and route.endswith("/checks/run"):
                 approved = payload.get("approved_check_ids")
                 if not isinstance(approved, list):
@@ -579,6 +666,9 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(500, {"error": "Lỗi xử lý yêu cầu; nội dung mã không được ghi vào log."})
 
     def do_DELETE(self) -> None:  # noqa: N802
+        if not self.trusted_request():
+            self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận từ giao diện cục bộ."})
+            return
         route = urlparse(self.path).path
         if route.startswith("/api/reviews/"):
             review_id = route.rsplit("/", 1)[-1]
@@ -701,6 +791,118 @@ def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         review["contracts"] = contracts
         review.pop("derived_checks", None)
         return {"contract": contracts[-1]}
+
+
+def top_level_function(source: str, name: str) -> ast.FunctionDef | None:
+    return next((n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == name), None)
+
+
+def function_span(source: str, node: ast.FunctionDef) -> tuple[int, int]:
+    return min([node.lineno, *(d.lineno for d in node.decorator_list)]), node.end_lineno or node.lineno
+
+
+def get_review(review_id: str) -> dict[str, Any]:
+    review = REVIEWS.get(review_id)
+    if not review:
+        raise ValueError("Không tìm thấy phiên.")
+    return review
+
+
+def require_consent(review: dict[str, Any]) -> None:
+    if not review.get("external_ai_consent"):
+        raise ValueError("Phiên này chưa được đồng ý gửi dữ liệu tới dịch vụ AI; hãy phân tích lại với lựa chọn gửi dữ liệu.")
+
+
+def suggest_contract_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Draft only: nothing is saved or run until the reviewer submits it through /checks/contract and approves the check."""
+    with LOCK:
+        review = get_review(review_id)
+        require_consent(review)
+        statement = next((x for x in review["statements"] if x["id"] == str(payload.get("statement_id", ""))), None)
+        if not statement or statement["validation"]["status"] != "confirmed":
+            raise ValueError("Chỉ đề xuất hợp đồng cho mệnh đề đã được xác nhận nguyên văn.")
+        if not statement.get("function_context") or statement.get("class_context"):
+            raise ValueError("Mệnh đề phải nằm trong hàm cấp module.")
+        source = next(f["content"] for f in review["files"] if f["path"] == statement["path"])
+        node = top_level_function(source, statement["function_context"])
+        if node is None:
+            raise ValueError("Không tìm thấy hàm cấp module chứa mệnh đề.")
+        function_source, prompt, text = ast.get_source_segment(source, node) or "", review["prompt"], statement["text"]
+    draft = suggest_contract(prompt, function_source, text)
+    try:
+        contract = verifier.validate_contract(str(draft["pre"]), str(draft["post"]), [str(x) for x in draft["raises"]])
+    except ValueError as exc:
+        return {"statement_id": statement["id"], "valid": False, "error": str(exc), "draft": draft, "status": "draft_not_saved"}
+    return {"statement_id": statement["id"], "valid": True, "contract": contract, "rationale": draft["rationale_vi"], "status": "draft_not_saved"}
+
+
+def propose_repair_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Draft a revised function from a CrossHair counterexample (check_id) or a reviewer-confirmed finding (finding_id)."""
+    with LOCK:
+        review = get_review(review_id)
+        require_consent(review)
+        if payload.get("check_id"):
+            check = next((c for c in review.get("derived_checks") or [] if c["id"] == str(payload["check_id"])), None)
+            if not check or check.get("result", {}).get("status") != "counterexample":
+                raise ValueError("Chỉ đề xuất sửa cho kiểm tra đã có phản ví dụ.")
+            path, function, evidence = check["path"], check["function"], {"kind": "counterexample", "property": check["property"], "result": {k: check["result"].get(k) for k in ("call", "violation", "assertion_line")}}
+        else:
+            finding = next((f for f in review["findings"] if f["id"] == str(payload.get("finding_id", ""))), None)
+            statement = next((s for s in review["statements"] if s["id"] == (finding or {}).get("statement_id")), None)
+            if not finding or not statement or finding.get("validation", {}).get("status") != "confirmed" or not statement.get("function_context"):
+                raise ValueError("Cần finding đã được reviewer xác nhận và gắn với một mệnh đề trong hàm.")
+            path, function = statement["path"], statement["function_context"]
+            evidence = {"kind": "confirmed_mismatch", "mismatch_type": finding["kind"], "question": finding["question"], "evidence": finding.get("evidence"), "reviewer_note": finding["validation"].get("note", "")}
+        source = next(f["content"] for f in review["files"] if f["path"] == path)
+        node = top_level_function(source, function or "")
+        if node is None:
+            raise ValueError("Chỉ sửa được hàm cấp module.")
+        prompt, function_source = review["prompt"], ast.get_source_segment(source, node) or ""
+    draft = propose_repair(prompt, function_source, evidence)
+    revised = str(draft["revised_function"]).strip() + "\n"
+    try:
+        new_node = top_level_function(revised, function or "")
+        single = len(ast.parse(revised).body) == 1
+    except SyntaxError as exc:
+        raise ValueError("Bản sửa do mô hình đề xuất không phải mã Python hợp lệ.") from exc
+    if new_node is None or not single or len(revised) > MAX_FILE_CHARS:
+        raise ValueError("Bản sửa phải là đúng một hàm cấp module cùng tên.")
+    with LOCK:
+        repair = {"id": f"repair-{len(review.setdefault('repairs', [])) + 1}", "path": path, "function": function, "evidence": evidence,
+                  "original": function_source, "revised": revised.rstrip("\n"), "explanation": draft["explanation_vi"],
+                  "check_id": payload.get("check_id"), "status": "proposed"}
+        review["repairs"].append(repair)
+    return repair
+
+
+def apply_repair(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Reviewer-approved repair: build a NEW review from the patched snapshot (old one is kept) and re-run the failing check."""
+    with LOCK:
+        review = get_review(review_id)
+        repair = next((r for r in review.get("repairs", []) if r["id"] == str(payload.get("repair_id", ""))), None)
+        if not repair or repair["status"] != "proposed":
+            raise ValueError("Không tìm thấy bản sửa đang chờ duyệt.")
+        if payload.get("approved") is not True:
+            raise ValueError("Cần reviewer phê duyệt bản sửa (approved=true).")
+        files = copy.deepcopy(review["files"])
+        base = {k: review[k] for k in ("title", "prompt", "prompt_source", "ai_generated_files")}
+        check = next((c for c in review.get("derived_checks") or [] if c["id"] == repair.get("check_id")), None)
+    for file in files:
+        if file["path"] == repair["path"]:
+            node = top_level_function(file["content"], repair["function"])
+            if node is None:
+                raise ValueError("Hàm cần sửa không còn trong tệp.")
+            start, end = function_span(file["content"], node)
+            lines = file["content"].splitlines()
+            file["content"] = "\n".join([*lines[:start - 1], *repair["revised"].splitlines(), *lines[end:]]) + "\n"
+    new_review = analyze({**base, "files": files, "allow_external_ai": False})
+    recheck = verifier.run_check(files, check["path"], check["function"], check["line"], check.get("contract")) if check else None
+    with LOCK:
+        repair["status"] = "applied"
+        stored = REVIEWS[new_review["id"]]
+        stored["repair_of"] = {"review_id": review_id, "repair_id": repair["id"], "recheck": recheck}
+        new_review["repair_of"] = stored["repair_of"]
+    return new_review
 
 
 def run_checks(review_id: str, approved: list[str]) -> dict[str, Any]:

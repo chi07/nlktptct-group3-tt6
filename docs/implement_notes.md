@@ -120,3 +120,16 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Bước 4 hiển thị trạng thái từng kiểm tra (chờ phê duyệt, có phản ví dụ, không tìm thấy phản ví dụ, unknown), cảnh báo không phải chứng minh, hộp xác nhận trước khi chạy mã, form hợp đồng pre/post, kết quả `api_checks` kèm liên kết nguồn tài liệu và độ phủ cú pháp. Mệnh đề được thụt lề theo `parent_id`.
 - Khi đổi quyết định xác nhận, giao diện xóa danh sách kiểm tra cũ cho khớp server. CSP không cho style nội tuyến nên thụt lề dùng `data-depth` và CSS.
 - Kiểm chứng: `node --check`, 37 test, và luồng HTTP thật qua server local (analyze, validation, propose, run). Chưa chạy trong trình duyệt tự động; cần người dùng mở giao diện xem thử.
+
+## Kiểm chứng lại bằng mã (2026-11-17)
+
+- Bản dịch literate giờ giữ keyword của lời gọi, chữ ký đầy đủ (mặc định, kiểu, `/`, `*`), `raise from`, `else` của vòng lặp và decorator. Giả định: văn bản tiếng Việt do nhóm tự thiết kế, chưa so được với ngữ pháp của tác giả.
+- Server từ chối yêu cầu có Host không phải loopback, Origin khác Host, hoặc POST không phải `application/json` (chống DNS rebinding và CSRF dẫn tới chạy CrossHair trên mã do trang ngoài gửi). Bằng chứng: trước khi sửa `curl` với Origin lạ trả 201.
+- CrossHair chạy với `--report_all`: `Confirmed over all paths` thành `confirmed_all_paths`, `Not confirmed` thành `no_counterexample_found`, hết `wall` thành `timeout`. Vẫn không diễn giải thành chứng minh.
+- `python3 -m benchmark.run --detector local`: baseline từ vựng, recall 0 ở 7 nhóm. Test: `tests/test_fidelity_and_security.py`. Tổng 45 test đạt, `node --check` đạt.
+
+## Vòng sửa, gợi ý hợp đồng, cô lập (2026-11-17)
+
+- Sửa mã: mô hình chỉ đề xuất; bản sửa phải là đúng một hàm cấp module cùng tên, parse được. `apply_repair` cần `approved=true`, giữ phiên cũ, tạo phiên mới và chạy lại kiểm tra gốc. Giả định: không sinh mã từ đầu như bài báo.
+- Cô lập: thử trực tiếp mã cố mở socket và ghi ngoài thư mục tạm dưới `sandbox-exec`, cả hai bị chặn và không để lại tệp. Không phải sandbox cứng.
+- API key: dùng khóa trong `.env` (không in ra). Gọi thử embeddings và responses đều 429 `insufficient_quota`; không có số liệu LLM nào được tạo.

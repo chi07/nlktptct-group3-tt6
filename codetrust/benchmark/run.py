@@ -1,4 +1,4 @@
-"""Score a detector on the corpus. Usage: python -m benchmark.run --detector null|llm [--allow-external-ai]."""
+"""Score a detector on the corpus. Usage: python -m benchmark.run --detector null|local|llm [--allow-external-ai]."""
 
 import argparse
 import json
@@ -56,15 +56,29 @@ def llm_detector(payload):
     return [{"kind": f["kind"], "line": lines.get(f.get("statement_id"))} for f in review.get("findings", [])]
 
 
+LOCAL_KIND = {"untraced_requirement": "missing_steps", "untraced_behavior": "redundant_steps"}
+
+
+def local_detector(payload):
+    """Lexical-overlap baseline (no external service): unlinked prompt line -> missing_steps, unlinked behavior -> redundant_steps."""
+    import server
+    review = server.analyze({**payload, "allow_external_ai": False})
+    lines = {item["id"]: item["line"] for item in review["statements"]}
+    return [{"kind": LOCAL_KIND[f["kind"]], "line": lines.get(f.get("statement_id"))} for f in review["findings"] if f["kind"] in LOCAL_KIND]
+
+
+DETECTORS = {"null": null_detector, "local": local_detector, "llm": llm_detector}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--detector", choices=["null", "llm"], default="null")
+    parser.add_argument("--detector", choices=sorted(DETECTORS), default="null")
     parser.add_argument("--allow-external-ai", action="store_true")
     parser.add_argument("--out")
     args = parser.parse_args()
     if args.detector == "llm" and not args.allow_external_ai:
         sys.exit("Detector llm gửi prompt/mã corpus tới dịch vụ ngoài; cần --allow-external-ai.")
-    result = evaluate(null_detector if args.detector == "null" else llm_detector)
+    result = evaluate(DETECTORS[args.detector])
     result["detector"] = args.detector
     text = json.dumps(result, indent=2, ensure_ascii=False)
     if args.out:

@@ -1,6 +1,6 @@
 # Ma trận truy vết: yêu cầu → bài báo → triển khai → bằng chứng → trạng thái
 
-Cập nhật theo mã và lần chạy `make test` (37 kiểm thử đạt). Trang bài báo là số trang của `papers/2607.02333v1.pdf`. Số liệu của tác giả chỉ được trích làm nguồn, CodeTrust chưa tái tạo số liệu nào của họ.
+Cập nhật theo mã và lần chạy `make test` (52 kiểm thử đạt). Trang bài báo là số trang của `papers/2607.02333v1.pdf`. Số liệu của tác giả chỉ được trích làm nguồn, CodeTrust chưa tái tạo số liệu nào của họ.
 
 Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `requirements.md`; **Một phần** = có triển khai chạy được nhưng thiếu bằng chứng, hoặc thiếu phần của bài báo; **Chưa** = chưa có; **Chặn** = có mã nhưng chưa kiểm chứng được vì thiếu dịch vụ hoặc người tham gia.
 
@@ -18,7 +18,7 @@ Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `r
 | IV-C | Với cặp có API: truy hồi docstring và 3 API thay thế | `apikb.retrieve` (từ vựng) | Chưa nối vào `detect_mismatches`. KB 10 mục soạn tay | `tests/test_apikb.py` | Một phần |
 | IV-D (tr. 7) | API verifier | `codetrust/apikb.py`, `apikb/python_stdlib.json` | Giản lược: kiểm tra tĩnh cục bộ theo quy tắc, không dùng LLM. KB nhỏ, chưa đối chiếu từng mục theo phiên bản Python | `tests/test_apikb.py` | Một phần |
 | IV-D | Bounded model checking bằng CrossHair | `codetrust/verifier.py` | CrossHair 0.0.113 chạy thật. Khác bài báo: thuộc tính do reviewer nhập, không phát sinh khi sinh mã. Không dùng `--analysis_kind=asserts` vì coi assert đầu hàm là tiền điều kiện (xem `docs/implement_notes.md`) | `tests/test_verifier.py` (cần `codetrust/.venv`) | Một phần |
-| IV-D | Phản ví dụ đưa lại vòng sửa | Chưa có | Phụ thuộc S08 | Không có | Chưa |
+| IV-D | Phản ví dụ đưa lại vòng sửa | `propose_repair_for`, `apply_repair` (API `/repair/propose`, `/repair/apply`) | Mô hình đề xuất bản sửa một hàm từ phản ví dụ hoặc finding đã xác nhận; reviewer phải `approved=true`; tạo phiên mới từ snapshot đã vá và chạy lại kiểm tra bằng CrossHair. Chỉ hàm cấp module. Chưa có nút giao diện. Chưa chạy với mô hình thật (hết credit) | `tests/test_repair_loop.py` (mô hình giả lập, CrossHair thật) | Một phần |
 | Hình 3 (tr. 5) | Ví dụ copy tệp, trùng tên, prompt thiếu đặc tả | `reproduction/figure3.py`, `GET /api/sample/figure3` | Hậu tố `_1`, `_2` là giả định minh họa của dự án | `tests/test_figure3.py` | Xong |
 | V-A (tr. 7) | Benchmark BigCodeBench, QuantCodeEval | Không có | Chưa tải hay chạy | Không có | Chưa |
 | V-A đến V-B | Baseline Default, Code, TiCoder, ClarifyGPT, PInG; pass@1 | Không có | Chưa cài baseline nào | Không có | Chưa |
@@ -51,15 +51,15 @@ Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `r
 | FR-07 | Mismatch và câu hỏi xác thực | `detect_mismatches` | Chặn | Chưa có số liệu; chưa có trả lời `take suggestion` hay `comment` |
 | FR-08 | Xác nhận và lịch sử | `save_validation`, `validation_history` | Một phần | Không có người thực hiện (chưa có đăng nhập) |
 | FR-09 | API checks và thuộc tính | `apikb.py`, hợp đồng reviewer nhập | Một phần | Chưa tự đề xuất pre/post từ tài liệu; chưa hỏi làm rõ khi có nhiều API khả dĩ |
-| FR-10 | CrossHair | `verifier.py` | Một phần | Chỉ 3 trạng thái (`counterexample`, `no_counterexample_found`, `unknown`); SRS yêu cầu tách `inconclusive`, `unsupported`, `timeout`, `error`, `not_run`. Chưa cô lập mạng và bộ nhớ |
+| FR-10 | CrossHair | `verifier.py` | Một phần | Đã tách `counterexample`, `confirmed_all_paths` (dùng `--report_all`), `no_counterexample_found`, `timeout`, `unsupported`, `error`. Cô lập best-effort: `sandbox-exec` (macOS) hoặc `unshare -n` (Linux) chặn mạng, macOS còn chặn ghi ngoài thư mục tạm, Linux có RLIMIT_AS; macOS chưa giới hạn bộ nhớ. Kết quả có trường `isolation` ghi cái đã áp dụng |
 | FR-11 | Kiểm thử động | Không có | Chưa | Toàn bộ |
 | FR-12 | Báo cáo, xuất, xóa | Xuất JSON, xóa phiên | Một phần | Chưa có chế độ loại dữ liệu nhạy cảm, chưa có báo cáo gồm kết quả CrossHair theo mẫu |
 
 ## 4. Điểm lệch tài liệu đã phát hiện
 
-- `requirements.md` ghi 10 kiểm thử đạt; hiện có 37 (chạy `make test`).
+- `requirements.md` ghi 10 kiểm thử đạt; hiện có 52 (chạy `make test`).
 - `codetrust/README.md` còn nói CrossHair không được cài và mã tải lên không bao giờ được thực thi; không còn đúng, đã sửa.
-- `docs/srs.md` mục FR-10 yêu cầu 7 trạng thái, mã mới có 3. Cần quyết định: nâng mã hoặc sửa SRS.
+- `docs/srs.md` mục FR-10 yêu cầu 7 trạng thái. Mã đã tách `counterexample`, `confirmed_all_paths`, `no_counterexample_found`, `timeout`, `unsupported`, `error`; `not_run` nằm ở `review.crosshair`. Còn thiếu `inconclusive` riêng (hiện gộp vào `no_counterexample_found`).
 - `docs/srs.md` mục 4–6 mô tả đăng nhập và cloud; hiện không có, thuộc hướng phát triển.
 
 ## 5. Việc còn mở để đóng phạm vi
@@ -68,3 +68,47 @@ Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `r
 2. S08: vòng sửa mã và kiểm tra lại.
 3. S10: thực nghiệm baseline và ablation theo V-B, V-F.
 4. Chốt với giảng viên: có cần tái tạo benchmark BigCodeBench và QuantCodeEval hay dùng corpus riêng.
+
+## 6. Công trình liên quan mã nguồn mở
+
+Phương pháp: tìm kiếm web nhanh (2026-11-16) theo từ khóa VLP, trace link prompt-code, human-in-the-loop code generation. Chưa mở mã nguồn từng dự án và chưa kiểm tra giấy phép; mô tả dưới đây lấy từ trang README/tài liệu công khai. Kết luận "chưa tìm thấy" không có nghĩa là không tồn tại.
+
+- Bản triển khai mã nguồn mở của chính VLP: chưa tìm thấy. Bài báo (`papers/2607.02333v1.pdf`) không nêu liên kết mã. CodeTrust là bản tái tạo độc lập từ mô tả trong bài, nên không đảm bảo khớp chi tiết với hệ thống của tác giả.
+- Các bài tóm tắt VLP trên web (agentpatterns.ai, codex.danielvaughan.com, emergentmind.com) là bài diễn giải, không phải mã nguồn và không dùng làm nguồn số liệu.
+
+| Dự án | Nội dung | Khác với CodeTrust | Vai trò đề xuất |
+|---|---|---|---|
+| [PInG](https://github.com/NecoraNyaru/PInG) (ICSE 2025) | Người dùng sửa comment từng dòng để dẫn dắt LLM | Không có truy vết prompt ↔ mô tả, không taxonomy, không kiểm chứng hình thức | Baseline S10 (bài báo dùng) |
+| [TiCoder](https://github.com/microsoft/TiCoder/) | Người dùng duyệt test để lọc và xếp hạng mã | Phản hồi trên test, không phải mô tả hành vi | Baseline S10 |
+| [ClarifyGPT](https://github.com/ClarifyGPT/ClarifyGPT) | Hỏi làm rõ yêu cầu mơ hồ trước khi sinh mã | Hỏi trước khi sinh mã, không rà soát mã có sẵn | Baseline S10 |
+| [verusforge](https://github.com/ChuyueSun/verusforge) | Người dùng duyệt đặc tả, kiểm chứng bằng Verus, kiểm tra đặc tả bị lệch | Sinh mã Rust, không truy vết prompt | Tham khảo thiết kế vòng sửa S08 |
+| [staleproof](https://staleproof.dev/llms-full.txt) | Đồ thị lời gọi xuyên file, tìm tài liệu bị thay đổi làm sai | Kiểm tra tài liệu lệch với mã, không phải prompt lệch với mã | Tham khảo truy vết PR nhiều file |
+| [CrossHair](https://github.com/pschanely/CrossHair) (MIT) | Thực thi ký hiệu Python tìm phản ví dụ | Là công cụ CodeTrust dùng, không phải hệ thống tương đương | Thành phần S07 |
+
+Khác biệt của CodeTrust: rà soát mã có sẵn trong PR Python nhiều file, kết hợp truy vết prompt ↔ mô tả, câu hỏi theo taxonomy và kiểm chứng sau xác nhận. Chưa tìm thấy dự án mở kết hợp cả ba.
+
+Ghi chú từ tài liệu CrossHair: chỉ phân tích hàm có ít nhất một pre/post-condition; `--report_all` báo `Confirmed over all paths` khi đã duyệt hết đường đi. `verifier.py` chưa phân biệt trường hợp này với hết giờ, cần cân nhắc khi quyết định FR-10.
+
+## 7. Kiểm chứng lại bằng mã (2026-11-17)
+
+Đọc `server.py`, `vlp.py`, `apikb.py`, `verifier.py`, `benchmark/` và chạy thực tế. Các lỗi tài liệu cũ không phát hiện được, đã sửa kèm test trong `tests/test_fidelity_and_security.py`:
+
+| Phát hiện | Bằng chứng | Sửa |
+|---|---|---|
+| Bản dịch literate bỏ tham số keyword của lời gọi (`os.path.join(a, 'z', sep=1)` hiện thành `os.path.join(a, 'z')`) | chạy `analyze` | `visit_Call` thêm `k=v` và `**kw` |
+| Chữ ký hàm bỏ giá trị mặc định và kiểu của tham số keyword-only, kiểu của `*args/**kw`, dấu `/`, dấu `*` | chạy `analyze` | viết lại `signature` |
+| Bỏ `raise ... from ...`, khối `else` của `for/while`, decorator | chạy `analyze` | thêm vào văn bản mệnh đề |
+| Server nhận POST từ trang web ngoài (Content-Type `text/plain`, Origin lạ, Host lạ) và có thể dẫn tới chạy CrossHair trên mã do trang đó gửi | `curl` trả 201 | `trusted_request`: kiểm tra Host, Origin, yêu cầu `application/json`; trả 403 |
+| `/api/health` luôn báo `not-configured` dù CrossHair đã cài; ghi chú `vlp.py` và `crosshair` ban đầu nói worker chưa có | đọc mã | báo trạng thái thật, sửa ghi chú |
+| CrossHair `no_counterexample_found` không phân biệt "đã duyệt hết đường đi" với hết thời gian; hết `wall` bị gộp vào `unknown` | chạy `crosshair check --report_all` cho thấy `Confirmed over all paths` và `Not confirmed` | dùng `--report_all`, thêm `confirmed_all_paths`, `timeout`, `unsupported`, `error` |
+| `words()` không tách snake_case/camelCase nên trace link cục bộ bỏ lỡ `order_total` ↔ "order total" | đọc mã | tách định danh |
+
+Số liệu mới: `python3 -m benchmark.run --detector local` (baseline từ vựng, không dịch vụ ngoài) cho recall 0 ở cả 7 nhóm trên corpus 21 ca, kèm nhiều dương tính giả. Đây là số liệu của baseline, không phải của LLM; chỉ cho thấy khớp từ vựng không phát hiện được lỗi ngữ nghĩa. `grammar_coverage` gần như luôn 100% vì chỉ kiểm tra có hàm `visit_*`, không đo độ trung thực của câu; đừng trích nó làm bằng chứng chất lượng.
+
+Chưa sửa (giữ trạng thái Chưa/Chặn): vòng sửa mã S08, chạy LLM thật, cô lập mạng/bộ nhớ cho CrossHair, hợp đồng tự sinh, `call_edges` chỉ khớp theo tên hàm (không theo import).
+
+### Bổ sung cùng ngày
+- `call_edges` giờ theo import (`resolution`: `same_file`, `import`, `name_only`); tên mơ hồ giữa nhiều file không còn bị gán bừa.
+- Gợi ý hợp đồng pre/post bằng mô hình: `POST /api/reviews/<id>/checks/suggest_contract` (chỉ bản nháp, không lưu, cần đồng ý gửi dữ liệu; reviewer vẫn nhập qua `/checks/contract` và phê duyệt).
+- Lỗi phát hiện thêm: khóa API trong `.env` trả HTTP 429 `credit_balance_exhausted`; mã cũ không nhận ra và báo nhầm "giới hạn tốc độ". Đã sửa để báo hết quota. Lần chạy benchmark LLM thật vẫn bị chặn vì tài khoản hết credit (kiểm tra 2026-11-17, cả `/v1/embeddings` và `/v1/responses`).
+- Chưa làm: nút giao diện cho sửa mã và gợi ý hợp đồng; giới hạn bộ nhớ trên macOS; chạy LLM thật (S03, S05, S10).

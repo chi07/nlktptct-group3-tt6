@@ -34,7 +34,7 @@ Các phần đã được triển khai ở mức prototype gồm:
 - Hiển thị phạm vi phân tích khi bị giới hạn 200 mệnh đề.
 - Mô hình tái tạo Hình 3 tại codetrust/reproduction/figure3.py và kiểm thử tương ứng.
 
-Lần chạy gần nhất báo 10 kiểm thử đạt. Hãy kiểm tra lại.
+Lần chạy gần nhất báo 10 kiểm thử đạt (số cũ; hiện 45). Hãy kiểm tra lại.
 Quy tắc thêm hậu tố _1, _2 trong ví dụ sửa Hình 3 là giả định minh họa của dự án.
 Con số hoàn thành 30% từng được nêu chỉ là ước lượng sơ bộ.
 Các phần API knowledge base, CrossHair, vòng sửa và đánh giá đầy đủ cần được kiểm tra trạng thái thực tế.

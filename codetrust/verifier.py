@@ -1,8 +1,10 @@
 """CrossHair worker: bounded symbolic checks of user-confirmed assertions.
 
-Isolation is best effort (temp dir, scrubbed env, CPU/file rlimits, wall-clock
-timeout); it is NOT a security sandbox. Run only on code the reviewer approved.
-Outcomes: counterexample (inputs that raise AssertionError in the function) | no_counterexample_found (bounded, not a proof) | unknown.
+Isolation is best effort (temp dir, scrubbed env, CPU/file rlimits, wall-clock timeout, plus sandbox-exec on macOS or
+unshare -n and RLIMIT_AS on Linux when available; the result's `isolation` field says what was applied); it is NOT a hardened sandbox. Run only on code the reviewer approved.
+Outcomes: counterexample (inputs that raise AssertionError / violate the contract) | confirmed_all_paths (CrossHair exhausted
+its paths within the symbolic bounds; still not a proof for unsupported types or opaque calls) | no_counterexample_found (bounded, not a proof) |
+timeout | unsupported (check cannot be built) | error (tool missing or abnormal exit) | unknown (kept for compatibility, no longer produced).
 """
 
 from __future__ import annotations
@@ -11,6 +13,7 @@ import ast
 import os
 import re
 import resource
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,9 +33,26 @@ def crosshair_command() -> list[str] | None:
     return [sys.executable, "-m", "crosshair"] if probe.returncode == 0 else None
 
 
+MEMORY_LIMIT = 4 << 30
+
+
 def _limits() -> None:
     resource.setrlimit(resource.RLIMIT_CPU, (WALL_TIMEOUT, WALL_TIMEOUT))
     resource.setrlimit(resource.RLIMIT_FSIZE, (1_000_000, 1_000_000))
+    if sys.platform.startswith("linux"):
+        resource.setrlimit(resource.RLIMIT_AS, (MEMORY_LIMIT, MEMORY_LIMIT))
+
+
+def isolation_prefix(root: Path) -> tuple[list[str], dict[str, bool]]:
+    """Best-effort OS confinement: no network and writes only under `root`. Reports what was actually applied."""
+    applied = {"network_blocked": False, "fs_write_restricted": False, "memory_limited": sys.platform.startswith("linux")}
+    if sys.platform == "darwin" and shutil.which("sandbox-exec"):
+        profile = ('(version 1)(allow default)(deny network*)(deny file-write*)'
+                   f'(allow file-write* (subpath "{root}") (literal "/dev/null") (literal "/dev/dtracehelper"))')
+        return ["sandbox-exec", "-p", profile], {**applied, "network_blocked": True, "fs_write_restricted": True}
+    if sys.platform.startswith("linux") and shutil.which("unshare") and subprocess.run(["unshare", "-n", "true"], capture_output=True).returncode == 0:
+        return ["unshare", "-n"], {**applied, "network_blocked": True}
+    return [], applied
 
 
 HARNESS = "__codetrust_harness__"
@@ -84,30 +104,32 @@ def run_check(files: list[dict[str, str]], path: str, function: str, line: int |
             "per_condition_timeout": per_condition, "wall_timeout": wall, "target": f"{path}:{function}"}
     command = crosshair_command()
     if not command:
-        return {**base, "status": "unknown", "reason": "CrossHair chưa được cài (pip install crosshair-tool==" + CROSSHAIR_VERSION + ")."}
+        return {**base, "status": "error", "reason": "CrossHair chưa được cài (pip install crosshair-tool==" + CROSSHAIR_VERSION + ")."}
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", function) or not all(p.isidentifier() for p in Path(path).with_suffix("").parts):
-        return {**base, "status": "unknown", "reason": "Tên hàm không phải hàm cấp module đơn giản; CrossHair chưa được chạy."}
+        return {**base, "status": "unsupported", "reason": "Tên hàm không phải hàm cấp module đơn giản; CrossHair chưa được chạy."}
     with tempfile.TemporaryDirectory(prefix="codetrust-") as tmp:
         root = Path(tmp).resolve()
         for file in files:
             if file["path"] == path:
                 harness = build_harness(file["content"], function, contract)
                 if harness is None:
-                    return {**base, "status": "unknown", "reason": "Không tìm thấy hàm cấp module đồng bộ để tạo harness."}
+                    return {**base, "status": "unsupported", "reason": "Không tìm thấy hàm cấp module đồng bộ để tạo harness."}
                 file = {**file, "content": file["content"] + harness}
             target = (root / file["path"]).resolve()
             if root not in target.parents:
-                return {**base, "status": "unknown", "reason": "Đường dẫn tệp không hợp lệ."}
+                return {**base, "status": "unsupported", "reason": "Đường dẫn tệp không hợp lệ."}
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(file["content"], encoding="utf-8")
+        prefix, isolation = isolation_prefix(root)
+        base = {**base, "isolation": isolation}
         env = {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": str(root), "HOME": str(root), "PYTHONDONTWRITEBYTECODE": "1"}
         try:
             done = subprocess.run(
-                [*command, "check", "--report_verbose", f"--per_condition_timeout={per_condition}",
+                [*prefix, *command, "check", "--report_all", "--report_verbose", f"--per_condition_timeout={per_condition}",
                  ".".join([*Path(path).with_suffix("").parts, HARNESS])],
                 cwd=root, env=env, capture_output=True, text=True, timeout=wall, preexec_fn=_limits)
         except subprocess.TimeoutExpired:
-            return {**base, "status": "unknown", "reason": f"Hết thời gian chờ {wall}s."}
+            return {**base, "status": "timeout", "reason": f"Hết thời gian chờ {wall}s; chưa có kết luận."}
     output = (done.stdout + done.stderr).strip()
     if contract and done.returncode == 1 and "when calling" in output:
         call = re.search(r"when calling (.*)", output)
@@ -120,7 +142,12 @@ def run_check(files: list[dict[str, str]], path: str, function: str, line: int |
         asserted = frames[-1] if frames else None
         return {**base, "status": "counterexample", "call": call.group(1).replace(HARNESS, function)[:300] if call else None,
                 "assertion_line": asserted, "on_confirmed_line": None if line is None or asserted is None else asserted == line}
-    if done.returncode == 0 and not output:
-        return {**base, "status": "no_counterexample_found", **({"contract": contract} if contract else {}),
-                "reason": "Không tìm thấy phản ví dụ trong giới hạn thời gian; đây không phải chứng minh."}
-    return {**base, "status": "unknown", "reason": "CrossHair kết thúc bất thường hoặc có cảnh báo.", "tool_output": output[:1000]}
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", output)
+    extra = {"contract": contract} if contract else {}
+    if done.returncode == 0 and "Confirmed over all paths" in plain:
+        return {**base, "status": "confirmed_all_paths", **extra,
+                "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."}
+    if done.returncode == 0 and "Not confirmed" in plain:
+        return {**base, "status": "no_counterexample_found", **extra,
+                "reason": "Không tìm thấy phản ví dụ trong giới hạn thời gian nhưng chưa duyệt hết đường đi; đây không phải chứng minh."}
+    return {**base, "status": "error", "reason": "CrossHair kết thúc bất thường hoặc có cảnh báo.", "tool_output": output[:1000]}

@@ -251,7 +251,7 @@ function renderCallGraph() {
 }
 
 const CHECK_STATUS = { awaiting_reviewer_approval: 'Chờ phê duyệt', approved: 'Đã phê duyệt', needs_formalization: 'Cần hình thức hóa',
-  unsupported: 'Chưa hỗ trợ', counterexample: 'Có phản ví dụ', no_counterexample_found: 'Không tìm thấy phản ví dụ (không phải chứng minh)', unknown: 'Không kết luận (unknown)', ran: 'Đã chạy' };
+  unsupported: 'Chưa hỗ trợ', counterexample: 'Có phản ví dụ', no_counterexample_found: 'Không tìm thấy phản ví dụ (không phải chứng minh)', confirmed_all_paths: 'Đã duyệt hết đường đi (trong giới hạn ký hiệu)', timeout: 'Hết thời gian', error: 'Lỗi công cụ', unknown: 'Không kết luận (unknown)', ran: 'Đã chạy' };
 
 function renderResult(result) {
   if (!result) return '';

@@ -20,21 +20,26 @@ class VerifierTests(unittest.TestCase):
     @needs_crosshair
     def test_no_counterexample_is_not_a_proof(self):
         result = verifier.run_check(FILES, "m.py", "good")
-        self.assertEqual(result["status"], "no_counterexample_found")
-        self.assertIn("không phải chứng minh", result["reason"])
+        self.assertIn(result["status"], {"no_counterexample_found", "confirmed_all_paths"})
+        self.assertIn("chứng minh", result["reason"])
+
+    @needs_crosshair
+    def test_exhausted_paths_are_distinguished_from_unconfirmed(self):
+        easy = [{"path": "m.py", "content": "def f(x: int):\n    assert abs(x) >= 0\n"}]
+        self.assertEqual(verifier.run_check(easy, "m.py", "f")["status"], "confirmed_all_paths")
 
     @needs_crosshair
     def test_other_exceptions_are_not_assertion_failures(self):
         files = [{"path": "m.py", "content": "def f(x: int):\n    if x < 0:\n        raise ValueError('neg')\n    assert x >= 0\n"}]
-        self.assertEqual(verifier.run_check(files, "m.py", "f")["status"], "no_counterexample_found")
+        self.assertIn(verifier.run_check(files, "m.py", "f")["status"], {"no_counterexample_found", "confirmed_all_paths"})
 
     @needs_crosshair
-    def test_timeout_and_bad_inputs_are_unknown(self):
-        self.assertEqual(verifier.run_check(FILES, "m.py", "bad", wall=0)["status"], "unknown")
-        self.assertEqual(verifier.run_check(FILES, "m.py", "missing")["status"], "unknown")
-        self.assertEqual(verifier.run_check(FILES, "m.py", "a.b")["status"], "unknown")
+    def test_timeout_and_bad_inputs_have_distinct_statuses(self):
+        self.assertEqual(verifier.run_check(FILES, "m.py", "bad", wall=0)["status"], "timeout")
+        self.assertEqual(verifier.run_check(FILES, "m.py", "missing")["status"], "unsupported")
+        self.assertEqual(verifier.run_check(FILES, "m.py", "a.b")["status"], "unsupported")
         escape = [{"path": "../x.py", "content": ""}]
-        self.assertEqual(verifier.run_check(escape, "x.py", "f")["status"], "unknown")
+        self.assertEqual(verifier.run_check(escape, "x.py", "f")["status"], "unsupported")
 
 
 CONTRACT_FILES = [{"path": "c.py", "content": "def clamp(x: int, hi: int) -> int:\n    if hi < 0:\n        raise ValueError('hi')\n    return x if x < hi else hi + 1\n"}]
@@ -53,7 +58,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(result["status"], "counterexample")
         self.assertIn("hi", result["call"])
         right = verifier.validate_contract("hi >= 0", "__return__ <= hi + 1", [])
-        self.assertEqual(verifier.run_check(CONTRACT_FILES, "c.py", "clamp", None, right)["status"], "no_counterexample_found")
+        self.assertIn(verifier.run_check(CONTRACT_FILES, "c.py", "clamp", None, right)["status"], {"no_counterexample_found", "confirmed_all_paths"})
         undeclared = verifier.validate_contract("", "True", [])
         self.assertEqual(verifier.run_check(CONTRACT_FILES, "c.py", "clamp", None, undeclared)["status"], "counterexample")
 
