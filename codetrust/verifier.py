@@ -12,7 +12,10 @@ from __future__ import annotations
 import ast
 import os
 import re
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None
 import shutil
 import subprocess
 import sys
@@ -26,7 +29,12 @@ WALL_TIMEOUT = 60
 
 
 def crosshair_command() -> list[str] | None:
-    for exe in (Path(sys.executable).parent / "crosshair", Path(__file__).parent / ".venv" / "bin" / "crosshair"):
+    for exe in (
+        Path(sys.executable).parent / "crosshair",
+        Path(sys.executable).parent / "crosshair.exe",
+        Path(__file__).parent / ".venv" / "bin" / "crosshair",
+        Path(__file__).parent / ".venv" / "Scripts" / "crosshair.exe",
+    ):
         if exe.exists():
             return [str(exe)]
     probe = subprocess.run([sys.executable, "-c", "import crosshair"], capture_output=True)
@@ -37,6 +45,8 @@ MEMORY_LIMIT = 4 << 30
 
 
 def _limits() -> None:
+    if resource is None:
+        return
     resource.setrlimit(resource.RLIMIT_CPU, (WALL_TIMEOUT, WALL_TIMEOUT))
     resource.setrlimit(resource.RLIMIT_FSIZE, (1_000_000, 1_000_000))
     if sys.platform.startswith("linux"):
@@ -123,11 +133,14 @@ def run_check(files: list[dict[str, str]], path: str, function: str, line: int |
         prefix, isolation = isolation_prefix(root)
         base = {**base, "isolation": isolation}
         env = {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": str(root), "HOME": str(root), "PYTHONDONTWRITEBYTECODE": "1"}
+        if os.name == "nt" and "SYSTEMROOT" in os.environ:
+            env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
         try:
             done = subprocess.run(
                 [*prefix, *command, "check", "--report_all", "--report_verbose", f"--per_condition_timeout={per_condition}",
                  ".".join([*Path(path).with_suffix("").parts, HARNESS])],
-                cwd=root, env=env, capture_output=True, text=True, timeout=wall, preexec_fn=_limits)
+                cwd=root, env=env, capture_output=True, text=True, timeout=wall,
+                preexec_fn=_limits if resource is not None else None)
         except subprocess.TimeoutExpired:
             return {**base, "status": "timeout", "reason": f"Hết thời gian chờ {wall}s; chưa có kết luận."}
     output = (done.stdout + done.stderr).strip()
