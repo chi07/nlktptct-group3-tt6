@@ -32,3 +32,12 @@ input,select,textarea{font-size:14px;line-height:1.5}
 
 .contract-form,.static-checks{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;margin-top:14px;font-size:13px}.contract-form input,.contract-form select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}.check-card label{cursor:pointer}
 .document-item[data-depth="1"]{margin-left:14px}.document-item[data-depth="2"]{margin-left:28px}.document-item[data-depth="3"]{margin-left:42px}.document-item[data-depth="4"]{margin-left:56px}.document-item[data-depth="5"]{margin-left:70px}.document-item[data-depth="6"]{margin-left:84px}
+
+.import-actions{display:flex;gap:8px;flex-wrap:wrap}
+.manifest-row{font-size:12px;padding:2px 0}
+.manifest-skipped{color:#b45309}
+.diff-view{max-height:260px;overflow:auto;font-size:12px;margin:8px 0 0;white-space:pre-wrap}
+.diff-add{background:#e6ffed;display:block}
+.diff-del{background:#ffeef0;display:block}
+.diff-hunk{color:#6b7280;display:block}
+.scope-mini-diff{background:#fef3c7;color:#92400e}

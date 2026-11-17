@@ -1,6 +1,6 @@
 # Ma trận truy vết: yêu cầu → bài báo → triển khai → bằng chứng → trạng thái
 
-Cập nhật theo mã và lần chạy `make test` (52 kiểm thử đạt). Trang bài báo là số trang của `papers/2607.02333v1.pdf`. Số liệu của tác giả chỉ được trích làm nguồn, CodeTrust chưa tái tạo số liệu nào của họ.
+Cập nhật theo mã và lần chạy `make test` (65 kiểm thử đạt). Trang bài báo là số trang của `papers/2607.02333v1.pdf`. Số liệu của tác giả chỉ được trích làm nguồn, CodeTrust chưa tái tạo số liệu nào của họ.
 
 Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `requirements.md`; **Một phần** = có triển khai chạy được nhưng thiếu bằng chứng, hoặc thiếu phần của bài báo; **Chưa** = chưa có; **Chặn** = có mã nhưng chưa kiểm chứng được vì thiếu dịch vụ hoặc người tham gia.
 
@@ -43,8 +43,8 @@ Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `r
 | FR | Nội dung | Triển khai | Trạng thái | Thiếu so với SRS |
 |---|---|---|---|---|
 | FR-01 | Đăng nhập, phân quyền | Không có. Server chỉ nghe `127.0.0.1` | Chưa | Toàn bộ; cần BKplusSoft duyệt cơ chế |
-| FR-02 | Tạo phiên, khai báo nguồn | Form có nguồn prompt, phạm vi mã AI | Một phần | Chưa có repository, commit base/head, tiêu chí chấp nhận riêng |
-| FR-03 | Nhập snapshot an toàn | Giới hạn số tệp, kích thước, `safe_path`, chặn tệp trùng | Một phần | Chưa có archive, manifest tệp bỏ qua, diff |
+| FR-02 | Tạo phiên, khai báo nguồn | `describe_source` trong `server.py`: repository, base/head commit, tiêu chí chấp nhận, nguồn prompt, phạm vi AI; `source.commit_verified` | Một phần | Chưa có đăng nhập/người tạo phiên. Commit gõ tay chỉ nhận mã băm hex và luôn `commit_verified=false`; chỉ nhập từ git mới xác minh. Tiêu chí chấp nhận được nối vào yêu cầu để truy vết (không phải prompt gốc) |
+| FR-03 | Nhập snapshot an toàn | `codetrust/snapshot.py`: manifest nhận/bỏ qua kèm lý do, zip kiểm tra trong bộ nhớ, git chỉ đọc theo danh sách thư mục duyệt, diff và dòng thay đổi | Một phần | Chỉ hỗ trợ zip (không tar/gz, bị từ chối); chỉ đọc commit đã commit (không có thay đổi chưa commit); git phụ thuộc quyền đọc của tiến trình; không có checksum người duyệt cho archive |
 | FR-04 | Phân tích AST | `LiterateVisitor`, `call_edges` | Một phần | Chưa kiểm thử fixture nhiều file đầy đủ, chưa hiển thị file không phân tích được |
 | FR-05 | Tài liệu literate có cấu trúc | S04 | Một phần | Chưa parse lại được tài liệu, chưa có nhãn nguồn `LLM-assisted` |
 | FR-06 | Phân rã yêu cầu, trace links | `vlp.py`, heuristic cục bộ | Chặn | Chưa kiểm chứng với mô hình thật |
@@ -57,7 +57,7 @@ Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `r
 
 ## 4. Điểm lệch tài liệu đã phát hiện
 
-- `requirements.md` ghi 10 kiểm thử đạt; hiện có 52 (chạy `make test`).
+- `requirements.md` ghi 10 kiểm thử đạt; hiện có 65 (chạy `make test`).
 - `codetrust/README.md` còn nói CrossHair không được cài và mã tải lên không bao giờ được thực thi; không còn đúng, đã sửa.
 - `docs/srs.md` mục FR-10 yêu cầu 7 trạng thái. Mã đã tách `counterexample`, `confirmed_all_paths`, `no_counterexample_found`, `timeout`, `unsupported`, `error`; `not_run` nằm ở `review.crosshair`. Còn thiếu `inconclusive` riêng (hiện gộp vào `no_counterexample_found`).
 - `docs/srs.md` mục 4–6 mô tả đăng nhập và cloud; hiện không có, thuộc hướng phát triển.
@@ -112,3 +112,11 @@ Chưa sửa (giữ trạng thái Chưa/Chặn): vòng sửa mã S08, chạy LLM 
 - Gợi ý hợp đồng pre/post bằng mô hình: `POST /api/reviews/<id>/checks/suggest_contract` (chỉ bản nháp, không lưu, cần đồng ý gửi dữ liệu; reviewer vẫn nhập qua `/checks/contract` và phê duyệt).
 - Lỗi phát hiện thêm: khóa API trong `.env` trả HTTP 429 `credit_balance_exhausted`; mã cũ không nhận ra và báo nhầm "giới hạn tốc độ". Đã sửa để báo hết quota. Lần chạy benchmark LLM thật vẫn bị chặn vì tài khoản hết credit (kiểm tra 2026-11-17, cả `/v1/embeddings` và `/v1/responses`).
 - Chưa làm: nút giao diện cho sửa mã và gợi ý hợp đồng; giới hạn bộ nhớ trên macOS; chạy LLM thật (S03, S05, S10).
+
+### FR-02/FR-03 (2026-11-17)
+
+- `POST /api/snapshots/zip` (`application/zip`, tối đa 2 MB) và `POST /api/snapshots/git` (`repository`, `base`, `head`, `include_context`). `analyze` nhận `snapshot_id` và từ chối nếu nội dung tệp khác snapshot.
+- Zip: chỉ nhận magic `PK`, tối đa 2.000 mục, 8 MB giải nén, tỷ lệ nén 200; bỏ qua symlink, path traversal, thư mục `.git`/`__pycache__`/`.venv`/`node_modules`, tệp trùng, không phải UTF-8, không phải `.py`, vượt giới hạn. Không giải nén ra đĩa.
+- Git: chỉ `rev-parse`, `diff`, `ls-tree`, `cat-file`; kho phải nằm trong `CODETRUST_REPO_ROOTS` (mặc định chỉ kho chứa CodeTrust) và là thư mục gốc; tên ref không được bắt đầu bằng `-`. Không `fetch`, không mạng, không chạy hook.
+- Mệnh đề có `in_diff` khi dòng giao với vùng sửa; giao diện hiện diff, manifest và nhãn "TRONG DIFF".
+- Còn thiếu: nhập PR từ GitHub/GitLab, thay đổi chưa commit, tar, xác thực người dùng, kiểm tra thủ công trên trình duyệt (chỉ có `node --check` và test HTTP).

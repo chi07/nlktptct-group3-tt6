@@ -123,7 +123,7 @@ class QuotaTests(unittest.TestCase):
         error = urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(body))
         with patch("urllib.request.urlopen", side_effect=error), patch.dict("os.environ", {"OPENAI_API_KEY": "k"}):
             with self.assertRaises(vlp.VLPError) as ctx:
-                vlp._post_json("https://api.openai.com/v1/responses", {})
+                vlp._post_json("responses", {})
         self.assertIn("quota", str(ctx.exception))
 
 

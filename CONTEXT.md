@@ -16,3 +16,4 @@ Mục tiêu là tái tạo VLP, áp dụng cho rà soát Python và đánh giá 
 
 - Kiểm chứng lại 2026-11-17: xem docs/traceability.md mục 7. Đã sửa bản dịch literate bỏ keyword/default/raise-from/loop-else/decorator, chặn POST từ trang ngoài (Host/Origin/Content-Type), thêm trạng thái CrossHair `confirmed_all_paths|timeout|unsupported|error`, thêm `--detector local` cho benchmark (recall 0, baseline từ vựng).
 - Bổ sung 2026-11-17: vòng sửa S08 (API, chưa có UI, test bằng mô hình giả), gợi ý hợp đồng bằng LLM, call_edges theo import, cô lập CrossHair (sandbox-exec/unshare). Khóa API trong .env hết credit (HTTP 429 credit_balance_exhausted) nên S03/S05/S10 vẫn chặn; 52 test đạt.
+- FR-02/FR-03 (2026-11-17): codetrust/snapshot.py (manifest, zip, git chỉ đọc, diff), metadata nguồn và tiêu chí chấp nhận trong analyze, UI nhập git/zip. Đặt CODETRUST_REPO_ROOTS (phân tách bằng dấu :) để cho phép kho ngoài thư mục dự án. 65 test đạt.

@@ -1,4 +1,4 @@
-const state = { files: [], aiGeneratedFiles: new Set(), review: null, activeFile: null };
+const state = { files: [], aiGeneratedFiles: new Set(), review: null, activeFile: null, snapshotId: null };
 const $ = (id) => document.getElementById(id);
 
 function escapeHtml(value) {
@@ -61,6 +61,11 @@ function payloadFromForm() {
     ai_generated_files: [...state.aiGeneratedFiles],
     allow_external_ai: $('ai-consent').checked,
     files: state.files,
+    repository: $('source-repo').value.trim(),
+    base_commit: $('source-base').value.trim(),
+    head_commit: $('source-head').value.trim(),
+    acceptance_criteria: $('acceptance').value,
+    ...(state.snapshotId ? { snapshot_id: state.snapshotId } : {}),
   };
 }
 
@@ -71,10 +76,58 @@ async function loadSample(path) {
     $('prompt').value = data.prompt;
     $('prompt-source').value = data.prompt_source;
     state.files = data.files;
+    state.snapshotId = null;
     state.aiGeneratedFiles = new Set(data.ai_generated_files || data.files.map((file) => file.path));
     $('file-summary').textContent = `Đã tải ${data.files.length} tệp mẫu: ${data.files.map((file) => file.path.split('/').pop()).join(', ')}`;
     renderScopeList();
     toast('Đã tải PR mẫu. Hãy rà soát yêu cầu và các tệp trước khi phân tích.');
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+function renderManifest(manifest, target) {
+  const skipped = manifest.filter((entry) => entry.status !== 'accepted');
+  target.innerHTML = `<div class="manifest-row">${manifest.length - skipped.length} tệp nhận · ${skipped.length} bỏ qua</div>`
+    + skipped.map((entry) => `<div class="manifest-row manifest-skipped"><code>${escapeHtml(entry.path)}</code> — ${escapeHtml(entry.detail || entry.reason)}</div>`).join('');
+}
+
+function applySnapshot(data, summary) {
+  state.snapshotId = data.id;
+  state.files = data.files;
+  const changed = data.changed_files || data.files.map((file) => file.path);
+  state.aiGeneratedFiles = new Set(changed);
+  if (data.source.repository) $('source-repo').value = data.source.repository;
+  if (data.source.base_commit) $('source-base').value = data.source.base_commit;
+  if (data.source.head_commit) $('source-head').value = data.source.head_commit;
+  $('file-summary').textContent = summary;
+  $('import-summary').textContent = `Snapshot ${data.id.slice(0, 8)} · ${data.files.length} tệp Python · ${data.source.commit_verified ? 'commit đã được xác minh bằng git' : 'chưa có commit xác minh'}.`;
+  renderManifest(data.manifest, $('import-manifest'));
+  renderScopeList();
+}
+
+async function importGit() {
+  const repository = $('source-repo').value.trim();
+  const base = $('source-base').value.trim();
+  const head = $('source-head').value.trim();
+  if (!repository || !base || !head) { toast('Cần nhập đường dẫn kho, commit base và head.', true); return; }
+  try {
+    const data = await api('/api/snapshots/git', { method: 'POST', body: JSON.stringify({ repository, base, head }) });
+    applySnapshot(data, `Đã nhập ${data.changed_files.length} tệp thay đổi và ${data.files.length - data.changed_files.length} tệp ngữ cảnh từ git.`);
+    toast('Đã nhập diff từ git (chỉ đọc). Phạm vi AI mặc định là các tệp thay đổi.');
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+async function importZip(file) {
+  if (!file) return;
+  try {
+    const response = await fetch('/api/snapshots/zip', { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: file });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Yêu cầu thất bại (${response.status})`);
+    applySnapshot(data, `Đã nhập ${data.files.length} tệp Python từ ${file.name}.`);
+    toast('Đã nhập archive. Xem manifest để biết tệp nào bị bỏ qua và vì sao.');
   } catch (error) {
     toast(error.message, true);
   }
@@ -89,8 +142,9 @@ async function readSelectedFiles(fileList) {
       content: await file.text(),
     })));
     state.files = parsed;
-    state.aiGeneratedFiles = new Set(parsed.map((file) => file.path));
-    $('file-summary').textContent = `Đã chọn ${parsed.length} tệp. Máy chủ sẽ từ chối tệp không phải Python và bộ mã nguồn vượt giới hạn.`;
+    state.snapshotId = null;
+    state.aiGeneratedFiles = new Set(parsed.filter((file) => file.path.endsWith('.py')).map((file) => file.path));
+    $('file-summary').textContent = `Đã chọn ${parsed.length} tệp. Tệp không phải Python sẽ được bỏ qua và ghi vào manifest; bộ mã vượt giới hạn bị từ chối.`;
     renderScopeList();
   } catch {
     toast('Không thể đọc một hoặc nhiều tệp đã chọn.', true);
@@ -207,6 +261,20 @@ function renderFiles() {
   const highlighted = new Set(state.review.statements.filter((item) => item.path === active.path).map((item) => item.line));
   $('code-block').innerHTML = active.content.split('\n').map((line, index) => `
     <span class="code-line${highlighted.has(index + 1) ? ' highlight' : ''}"><span class="line-number">${index + 1}</span><span class="line-content">${escapeHtml(line) || ' '}</span></span>`).join('');
+  renderDiff(active.path);
+}
+
+function renderDiff(path) {
+  const diff = state.review.diff?.[path];
+  $('diff-card').hidden = !diff;
+  if (diff) {
+    $('diff-view').innerHTML = diff.split('\n').map((line) => {
+      const cls = line.startsWith('@@') ? 'diff-hunk' : line.startsWith('+') && !line.startsWith('+++') ? 'diff-add' : line.startsWith('-') && !line.startsWith('---') ? 'diff-del' : '';
+      return `<span class="${cls}">${escapeHtml(line)}</span>`;
+    }).join('');
+  }
+  $('manifest-card').hidden = !state.review.manifest?.length;
+  if (state.review.manifest?.length) renderManifest(state.review.manifest, $('manifest-view'));
 }
 
 function renderStatements() {
@@ -228,7 +296,7 @@ function renderStatements() {
     const status = item.validation?.status || 'pending';
     const text = item.revised_text || item.text;
     return `<article class="document-item${status === 'confirmed' ? ' confirmed' : ''}" data-statement-card="${escapeHtml(item.id)}" data-depth="${Math.min(depthOf(item), 6)}">
-      <div class="document-top"><span class="kind-pill">${escapeHtml(translateKind(item.kind))}</span><span class="scope-mini ${item.ai_generated_scope ? 'scope-mini-ai' : ''}">${item.ai_generated_scope ? 'PHẦN AI TẠO' : 'NGỮ CẢNH'}</span><span class="validation-pill ${status === 'confirmed' ? 'confirmed' : ''}">${escapeHtml(translateStatus(status))}</span></div>
+      <div class="document-top"><span class="kind-pill">${escapeHtml(translateKind(item.kind))}</span><span class="scope-mini ${item.ai_generated_scope ? 'scope-mini-ai' : ''}">${item.ai_generated_scope ? 'PHẦN AI TẠO' : 'NGỮ CẢNH'}</span>${item.in_diff ? '<span class="scope-mini scope-mini-diff">TRONG DIFF</span>' : ''}<span class="validation-pill ${status === 'confirmed' ? 'confirmed' : ''}">${escapeHtml(translateStatus(status))}</span></div>
       <div class="doc-location">${escapeHtml(item.path)}:${item.line}${item.end_line !== item.line ? `–${item.end_line}` : ''}</div>
       <p class="doc-text">${renderLiterateText(text)}</p>
       ${item.python_level ? '<div class="field-help">Khối Python cần giải nghĩa theo tài liệu API; hiện đang giữ nguyên biểu thức để tránh diễn giải sai.</div>' : ''}
@@ -404,6 +472,9 @@ $('new-review-nav').addEventListener('click', async () => {
   $('setup-card').classList.remove('collapsed');
   $('setup-card').scrollIntoView({ behavior: 'smooth' });
 });
+$('import-git').addEventListener('click', importGit);
+$('import-zip').addEventListener('click', () => $('zip-input').click());
+$('zip-input').addEventListener('change', (event) => { importZip(event.target.files[0]); event.target.value = ''; });
 $('choose-files').addEventListener('click', () => $('file-input').click());
 $('file-input').addEventListener('change', (event) => readSelectedFiles(event.target.files));
 $('analyze-button').addEventListener('click', analyzeChange);

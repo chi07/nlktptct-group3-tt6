@@ -133,3 +133,10 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Sửa mã: mô hình chỉ đề xuất; bản sửa phải là đúng một hàm cấp module cùng tên, parse được. `apply_repair` cần `approved=true`, giữ phiên cũ, tạo phiên mới và chạy lại kiểm tra gốc. Giả định: không sinh mã từ đầu như bài báo.
 - Cô lập: thử trực tiếp mã cố mở socket và ghi ngoài thư mục tạm dưới `sandbox-exec`, cả hai bị chặn và không để lại tệp. Không phải sandbox cứng.
 - API key: dùng khóa trong `.env` (không in ra). Gọi thử embeddings và responses đều 429 `insufficient_quota`; không có số liệu LLM nào được tạo.
+
+## FR-02/FR-03 (2026-11-17)
+
+- Mọi tệp đầu vào đều có dòng trong `review.manifest` (nhận hoặc bỏ qua + lý do). Tệp không phải `.py` trong danh sách gửi lên giờ được ghi vào manifest thay vì làm cả phiên lỗi; đường dẫn xấu, tệp trùng trong danh sách gõ tay vẫn lỗi.
+- Git đọc từ commit đã chọn, không đọc cây làm việc. Giả định: ngữ cảnh (`include_context`) là mọi `.py` khác ở head, để nối `call_edges`; phạm vi AI mặc định là tệp thay đổi.
+- Thử thực tế: nhập `HEAD~2..HEAD` của chính repo này (26 tệp, 37 dòng manifest), `analyze` ra 2.956 mệnh đề, 791 nằm trong diff.
+- Gặp cổng 8000 bị tiến trình cũ giữ nên test thủ công chạy ở cổng 8011.

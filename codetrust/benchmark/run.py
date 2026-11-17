@@ -9,6 +9,7 @@ from benchmark.cases import CASES
 from benchmark.oracle import ORACLE
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from vlp import VLPError
 KINDS = sorted({item["kind"] for item in ORACLE.values()})
 
 
@@ -25,7 +26,10 @@ def evaluate(detector, cases=CASES):
     rows = []
     for case in cases:
         truth = ORACLE[case["id"]]
-        found = detector(json.loads(json.dumps(case)))
+        try:
+            found, error = detector(json.loads(json.dumps(case))), None
+        except (VLPError, ValueError) as exc:
+            found, error = [], str(exc)
         kind = truth["kind"]
         hits = [f for f in found if f["kind"] == kind]
         if truth["label"] == "positive":
@@ -38,11 +42,11 @@ def evaluate(detector, cases=CASES):
             stats[kind]["fp"] += sum(1 for f in found if f["kind"] != kind)
         else:
             stats[kind]["fp"] += len(found)
-        rows.append({"id": case["id"], "label": truth["label"], "kind": kind, "found": [f["kind"] for f in found]})
+        rows.append({"id": case["id"], "label": truth["label"], "kind": kind, "found": [f["kind"] for f in found], **({"error": error} if error else {})})
     for item in stats.values():
         item["precision"] = item["tp"] / (item["tp"] + item["fp"]) if item["tp"] + item["fp"] else None
         item["recall"] = item["tp"] / (item["tp"] + item["fn"]) if item["tp"] + item["fn"] else None
-    return {"per_kind": stats, "cases": rows}
+    return {"per_kind": stats, "cases": rows, "errors": sum("error" in row for row in rows)}
 
 
 def null_detector(payload):
@@ -76,8 +80,9 @@ def main():
     parser.add_argument("--allow-external-ai", action="store_true")
     parser.add_argument("--out")
     args = parser.parse_args()
-    if args.detector == "llm" and not args.allow_external_ai:
-        sys.exit("Detector llm gửi prompt/mã corpus tới dịch vụ ngoài; cần --allow-external-ai.")
+    import vlp
+    if args.detector == "llm" and not args.allow_external_ai and not vlp.endpoint_is_local():
+        sys.exit("Detector llm gửi prompt/mã corpus tới dịch vụ ngoài; cần --allow-external-ai (hoặc trỏ OPENAI_BASE_URL tới endpoint loopback).")
     result = evaluate(DETECTORS[args.detector])
     result["detector"] = args.detector
     text = json.dumps(result, indent=2, ensure_ascii=False)

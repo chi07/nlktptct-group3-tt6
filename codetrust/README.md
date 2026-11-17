@@ -18,6 +18,8 @@ Open <http://127.0.0.1:8000> and choose **Tải PR mẫu**. Sessions stay in pro
 
 The server reads `OPENAI_API_KEY` from the process environment, `codetrust/.env`, or the parent workspace `.env` (in that precedence order). The default chat model is the pinned snapshot `gpt-5.4-2026-03-05`; the default embedding model is `text-embedding-3-small`. Override them with `OPENAI_MODEL` and `OPENAI_EMBEDDING_MODEL`. Never commit an `.env` file.
 
+**Local models (Ollama, LM Studio, any OpenAI-compatible server).** Set `OPENAI_BASE_URL` (default `https://api.openai.com/v1`), e.g. `OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_MODEL=qwen3.6:latest OPENAI_EMBEDDING_MODEL=nomic-embed-text python3 server.py`. The server needs `/responses` (with `json_schema` output) and `/embeddings`. For loopback hosts the data stays on this machine, `OPENAI_API_KEY` is never sent, the `reasoning` parameter is omitted and the timeout defaults to 900 s (`OPENAI_TIMEOUT`). `GET /api/health` reports the active host, model and whether it is local. `python3 -m benchmark.run --detector llm` then needs no `--allow-external-ai`.
+
 LLM analysis is off unless the reviewer checks the explicit consent box. When enabled, the original prompt and selected Python source are sent from the server to the OpenAI API for prompt-unit decomposition, semantic retrieval, trace-link judging, and mismatch analysis. Use only fictional or otherwise approved data. The API key stays server-side and request bodies are not logged. Leaving consent unchecked runs only the local heuristic path.
 
 ## What works in this slice

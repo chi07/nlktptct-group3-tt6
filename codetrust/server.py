@@ -17,19 +17,22 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlparse
 
+import vlp
 from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 import apikb
+import snapshot
 import verifier
 
 HOST = "127.0.0.1"
 PORT = 8000
 MAX_BODY = 600_000
-MAX_FILES = 80
-MAX_FILE_CHARS = 60_000
-MAX_TOTAL_CHARS = 450_000
+from snapshot import MAX_ARCHIVE_BYTES, MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 REVIEWS: dict[str, dict[str, Any]] = {}
+SNAPSHOTS: dict[str, dict[str, Any]] = {}
+MAX_SNAPSHOTS = 20
+TEXT_LIMITS = {"repository": 300, "acceptance_criteria": 4_000}
 LOCK = threading.Lock()
 
 
@@ -178,7 +181,7 @@ class LiterateVisitor(ast.NodeVisitor):
     def visit_Call(self, node: ast.Call) -> None:  # noqa: N802
         name = self.render(node.func)
         args = ", ".join([*(self.render(arg) for arg in node.args), *(f"{k.arg}={self.render(k.value)}" if k.arg else f"**{self.render(k.value)}" for k in node.keywords)])
-        self.add(node, "call", f"Gọi `{name}({args})`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.")
+        self.add(node, "call", f"Gọi `{name}({args})`.{vlp.CALL_NOTE}")
         self.generic_visit(node)
 
     def visit_Assign(self, node: ast.Assign) -> None:  # noqa: N802
@@ -381,6 +384,46 @@ def resolve_call_edges(parsed: list[tuple[str, str, ast.Module, "LiterateVisitor
     return edges
 
 
+def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) -> dict[str, Any]:
+    """FR-02 metadata. Commits are `verified` only when they come from a git import; typed commits must be hex SHAs."""
+    values = {key: payload.get(key, "") for key in ("repository", "base_commit", "head_commit", "acceptance_criteria")}
+    if not all(isinstance(v, str) for v in values.values()):
+        raise ValueError("Thông tin nguồn (repository, commit, tiêu chí) phải là chuỗi.")
+    values = {k: v.strip() for k, v in values.items()}
+    for key, limit in TEXT_LIMITS.items():
+        if len(values[key]) > limit:
+            raise ValueError(f"{key} vượt giới hạn {limit} ký tự.")
+    if imported:
+        info = {**imported["source"]}
+        for key in ("repository", "base_commit", "head_commit"):
+            if values[key] and imported["kind"] == "git" and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
+                raise ValueError(f"{key} không khớp snapshot đã nhập.")
+        return {**info, "acceptance_criteria": values["acceptance_criteria"], "manual_repository": values["repository"] or None}
+    for key in ("base_commit", "head_commit"):
+        if values[key] and not snapshot.SHA_RE.match(values[key]):
+            raise ValueError(f"{key} thủ công phải là mã băm commit 7–40 ký tự hex; muốn dùng nhánh/tag hãy nhập từ git.")
+    return {"repository": values["repository"] or None, "base_commit": values["base_commit"] or None, "head_commit": values["head_commit"] or None,
+            "snapshot_kind": "manual_upload", "commit_verified": False, "acceptance_criteria": values["acceptance_criteria"]}
+
+
+def store_snapshot(result: dict[str, Any]) -> dict[str, Any]:
+    result["id"] = str(uuid.uuid4())
+    result["sha256"] = hashlib.sha256(json.dumps(result["files"], sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    with LOCK:
+        while len(SNAPSHOTS) >= MAX_SNAPSHOTS:
+            SNAPSHOTS.pop(next(iter(SNAPSHOTS)))
+        SNAPSHOTS[result["id"]] = result
+    return result
+
+
+def import_snapshot_git(payload: dict[str, Any]) -> dict[str, Any]:
+    include_context = payload.get("include_context", True)
+    if not isinstance(include_context, bool):
+        raise ValueError("include_context phải là true/false.")
+    result = snapshot.import_git(str(payload.get("repository", "")), str(payload.get("base", "")).strip(), str(payload.get("head", "")).strip(), include_context)
+    return store_snapshot(result)
+
+
 def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     prompt = str(payload.get("prompt", "")).strip()
     prompt_source = str(payload.get("prompt_source", "original"))
@@ -399,17 +442,29 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(ai_generated_files, list) or not all(isinstance(path, str) for path in ai_generated_files):
         raise ValueError("Danh sách AI-generated files không hợp lệ.")
 
+    imported = SNAPSHOTS.get(str(payload["snapshot_id"])) if payload.get("snapshot_id") else None
+    if payload.get("snapshot_id") and not imported:
+        raise ValueError("Không tìm thấy snapshot đã nhập; hãy nhập lại.")
+    source_info = describe_source(payload, imported)
+    criteria = source_info.pop("acceptance_criteria")
+
     parsed: list[tuple[str, str, ast.Module, LiterateVisitor]] = []
+    skipped: list[dict[str, Any]] = []
     coverage: list[dict[str, Any]] = []
     total_chars = 0
     seen_paths: set[str] = set()
     for entry in files:
         if not isinstance(entry, dict):
             raise ValueError("Định dạng tệp không hợp lệ.")
-        path = safe_path(str(entry.get("path", "")))
+        path = snapshot.normalize_path(str(entry.get("path", "")))
         source = entry.get("content", "")
         if not isinstance(source, str):
             raise ValueError(f"Nội dung không hợp lệ: {path}")
+        if not path.endswith(".py"):
+            skipped.append({"path": path, "status": "skipped", "reason": "not_python", "detail": snapshot.REASONS["not_python"]})
+            continue
+        if imported and next((f["content"] for f in imported["files"] if f["path"] == path), None) != source:
+            raise ValueError(f"Tệp {path} khác với snapshot đã nhập; hãy nhập lại snapshot.")
         if path in seen_paths:
             raise ValueError(f"Tệp bị lặp: {path}")
         seen_paths.add(path)
@@ -427,13 +482,18 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         coverage.append(visitor.finalize(tree))
         parsed.append((path, source, tree, visitor))
 
+    if not parsed:
+        raise ValueError("Cần cung cấp ít nhất một tệp Python.")
     statements = [item for _, _, _, visitor in parsed for item in visitor.items]
+    changed_lines = imported["changed_lines"] if imported else {}
     normalized_scope = {safe_path(path) for path in ai_generated_files}
     known_paths = {path for path, _, _, _ in parsed}
     if not normalized_scope or not normalized_scope.issubset(known_paths):
         raise ValueError("Hãy chọn ít nhất một file AI-generated có trong snapshot.")
     for item in statements:
         item["ai_generated_scope"] = item["path"] in normalized_scope
+        ranges = changed_lines.get(item["path"])
+        item["in_diff"] = None if not imported or not imported["diff"] else any(item["line"] <= end and item["end_line"] >= start for start, end in ranges or [])
 
     functions: dict[str, list[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef]]] = {}
     for path, _, _, visitor in parsed:
@@ -442,12 +502,13 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
 
     call_edges = resolve_call_edges(parsed, functions)
 
-    requirements = [line.strip(" -*\t") for line in prompt.splitlines() if line.strip()]
+    requirements_text = prompt + (f"\n{criteria}" if criteria else "")
+    requirements = [line.strip(" -*\t") for line in requirements_text.splitlines() if line.strip()]
     if not requirements:
         requirements = ["Chưa cung cấp prompt/yêu cầu nguồn; cần reviewer bổ sung tiêu chí trước khi tạo trace links."]
 
     links: list[dict[str, Any]] = []
-    if prompt_source != "unavailable" and prompt.strip():
+    if prompt_source != "unavailable" and requirements_text.strip():
         for index, requirement in enumerate(requirements):
             req_words = words(requirement)
             candidates = []
@@ -513,6 +574,12 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         "id": review_id,
         "title": title,
         "prompt": prompt,
+        "acceptance_criteria": criteria,
+        "requirements_text": requirements_text,
+        "source": source_info,
+        "manifest": imported["manifest"] if imported else [*({"path": p, "status": "accepted", "reason": None, "detail": ""} for p, _, _, _ in parsed), *skipped],
+        "diff": imported["diff"] if imported else {},
+        "changed_lines": changed_lines,
         "prompt_source": prompt_source,
         "ai_generated_files": sorted(normalized_scope),
         "files": [{"path": path, "content": source} for path, source, _, _ in parsed],
@@ -523,8 +590,9 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
         "crosshair": {"status": "not_run", "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."},
     }
-    snapshot = json.dumps({"prompt": prompt, "files": sorted(review["files"], key=lambda item: item["path"]), "scope": sorted(normalized_scope)}, sort_keys=True, ensure_ascii=False)
-    review["snapshot_sha256"] = hashlib.sha256(snapshot.encode("utf-8")).hexdigest()
+    snapshot_text = json.dumps({"prompt": prompt, "files": sorted(review["files"], key=lambda item: item["path"]), "scope": sorted(normalized_scope)}, sort_keys=True, ensure_ascii=False)
+    review["snapshot_sha256"] = hashlib.sha256(snapshot_text.encode("utf-8")).hexdigest()
+    review["source"]["snapshot_sha256"] = review["snapshot_sha256"]
     review["validation_history"] = []
     review["analysis_mode"] = "local_heuristic"
     review["vlp"] = {"model": configured_model(), "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."}
@@ -560,6 +628,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def read_raw(self, limit: int) -> bytes:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError as exc:
+            raise ValueError("Content-Length không hợp lệ.") from exc
+        if length <= 0 or length > limit:
+            raise ValueError(f"Payload phải trong khoảng 1–{limit:,} byte.")
+        return self.rfile.read(length)
+
     def read_json(self) -> dict[str, Any]:
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -575,7 +652,7 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("Body cần là một JSON object.")
         return value
 
-    def trusted_request(self, needs_json: bool = False) -> bool:
+    def trusted_request(self, content_types: tuple[str, ...] = ()) -> bool:
         """Block DNS rebinding (Host) and cross-site requests (Origin, simple-request content types) to the loopback server."""
         host = self.headers.get("Host", "")
         if urlparse(f"//{host}").hostname not in LOCAL_HOSTS:
@@ -583,7 +660,7 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         if origin is not None and urlparse(origin).netloc != host:
             return False
-        return not needs_json or self.headers.get("Content-Type", "").split(";")[0].strip().lower() == "application/json"
+        return not content_types or self.headers.get("Content-Type", "").split(";")[0].strip().lower() in content_types
 
     def do_GET(self) -> None:  # noqa: N802
         if not self.trusted_request():
@@ -591,7 +668,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         route = urlparse(self.path).path
         if route == "/api/health":
-            self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "available" if verifier.crosshair_command() else "not-installed"})
+            self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "available" if verifier.crosshair_command() else "not-installed",
+                                "llm": {"host": urlparse(vlp.base_url()).hostname, "local": vlp.endpoint_is_local(), "model": configured_model()}})
             return
         if route == "/api/sample/figure3":
             self.respond(200, figure3_payload())
@@ -618,12 +696,18 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(404, {"error": "Không tìm thấy tài nguyên."})
 
     def do_POST(self) -> None:  # noqa: N802
-        if not self.trusted_request(needs_json=True):
-            self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận JSON từ giao diện cục bộ."})
-            return
         route = urlparse(self.path).path
+        if not self.trusted_request(("application/zip",) if route == "/api/snapshots/zip" else ("application/json",)):
+            self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận từ giao diện cục bộ với đúng loại nội dung."})
+            return
         try:
+            if route == "/api/snapshots/zip":
+                self.respond(201, store_snapshot(snapshot.import_zip(self.read_raw(MAX_ARCHIVE_BYTES))))
+                return
             payload = self.read_json()
+            if route == "/api/snapshots/git":
+                self.respond(201, import_snapshot_git(payload))
+                return
             if route == "/api/reviews/analyze":
                 self.respond(201, analyze(payload))
                 return

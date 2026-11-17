@@ -1,0 +1,309 @@
+{
+  "per_kind": {
+    "lacking_domain_knowledge": {
+      "tp": 0,
+      "fp": 7,
+      "fn": 2,
+      "localized": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "missing_steps": {
+      "tp": 2,
+      "fp": 19,
+      "fn": 0,
+      "localized": 2,
+      "precision": 0.09523809523809523,
+      "recall": 1.0
+    },
+    "redundant_steps": {
+      "tp": 0,
+      "fp": 10,
+      "fn": 2,
+      "localized": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "underspecification": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 2,
+      "localized": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "wrong_action_operation": {
+      "tp": 2,
+      "fp": 12,
+      "fn": 0,
+      "localized": 2,
+      "precision": 0.14285714285714285,
+      "recall": 1.0
+    },
+    "wrong_execution_flow": {
+      "tp": 1,
+      "fp": 22,
+      "fn": 1,
+      "localized": 0,
+      "precision": 0.043478260869565216,
+      "recall": 0.5
+    },
+    "wrong_operand_value": {
+      "tp": 2,
+      "fp": 8,
+      "fn": 0,
+      "localized": 2,
+      "precision": 0.2,
+      "recall": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "case_01",
+      "label": "positive",
+      "kind": "missing_steps",
+      "found": [
+        "wrong_action_operation",
+        "missing_steps",
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_02",
+      "label": "positive",
+      "kind": "missing_steps",
+      "found": [
+        "wrong_action_operation",
+        "missing_steps",
+        "lacking_domain_knowledge",
+        "wrong_operand_value",
+        "wrong_operand_value",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation"
+      ]
+    },
+    {
+      "id": "case_03",
+      "label": "negative",
+      "kind": "missing_steps",
+      "found": [
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation"
+      ]
+    },
+    {
+      "id": "case_04",
+      "label": "positive",
+      "kind": "redundant_steps",
+      "found": [
+        "wrong_action_operation"
+      ]
+    },
+    {
+      "id": "case_05",
+      "label": "positive",
+      "kind": "redundant_steps",
+      "found": [
+        "missing_steps"
+      ]
+    },
+    {
+      "id": "case_06",
+      "label": "negative",
+      "kind": "redundant_steps",
+      "found": [
+        "wrong_execution_flow",
+        "wrong_execution_flow",
+        "wrong_execution_flow",
+        "wrong_execution_flow",
+        "wrong_execution_flow",
+        "wrong_execution_flow",
+        "wrong_execution_flow",
+        "wrong_execution_flow"
+      ]
+    },
+    {
+      "id": "case_07",
+      "label": "positive",
+      "kind": "underspecification",
+      "found": [
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation"
+      ]
+    },
+    {
+      "id": "case_08",
+      "label": "positive",
+      "kind": "underspecification",
+      "found": [
+        "wrong_execution_flow"
+      ]
+    },
+    {
+      "id": "case_09",
+      "label": "negative",
+      "kind": "underspecification",
+      "found": [
+        "wrong_execution_flow"
+      ]
+    },
+    {
+      "id": "case_10",
+      "label": "positive",
+      "kind": "lacking_domain_knowledge",
+      "found": [
+        "wrong_execution_flow"
+      ]
+    },
+    {
+      "id": "case_11",
+      "label": "positive",
+      "kind": "lacking_domain_knowledge",
+      "found": [
+        "wrong_execution_flow",
+        "missing_steps",
+        "redundant_steps",
+        "wrong_operand_value"
+      ]
+    },
+    {
+      "id": "case_12",
+      "label": "negative",
+      "kind": "lacking_domain_knowledge",
+      "found": [
+        "wrong_action_operation",
+        "missing_steps"
+      ]
+    },
+    {
+      "id": "case_13",
+      "label": "positive",
+      "kind": "wrong_action_operation",
+      "found": [
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_operand_value",
+        "wrong_operand_value",
+        "wrong_operand_value",
+        "wrong_action_operation",
+        "wrong_action_operation"
+      ]
+    },
+    {
+      "id": "case_14",
+      "label": "positive",
+      "kind": "wrong_action_operation",
+      "found": [
+        "wrong_action_operation",
+        "missing_steps",
+        "redundant_steps",
+        "wrong_operand_value"
+      ]
+    },
+    {
+      "id": "case_15",
+      "label": "negative",
+      "kind": "wrong_action_operation",
+      "found": [
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation",
+        "wrong_action_operation"
+      ]
+    },
+    {
+      "id": "case_16",
+      "label": "positive",
+      "kind": "wrong_operand_value",
+      "found": [
+        "wrong_action_operation",
+        "wrong_operand_value",
+        "wrong_action_operation",
+        "wrong_action_operation"
+      ]
+    },
+    {
+      "id": "case_17",
+      "label": "positive",
+      "kind": "wrong_operand_value",
+      "found": [
+        "wrong_action_operation",
+        "wrong_operand_value",
+        "wrong_operand_value"
+      ]
+    },
+    {
+      "id": "case_18",
+      "label": "negative",
+      "kind": "wrong_operand_value",
+      "found": [
+        "wrong_execution_flow",
+        "wrong_operand_value",
+        "wrong_action_operation",
+        "wrong_operand_value"
+      ]
+    },
+    {
+      "id": "case_19",
+      "label": "positive",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "wrong_execution_flow",
+        "wrong_execution_flow",
+        "wrong_operand_value",
+        "missing_steps",
+        "wrong_operand_value",
+        "missing_steps",
+        "wrong_operand_value",
+        "missing_steps",
+        "wrong_operand_value",
+        "wrong_operand_value",
+        "missing_steps",
+        "wrong_operand_value",
+        "wrong_operand_value",
+        "missing_steps",
+        "wrong_operand_value",
+        "wrong_operand_value",
+        "wrong_operand_value",
+        "wrong_operand_value"
+      ]
+    },
+    {
+      "id": "case_20",
+      "label": "positive",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "wrong_action_operation",
+        "wrong_operand_value"
+      ]
+    },
+    {
+      "id": "case_21",
+      "label": "negative",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "wrong_execution_flow",
+        "wrong_action_operation",
+        "missing_steps",
+        "wrong_operand_value"
+      ]
+    }
+  ],
+  "errors": 0,
+  "detector": "llm"
+}
