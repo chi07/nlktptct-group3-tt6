@@ -140,3 +140,10 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Git đọc từ commit đã chọn, không đọc cây làm việc. Giả định: ngữ cảnh (`include_context`) là mọi `.py` khác ở head, để nối `call_edges`; phạm vi AI mặc định là tệp thay đổi.
 - Thử thực tế: nhập `HEAD~2..HEAD` của chính repo này (26 tệp, 37 dòng manifest), `analyze` ra 2.956 mệnh đề, 791 nằm trong diff.
 - Gặp cổng 8000 bị tiến trình cũ giữ nên test thủ công chạy ở cổng 8011.
+
+## Hoàn thiện S07 trên Windows (2026-11-17)
+
+- Tương thích Windows trong `codetrust/verifier.py`: import `resource` có điều kiện, tìm `.venv/Scripts/crosshair.exe`, bỏ qua `preexec_fn=_limits` khi `resource is None`, giữ `SYSTEMROOT` trong env.
+- Gợi ý hợp đồng cục bộ không cần LLM: `suggest_local_contract()` trong `verifier.py` suy diễn bản nháp `pre`/`post`/`raises` từ AST (nhánh `if ...: raise ...`, kiểu trả về, `return`, `assert` trên tham số) qua `POST /api/reviews/<id>/checks/suggest_local_contract` và nút **Gợi ý hợp đồng (cục bộ)** ở Bước 4; luôn trả `draft_not_saved` để reviewer kiểm tra trước khi lưu.
+- Hỗ trợ phương thức trong class cấp module: `build_harness()` và `server.py` hỗ trợ `ClassName.method` (instance method tự gắn `self: ClassName`, `@staticmethod`, `@classmethod`) và hiển thị trong dropdown Bước 4.
+- Kiểm chứng trên Windows (Python 3.13.14, `crosshair-tool==0.0.113` trong `codetrust/.venv`): `python -m unittest discover -s tests` chạy 73 tests — 68 đạt (gồm 14/14 `tests/test_verifier.py`), 1 skipped (`IsolationTests` trên Windows), 4 errors ở `tests/test_snapshot.py` (`os.symlink` gặp `WinError 1314`); `node --check codetrust/static/app.js` đạt.
