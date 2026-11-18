@@ -1,4 +1,5 @@
 const state = { files: [], aiGeneratedFiles: new Set(), review: null, activeFile: null, snapshotId: null };
+let snapshotRequest = 0;
 const githubHistory = new Map();
 const $ = (id) => document.getElementById(id);
 
@@ -56,36 +57,28 @@ async function api(path, options = {}) {
 
 function payloadFromForm() {
   return {
-    title: $('review-title').value.trim(),
     prompt: $('prompt').value,
-    prompt_source: $('prompt-source').value,
+    prompt_source: $('prompt').value.trim() ? $('prompt-source').value : 'unavailable',
     ai_generated_files: [...state.aiGeneratedFiles],
     allow_external_ai: $('ai-consent').checked,
-    files: state.files,
-    repository: $('source-repo').value.trim(),
-    base_commit: $('source-base').value.trim(),
-    head_commit: $('source-head').value.trim(),
     acceptance_criteria: $('acceptance').value,
-    ...(state.snapshotId ? { snapshot_id: state.snapshotId } : {}),
+    snapshot_id: state.snapshotId,
   };
 }
 
 async function loadSample(path) {
+  const request = ++snapshotRequest;
   try {
     const data = await api(path);
-    $('review-title').value = data.title;
+    if (request !== snapshotRequest) return;
+    $('github-pr').value = '';
+    $('source-repo').value = '';
     $('prompt').value = data.prompt;
     $('prompt-source').value = data.prompt_source;
     $('acceptance').value = data.acceptance_criteria || '';
-    for (const id of ['source-repo', 'source-base', 'source-head']) $(id).value = '';
-    $('import-summary').textContent = 'Chưa nhập snapshot.';
-    $('import-manifest').textContent = '';
+    $('ai-consent').checked = false;
     resetRepairForm();
-    state.files = data.files;
-    state.snapshotId = null;
-    state.aiGeneratedFiles = new Set(data.ai_generated_files || data.files.map((file) => file.path));
-    $('file-summary').textContent = `Đã tải ${data.files.length} tệp mẫu: ${data.files.map((file) => file.path.split('/').pop()).join(', ')}`;
-    renderScopeList();
+    applySnapshot(data);
     toast('Đã tải PR mẫu. Hãy rà soát yêu cầu và các tệp trước khi phân tích.');
   } catch (error) {
     toast(error.message, true);
@@ -98,93 +91,58 @@ function renderManifest(manifest, target) {
     + skipped.map((entry) => `<div class="manifest-row manifest-skipped"><code>${escapeHtml(entry.path)}</code> — ${escapeHtml(entry.detail || entry.reason)}</div>`).join('');
 }
 
-function applySnapshot(data, summary) {
+function applySnapshot(data) {
   state.snapshotId = data.id;
   state.files = data.files;
-  const changed = data.changed_files || data.files.map((file) => file.path);
-  state.aiGeneratedFiles = new Set(changed);
-  if (data.source.repository) $('source-repo').value = data.source.repository;
-  if (data.source.base_commit) $('source-base').value = data.source.base_commit;
-  if (data.source.head_commit) $('source-head').value = data.source.head_commit;
-  $('file-summary').textContent = summary;
-  $('import-summary').textContent = `Snapshot ${data.id.slice(0, 8)} · ${data.files.length} tệp .py hoặc .ts · ${data.source.head_commit || 'chưa có SHA commit'}.`;
+  state.aiGeneratedFiles = new Set(data.changed_files);
+  const revision = data.source.head_commit ? ` · Head ${data.source.head_commit.slice(0, 8)}` : ' · PR mẫu cục bộ';
+  $('import-summary').textContent = `${data.title}${revision}`;
   renderManifest(data.manifest, $('import-manifest'));
+  renderScopeList();
+  $('analyze-button').disabled = false;
+}
+
+function clearSnapshot() {
+  snapshotRequest++;
+  state.snapshotId = null;
+  state.files = [];
+  state.aiGeneratedFiles.clear();
+  $('import-summary').textContent = 'Chưa tải pull request.';
+  $('import-manifest').replaceChildren();
+  $('analyze-button').disabled = true;
   renderScopeList();
 }
 
-async function importGit() {
-  const repository = $('source-repo').value.trim();
-  const base = $('source-base').value.trim();
-  const head = $('source-head').value.trim();
-  if (!repository || !base || !head) { toast('Cần nhập đường dẫn kho, commit base và head.', true); return; }
-  try {
-    const data = await api('/api/snapshots/git', { method: 'POST', body: JSON.stringify({ repository, base, head }) });
-    applySnapshot(data, `Đã nhập ${data.changed_files.length} tệp thay đổi và ${data.files.length - data.changed_files.length} tệp ngữ cảnh từ git.`);
-    toast('Đã nhập diff từ git (chỉ đọc). Phạm vi AI mặc định là các tệp thay đổi.');
-  } catch (error) {
-    toast(error.message, true);
-  }
-}
-
-async function importZip(file) {
-  if (!file) return;
-  try {
-    const response = await fetch('/api/snapshots/zip', { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: file });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || `Yêu cầu thất bại (${response.status})`);
-    applySnapshot(data, `Đã nhập ${data.files.length} tệp .py hoặc .ts từ ${file.name}.`);
-    toast('Đã nhập archive. Xem manifest để biết tệp nào bị bỏ qua và vì sao.');
-  } catch (error) {
-    toast(error.message, true);
-  }
-}
-
-async function readSelectedFiles(fileList) {
-  const files = [...fileList];
-  if (!files.length) return;
-  try {
-    const parsed = await Promise.all(files.map(async (file) => ({
-      path: (file.webkitRelativePath || file.name).replace(/^.*?\//, (match) => match.includes('/') ? '' : match),
-      content: await file.text(),
-    })));
-    state.files = parsed;
-    state.snapshotId = null;
-    state.aiGeneratedFiles = new Set(parsed.filter((file) => (file.path.endsWith('.py') || file.path.endsWith('.ts'))).map((file) => file.path));
-    $('file-summary').textContent = `Đã chọn ${parsed.length} tệp. Tệp ngoài .py và .ts sẽ được bỏ qua và ghi vào manifest; bộ mã vượt giới hạn bị từ chối.`;
-    renderScopeList();
-  } catch {
-    toast('Không thể đọc một hoặc nhiều tệp đã chọn.', true);
-  }
-}
-
 async function reviewGithubPr(reference, previous = null) {
-  const buttons = [$('review-github-pr'), $('refresh-github-pr')];
-  buttons.forEach(button => { button.disabled = true; });
+  const repository = $('source-repo').value.trim();
+  if (!previous) clearSnapshot();
+  const request = ++snapshotRequest;
   try {
-    const form = payloadFromForm();
     const data = await api('/api/snapshots/github-pr', {
-      method: 'POST', body: JSON.stringify({ pr: reference, repository: form.repository }),
+      method: 'POST', body: JSON.stringify({ pr: reference, repository }),
     });
+    if (request !== snapshotRequest) return;
     if (previous && previous.source.snapshot_kind !== 'repair' && previous.source.head_commit === data.source.head_commit
         && previous.source.base_commit === data.source.base_commit) {
       toast('Bạn đang xem phiên mới nhất của PR.');
       return;
     }
-    applySnapshot(data, `Đã tải ${data.files.length} tệp .py hoặc .ts thay đổi từ GitHub.`);
-    $('review-title').value = data.title;
-    const prompt = previous ? previous.prompt : form.prompt;
-    const promptSource = prompt.trim() ? (previous ? previous.prompt_source : form.prompt_source) : 'unavailable';
-    $('prompt-source').value = promptSource;
-    $('prompt').value = prompt;
-    $('ai-consent').checked = false;
-    await analyzeChange({
-      ...payloadFromForm(), prompt, prompt_source: promptSource,
-      ...(previous ? { acceptance_criteria: previous.acceptance_criteria || '' } : {}),
-    });
+    $('github-pr').value = data.source.pr_url;
+    $('source-repo').value = data.source.repository;
+    resetRepairForm();
+    applySnapshot(data);
+    if (previous) {
+      const scope = previous.ai_generated_files.filter(path => data.changed_files.includes(path));
+      await analyzeChange({
+        ...payloadFromForm(), prompt: previous.prompt, prompt_source: previous.prompt_source,
+        acceptance_criteria: previous.acceptance_criteria || '', allow_external_ai: false,
+        ai_generated_files: scope.length ? scope : data.changed_files,
+      });
+    } else {
+      toast('Đã tải PR. Hãy kiểm tra phạm vi mã AI trước khi phân tích.');
+    }
   } catch (error) {
     toast(error.message, true);
-  } finally {
-    buttons.forEach(button => { button.disabled = false; });
   }
 }
 
@@ -203,8 +161,8 @@ function renderGithubHistory() {
 }
 
 async function analyzeChange(payload = payloadFromForm()) {
-  if (!payload.files.length) {
-    toast('Hãy tải PR mẫu hoặc chọn tệp .py hoặc .ts trước.', true);
+  if (!payload.snapshot_id) {
+    toast('Hãy tải pull request trước.', true);
     return;
   }
   const button = $('analyze-button');
@@ -223,8 +181,8 @@ async function analyzeChange(payload = payloadFromForm()) {
   } catch (error) {
     toast(error.message, true);
   } finally {
-    button.disabled = false;
-    button.innerHTML = '<span>✧</span> Phân tích thay đổi <span class="arrow">→</span>';
+    button.disabled = !state.snapshotId;
+    button.innerHTML = '<span>✧</span> Phân tích PR <span class="arrow">→</span>';
   }
 }
 
@@ -258,7 +216,7 @@ function renderReview() {
 function renderScopeList() {
   const target = $('scope-list');
   if (!state.files.length) {
-    target.innerHTML = '<span class="scope-placeholder">Tải PR hoặc chọn tệp .py hoặc .ts để đánh dấu phần do AI tạo.</span>';
+    target.innerHTML = '<span class="scope-placeholder">Tải pull request để đánh dấu các tệp do AI tạo.</span>';
     return;
   }
   target.innerHTML = state.files.map((file) => `
@@ -533,18 +491,17 @@ $('new-review-nav').addEventListener('click', async () => {
     $('analysis-section').classList.add('hidden');
   }
   $('setup-card').classList.remove('collapsed');
+  clearSnapshot();
+  $('github-pr').value = '';
+  $('source-repo').value = '';
   $('setup-card').scrollIntoView({ behavior: 'smooth' });
 });
-$('import-git').addEventListener('click', importGit);
+for (const id of ['github-pr', 'source-repo']) $(id).addEventListener('input', clearSnapshot);
 $('review-github-pr').addEventListener('click', () => reviewGithubPr($('github-pr').value.trim()));
 $('refresh-github-pr').addEventListener('click', () => reviewGithubPr(state.review.source.pr_url, state.review));
 $('github-review-history').addEventListener('change', async (event) => {
   await openReview(event.target.value);
 });
-$('import-zip').addEventListener('click', () => $('zip-input').click());
-$('zip-input').addEventListener('change', (event) => { importZip(event.target.files[0]); event.target.value = ''; });
-$('choose-files').addEventListener('click', () => $('file-input').click());
-$('file-input').addEventListener('change', (event) => readSelectedFiles(event.target.files));
 $('analyze-button').addEventListener('click', () => analyzeChange());
 $('propose-checks').addEventListener('click', prepareChecks);
 $('run-checks').addEventListener('click', runChecks);
@@ -573,14 +530,6 @@ document.body.addEventListener('click', (event) => {
   const button = event.target.closest('[data-statement], [data-trace], [data-finding]');
   if (button) saveDecision(button);
 });
-
-for (const eventName of ['dragenter', 'dragover']) {
-  $('drop-zone').addEventListener(eventName, (event) => { event.preventDefault(); $('drop-zone').classList.add('drag-over'); });
-}
-for (const eventName of ['dragleave', 'drop']) {
-  $('drop-zone').addEventListener(eventName, (event) => { event.preventDefault(); $('drop-zone').classList.remove('drag-over'); });
-}
-$('drop-zone').addEventListener('drop', (event) => readSelectedFiles(event.dataTransfer.files));
 
 $('export-review').addEventListener('click', async () => {
   if (!state.review) return;
@@ -622,10 +571,7 @@ async function openReview(id) {
     const review = await api(`/api/reviews/${id}`);
     resetRepairForm();
     state.review = review;
-    state.files = review.files;
     state.activeFile = null;
-    state.snapshotId = null;
-    state.aiGeneratedFiles = new Set(review.ai_generated_files);
     $('crumb-title').textContent = review.title;
     renderReview();
     $('repair-panel').scrollIntoView({behavior: 'smooth', block: 'start'});

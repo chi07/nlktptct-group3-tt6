@@ -30,7 +30,7 @@ import repair as repair_tools
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("CODETRUST_PORT", "8000"))
 MAX_BODY = 600_000
-from snapshot import MAX_ARCHIVE_BYTES, MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
+from snapshot import MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 REVIEWS: dict[str, dict[str, Any]] = {}
@@ -428,6 +428,21 @@ def import_snapshot_git(payload: dict[str, Any]) -> dict[str, Any]:
     return store_snapshot(result)
 
 
+def analyze_pr(payload: dict[str, Any]) -> dict[str, Any]:
+    if "files" in payload:
+        raise ValueError("Hãy phân tích snapshot PR đã tải từ server.")
+    with LOCK:
+        imported = SNAPSHOTS.get(str(payload.get("snapshot_id", "")))
+    if not imported or imported["kind"] not in {"github_pr", "sample_pr"}:
+        raise ValueError("Cần tải pull request GitHub hoặc PR mẫu trước khi phân tích.")
+    inputs = {key: payload[key] for key in (
+        "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria", "allow_external_ai",
+    ) if key in payload}
+    return analyze({
+        **inputs, "snapshot_id": imported["id"], "files": imported["files"], "title": imported["title"],
+    })
+
+
 def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
     prompt = str(payload.get("prompt", "")).strip()
     prompt_source = str(payload.get("prompt_source", "original"))
@@ -655,15 +670,6 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def read_raw(self, limit: int) -> bytes:
-        try:
-            length = int(self.headers.get("Content-Length", "0"))
-        except ValueError as exc:
-            raise ValueError("Content-Length không hợp lệ.") from exc
-        if length <= 0 or length > limit:
-            raise ValueError(f"Payload phải trong khoảng 1–{limit:,} byte.")
-        return self.rfile.read(length)
-
     def read_json(self) -> dict[str, Any]:
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -698,18 +704,8 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "available" if verifier.crosshair_command() else "not-installed",
                                 "llm": {"host": urlparse(vlp.base_url()).hostname, "local": vlp.endpoint_is_local(), "model": configured_model()}})
             return
-        if route == "/api/sample/figure3":
-            self.respond(200, figure3_payload())
-            return
-        if route == "/api/sample/repair":
-            self.respond(200, {"title": "Vòng sửa · Chặn giá trị trong khoảng", "prompt_source": "original",
-                "prompt": "Return x clamped to the interval [0, hi]. Assume hi >= 0.",
-                "acceptance_criteria": "With hi >= 0, the result must satisfy 0 <= result <= hi.",
-                "ai_generated_files": ["clamp.py"], "files": [{"path": "clamp.py", "content":
-                    "def clamp(x: int, hi: int) -> int:\n    if x < 0:\n        return 0\n    return x\n"}]})
-            return
-        if route == "/api/sample":
-            self.respond(200, sample_payload())
+        if route in {"/api/sample", "/api/sample/figure3", "/api/sample/repair"}:
+            self.respond(200, sample_pr_snapshot(route))
             return
         if route.startswith("/api/reviews/"):
             review_id = route.rsplit("/", 1)[-1]
@@ -731,23 +727,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         route = urlparse(self.path).path
-        if not self.trusted_request(("application/zip",) if route == "/api/snapshots/zip" else ("application/json",)):
+        if not self.trusted_request(("application/json",)):
             self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận từ giao diện cục bộ với đúng loại nội dung."})
             return
         try:
-            if route == "/api/snapshots/zip":
-                self.respond(201, store_snapshot(snapshot.import_zip(self.read_raw(MAX_ARCHIVE_BYTES))))
-                return
             payload = self.read_json()
             if route == "/api/snapshots/github-pr":
                 result = github_pr.import_pr(str(payload.get("pr", "")).strip(), str(payload.get("repository", "")).strip())
                 self.respond(201, store_snapshot(result))
                 return
-            if route == "/api/snapshots/git":
-                self.respond(201, import_snapshot_git(payload))
-                return
             if route == "/api/reviews/analyze":
-                self.respond(201, analyze(payload))
+                self.respond(201, analyze_pr(payload))
                 return
             if route.startswith("/api/reviews/") and route.endswith("/validation"):
                 review_id = route.split("/")[3]
@@ -1269,6 +1259,31 @@ def sample_payload() -> dict[str, Any]:
             {"path": "src/models/order.py", "content": "class Order:\n    def __init__(self, total):\n        self.total = total\n        self.status = 'new'\n"},
         ],
     }
+
+
+def sample_pr_snapshot(route: str) -> dict[str, Any]:
+    if route == "/api/sample/figure3":
+        payload = figure3_payload()
+    elif route == "/api/sample/repair":
+        payload = {"title": "Vòng sửa · Chặn giá trị trong khoảng", "prompt_source": "original",
+                   "prompt": "Return x clamped to the interval [0, hi]. Assume hi >= 0.",
+                   "acceptance_criteria": "With hi >= 0, the result must satisfy 0 <= result <= hi.",
+                   "ai_generated_files": ["clamp.py"], "files": [{"path": "clamp.py", "content":
+                       "def clamp(x: int, hi: int) -> int:\n    if x < 0:\n        return 0\n    return x\n"}]}
+    else:
+        payload = sample_payload()
+    changed = payload["ai_generated_files"]
+    files, manifest = snapshot.build_manifest([
+        {"path": file["path"], "data": file["content"].encode("utf-8"),
+         "role": "changed" if file["path"] in changed else "context"}
+        for file in payload["files"]
+    ])
+    return store_snapshot({
+        **payload, "kind": "sample_pr", "files": files, "manifest": manifest,
+        "changed_files": changed, "diff": {}, "changed_lines": {},
+        "source": {"repository": None, "base_commit": None, "head_commit": None,
+                   "snapshot_kind": "sample_pr", "commit_verified": False},
+    })
 
 
 def main() -> None:

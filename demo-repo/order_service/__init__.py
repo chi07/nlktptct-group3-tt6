@@ -1,1 +1,0 @@
-"""Demo order service package."""

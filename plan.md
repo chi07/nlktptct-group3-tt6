@@ -1,5 +1,15 @@
 # Checklist nghiệm thu đến 100%
 
+## Giới hạn đầu vào theo PR — 2026-11-18
+
+- [x] Chuẩn bị hướng dẫn copy nội dung form cho demo Python và TypeScript, gồm cách nhập PR bằng URL hoặc số.
+
+- [x] FR-02/FR-03. Tải PR GitHub chỉ đọc, xác nhận phạm vi AI trước khi phân tích. Server giữ mã và nguồn theo snapshot ID. PR mẫu có provenance riêng và chạy offline.
+- [x] Kiểm thử nhập PR giả lập, thiếu/sai snapshot ID, từ chối upload, guard cục bộ và vòng sửa từ PR mẫu. `make test` đạt 99/99 và `node --check codetrust/static/app.js` đạt.
+- [x] Chrome xác nhận luồng tải PR giả lập, vô hiệu hóa snapshot khi đổi số PR và phân tích mẫu Hình 3 offline.
+- [x] Đẩy hai repo demo Python và TypeScript cùng nhánh nền và nhánh thay đổi. Xác minh mỗi diff remote có ba tệp và CodeTrust phân tích được cả hai bộ mã cục bộ.
+- [ ] Xác minh luồng import PR thật trên nhánh `codex/pr-only-review` sau khi mở PR từ hai link compare. Token hiện tại bị GitHub từ chối quyền tạo PR.
+
 - [x] Tích hợp main cf59ba3 vào s08: giữ kế hoạch S08 và phần GitHub PR/TypeScript; kiểm tra guard Python-only, snapshot hỗn hợp và đồng bộ lịch sử phiên. Nghiệm thu sau merge: 98 tests (95 đạt, 3 skipped), cú pháp JS/parser và browser S08 đạt; model giả, CrossHair thật.
 
 - [x] Đóng gói thay đổi S08 trên nhánh `s08` theo yêu cầu bàn giao: make test 91 ca (88 đạt, 3 skipped), JS syntax và git diff --check đạt; không phục hồi báo cáo sinh tự động đã bỏ khỏi workspace.
@@ -424,7 +434,7 @@ Trong khi chờ các quyết định này, phát triển và demo chỉ dùng d�
 1. Xin BKplusSoft xác nhận các quyết định trong mục 14 và chọn một use case pilot.
 2. Chuyển mục tiêu/phạm vi/câu hỏi nghiên cứu thành đề cương được giảng viên và công ty duyệt.
 3. Rà soát bản SRS nháp tại [`docs/srs.md`](docs/srs.md) với BKplusSoft/giảng viên; chốt use case, nguồn PR Python, cloud/data policy và các giới hạn CrossHair; sau đó hoàn thiện wireframe.
-4. Tiếp tục prototype local trong [`codetrust/`](codetrust/) bằng repository Python nhiều file tại [`demo-repo/`](demo-repo/); hiện chưa có xác thực hoặc lưu trữ bền vững.
+4. Tiếp tục prototype local trong [`codetrust/`](codetrust/) bằng repository Python nhiều file tại [repo demo Python](https://github.com/chi07/codetrust-python-demo); hiện chưa có xác thực hoặc lưu trữ bền vững.
 5. Chuyển spike HTML/JS + Python stdlib sang stack sản phẩm đã chọn (React + Node API, Python AST/CrossHair worker), sau khi luồng trải nghiệm được góp ý; bổ sung Git base/head diff ingestion và nâng trace links từ lexical candidate thành retrieval/judge theo thiết kế VLP.
 6. Triển khai API checks và CrossHair bounded model checking trên thuộc tính đã xác nhận; bổ sung test sandbox.
 7. Triển khai staging sau khi cloud và điều kiện xử lý dữ liệu được phê duyệt.
