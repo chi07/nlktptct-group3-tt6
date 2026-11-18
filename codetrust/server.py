@@ -799,7 +799,7 @@ class Handler(BaseHTTPRequestHandler):
                 "after": copy.deepcopy(item["validation"]),
                 "previous_text": previous_text, "revised_text": item.get("revised_text"),
             })
-            review.pop("derived_checks", None)
+            invalidate_checks(review)
             return {"ok": True, "item_id": item_id, "validation": item["validation"]}
 
     def serve_static(self, filename: str, content_type: str) -> None:
@@ -817,6 +817,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:")
         self.end_headers()
         self.wfile.write(body)
+
+
+def invalidate_checks(review: dict[str, Any]) -> None:
+    review.pop("derived_checks", None)
+    review["crosshair"] = {"status": "not_run", "reason": "Nội dung rà soát đã thay đổi; cần chuẩn bị và phê duyệt lại kiểm tra."}
 
 
 def propose_checks(review_id: str) -> dict[str, Any]:
@@ -877,7 +882,7 @@ def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
             "contract": contract, "source_statement": statement["id"],
         })
         review["contracts"] = contracts
-        review.pop("derived_checks", None)
+        invalidate_checks(review)
         return {"contract": contracts[-1]}
 
 
@@ -1021,16 +1026,26 @@ def apply_repair(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         files = copy.deepcopy(review["files"])
         base = {k: review[k] for k in ("title", "prompt", "prompt_source", "ai_generated_files")}
         check = next((c for c in review.get("derived_checks") or [] if c["id"] == repair.get("check_id")), None)
-    for file in files:
-        if file["path"] == repair["path"]:
+        repair["status"] = "applying"
+    try:
+        for file in files:
+            if file["path"] != repair["path"]:
+                continue
             node = top_level_function(file["content"], repair["function"])
             if node is None:
                 raise ValueError("Hàm cần sửa không còn trong tệp.")
             start, end = function_span(file["content"], node)
             lines = file["content"].splitlines()
             file["content"] = "\n".join([*lines[:start - 1], *repair["revised"].splitlines(), *lines[end:]]) + "\n"
-    new_review = analyze({**base, "files": files, "allow_external_ai": False})
-    recheck = verifier.run_check(files, check["path"], check["function"], check["line"], check.get("contract")) if check else None
+            break
+        else:
+            raise ValueError("Không tìm thấy tệp cần sửa.")
+        recheck = verifier.run_check(files, check["path"], check["function"], check["line"], check.get("contract")) if check else None
+        new_review = analyze({**base, "files": files, "allow_external_ai": False})
+    except Exception:
+        with LOCK:
+            repair["status"] = "proposed"
+        raise
     with LOCK:
         repair["status"] = "applied"
         stored = REVIEWS[new_review["id"]]
@@ -1053,14 +1068,18 @@ def run_checks(review_id: str, approved: list[str]) -> dict[str, Any]:
         raise ValueError("Chưa có kiểm tra nào được phê duyệt và đủ điều kiện chạy.")
     results = {c["id"]: verifier.run_check(files, c["path"], c["function"], c["line"], c.get("contract")) for c in todo}
     with LOCK:
-        if review.get("derived_checks") is not checks:
+        if REVIEWS.get(review_id) is not review or review.get("derived_checks") is not checks:
             raise ValueError("Xác nhận đã thay đổi trong lúc chạy; hãy đề xuất lại kiểm tra.")
         for c in todo:
             c["status"] = "approved"
             c["result"] = results[c["id"]]
-        outcomes = {r["status"] for r in results.values()}
-        review["crosshair"] = {"status": "ran", "outcomes": sorted(outcomes), "snapshot_sha256": review["snapshot_sha256"]}
-        return {"checks": checks, "crosshair": review["crosshair"]}
+        outcomes = {c["result"]["status"] for c in checks if "result" in c}
+        review["crosshair"] = {
+            "status": "ran", "outcomes": sorted(outcomes),
+            "snapshot_sha256": review["snapshot_sha256"],
+            "validation_sequence": len(review.get("validation_history", [])),
+        }
+        return copy.deepcopy({"checks": checks, "crosshair": review["crosshair"]})
 
 
 def figure3_payload() -> dict[str, Any]:

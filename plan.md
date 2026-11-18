@@ -1,5 +1,7 @@
 # Checklist nghiệm thu đến 100%
 
+Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùng bản sửa, đặt lại kết quả CrossHair khi xác nhận hoặc hợp đồng đổi, tổng hợp kết quả theo tập kiểm tra hiện hành. Kiểm thử cục bộ: 75/75 đạt, cú pháp JavaScript đạt.
+
 100% được xác định khi tất cả bước dưới đây có bằng chứng chạy thành công. Ước lượng 30% trước đây là nhận định sơ bộ, chưa có phép đo trọng số. Theo dõi tiến độ bằng checklist này.
 
 - [x] S01 Đối chiếu mục III–V, Bảng I–II và Hình 3 với kiến trúc hiện tại.

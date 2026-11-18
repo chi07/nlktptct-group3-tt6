@@ -1,5 +1,7 @@
 # Cập nhật ngày 16/11/2026
 
+Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùng bản sửa, đặt lại kết quả CrossHair khi xác nhận hoặc hợp đồng đổi, tổng hợp kết quả theo tập kiểm tra hiện hành. Kiểm thử cục bộ: 75/75 đạt, cú pháp JavaScript đạt.
+
 Đã đối chiếu phương pháp với mục III–V, Bảng I–II và Hình 3 của bài báo. Đã bổ sung ma trận tái tạo, giai đoạn triển khai và tiêu chí nghiệm thu vào plan.md và srs.md.
 
 Đã triển khai EXT-01 trong vlp.py và app.js. Pipeline ghi total_units, analyzed_units và truncated khi áp dụng giới hạn 200 doc units. Giao diện hiển thị số mệnh đề thực sự được phân tích khi bị cắt.

@@ -4,6 +4,8 @@ import os
 import tempfile
 import unittest
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 from unittest.mock import patch
 
 import server
@@ -31,6 +33,55 @@ class RepairLoopTests(unittest.TestCase):
         statement = next(s for s in review["statements"] if s["kind"] == "assertion")
         handler.save_validation(review["id"], {"item_id": statement["id"], "status": "confirmed"})
         return server.propose_checks(review["id"])["checks"][0]
+
+    def test_apply_reserves_repair_and_releases_on_failure(self):
+        review = make(consent=False)
+        repair = {"id": "r1", "status": "proposed", "path": "m.py",
+                  "function": "clamp", "revised": FIXED}
+        server.REVIEWS[review["id"]]["repairs"] = [repair]
+        payload = {"repair_id": "r1", "approved": True}
+        entered, resume = Event(), Event()
+
+        def fail_analysis(_):
+            entered.set()
+            if not resume.wait(5):
+                raise TimeoutError("test synchronization")
+            raise RuntimeError("analysis failed")
+
+        with patch.object(server, "analyze", side_effect=fail_analysis), ThreadPoolExecutor(1) as pool:
+            first = pool.submit(server.apply_repair, review["id"], payload)
+            try:
+                self.assertTrue(entered.wait(5))
+                with self.assertRaises(ValueError):
+                    server.apply_repair(review["id"], payload)
+            finally:
+                resume.set()
+            with self.assertRaisesRegex(RuntimeError, "analysis failed"):
+                first.result(timeout=5)
+        self.assertEqual(repair["status"], "proposed")
+        self.assertNotEqual(server.apply_repair(review["id"], payload)["id"], review["id"])
+        self.assertEqual(repair["status"], "applied")
+
+    def test_check_summary_accumulates_and_is_invalidated(self):
+        review = make(consent=False, files=[{"path": "m.py", "content":
+                                             "def f(x):\n    assert x > 0\n    assert x < 9\n"}])
+        review_id = review["id"]
+        assertions = [s for s in review["statements"] if s["kind"] == "assertion"]
+        for statement in assertions:
+            handler.save_validation(review_id, {"item_id": statement["id"], "status": "confirmed"})
+        first, second = server.propose_checks(review_id)["checks"]
+        with patch.object(verifier, "run_check", side_effect=[
+            {"status": "no_counterexample_found"}, {"status": "counterexample"},
+        ]):
+            server.run_checks(review_id, [first["id"]])
+            result = server.run_checks(review_id, [second["id"]])
+        self.assertEqual(result["crosshair"]["outcomes"], ["counterexample", "no_counterexample_found"])
+        self.assertEqual(result["crosshair"]["validation_sequence"], 2)
+        handler.save_validation(review_id, {"item_id": assertions[0]["id"], "status": "rejected"})
+        stored = server.get_review(review_id)
+        self.assertNotIn("derived_checks", stored)
+        self.assertEqual(stored["crosshair"]["status"], "not_run")
+        self.assertNotIn("outcomes", stored["crosshair"])
 
     def test_llm_features_require_consent(self):
         review = make(consent=False)
