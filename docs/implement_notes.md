@@ -1,3 +1,9 @@
+# Rà soát luồng GitHub PR
+
+- Nạp cấu hình cục bộ trước khi nhận request đầu tiên. Khởi động bằng `env -u CODETRUST_GITHUB_TOKEN CODETRUST_PORT=8014 make run`, rồi gọi thẳng API nhập PR để kiểm chứng token được đọc từ `.env` trước health hoặc analyze.
+- Gắn dòng thay đổi cho VLP §IV-A/Hình 3 theo số dòng phía mới của từng hunk. Regression test phân biệt tiền tố `++` ở mã TypeScript với header `+++` của diff.
+- Với prompt và tiêu chí trong hai hướng dẫn demo, API nhận 3 tệp mỗi PR. Python #1 có 41 mệnh đề, 32 trong diff. TypeScript #1 có 34 mệnh đề, 27 trong diff. Phân tích chạy cục bộ. `make test` đạt 94/94, cú pháp JavaScript và `git diff --check` đạt.
+
 # Dọn mã và hướng dẫn demo
 
 - Sau khi chuyển đầu vào sang GitHub PR cho vòng rà soát ở §IV-A của bài VLP, bộ nhập ZIP/Git cục bộ chỉ còn được gọi từ test của chính chúng. Đã bỏ bộ nhập, biến cấu hình cũ và sáu test riêng. Test HTTP từ chối đầu vào cũ vẫn chạy. Loại bỏ lần cập nhật lịch sử PR trùng trong UI.

@@ -2,6 +2,8 @@
 
 ## Giới hạn đầu vào theo PR — 2026-11-18
 
+- [x] Kiểm tra hai PR demo thật trên `main` qua HTTP cục bộ. Lần tải đầu chạy bằng token trong `.env`. Thêm kiểm thử hồi quy cho hunk có dòng bắt đầu bằng `++`.
+
 - [x] Xóa mã ZIP/Git cục bộ đã mất điểm vào, giữ kiểm thử HTTP từ chối upload. Chạy lại 93 test và ba PR mẫu.
 
 - [x] Chuẩn bị hướng dẫn copy nội dung form cho demo Python và TypeScript, gồm cách nhập PR bằng URL hoặc số.
@@ -10,7 +12,7 @@
 - [x] Kiểm thử nhập PR giả lập, thiếu/sai snapshot ID, từ chối upload, guard cục bộ và vòng sửa từ PR mẫu. `make test` đạt 99/99 và `node --check codetrust/static/app.js` đạt.
 - [x] Chrome xác nhận luồng tải PR giả lập, vô hiệu hóa snapshot khi đổi số PR và phân tích mẫu Hình 3 offline.
 - [x] Đẩy hai repo demo Python và TypeScript cùng nhánh nền và nhánh thay đổi. Xác minh mỗi diff remote có ba tệp và CodeTrust phân tích được cả hai bộ mã cục bộ.
-- [ ] Xác minh luồng import PR thật trên nhánh `codex/pr-only-review` sau khi mở PR từ hai link compare. Token hiện tại bị GitHub từ chối quyền tạo PR.
+- [x] Xác minh luồng import PR thật trên `main` với hai PR demo #1 đã mở.
 
 - [x] Tích hợp main cf59ba3 vào s08: giữ kế hoạch S08 và phần GitHub PR/TypeScript; kiểm tra guard Python-only, snapshot hỗn hợp và đồng bộ lịch sử phiên. Nghiệm thu sau merge: 98 tests (95 đạt, 3 skipped), cú pháp JS/parser và browser S08 đạt; model giả, CrossHair thật.
 

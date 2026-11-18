@@ -34,6 +34,15 @@ class ManifestTests(unittest.TestCase):
     def test_changed_line_ranges(self):
         self.assertEqual(snapshot.parse_changed_lines("@@ -1,3 +1,4 @@\n a\n+b\n+c\n d\n@@ -10 +20,2 @@\n-x\n+y\n+z\n"), [[2, 3], [20, 21]])
 
+    def test_diff_counts_added_prefix_increment_but_not_file_headers(self):
+        diff = (
+            "--- a/count.ts\n+++ b/count.ts\n"
+            "@@ -1 +1,3 @@\n const count = 0;\n+++count;\n+return count;\n"
+            "--- a/other.ts\n+++ b/other.ts\n"
+            "@@ -5 +4,0 @@\n-removed\n"
+        )
+        self.assertEqual(snapshot.parse_changed_lines(diff), [[2, 3]])
+
 
 class SourceMetadataTests(unittest.TestCase):
     base = {"files": [{"path": "a.py", "content": "x = 1\n"}, {"path": "notes.txt", "content": "hello"}], "ai_generated_files": ["a.py"]}

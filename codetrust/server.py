@@ -1279,6 +1279,7 @@ def sample_pr_snapshot(route: str) -> dict[str, Any]:
 
 
 def main() -> None:
+    vlp.load_local_env()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f"CodeTrust local demo: http://{HOST}:{PORT}")
     print("Local-only prototype. Do not bind to a public interface or submit company source code.")

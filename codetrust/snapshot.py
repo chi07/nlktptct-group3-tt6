@@ -87,16 +87,17 @@ def build_manifest(entries: list[dict[str, Any]], max_files: int = MAX_FILES, ma
 def parse_changed_lines(diff_text: str) -> list[list[int]]:
     """New-side line ranges that were added or modified in a unified diff."""
     lines: list[int] = []
-    current = 0
+    current = remaining = 0
     for row in diff_text.splitlines():
-        header = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@", row)
+        header = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", row)
         if header:
             current = int(header.group(1))
-        elif current and row.startswith("+") and not row.startswith("+++"):
-            lines.append(current)
+            remaining = int(header.group(2) or 1)
+        elif remaining and row.startswith(("+", " ")):
+            if row.startswith("+"):
+                lines.append(current)
             current += 1
-        elif current and row.startswith(" "):
-            current += 1
+            remaining -= 1
     ranges: list[list[int]] = []
     for n in lines:
         if ranges and n == ranges[-1][1] + 1:

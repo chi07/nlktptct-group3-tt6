@@ -26,7 +26,7 @@ class VLPError(RuntimeError):
     """Safe, user-displayable error that never contains prompts or source code."""
 
 
-def _load_local_env() -> None:
+def load_local_env() -> None:
     # Allow repo-local secrets and the parent workspace .env; process env wins.
     for path in (Path(__file__).parent / ".env", Path(__file__).parent.parent / ".env"):
         if not path.is_file():
@@ -46,12 +46,12 @@ def _load_local_env() -> None:
 
 
 def configured_model() -> str:
-    _load_local_env()
+    load_local_env()
     return os.environ.get("OPENAI_MODEL", "gpt-5.4-2026-03-05")
 
 
 def base_url() -> str:
-    _load_local_env()
+    load_local_env()
     return os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
 
 
@@ -61,7 +61,7 @@ def endpoint_is_local() -> bool:
 
 
 def _post_json(path: str, payload: dict[str, Any]) -> dict[str, Any]:
-    _load_local_env()
+    load_local_env()
     local = endpoint_is_local()
     key = "" if local else os.environ.get("OPENAI_API_KEY", "").strip()
     if not key and not local:
