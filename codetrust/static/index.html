@@ -42,7 +42,7 @@
           <div class="page-heading">
             <div><div class="eyebrow"><span class="eyebrow-icon">✳</span> XÁC THỰC MÃ CÓ HƯỚNG DẪN CỦA CON NGƯỜI</div><h1>Rà soát mã do AI tạo</h1><p>Đối chiếu thay đổi với ý định ban đầu và hành vi của mã, sau đó xác thực những phần quan trọng.</p></div>
             <button class="button button-secondary" id="sample-button"><span>✦</span> Tải PR mẫu</button>
-            <button class="button button-secondary" id="figure3-button">Tải ví dụ Hình 3</button>
+            <button class="button button-secondary" id="figure3-button">Tải ví dụ Hình 3</button><button class="button button-secondary" id="repair-sample-button" type="button">Tải mẫu vòng sửa</button>
           </div>
 
           <section class="setup-card" id="setup-card">
@@ -103,26 +103,41 @@
                 <div class="panel-heading"><div><div class="panel-kicker">BƯỚC 3</div><h3>Mô tả hành vi dễ đọc</h3></div><span class="source-badge"><span class="source-dot"></span> Trích xuất từ AST</span></div>
                 <div class="panel-subtitle">Mô tả được trích xuất theo cú pháp kèm vị trí trong mã. Liên kết tiềm năng chưa phải là xác nhận.</div>
                 <div class="document-list" id="document-list"></div>
-                <div class="docs-footer"><span class="lock-icon">▣</span><span>Bản thử nghiệm này chưa tích hợp phát hiện sai lệch bằng mô hình ngôn ngữ lớn.</span></div>
+                <div class="docs-footer"><span class="lock-icon">▣</span><span>Có thể chỉnh mô tả để làm đầu vào đề xuất sửa mã.</span></div>
               </section>
             </div>
+
+            <section class="repair-panel panel" id="repair-panel" aria-labelledby="repair-heading">
+              <div class="repair-heading"><div><h3 id="repair-heading">Đề xuất sửa mã</h3><p>Xem thay đổi trước khi áp dụng. Phiên mới cần được xác nhận và phê duyệt kiểm tra lại.</p></div><div id="repair-lineage" class="repair-lineage"></div></div>
+              <div id="repair-goals" aria-live="polite"></div>
+              <div class="repair-form">
+                <label for="repair-source">Nguồn phản hồi</label><select id="repair-source"></select>
+                <label for="repair-target">Hàm cần sửa <span class="field-help">Dùng khi câu hỏi chưa gắn với vị trí mã.</span></label><select id="repair-target"></select>
+                <label for="repair-note">Hướng dẫn sửa bổ sung</label><textarea id="repair-note" rows="3" maxlength="2000" placeholder="Mô tả hành vi mong muốn hoặc làm rõ quy tắc còn thiếu."></textarea>
+                <label class="repair-consent"><input type="checkbox" id="repair-ai-consent" /> Tôi đồng ý gửi yêu cầu, phản hồi và ngữ cảnh hàm đến mô hình đã cấu hình cho lần đề xuất này.</label>
+                <button class="button button-primary" id="propose-repair" type="button">Tạo đề xuất sửa</button>
+                <p class="field-help" id="repair-feedback" role="status">Chỉnh mô tả, xác nhận một câu hỏi hoặc chạy kiểm tra để chọn nguồn sửa. Chỉ hỗ trợ hàm đồng bộ cấp module trong phần AI tạo.</p>
+              </div>
+              <div id="repair-proposals" class="repair-proposals"></div>
+            </section>
 
             <section class="verification-panel panel">
               <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Chỉ khẳng định (assert) hoặc hợp đồng gắn với mệnh đề đã xác nhận mới được đề xuất. Mỗi kiểm tra cần bạn tích chọn phê duyệt trước khi chạy CrossHair. CrossHair import và thực thi mã đã tải lên trong thư mục tạm có giới hạn thời gian và CPU, không phải sandbox bảo mật; chỉ chạy mã bạn tin cậy. Kết quả “không tìm thấy phản ví dụ” không phải chứng minh.</p></div>
               <div class="verification-actions"><span id="crosshair-state" class="status-pill neutral-pill">CrossHair · chưa chạy</span><button class="button button-secondary" id="propose-checks">Chuẩn bị kiểm tra</button><button class="button button-primary" id="run-checks">Chạy kiểm tra đã phê duyệt</button></div>
               <div id="checks-list" class="checks-list"></div>
               <div class="contract-form"><strong>Thêm hợp đồng pre/post cho mệnh đề đã xác nhận</strong>
-                <select id="contract-statement"></select>
-                <input id="contract-pre" placeholder="pre (tùy chọn), VD: hi >= 0" />
-                <input id="contract-post" placeholder="post (bắt buộc), VD: __return__ <= hi" />
-                <input id="contract-raises" placeholder="raises (tùy chọn), VD: ValueError, KeyError" />
+                <label for="contract-goal">Mục tiêu cần kiểm tra lại</label><select id="contract-goal"><option value="">Hợp đồng mới</option></select>
+                <label for="contract-statement">Mệnh đề đã xác nhận</label><select id="contract-statement"></select>
+                <label for="contract-pre">Tiền điều kiện (tùy chọn)</label><input id="contract-pre" placeholder="VD: hi >= 0" />
+                <label for="contract-post">Hậu điều kiện (bắt buộc)</label><input id="contract-post" placeholder="VD: 0 <= __return__ <= hi" />
+                <label for="contract-raises">Ngoại lệ được phép (tùy chọn)</label><input id="contract-raises" placeholder="VD: ValueError, KeyError" />
                 <button class="button button-secondary" id="suggest-local-contract" type="button">Gợi ý hợp đồng (cục bộ)</button>
                 <button class="button button-secondary" id="add-contract">Thêm hợp đồng</button>
                 <div id="contract-suggestion-note" class="field-help"></div>
               </div>
               <div class="static-checks"><strong>Kiểm tra API cục bộ</strong><div id="api-checks"></div><strong>Phạm vi cú pháp</strong><div id="grammar-coverage"></div></div>
             </section>
-            <div class="prototype-footnote"><span>ⓘ</span> Bản thử nghiệm cục bộ dùng độ trùng lặp từ vựng để gợi ý liên kết truy vết. Bản này chưa triển khai bộ đánh giá bằng mô hình ngôn ngữ lớn của bài báo và không tuyên bố đã kiểm chứng hình thức.</div>
+            <div class="prototype-footnote"><span>ⓘ</span> Bản thử nghiệm cục bộ dùng độ trùng lặp từ vựng để gợi ý liên kết truy vết. Phân tích bằng mô hình và đề xuất sửa cần sự đồng ý riêng. Kết quả kiểm tra có giới hạn, không phải chứng minh toàn bộ chương trình.</div>
           </section>
         </section>
       </main>

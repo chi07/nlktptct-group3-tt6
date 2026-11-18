@@ -85,7 +85,8 @@ class GitTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.repo = Path(self.tmp.name).resolve() / "shop"
         self.repo.mkdir()
-        git(self.repo, "init", "-q", "-b", "main")
+        git(self.repo, "init", "-q")
+        git(self.repo, "symbolic-ref", "HEAD", "refs/heads/main")
         (self.repo / "svc.py").write_text("def total(x):\n    return x\n")
         (self.repo / "util.py").write_text("def helper():\n    return 1\n")
         (self.repo / "old.py").write_text("x = 1\n")
