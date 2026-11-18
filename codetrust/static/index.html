@@ -60,12 +60,13 @@
                 <summary>Tùy chọn</summary>
                 <label class="field"><span>Tiêu chí chấp nhận</span><textarea id="acceptance" rows="2" placeholder="Mỗi tiêu chí trên một dòng."></textarea></label>
                 <div class="ai-consent-block">
-                  <label><input id="ai-consent" type="checkbox" aria-describedby="ai-destination" disabled /> Phân tích bằng mô hình</label>
+                  <label><input id="ai-consent" type="checkbox" aria-describedby="ai-destination ai-model-details" disabled /> Phân tích bằng mô hình</label>
                   <small id="ai-destination">Đang kiểm tra cấu hình mô hình…</small>
+                  <small id="ai-model-details"></small>
                 </div>
               </details>
             </div>
-            <div class="form-footer"><span class="privacy-hint"><span>♧</span> Mặc định, mã chỉ được xử lý cục bộ; nội dung không được ghi vào log.</span><button class="button button-primary" id="analyze-button" disabled><span>✧</span> Phân tích PR <span class="arrow">→</span></button></div>
+            <div class="form-footer"><span class="privacy-hint"><span>♧</span> Mặc định, phân tích chạy trên máy này.</span><button class="button button-primary" id="analyze-button" disabled><span>✧</span> Phân tích PR <span class="arrow">→</span></button></div>
           </section>
 
           <section id="analysis-section" class="analysis-section hidden">

@@ -1,5 +1,7 @@
 # Bàn giao CodeTrust
 
+- Hai gợi ý trên form dùng câu chữ chung cho dịch vụ mô hình. Tên mô hình và đích xử lý hiển thị riêng.
+
 - [codetrust.md](codetrust.md) trình bày đóng góp, bằng chứng và hướng cải tiến so với VLP gốc.
 
 - Trang chính dùng tiêu đề «Rà soát pull request» và «Tạo phiên rà soát». Kiểm tra qua HTTP và `make test` 95/95.

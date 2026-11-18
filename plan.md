@@ -1,5 +1,7 @@
 # Checklist nghiệm thu đến 100%
 
+- [x] Tổng quát hóa gợi ý trên form khi bật mô hình và khi chạy cục bộ.
+
 - [x] Tổng hợp đóng góp và hướng đánh giá trong [codetrust.md](codetrust.md).
 
 ## Giới hạn đầu vào theo PR — 2026-11-18

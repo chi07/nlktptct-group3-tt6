@@ -1,5 +1,7 @@
 # Tổng hợp đóng góp
 
+- Tách câu hướng dẫn xử lý dữ liệu khỏi tên mô hình và đích xử lý. Kiểm tra cú pháp JS và diff đạt.
+
 - [codetrust.md](../codetrust.md) đối chiếu các phần mở rộng với §IV-A–D và §V của VLP, dựa trên bằng chứng PR và vòng sửa đã ghi bên dưới.
 
 # Câu chữ trang rà soát

@@ -68,8 +68,9 @@ async function loadModelDestination() {
     const { llm } = await api('/api/health');
     if (!llm?.host || !llm.model) throw new Error();
     destination.textContent = llm.local
-      ? `Dùng ${llm.model} trên máy này (${llm.host}).`
-      : `Gửi yêu cầu, mô tả hành vi và đoạn mã liên quan tới ${llm.host} (${llm.model}). Chỉ bật khi bạn có quyền chia sẻ.`;
+      ? 'Yêu cầu và ngữ cảnh liên quan được xử lý trên máy này.'
+      : 'Khi bật, yêu cầu và ngữ cảnh liên quan, gồm đoạn mã cần đối chiếu, được gửi tới dịch vụ mô hình. Chỉ bật khi bạn có quyền chia sẻ.';
+    $('ai-model-details').textContent = `Mô hình: ${llm.model} · Đích xử lý: ${llm.host}`;
     $('ai-consent').disabled = false;
   } catch {
     destination.textContent = 'Chưa đọc được cấu hình mô hình. Bạn vẫn có thể phân tích cục bộ.';
