@@ -34,13 +34,19 @@ class TypeScriptTests(unittest.TestCase):
     def test_python_repair_rejects_typescript_before_model_call(self):
         review = server.analyze({"files": [{"path":"total.ts", "content":"function total(x: number) { return x; }"}],
                                  "ai_generated_files":["total.ts"]})
-        statement = next(s for s in review["statements"] if s["kind"] == "return")
         handler = server.Handler.__new__(server.Handler)
-        handler.save_validation(review["id"], {"item_id":statement["id"], "status":"edited", "text":"Return x + 1"})
-        with patch.object(server, "propose_repair") as model:
-            with self.assertRaisesRegex(ValueError, "Python"):
-                server.propose_repair_for(review["id"], {"statement_id":statement["id"], "allow_external_ai":True})
-        model.assert_not_called()
+        for kind in ("function", "return"):
+            with self.subTest(kind=kind):
+                statement = next(s for s in review["statements"] if s["kind"] == kind)
+                handler.save_validation(review["id"], {
+                    "item_id": statement["id"], "status": "edited", "text": "Return x + 1",
+                })
+                with patch.object(server, "propose_repair") as model:
+                    with self.assertRaisesRegex(ValueError, "Python"):
+                        server.propose_repair_for(review["id"], {
+                            "statement_id": statement["id"], "allow_external_ai": True,
+                        })
+                model.assert_not_called()
 
     def test_python_repair_preserves_typescript_context_in_child_snapshot(self):
         source = "export function other(x: number) { return x; }"

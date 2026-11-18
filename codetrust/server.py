@@ -1088,10 +1088,6 @@ def propose_repair_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any
             if not statement or statement["validation"]["status"] != "edited":
                 raise ValueError("Hãy chỉnh mô tả hành vi mong muốn trước khi đề xuất sửa từ mệnh đề.")
             path, function = statement["path"], _statement_target(statement)
-            # The function declaration itself has no function_context.
-            if not function and statement["kind"] == "function" and not statement.get("class_context"):
-                tree = ast.parse(next(f["content"] for f in review["files"] if f["path"] == path))
-                function = next((n.name for n in tree.body if isinstance(n, ast.FunctionDef) and n.lineno == statement["line"]), None)
             evidence = {"kind": "edited_statement", "original_statement": statement["text"],
                         "revised_statement": statement["revised_text"], "reviewer_note": statement["validation"].get("note", "")}
         if statement and statement.get("class_context"):
@@ -1101,6 +1097,10 @@ def propose_repair_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any
         if path not in review["ai_generated_files"]:
             raise ValueError("Chỉ sửa hàm trong file thuộc phạm vi AI-generated.")
         source = next(f["content"] for f in review["files"] if f["path"] == path)
+        if source_kind == "statement_id" and not function and statement["kind"] == "function":
+            # The function declaration itself has no function_context.
+            tree = ast.parse(source)
+            function = next((n.name for n in tree.body if isinstance(n, ast.FunctionDef) and n.lineno == statement["line"]), None)
         node = repair_tools.function_node(source, function or "")
         function_source = repair_tools.function_source(source, node)
         evidence.update({"reviewer_instruction": note, "acceptance_criteria": review.get("acceptance_criteria", ""),
