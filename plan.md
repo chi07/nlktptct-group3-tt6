@@ -2,6 +2,12 @@
 
 ## Giới hạn đầu vào theo PR — 2026-11-18
 
+- [x] Rút gọn tiêu đề và mô tả trang rà soát PR, xác nhận giao diện được phục vụ qua HTTP.
+
+- [x] Hiển thị trạng thái tải PR, chuyển mẫu sang link trực tiếp và chạy lại demo vòng sửa trên Chrome.
+
+- [x] Rút gọn câu chữ giao diện, kiểm tra trạng thái CrossHair và API trên Chrome.
+
 - [x] Bổ sung hướng dẫn demo đề xuất sửa và kiểm chứng, gồm hợp đồng mẫu Python và test ca biên TypeScript.
 
 - [x] Đánh dấu trường bắt buộc, kiểm tra phạm vi ít nhất một tệp, làm nổi nút tải và bỏ nút Hình 3 trên trang chính.

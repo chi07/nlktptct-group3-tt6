@@ -12,7 +12,7 @@ From the repository root (the directory containing the top-level Makefile):
 make run
 ```
 
-Open <http://127.0.0.1:8000> and choose **Tải PR mẫu** for an offline demo. To review a GitHub PR, enter its URL or its number and repository, select **Tải pull request**, confirm the AI-generated file scope, then select **Phân tích PR**. Sessions stay in process memory; restart the server to clear them.
+Open the [sample PR](http://127.0.0.1:8000/?sample=pr) or the [repair sample](http://127.0.0.1:8000/?sample=repair) for an offline demo. To review a GitHub PR, enter its URL or its number and repository, select **Tải pull request**, confirm the AI-generated file scope, then select **Phân tích PR**. Sessions stay in process memory; restart the server to clear them.
 
 ### Optional LLM analysis
 

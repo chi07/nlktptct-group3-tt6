@@ -1,5 +1,11 @@
 # Bàn giao CodeTrust
 
+- Trang chính dùng tiêu đề «Rà soát pull request» và «Tạo phiên rà soát». Kiểm tra qua HTTP và `make test` 95/95.
+
+- Trang chính bỏ hai nút mẫu. README và guide Python có link mẫu trực tiếp. Tải PR hiển thị vòng xoay và khóa nút trong thời gian chờ. Chrome kiểm tra trạng thái thành công/lỗi và kết quả cũ khi đổi PR. `make test` đạt 95/95.
+
+- Rút gọn nội dung kiểm chứng, kiểm tra API và trạng thái phân tích trên giao diện. Chrome đã xác nhận ba trạng thái kiểm tra API. `make test` đạt 95/95.
+
 - Guide demo Python và TypeScript có bước trình diễn đề xuất sửa, kiểm chứng và câu trả lời về phạm vi. Python dùng mẫu clamp để tái hiện phản ví dụ, TypeScript dùng test tổng bằng 0.
 
 - Form đánh dấu trường bắt buộc bằng `*`, chặn tải nếu thiếu PR/kho và chặn phân tích nếu chưa chọn tệp. Nút tải có màu tím. Mẫu Hình 3 vẫn có qua API tái tạo.

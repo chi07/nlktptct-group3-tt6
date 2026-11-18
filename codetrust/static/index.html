@@ -27,7 +27,7 @@
           <button class="recent-item muted"><span class="status-dot gray"></span><span>Xử lý thử lại hoàn tiền</span></button>
         </div>
         <div class="sidebar-bottom">
-          <div class="local-notice"><span class="notice-dot"></span><span><strong>Bản thử nghiệm cục bộ</strong><small>Chỉ dùng dữ liệu mẫu</small></span></div>
+          <div class="local-notice"><span class="notice-dot"></span><span><strong>Phân tích cục bộ mặc định</strong></span></div>
           <div class="profile-row"><div class="avatar">DV</div><div><strong>Người rà soát mẫu</strong><small>Lập trình viên</small></div><button class="more-button" aria-label="Thêm tùy chọn">···</button></div>
         </div>
       </aside>
@@ -35,20 +35,21 @@
       <main class="main-area">
         <header class="topbar">
           <div class="breadcrumbs"><span>Rà soát PR</span><span class="crumb-slash">/</span><strong id="crumb-title">Rà soát mới</strong></div>
-          <div class="top-actions"><span class="prototype-badge"><i></i> Bản thử nghiệm</span><button class="icon-button" title="Trợ giúp">?</button><div class="avatar small-avatar">DV</div></div>
+          <div class="top-actions"><button class="icon-button" title="Trợ giúp">?</button><div class="avatar small-avatar">DV</div></div>
         </header>
 
         <section class="page-content">
           <div class="page-heading">
-            <div><div class="eyebrow"><span class="eyebrow-icon">✳</span> XÁC THỰC MÃ CÓ HƯỚNG DẪN CỦA CON NGƯỜI</div><h1>Rà soát mã do AI tạo</h1><p>Đối chiếu thay đổi với ý định ban đầu và hành vi của mã, sau đó xác thực những phần quan trọng.</p></div>
-            <button class="button button-secondary" id="sample-button"><span>✦</span> Tải PR mẫu</button>
-            <button class="button button-secondary" id="repair-sample-button" type="button">Tải mẫu vòng sửa</button>
+            <div>
+              <h1>Rà soát pull request</h1>
+              <p>Đối soát mã nguồn thay đổi đúng với yêu cầu hay không?.</p>
+            </div>
           </div>
 
           <section class="setup-card" id="setup-card">
-            <div class="section-title-row"><div><span class="step-number">01</span><div class="section-title-copy"><h2>Thông tin rà soát</h2><p>Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p></div></div><span class="saved-indicator"><i></i> Bản nháp</span></div>
+            <div class="section-title-row"><div><span class="step-number">01</span><div class="section-title-copy"><h2>Tạo phiên rà soát</h2><p>Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p></div></div><span class="saved-indicator"><i></i> Bản nháp</span></div>
             <div class="form-grid">
-              <label class="field field-wide"><span>Pull request GitHub <span class="required-mark" aria-hidden="true">*</span></span><input id="github-pr" placeholder="https://github.com/owner/repo/pull/42 hoặc 42" required /></label>
+              <label class="field field-wide"><span>Pull request <span class="required-mark" aria-hidden="true">*</span></span><input id="github-pr" placeholder="https://github.com/owner/repo/pull/42 hoặc 42" required /></label>
               <label class="field hidden" id="source-repo-field"><span>Kho GitHub <span class="required-mark" aria-hidden="true">*</span></span><input id="source-repo" placeholder="owner/repo" disabled /></label>
               <div class="field"><button class="button button-primary" id="review-github-pr" type="button">Tải pull request</button></div>
               <div class="field field-wide"><small class="field-help" id="import-summary" role="status">Chưa tải pull request.</small><div id="import-manifest"></div></div>
@@ -103,7 +104,7 @@
 
               <section class="panel docs-panel">
                 <div class="panel-heading"><div><div class="panel-kicker">BƯỚC 3</div><h3>Mô tả hành vi dễ đọc</h3></div><span class="source-badge"><span class="source-dot"></span> Trích xuất từ AST</span></div>
-                <div class="panel-subtitle">Mô tả được trích xuất theo cú pháp kèm vị trí trong mã. Liên kết tiềm năng chưa phải là xác nhận.</div>
+                <div class="panel-subtitle">Đối chiếu từng mô tả với dòng mã tương ứng trước khi xác nhận.</div>
                 <div class="document-list" id="document-list"></div>
                 <div class="docs-footer"><span class="lock-icon">▣</span><span>Có thể chỉnh mô tả để làm đầu vào đề xuất sửa mã.</span></div>
               </section>
@@ -124,7 +125,7 @@
             </section>
 
             <section class="verification-panel panel">
-              <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Chỉ khẳng định (assert) hoặc hợp đồng gắn với mệnh đề đã xác nhận mới được đề xuất. Mỗi kiểm tra cần bạn tích chọn phê duyệt trước khi chạy CrossHair. CrossHair import và thực thi mã đã tải lên trong thư mục tạm có giới hạn thời gian và CPU, không phải sandbox bảo mật; chỉ chạy mã bạn tin cậy. Kết quả “không tìm thấy phản ví dụ” không phải chứng minh.</p></div>
+              <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Xác nhận mệnh đề, sau đó chọn kiểm tra cho câu lệnh <code>assert</code> hoặc hợp đồng của mệnh đề đó. CrossHair chỉ chạy các kiểm tra bạn phê duyệt.</p><p>CrossHair thực thi mã Python trên máy này. Chỉ chạy mã bạn tin cậy. Kết quả chỉ có giá trị trong phạm vi kiểm tra.</p></div>
               <div class="verification-actions"><span id="crosshair-state" class="status-pill neutral-pill">CrossHair · chưa chạy</span><button class="button button-secondary" id="propose-checks">Chuẩn bị kiểm tra</button><button class="button button-primary" id="run-checks">Chạy kiểm tra đã phê duyệt</button></div>
               <div id="checks-list" class="checks-list"></div>
               <div class="contract-form"><strong>Thêm hợp đồng pre/post cho mệnh đề đã xác nhận</strong>
@@ -139,7 +140,6 @@
               </div>
               <div class="static-checks"><strong>Kiểm tra API cục bộ</strong><div id="api-checks"></div><strong>Phạm vi cú pháp</strong><div id="grammar-coverage"></div></div>
             </section>
-            <div class="prototype-footnote"><span>ⓘ</span> Bản thử nghiệm cục bộ dùng độ trùng lặp từ vựng để gợi ý liên kết truy vết. Phân tích bằng mô hình và đề xuất sửa cần sự đồng ý riêng. Kết quả kiểm tra có giới hạn, không phải chứng minh toàn bộ chương trình.</div>
           </section>
         </section>
       </main>

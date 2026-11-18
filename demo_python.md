@@ -41,7 +41,7 @@ Khi xem kết quả, đối chiếu điều kiện chặn tổng tiền với y�
 
 ## Kiểm chứng nội dung đã xác nhận
 
-Dùng **Tải mẫu vòng sửa** → **Phân tích PR** để demo CrossHair với hàm `clamp(x, hi)` độc lập. PR đơn hàng chỉ tải các tệp thay đổi, nên có thể thiếu module được import khi kiểm chứng động. Máy chạy demo cần CrossHair. Có thể cài bằng `python3 -m pip install -r codetrust/requirements-verifier.txt` trong cùng môi trường Python dùng để chạy CodeTrust.
+Mở [mẫu vòng sửa](http://127.0.0.1:8000/?sample=repair) rồi bấm **Phân tích PR** để demo CrossHair với hàm `clamp(x, hi)` độc lập. PR đơn hàng chỉ tải các tệp thay đổi, nên có thể thiếu module được import khi kiểm chứng động. Máy chạy demo cần CrossHair. Có thể cài bằng `python3 -m pip install -r codetrust/requirements-verifier.txt` trong cùng môi trường Python dùng để chạy CodeTrust.
 
 1. Mở nhóm `clamp()` trong **Mô tả hành vi dễ đọc** và bấm **Xác nhận** ở mệnh đề trả về trong thân hàm.
 2. Trong **Kiểm chứng nội dung đã xác nhận**, chọn mệnh đề đó và điền hợp đồng.

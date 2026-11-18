@@ -1,3 +1,17 @@
+# Câu chữ trang rà soát
+
+- Rút gọn phần giới thiệu bước rà soát PR theo luồng §IV-A của VLP, dùng tiêu đề «Rà soát pull request» và «Tạo phiên rà soát». `make run` phục vụ đúng nội dung qua HTTP trên cổng tạm đã đóng sau khi kiểm tra. `make test` đạt 95/95.
+
+# Trạng thái tải PR và link demo
+
+- Trang chính chỉ giữ luồng tải PR GitHub. Mẫu PR và mẫu vòng sửa VLP §IV-A được mở bằng `/?sample=pr` và `/?sample=repair`. Khi chờ API tải PR, nút hiển thị vòng xoay và trạng thái bận. API trả một phản hồi sau khi hoàn tất nên giao diện dùng trạng thái chờ không định lượng.
+- `CODETRUST_PORT=8020 make run` và Chrome 390px xác nhận nút được khôi phục sau thành công hoặc lỗi, kết quả cũ bị bỏ khi đổi PR và link PR mẫu hoạt động. Browser acceptance chạy trọn vòng sửa từ link mẫu với CrossHair thật, mô hình giả. `make test` đạt 95/95, cú pháp JS và `git diff --check` đạt.
+
+# Nội dung hiển thị cho người rà soát
+
+- Rút gọn lời hướng dẫn CrossHair (VLP §IV-D), giữ thao tác phê duyệt, việc thực thi mã Python cục bộ và phạm vi kết quả. Tóm tắt API theo số lời gọi đã kiểm tra và số ứng viên chưa đối chiếu. TypeScript hiển thị phạm vi hỗ trợ Python. Bỏ dòng cuối trang lặp thông tin và nhãn thử nghiệm trên giao diện.
+- `CODETRUST_PORT=8019 make run`, Chrome dùng mẫu vòng sửa và trạng thái kiểm tra API giả lập cho hai nhánh hiển thị còn lại. `make test` đạt 95/95, cú pháp JS và `git diff --check` đạt.
+
 # Hướng dẫn trình diễn đề xuất và kiểm chứng
 
 - Theo §IV-A và §IV-D của bài VLP, hướng dẫn Python mô tả nguồn phản hồi, xem diff, tạo phiên mới và kiểm chứng lại. Mẫu clamp độc lập được dùng vì snapshot PR GitHub chỉ có tệp thay đổi. TypeScript minh họa kiểm tra ca biên bằng `node --test`.

@@ -148,7 +148,7 @@ def verify_review_files(files: list[dict[str, str]], scope: list[str]) -> dict[s
     kb = load_kb()
     out = {"kb": kb["name"], "kb_doc_version": kb["doc_version"], "entries": len(kb["entries"]),
            "violations": [], "checked_calls": 0, "unresolved": [],
-           "note": "Chỉ kiểm tra lời gọi phân giải được tới mục KB; lời gọi khác chưa được kiểm tra. Bước chọn ứng viên bằng LLM chưa triển khai."}
+           "note": "Phạm vi kiểm tra gồm các API thư viện chuẩn Python có quy tắc đối chiếu."}
     for file in files:
         if file["path"] in scope:
             part = verify_file(file["path"], file["content"])

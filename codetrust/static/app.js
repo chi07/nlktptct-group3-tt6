@@ -137,9 +137,16 @@ function clearSnapshot() {
 }
 
 async function reviewGithubPr(reference, previous = null) {
+  const button = $(previous ? 'refresh-github-pr' : 'review-github-pr');
+  if (button.disabled) return;
+  const label = button.textContent;
   const repository = $('source-repo').disabled ? '' : $('source-repo').value.trim();
   if (!previous) clearSnapshot();
   const request = ++snapshotRequest;
+  button.disabled = true;
+  button.setAttribute('aria-busy', 'true');
+  button.innerHTML = '<span class="spinner" aria-hidden="true"></span> Đang tải PR…';
+  if (!previous) $('import-summary').textContent = 'Đang tải pull request từ GitHub…';
   try {
     const data = await api('/api/snapshots/github-pr', {
       method: 'POST', body: JSON.stringify({ pr: reference, repository }),
@@ -166,7 +173,13 @@ async function reviewGithubPr(reference, previous = null) {
       toast('Đã tải PR. Hãy kiểm tra phạm vi mã AI trước khi phân tích.');
     }
   } catch (error) {
+    if (request !== snapshotRequest) return;
+    if (!previous) $('import-summary').textContent = 'Chưa tải được pull request.';
     toast(error.message, true);
+  } finally {
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+    button.textContent = label;
   }
 }
 
@@ -203,9 +216,7 @@ async function analyzeChange(payload = payloadFromForm()) {
     $('setup-card').classList.add('collapsed');
     $('analysis-section').classList.remove('hidden');
     renderReview();
-    toast(state.review.analysis_mode === 'vlp_partial'
-      ? 'Đã hoàn tất phần phân tích VLP hiện có bằng mô hình. Hãy rà soát các liên kết và câu hỏi trước khi xác nhận.'
-      : 'Đã tạo mô tả AST và gợi ý cục bộ. Đây chưa phải phân tích VLP bằng mô hình.');
+    toast('Đã phân tích PR. Bạn có thể bắt đầu rà soát.');
   } catch (error) {
     toast(error.message, true);
   } finally {
@@ -219,8 +230,8 @@ function renderReview() {
   if (!review) return;
   $('analysis-title').textContent = review.title;
   $('analysis-mode').textContent = review.analysis_mode === 'vlp_partial'
-    ? `Tái tạo một phần VLP · ${review.vlp?.model || 'mô hình đã cấu hình'} · embedding top‑3 + đánh giá liên kết + taxonomy mismatch`
-    : 'Phân tích cục bộ · heuristic từ vựng (không phải tái tạo phương pháp LLM của paper)';
+    ? `Phân tích bằng mô hình · ${review.vlp?.model || 'Mô hình đã cấu hình'}`
+    : 'Phân tích cục bộ · Gợi ý liên kết theo từ khóa';
   if (review.analysis_coverage?.truncated) {
     $('analysis-mode').textContent += ` · Chỉ phân tích ${review.analysis_coverage.analyzed_units}/${review.analysis_coverage.total_units} mệnh đề`;
   }
@@ -363,7 +374,7 @@ function renderCallGraph() {
 }
 
 const CHECK_STATUS = { awaiting_reviewer_approval: 'Chờ phê duyệt', approved: 'Đã phê duyệt', needs_formalization: 'Cần hình thức hóa',
-  unsupported: 'Chưa hỗ trợ', counterexample: 'Có phản ví dụ', no_counterexample_found: 'Không tìm thấy phản ví dụ (không phải chứng minh)', confirmed_all_paths: 'Đã duyệt hết đường đi (trong giới hạn ký hiệu)', timeout: 'Hết thời gian', error: 'Lỗi công cụ', unknown: 'Không kết luận (unknown)', ran: 'Đã chạy' };
+  unsupported: 'Chưa hỗ trợ', counterexample: 'Có phản ví dụ', no_counterexample_found: 'Không tìm thấy phản ví dụ trong lượt kiểm tra', confirmed_all_paths: 'Đã duyệt hết đường đi (trong giới hạn ký hiệu)', timeout: 'Hết thời gian', error: 'Lỗi công cụ', unknown: 'Không kết luận (unknown)', ran: 'Đã chạy' };
 
 function renderResult(result) {
   if (!result) return '';
@@ -390,10 +401,18 @@ function renderChecks() {
 
 function renderStaticChecks() {
   const api = state.review.api_checks;
-  $('api-checks').innerHTML = api
-    ? `<div class="field-help">${escapeHtml(api.kb)} · ${api.entries} mục · đã kiểm tra ${api.checked_calls} lời gọi · ${api.violations.length} vi phạm · ${api.unresolved.length} lời gọi chưa phân giải (chỉ có ứng viên top-3, chưa kiểm tra). ${escapeHtml(api.note)}</div>`
-      + api.violations.map((v) => `<div class="check-card"><code>${escapeHtml(v.path)}:${v.line}</code> ${escapeHtml(v.message)}<br><a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer">Nguồn tài liệu</a></div>`).join('')
-    : '';
+  const hasPython = state.review.ai_generated_files.some(path => path.endsWith('.py'));
+  let apiSummary = 'Kiểm tra API thư viện chuẩn áp dụng cho Python.';
+  if (api && hasPython) {
+    apiSummary = api.checked_calls
+      ? `Đã kiểm tra ${api.checked_calls} lời gọi API Python, ghi nhận ${api.violations.length} vi phạm.`
+      : 'Chưa có lời gọi API Python nào đủ điều kiện kiểm tra.';
+    if (api.unresolved.length) {
+      apiSummary += ` Có ${api.unresolved.length} lời gọi có ứng viên API nhưng chưa được đối chiếu.`;
+    }
+  }
+  $('api-checks').innerHTML = `<div class="field-help">${apiSummary}</div>`
+    + (api?.violations || []).map((v) => `<div class="check-card"><code>${escapeHtml(v.path)}:${v.line}</code> ${escapeHtml(v.message)}<br><a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer">Tài liệu API</a></div>`).join('');
   const grammar = state.review.grammar_coverage;
   $('grammar-coverage').innerHTML = grammar
     ? `<div class="field-help">Đã mô tả ${grammar.described}/${grammar.statements} câu lệnh. ${grammar.unsupported.length ? 'Chưa hỗ trợ: ' + grammar.unsupported.map((u) => `${escapeHtml(u.node)} (${escapeHtml(u.path)}:${u.line})`).join(', ') : 'Không có câu lệnh nào ngoài bộ quy tắc.'}</div>`
@@ -405,12 +424,12 @@ async function runChecks() {
   const reviewId = state.review.id;
   const approved = [...document.querySelectorAll('[data-approve]:checked')].map((box) => box.dataset.approve);
   if (!approved.length) { toast('Hãy tích phê duyệt ít nhất một kiểm tra trước khi chạy.', true); return; }
-  if (!window.confirm('CrossHair sẽ thực thi mã đã tải lên trên máy này. Chỉ tiếp tục nếu bạn tin cậy mã. Chạy?')) return;
+  if (!window.confirm('CrossHair sẽ chạy mã Python của phiên này trên máy của bạn. Bạn có tin cậy mã và muốn tiếp tục không?')) return;
   $('run-checks').disabled = true;
   try {
     await api(`/api/reviews/${reviewId}/checks/run`, { method: 'POST', body: JSON.stringify({ approved_check_ids: approved }) });
     await reloadReview(reviewId);
-    toast('CrossHair đã chạy xong; kết quả không phải chứng minh hình thức.');
+    toast('Đã chạy xong. Xem kết quả từng kiểm tra.');
   } catch (error) {
     toast(error.message, true);
   } finally {
@@ -509,7 +528,6 @@ async function deleteReview() {
   }
 }
 
-$('sample-button').addEventListener('click', () => loadSample('/api/sample'));
 $('new-review-nav').addEventListener('click', async () => {
   if (state.review) {
     if (!window.confirm('Bắt đầu lượt rà soát mới và xóa phiên hiện tại khỏi bộ nhớ?')) return;
@@ -668,7 +686,6 @@ function renderRepair() {
   }).join('');
 }
 
-$('repair-sample-button').addEventListener('click',()=>loadSample('/api/sample/repair'));
 $('propose-repair').addEventListener('click',async()=>{
   const r = state.review;
   if (!r || !$('repair-source').value) return;
@@ -724,3 +741,10 @@ $('repair-panel').addEventListener('click',async(event)=>{
   } catch(error) { toast(error.message,true); await reloadReview(r.id).catch(()=>{}); }
   finally { button.disabled=false; }
 });
+
+const sampleRoutes = new Map([
+  ['pr', '/api/sample'],
+  ['repair', '/api/sample/repair'],
+]);
+const sampleRoute = sampleRoutes.get(new URLSearchParams(window.location.search).get('sample'));
+if (sampleRoute) loadSample(sampleRoute);
