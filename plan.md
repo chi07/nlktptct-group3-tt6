@@ -1,5 +1,7 @@
 # Checklist nghiệm thu đến 100%
 
+- [x] Tổng hợp đóng góp và hướng đánh giá trong [codetrust.md](codetrust.md).
+
 ## Giới hạn đầu vào theo PR — 2026-11-18
 
 - [x] Rút gọn tiêu đề và mô tả trang rà soát PR, xác nhận giao diện được phục vụ qua HTTP.

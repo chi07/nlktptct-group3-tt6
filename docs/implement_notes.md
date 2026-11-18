@@ -1,3 +1,7 @@
+# Tổng hợp đóng góp
+
+- [codetrust.md](../codetrust.md) đối chiếu các phần mở rộng với §IV-A–D và §V của VLP, dựa trên bằng chứng PR và vòng sửa đã ghi bên dưới.
+
 # Câu chữ trang rà soát
 
 - Rút gọn phần giới thiệu bước rà soát PR theo luồng §IV-A của VLP, dùng tiêu đề «Rà soát pull request» và «Tạo phiên rà soát». `make run` phục vụ đúng nội dung qua HTTP trên cổng tạm đã đóng sau khi kiểm tra. `make test` đạt 95/95.
