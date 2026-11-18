@@ -1,5 +1,7 @@
 # Bàn giao CodeTrust
 
+- Rà soát codebase: bỏ hàm và CSS không dùng, dùng chung chuẩn hóa đường dẫn và tô màu diff, siết route phiên và đóng phản hồi HTTP lỗi của model. `make test` 95/95 và Chrome chạy trọn vòng sửa với model giả, CrossHair thật.
+
 - Rà soát PR demo thật: CodeTrust nạp token từ `.env` lúc khởi động và phân tích cục bộ hai PR #1, cho 41 mệnh đề Python và 34 mệnh đề TypeScript. Bộ đọc diff nhận đúng dòng thêm bắt đầu bằng `++`. `make test` đạt 94/94.
 
 - Dọn mã đầu vào cũ sau khi chuyển sang PR. Bỏ bộ nhập ZIP/Git cục bộ chỉ còn test nội bộ và hợp nhất hướng dẫn TypeScript vào Markdown. `make test` đạt 93/93 và cả ba PR mẫu phân tích được qua HTTP cục bộ.

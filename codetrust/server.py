@@ -5,33 +5,34 @@ from __future__ import annotations
 import ast
 import copy
 import hashlib
-from datetime import datetime, timezone
 import json
 import re
 import os
+import subprocess
 import sys
 import threading
 import traceback
 import uuid
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-import vlp
-from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 import apikb
-import snapshot
 import github_pr
-import subprocess
-import verifier
 import repair as repair_tools
+import snapshot
+import verifier
+import vlp
+from snapshot import MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
+from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("CODETRUST_PORT", "8000"))
 MAX_BODY = 600_000
-from snapshot import MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
+REVIEW_ROUTE = re.compile(r"/api/reviews/([^/]+)(?:/([^/]+(?:/[^/]+)?))?")
 
 REVIEWS: dict[str, dict[str, Any]] = {}
 SNAPSHOTS: dict[str, dict[str, Any]] = {}
@@ -44,16 +45,6 @@ def words(text: str) -> set[str]:
     """Lowercase word set; snake_case and camelCase identifiers are split so `order_total` matches "order total"."""
     text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
     return {word.lower() for word in re.findall(r"[^\W_]{3,}", text)}
-
-
-def safe_path(raw_path: str) -> str:
-    path = PurePosixPath(raw_path.replace("\\", "/"))
-    if path.is_absolute() or not path.parts or any(part in {"..", "."} for part in path.parts):
-        raise ValueError("Đường dẫn tệp không hợp lệ.")
-    normalized = str(path)
-    if not normalized.endswith((".py", ".ts")):
-        raise ValueError(f"Chỉ nhận tệp .py hoặc .ts: {normalized}")
-    return normalized
 
 
 BINARY_OPERATORS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.FloorDiv: "//", ast.Mod: "%", ast.Pow: "**", ast.MatMult: "@",
@@ -124,19 +115,15 @@ class LiterateVisitor(ast.NodeVisitor):
         if node.orelse:
             self.add(node.orelse[0], "condition", "Nếu vòng lặp kết thúc mà không gặp `break` thì thực hiện khối `else` của vòng lặp.")
 
-    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:  # noqa: N802
-        self.add(node, "function", f"Khai báo hàm `{self.signature(node)}`.{self.decorators(node)}")
+    def visit_FunctionDef(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:  # noqa: N802
+        label = "hàm bất đồng bộ" if isinstance(node, ast.AsyncFunctionDef) else "hàm"
+        self.add(node, "function", f"Khai báo {label} `{self.signature(node)}`.{self.decorators(node)}")
         self.functions.append(node.name)
         self.function_defs.append((node.name, node))
         self.generic_visit(node)
         self.functions.pop()
 
-    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:  # noqa: N802
-        self.add(node, "function", f"Khai báo hàm bất đồng bộ `{self.signature(node)}`.{self.decorators(node)}")
-        self.functions.append(node.name)
-        self.function_defs.append((node.name, node))
-        self.generic_visit(node)
-        self.functions.pop()
+    visit_AsyncFunctionDef = visit_FunctionDef  # noqa: N815
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:  # noqa: N802
         bases = f" kế thừa từ `{', '.join(self.render(base) for base in node.bases)}`" if node.bases else ""
@@ -513,7 +500,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         statements.extend(description.pop("items"))
         coverage.append(description)
     changed_lines = imported["changed_lines"] if imported else {}
-    normalized_scope = {safe_path(path) for path in ai_generated_files}
+    normalized_scope = {snapshot.normalize_path(path) for path in ai_generated_files}
     reviewed_files = [{"path": path, "content": source} for path, source, _, _ in parsed] + typescript_files
     known_paths = {file["path"] for file in reviewed_files}
     if not normalized_scope or not normalized_scope.issubset(known_paths):
@@ -615,7 +602,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         "trace_links": links,
         "findings": findings,
         "call_edges": call_edges,
-        "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
         "crosshair": {"status": "not_run", "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."},
     }
     snapshot_text = json.dumps({"prompt": prompt, "files": sorted(review["files"], key=lambda item: item["path"]), "scope": sorted(normalized_scope)}, sort_keys=True, ensure_ascii=False)
@@ -640,7 +627,6 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
 
 
 def public_review(review: dict[str, Any]) -> dict[str, Any]:
-    # This prototype binds to loopback only and returns the source to its local reviewer UI.
     return copy.deepcopy(review)
 
 
@@ -699,8 +685,9 @@ class Handler(BaseHTTPRequestHandler):
         if route in {"/api/sample", "/api/sample/figure3", "/api/sample/repair"}:
             self.respond(200, sample_pr_snapshot(route))
             return
-        if route.startswith("/api/reviews/"):
-            review_id = route.rsplit("/", 1)[-1]
+        match = REVIEW_ROUTE.fullmatch(route)
+        if match and match[2] is None:
+            review_id = match[1]
             with LOCK:
                 review = REVIEWS.get(review_id)
             if review:
@@ -731,40 +718,32 @@ class Handler(BaseHTTPRequestHandler):
             if route == "/api/reviews/analyze":
                 self.respond(201, analyze_pr(payload))
                 return
-            if route.startswith("/api/reviews/") and route.endswith("/validation"):
-                review_id = route.split("/")[3]
-                result = self.save_validation(review_id, payload)
-                self.respond(200, result)
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/propose"):
-                review_id = route.split("/")[3]
-                result = propose_checks(review_id)
-                self.respond(200, result)
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/contract"):
-                self.respond(201, add_contract(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/suggest_contract"):
-                self.respond(200, suggest_contract_for(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/suggest_local_contract"):
-                self.respond(200, suggest_local_contract_for(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/repair/propose"):
-                self.respond(201, propose_repair_for(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/repair/apply"):
-                self.respond(201, apply_repair(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/repair/reject"):
-                self.respond(200, reject_repair(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/run"):
-                approved = payload.get("approved_check_ids")
-                if not isinstance(approved, list):
-                    raise ValueError("Cần danh sách approved_check_ids.")
-                self.respond(200, run_checks(route.split("/")[3], [str(x) for x in approved]))
-                return
+            match = REVIEW_ROUTE.fullmatch(route)
+            if match:
+                review_id, action = match.groups()
+                if action == "checks/run":
+                    approved = payload.get("approved_check_ids")
+                    if not isinstance(approved, list):
+                        raise ValueError("Cần danh sách approved_check_ids.")
+                    self.respond(200, run_checks(review_id, [str(item) for item in approved]))
+                    return
+
+                actions = {
+                    "validation": (200, self.save_validation),
+                    "checks/contract": (201, add_contract),
+                    "checks/suggest_contract": (200, suggest_contract_for),
+                    "checks/suggest_local_contract": (200, suggest_local_contract_for),
+                    "repair/propose": (201, propose_repair_for),
+                    "repair/apply": (201, apply_repair),
+                    "repair/reject": (200, reject_repair),
+                }
+                if action == "checks/propose":
+                    self.respond(200, propose_checks(review_id))
+                    return
+                if action in actions:
+                    status, handler = actions[action]
+                    self.respond(status, handler(review_id, payload))
+                    return
             self.respond(404, {"error": "Không tìm thấy API."})
         except ValueError as exc:
             self.respond(400, {"error": str(exc)})
@@ -780,8 +759,9 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận từ giao diện cục bộ."})
             return
         route = urlparse(self.path).path
-        if route.startswith("/api/reviews/"):
-            review_id = route.rsplit("/", 1)[-1]
+        match = REVIEW_ROUTE.fullmatch(route)
+        if match and match[2] is None:
+            review_id = match[1]
             with LOCK:
                 existed = REVIEWS.pop(review_id, None) is not None
             self.respond(200 if existed else 404, {"deleted": existed})
@@ -826,7 +806,7 @@ class Handler(BaseHTTPRequestHandler):
             return {"ok": True, "item_id": item_id, "validation": item["validation"]}
 
     def serve_static(self, filename: str, content_type: str) -> None:
-        root = __import__("pathlib").Path(__file__).parent / "static"
+        root = Path(__file__).parent / "static"
         file_path = root / filename
         try:
             body = file_path.read_bytes()
@@ -948,14 +928,6 @@ def find_function_node(source: str, target: str) -> ast.FunctionDef | None:
     if cls_node is None:
         return None
     return next((n for n in cls_node.body if isinstance(n, ast.FunctionDef) and n.name == fn_name), None)
-
-
-def top_level_function(source: str, name: str) -> ast.FunctionDef | None:
-    return find_function_node(source, name)
-
-
-def function_span(source: str, node: ast.FunctionDef) -> tuple[int, int]:
-    return min([node.lineno, *(d.lineno for d in node.decorator_list)]), node.end_lineno or node.lineno
 
 
 def get_review(review_id: str) -> dict[str, Any]:

@@ -7,12 +7,11 @@
 .scope-list{display:flex;flex-wrap:wrap;gap:6px}.scope-chip{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #e8eaf1;border-radius:6px;background:#fff;cursor:pointer;max-width:100%}.scope-chip input{position:absolute;opacity:0;width:1px;height:1px}.scope-check{width:13px;height:13px;border:1px solid #cfd4e0;border-radius:3px;color:transparent;font-size:9px;line-height:11px;text-align:center}.scope-chip input:checked+.scope-check{background:#6255d9;border-color:#6255d9;color:#fff}.scope-chip:has(input:checked){border-color:#d8d4fb;background:#faf9ff}.scope-file{font:400 8px 'DM Mono',monospace;color:#657085;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scope-tag{font:500 7px 'DM Mono',monospace;color:#746bd0;background:#f0efff;border-radius:3px;padding:2px 4px}.scope-placeholder{color:#9aa1af;font-size:9px}.setup-card.collapsed{display:none}
 .scope-mini{font:500 7px 'DM Mono',monospace;color:#a2a8b4;background:#f5f6f8;border-radius:3px;padding:3px 4px}.scope-mini-ai{color:#6e65c8;background:#f1efff}
 
-/* Readability pass: keep review content comfortable to scan. */
 body{font-size:15px;line-height:1.55}
 .page-heading h1{font-size:32px;line-height:1.2}
 .page-heading p,.section-title-copy p,.panel-subtitle,.verification-copy p{font-size:14px;line-height:1.55}
 .eyebrow,.breadcrumbs,.nav-item,.recent-item{font-size:12px}
-.field,.field label,.field-label,.subsection-heading strong{font-size:14px;line-height:1.45}
+.field,.field label,.subsection-heading strong{font-size:14px;line-height:1.45}
 input,select,textarea{font-size:14px;line-height:1.5}
 .field-help,.privacy-hint,.prototype-footnote{font-size:12px;line-height:1.55}
 .section-title-copy h2,.panel-heading h3,.verification-copy h3{font-size:18px;line-height:1.35}
@@ -26,7 +25,7 @@ input,select,textarea{font-size:14px;line-height:1.5}
 .scope-tag,.scope-mini{font-size:10px;line-height:1.4}
 .scope-placeholder{font-size:12px}
 
-@media(max-width:800px){body{font-size:15px}.page-heading h1{font-size:28px}.page-heading p,.panel-subtitle,.section-title-copy p,.verification-copy p{font-size:14px}.field,.field label,.field-label,.subsection-heading strong{font-size:14px}.finding-card p,.trace-requirement,.trace-target,.call-edge,.doc-text,.code-block,.line-content{font-size:13px}}
+@media(max-width:800px){body{font-size:15px}.page-heading h1{font-size:28px}.page-heading p,.panel-subtitle,.section-title-copy p,.verification-copy p{font-size:14px}.field,.field label,.subsection-heading strong{font-size:14px}.finding-card p,.trace-requirement,.trace-target,.call-edge,.doc-text,.code-block,.line-content{font-size:13px}}
 @media(max-width:520px){.page-heading h1{font-size:25px}.section-title-copy h2,.panel-heading h3,.verification-copy h3{font-size:17px}.button,.tiny-button{font-size:13px}.code-block,.line-content{font-size:12px}}
 .ai-consent-block{margin-top:12px;padding:12px 14px;border:1px solid #e8eaf1;border-radius:7px;background:#fbfcff}.ai-consent-block label{display:flex;align-items:flex-start;gap:9px;color:#485367;font-size:13px;font-weight:600;line-height:1.5}.ai-consent-block input{width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:#6255d9}.ai-consent-block small{display:block;margin:5px 0 0 25px;color:#778195;font-size:12px;line-height:1.5}.document-group{margin:10px 0;border:1px solid #e9ebf1;border-radius:7px;background:#fff}.document-group>summary{padding:11px 12px;cursor:pointer;color:#384256;font-size:14px;font-weight:700;line-height:1.45}.document-group>summary span{display:block;color:#929aaa;font-size:11px;font-weight:400;overflow-wrap:anywhere}.document-group-items{display:grid;gap:8px;padding:0 9px 9px}.document-group .document-item{margin:0}.doc-text code{padding:1px 4px;border-radius:3px;background:#f2f1fc;color:#544ab8;font:500 12px/1.5 'DM Mono',monospace}.analysis-mode{display:inline-block;margin-top:5px;color:#727b8d;font-size:12px}.finding-evidence{color:#7a8497;font-size:12px;line-height:1.5;margin:6px 0 0}.finding-confidence{color:#9992d4;font-size:11px}
 
@@ -46,7 +45,6 @@ input,select,textarea{font-size:14px;line-height:1.5}
 .check-card .check-approval input[type="checkbox"]{width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;padding:0;accent-color:var(--purple)}
 .check-card .check-approval span{min-width:0}
 
-/* Review/repair uses the existing workspace; color is reserved for code changes. */
 .repair-panel{margin-top:18px;padding:20px;min-width:0;color:var(--ink);scroll-margin-top:80px}
 .repair-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
 .repair-heading h3{margin:0;font-size:20px;line-height:1.3}

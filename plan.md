@@ -2,6 +2,8 @@
 
 ## Giới hạn đầu vào theo PR — 2026-11-18
 
+- [x] Dọn mã lặp và mã không dùng. Kiểm thử API từ chối route phiên sai cấu trúc, chạy 95 test và browser acceptance vòng sửa.
+
 - [x] Kiểm tra hai PR demo thật trên `main` qua HTTP cục bộ. Lần tải đầu chạy bằng token trong `.env`. Thêm kiểm thử hồi quy cho hunk có dòng bắt đầu bằng `++`.
 
 - [x] Xóa mã ZIP/Git cục bộ đã mất điểm vào, giữ kiểm thử HTTP từ chối upload. Chạy lại 93 test và ba PR mẫu.

@@ -107,6 +107,28 @@ class SnapshotHttpTests(unittest.TestCase):
         self.assertIsNone(review["source"]["head_commit"])
         self.assertEqual(review["files"], sample["files"])
 
+    def test_review_endpoints_require_exact_routes(self):
+        review = server.analyze_pr({
+            "snapshot_id": server.sample_pr_snapshot("/api/sample/repair")["id"],
+            "ai_generated_files": ["clamp.py"],
+        })
+        path = f"/api/reviews/{review['id']}"
+        for method, route in (
+            ("GET", f"/api/reviews/extra/{review['id']}"),
+            ("DELETE", f"/api/reviews/extra/{review['id']}"),
+            ("POST", path + "/extra/validation"),
+        ):
+            request = urllib.request.Request(
+                self.base + route, method=method, data=b"{}" if method == "POST" else None,
+                headers={"Content-Type": "application/json"},
+            )
+            with self.assertRaises(urllib.error.HTTPError) as raised:
+                urllib.request.urlopen(request)
+            with raised.exception as response:
+                self.assertEqual(response.code, 404)
+        with urllib.request.urlopen(self.base + path) as response:
+            self.assertEqual(json.load(response)["id"], review["id"])
+
     def test_http_imports_and_analyzes_github_pr_by_snapshot_id(self):
         file = {"path": "total.py", "content": "x = 2\n"}
         imported = {

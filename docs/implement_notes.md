@@ -1,3 +1,10 @@
+# Rà soát mã và giảm trùng lặp
+
+- Soát đường gọi Python bằng AST và tìm tham chiếu, đối chiếu selector CSS với HTML/JS, đọc kiểm thử và danh sách tệp. Bỏ hai helper không có nơi gọi, selector không dùng và comment CSS chỉ nhắc lại vai trò hiển thị. Giữ các mẫu VLP, tài liệu IT5440 và số liệu benchmark phục vụ tái lập.
+- Chuẩn hóa đường dẫn theo một hàm cho snapshot và phạm vi AI. Dùng chung visitor hàm Python đồng bộ/bất đồng bộ, và một formatter diff cho PR lẫn bản vá trong vòng §IV-A/Hình 3. Các API phiên định tuyến theo cấu trúc đầy đủ. Test HTTP xác nhận route thừa segment trả 404 và phiên vẫn đọc được qua route chính xác.
+- Luồng xử lý lỗi VLP đóng phản hồi HTTP và chấp nhận trường lỗi 429 sai kiểu mà vẫn dùng retry. Bộ test chạy cục bộ, không gọi model thật.
+- `make test` đạt 95/95. `make run` mở trên loopback. `node --check` cho JS giao diện, parser TypeScript và browser test đạt. Playwright/Chrome chạy toàn bộ vòng sửa với fixture model và CrossHair 0.0.113 ở 1440/768/390, gồm hiển thị diff, áp dụng, xác nhận lại và xuất JSON. Trước sửa có phản ví dụ `clamp(1, 0)`, sau sửa công cụ trả `confirmed_all_paths` trong giới hạn.
+
 # Rà soát luồng GitHub PR
 
 - Nạp cấu hình cục bộ trước khi nhận request đầu tiên. Khởi động bằng `env -u CODETRUST_GITHUB_TOKEN CODETRUST_PORT=8014 make run`, rồi gọi thẳng API nhập PR để kiểm chứng token được đọc từ `.env` trước health hoặc analyze.

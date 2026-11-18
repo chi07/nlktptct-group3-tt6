@@ -274,14 +274,22 @@ function renderFiles() {
   renderDiff(active.path);
 }
 
+function formatDiff(diff) {
+  let inHunk = false;
+  return diff.split('\n').map(line => {
+    if (line.startsWith('@@')) inHunk = true;
+    const style = line.startsWith('@@') ? 'diff-hunk'
+      : inHunk && line.startsWith('+') ? 'diff-add'
+      : inHunk && line.startsWith('-') ? 'diff-del' : '';
+    return `<span class="${style}">${escapeHtml(line) || ' '}</span>`;
+  }).join('');
+}
+
 function renderDiff(path) {
   const diff = state.review.diff?.[path];
   $('diff-card').hidden = !diff;
   if (diff) {
-    $('diff-view').innerHTML = diff.split('\n').map((line) => {
-      const cls = line.startsWith('@@') ? 'diff-hunk' : line.startsWith('+') && !line.startsWith('+++') ? 'diff-add' : line.startsWith('-') && !line.startsWith('---') ? 'diff-del' : '';
-      return `<span class="${cls}">${escapeHtml(line)}</span>`;
-    }).join('');
+    $('diff-view').innerHTML = formatDiff(diff);
   }
   $('manifest-card').hidden = !state.review.manifest?.length;
   if (state.review.manifest?.length) renderManifest(state.review.manifest, $('manifest-view'));
@@ -616,7 +624,7 @@ function renderRepair() {
     + goals.map(g=>`<div class="repair-goal"><strong>${escapeHtml(REPAIR_LABELS[g.status] || g.status)}</strong><p>${escapeHtml(g.function)} · ${escapeHtml(g.property)}</p>${g.reformulated ? '<p>Reviewer đã diễn đạt lại thuộc tính; kết quả mới không so sánh trực tiếp với assertion cũ.</p>' : ''}${g.contract ? `<button class="tiny-button" data-draft-goal="${escapeHtml(g.id)}">Điền hợp đồng gốc vào bản nháp</button>` : '<p class="field-help">Nếu assertion đã mất hoặc đổi, chọn mục tiêu này ở form hợp đồng để diễn đạt lại. Mục tiêu chưa được kiểm tra không phải đã sửa xong.</p>'}</div>`).join('')
     + (goals.length ? `<p class="repair-meta">${r.repair_verification?.checked || 0}/${goals.length} mục tiêu đã kiểm tra trong giới hạn. Kết quả không chứng minh toàn bộ chương trình.</p>` : '');
   $('repair-proposals').innerHTML = (r.repairs || []).slice().reverse().map(p => {
-    const diff = (p.diff || '').split('\n').map(line=>`<span class="${line.startsWith('@@') ? 'diff-hunk' : line.startsWith('+') && !line.startsWith('+++') ? 'diff-add' : line.startsWith('-') && !line.startsWith('---') ? 'diff-del' : ''}">${escapeHtml(line) || ' '}</span>`).join('');
+    const diff = formatDiff(p.diff || '');
     return `<article class="repair-proposal"><header><h4>${escapeHtml(p.path)} · ${escapeHtml(p.function)}()</h4><strong>${escapeHtml(REPAIR_LABELS[p.status] || p.status)}</strong></header><p>${escapeHtml(p.explanation)}</p><p class="repair-meta">${escapeHtml(p.provenance?.model || '')} · ${escapeHtml(p.provenance?.endpoint_host || '')} · ${escapeHtml(p.created_at || '')}<br>Snapshot gốc: ${escapeHtml(p.base_snapshot_sha256)}<br>Candidate: ${escapeHtml(p.candidate_sha256)}</p><details ${p.status === 'proposed' ? 'open' : ''}><summary>Diff so với snapshot hiện tại khi đề xuất</summary><pre class="repair-diff" tabindex="0">${diff}</pre></details><div class="repair-actions">${p.status === 'proposed' ? `<button class="button button-primary" data-apply-repair="${escapeHtml(p.id)}">Áp dụng vào phiên mới</button><button class="button button-secondary" data-reject-repair="${escapeHtml(p.id)}">Bác bỏ đề xuất</button>` : ''}${p.child_review_id ? `<button class="button button-secondary" data-open-review="${escapeHtml(p.child_review_id)}">Mở phiên sau sửa</button>` : ''}</div>${p.rejection_reason ? `<p>Lý do: ${escapeHtml(p.rejection_reason)}</p>` : ''}</article>`;
   }).join('');
 }

@@ -81,10 +81,13 @@ def _post_json(path: str, payload: dict[str, Any]) -> dict[str, Any]:
         except urllib.error.HTTPError as exc:
             if exc.code == 429:
                 try:
-                    body = json.loads(exc.read().decode("utf-8"))
+                    with exc:
+                        body = json.loads(exc.read().decode("utf-8"))
                 except (json.JSONDecodeError, UnicodeDecodeError):
                     body = {}
-                error = body.get("error", {}) if isinstance(body, dict) else {}
+                error = body.get("error") if isinstance(body, dict) else None
+                if not isinstance(error, dict):
+                    error = {}
                 code = str(error.get("code", "")).lower()
                 message = str(error.get("message", "")).lower()
                 kind = str(error.get("type", "")).lower()
@@ -99,7 +102,8 @@ def _post_json(path: str, payload: dict[str, Any]) -> dict[str, Any]:
                     time.sleep(max(delay, 0.5))
                     continue
                 raise VLPError("OpenAI tiếp tục giới hạn tốc độ sau khi đã thử lại có giãn cách. Hãy thử lại sau hoặc giảm tần suất.") from None
-            # Do not forward provider response bodies: they can contain submitted text.
+            # Provider response bodies may contain submitted text.
+            exc.close()
             if exc.code in {401, 403}:
                 raise VLPError("Nhà cung cấp từ chối khóa API hoặc quyền truy cập.") from None
             raise VLPError(f"Dịch vụ mô hình trả lỗi HTTP {exc.code}.") from None
