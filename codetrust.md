@@ -1,10 +1,10 @@
 # CodeTrust — Đưa VLP vào quy trình rà soát pull request
 
-CodeTrust áp dụng Verifiable Literate Programming (VLP) để người rà soát đối chiếu mã trong một pull request với yêu cầu ban đầu, xem bản sửa và chạy lại kiểm tra trên phiên mới. Đóng góp chính của dự án là **gắn quyết định rà soát và kết quả kiểm chứng với từng phiên bản mã trong PR**.
+CodeTrust áp dụng một phần Verifiable Literate Programming (VLP). Phương pháp được kế thừa gồm trích mô tả hành vi từ mã, đối chiếu với yêu cầu, xác nhận của người rà soát, sửa mã và kiểm chứng thuộc tính. Bài báo trình bày vòng này trên mã Python sinh từ yêu cầu (§IV-A–D). CodeTrust đưa vòng rà soát vào PR GitHub có sẵn và **gắn từng quyết định, bản sửa và kết quả kiểm chứng với đúng phiên bản mã**. Đây là cải tiến về quy trình và khả năng truy vết. Hiệu quả phát hiện lỗi so với VLP gốc còn cần thực nghiệm đối chứng.
 
 ## Những điểm nổi bật so với bài báo gốc
 
-| Đóng góp của CodeTrust | So với VLP gốc | Bằng chứng hiện có |
+| Phần mở rộng | Bài báo gốc làm gì → CodeTrust cải tiến gì | Bằng chứng hiện có |
 |---|---|---|
 | **Rà soát PR GitHub theo bản mã cụ thể** | VLP bắt đầu từ yêu cầu và sinh mã Python (§IV-A, Hình 3). CodeTrust bắt đầu từ PR có sẵn, lưu SHA base/head, hiển thị diff, đánh dấu mệnh đề giao với dòng thay đổi và cho reviewer chọn tệp do AI tạo. | Đã nhập hai PR demo thật, mỗi PR có ba tệp. Phân tích cục bộ tạo 41 mệnh đề Python và 34 mệnh đề TypeScript. |
 | **Theo dõi quyết định qua các vòng sửa** | VLP đưa phản hồi và phản ví dụ vào vòng sửa (§IV-A, §IV-D). CodeTrust lưu diff đề xuất, quyết định áp dụng hoặc bác bỏ, liên kết phiên cha–con và trạng thái xác nhận. Reviewer xác nhận và phê duyệt lại trên phiên con. Nếu thuộc tính cũ bị thay đổi hoặc mất, phiên mới đánh dấu mục tiêu cần diễn đạt lại. | Kiểm thử Chrome với mô hình giả và CrossHair thật ghi nhận phản ví dụ `clamp(1, 0)` trước sửa. Sau khi áp dụng và chạy lại cùng hợp đồng, CrossHair duyệt hết đường đi trong giới hạn. |
