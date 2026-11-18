@@ -6,7 +6,9 @@
 
 ## Trạng thái thực tế
 
-Trạng thái từng FR, từng mục bài báo và điểm lệch giữa SRS với mã nằm ở [traceability.md](traceability.md). SRS dưới đây mô tả đích; nhiều FR (đăng nhập, cloud, kiểm thử động) chưa triển khai. FR-10 yêu cầu 7 trạng thái kết quả, mã hiện có 3 (`counterexample`, `no_counterexample_found`, `unknown`).
+Trạng thái từng FR, từng mục bài báo và điểm lệch giữa SRS với mã nằm ở [traceability.md](traceability.md). SRS dưới đây mô tả đích; nhiều FR (đăng nhập, cloud, kiểm thử động) chưa triển khai. Checker hiện phân biệt counterexample/confirmed_all_paths/no_counterexample_found/timeout/unsupported/error, cùng not_run ở phiên; không coi kết quả trong bound là chứng minh toàn cục.
+
+S08 đã có luồng đề xuất/diff/apply/reject và snapshot con. Reviewer phải xác nhận/phê duyệt lại trước CrossHair, với mục tiêu kiểm chứng giữ từ cha; contract cũ là bản nháp, assertion mất/đổi ngữ cảnh cần formalization. Phạm vi hiện hành là một hàm đồng bộ cấp module, giới hạn vòng cấu hình; không sửa cây Git. Provenance phân biệt commit nguồn với mã vá. API dùng `/api/reviews/{id}/repair/propose|apply|reject`, `/validation` và `/checks/contract|propose|run`; apply cần approved và expected_snapshot_sha256. Kiểm thử HTTP/UI và CrossHair thật có evidence trong `reports/`; đề xuất bằng LLM thật chưa nghiệm thu, xem đầu `implement_notes.md`.
 
 ## Yêu cầu nghiệm thu chi tiết
 

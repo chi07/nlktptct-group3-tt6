@@ -1,5 +1,11 @@
 # Ma trận truy vết: yêu cầu → bài báo → triển khai → bằng chứng → trạng thái
 
+**Triển khai S08 (2026-11-18):** §IV-A/Hình 3/§IV-D → `repair.py`, API/UI propose/diff/apply/reject, snapshot con/pending, retained goals và recheck sau duyệt. `reports/s08-tests.txt`: 91 ca, 88 đạt, 3 skipped; `reports/s08_browser_evidence.json`: Chrome UI/HTTP + CrossHair thật, counterexample clamp(1,0) → confirmed_all_paths sau xác nhận lại cùng contract. Bộ sinh patch trong browser test là mô hình giả; còn thiếu lượt LLM thật được phép nên S08 vẫn Một phần theo nghiệm thu đầy đủ. Đã sửa mất criteria/provenance trong apply và thêm requirements hash. Phân biệt các mô tả “chưa có UI/snapshot/recheck” bên dưới là ghi chú lịch sử; trạng thái mới và giới hạn nằm ở đầu implement_notes.md.
+
+**Kế hoạch S08 theo phần việc được giao (2026-11-18):** [plan.md](../plan.md) phần đầu ánh xạ §IV-A tr. 4, Hình 3 tr. 5, §IV-D tr. 7 sang payload sửa, candidate/diff, snapshot con, xác nhận lại và recheck. Đã xác minh PDF Downloads trùng bản repo và chạy riêng test vòng sửa (7 đạt, 2 skipped trên 9 ca). Đây là kế hoạch chưa triển khai; S08 tiếp tục là Một phần, không tự đóng sau mốc lập kế hoạch.
+
+**Rà soát bổ sung 2026-11-18:** xem đầu [implement_notes.md](implement_notes.md) và [CONTEXT.md](../CONTEXT.md). Trên Python 3.10.18/Git 2.25.1, 75 test gồm 56 đạt, 6 errors và 13 skipped (chưa có CrossHair); không tái xác nhận được mốc “75/75” ở môi trường này. HTTP Hình 3 và cú pháp JavaScript hoạt động. Có hai artifact LLM cũ trong `reports/` nhưng thiếu provenance; baseline local mới ở `reports/benchmark_local_2026-11-18.json`. Đã tái hiện lỗi mất criteria/metadata qua vòng sửa, hash không phân biệt criteria và phân bổ FP sai taxonomy; S08/S10 vẫn mở. Những ghi chú “chưa có số liệu LLM” và số kiểm thử phía dưới là lịch sử, cần đọc cùng bổ sung này.
+
 Cập nhật theo mã và lần chạy `make test` (65 kiểm thử đạt). Trang bài báo là số trang của `papers/2607.02333v1.pdf`. Số liệu của tác giả chỉ được trích làm nguồn, CodeTrust chưa tái tạo số liệu nào của họ.
 
 Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `requirements.md`; **Một phần** = có triển khai chạy được nhưng thiếu bằng chứng, hoặc thiếu phần của bài báo; **Chưa** = chưa có; **Chặn** = có mã nhưng chưa kiểm chứng được vì thiếu dịch vụ hoặc người tham gia.

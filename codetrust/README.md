@@ -6,10 +6,10 @@ The current UI is plain HTML/CSS/JavaScript served by a Python standard-library 
 
 ## Run locally
 
-From the repository root:
+From the repository root (the directory containing the top-level Makefile):
 
 ```sh
-python3 server.py
+make run
 ```
 
 Open <http://127.0.0.1:8000> and choose **Tải PR mẫu**. Sessions stay in process memory; restart the server to clear them.
@@ -36,12 +36,29 @@ LLM analysis is off unless the reviewer checks the explicit consent box. When en
 
 ## Prototype limitations
 
-- This is only a partial reproduction: it does not implement code generation or repair loops, the full VLP grammar, or LLM-assisted API selection. The API knowledge base has 10 entries. CrossHair properties are written by the reviewer, not derived automatically. LLM findings are suggestions requiring human validation. No LLM result has been measured yet.
-- The user supplies the changed-file snapshot; Git base/head diff ingestion is not implemented yet.
+- This is a partial reproduction: code generation from scratch, the full VLP grammar and LLM-assisted API selection are not implemented. A reviewer-controlled repair loop is available: edited statement / confirmed finding / counterexample → proposal with exact candidate diff → approved child snapshot → revalidation → approved CrossHair checks. The API knowledge base has 10 entries. Repair-model quality has not been evaluated by the S08 browser test, which uses an explicit fake model.
+- File, ZIP and read-only local Git base/head ingestion are available, with manifests and source provenance.
 - The Vietnamese literate converter is a small AST rule set, not the complete VLP grammar; Python-level API calls are flagged rather than explained using retrieved API documentation.
-- CrossHair runs only after the reviewer approves a check; it imports and executes the submitted code. Install it with `python3 -m venv .venv && .venv/bin/pip install crosshair-tool==0.0.113` in `codetrust/`; without it the checks report `unknown` and CrossHair tests are skipped. `no_counterexample_found` is not a proof.
+- CrossHair runs only after the reviewer approves a check; it imports and executes the submitted code. Install `requirements-verifier.txt` into the project SDK (for example `.venv` at the repository root). Without it the checks report `error` and dependent tests are skipped. `no_counterexample_found` is not a proof.
 - There is no authentication, durable database, SSO, tenant isolation, production-grade archive upload, or cloud deployment. Use only the fictional sample or non-sensitive code you are authorized to share. Do not expose this server to a public or company network.
 
 The next engineering steps are in `plan.md`; the requirement-to-evidence matrix is in `docs/traceability.md`. This repository contains the prototype; the current project plan and SRS are maintained in the original workspace.
 
 Choose **Tải ví dụ Hình 3** to review the paper-inspired file conflict case. The app submits the buggy fragment for static review. The local test suite checks the in-memory reproduction and its clarified variant with `python3 -m unittest discover -s tests`.
+
+## Repair API and verification
+
+`POST /api/reviews/{id}/repair/propose` accepts exactly one of `statement_id` (edited), `finding_id` (confirmed), or `check_id` (current counterexample), optional `reviewer_note`, and explicit `allow_external_ai: true` when the session has no AI consent. An unlocated finding needs a selected `path` and module-level `function`. The result includes the original/revised function, unified diff, candidate files/hash, evidence fingerprint and model provenance. Model output cannot change signature/decorators, patch context files or add module-level definitions.
+
+`POST .../repair/apply` requires `repair_id`, `approved: true` and `expected_snapshot_sha256`. It applies the previewed candidate once; retry returns the same child. Stale evidence, rejected proposals and in-progress duplicate applies are rejected. Apply never calls CrossHair or a model. `POST .../repair/reject` records an optional reason. `GET /api/reviews/{id}` and JSON export include proposal events, parent/root/children links, round count, source/requirements hashes and verification obligations.
+
+Every child starts with pending validations and no approved checks/results. Reuse `/validation`, `/checks/contract`, `/checks/propose` and `/checks/run`. A contract can carry `goal_id` to formalize a retained assertion goal. Exact old contracts are compared as the same property; a reviewer-formalized replacement is marked `reformulated`, never presented as the original assertion passing. Assertion deletion, predicate changes, ambiguous mapping or changed execution context require formalization. This mapping is conservative and cannot establish semantic equivalence of arbitrary programs.
+
+Run Python/HTTP tests from the root with `make test` and JavaScript syntax with `node --check codetrust/static/app.js`. Optional browser acceptance requires an installed Playwright package and Chrome; it launches a dedicated fixture server (fake model, real CrossHair):
+
+```sh
+CODETRUST_PYTHON="$PWD/.venv/bin/python" CODETRUST_PLAYWRIGHT=/path/to/playwright \
+  node codetrust/tests/browser_repair.cjs
+```
+
+Browser evidence is written to `/tmp/codetrust-s08-browser` by default (`CODETRUST_BROWSER_OUTPUT` overrides it). `browser_server.py` is test-only and is never loaded by the application. No production endpoint returns a reference patch. Real model proposals require the configured provider and per-call consent; failed calls do not create a proposal or modify source.

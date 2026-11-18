@@ -73,10 +73,12 @@ class GrammarTests(unittest.TestCase):
         self.assertEqual(inner["parent_id"], condition["id"])
         self.assertEqual(outer["parent_id"], function["id"])
 
+    @unittest.skipUnless(hasattr(ast, "TypeAlias"), "TypeAlias chỉ có từ Python 3.12")
     def test_unsupported_statements_are_reported_not_hidden(self):
         _, coverage = visit("type Alias = int\nx = 1\n")
         self.assertEqual([u["node"] for u in coverage["unsupported"]], ["TypeAlias"])
 
+    @unittest.skipUnless(hasattr(ast, "TypeAlias"), "TypeAlias chỉ có từ Python 3.12")
     def test_analyze_exposes_grammar_coverage(self):
         review = server.analyze({"prompt": "p", "files": [{"path": "m.py", "content": "type A = int\n"}], "ai_generated_files": ["m.py"]})
         self.assertEqual(review["grammar_coverage"]["unsupported"][0]["node"], "TypeAlias")

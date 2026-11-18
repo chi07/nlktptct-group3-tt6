@@ -8,6 +8,7 @@ import hashlib
 from datetime import datetime, timezone
 import json
 import re
+import os
 import sys
 import threading
 import traceback
@@ -22,9 +23,10 @@ from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_con
 import apikb
 import snapshot
 import verifier
+import repair as repair_tools
 
 HOST = "127.0.0.1"
-PORT = 8000
+PORT = int(os.environ.get("CODETRUST_PORT", "8000"))
 MAX_BODY = 600_000
 from snapshot import MAX_ARCHIVE_BYTES, MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
@@ -424,7 +426,7 @@ def import_snapshot_git(payload: dict[str, Any]) -> dict[str, Any]:
     return store_snapshot(result)
 
 
-def analyze(payload: dict[str, Any]) -> dict[str, Any]:
+def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
     prompt = str(payload.get("prompt", "")).strip()
     prompt_source = str(payload.get("prompt_source", "original"))
     allow_external_ai = payload.get("allow_external_ai", False)
@@ -594,14 +596,20 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     review["snapshot_sha256"] = hashlib.sha256(snapshot_text.encode("utf-8")).hexdigest()
     review["source"]["snapshot_sha256"] = review["snapshot_sha256"]
     review["validation_history"] = []
+    review["requirements_sha256"] = repair_tools.requirements_hash(review)
+    review["root_review_id"] = review_id
+    review["repair_round"] = 0
+    review["max_repair_rounds"] = repair_round_limit()
+    review["children"] = []
     review["analysis_mode"] = "local_heuristic"
     review["vlp"] = {"model": configured_model(), "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."}
     if allow_external_ai:
         if not prompt.strip() and prompt_source != "unavailable":
             raise ValueError("Hãy nhập yêu cầu hoặc chọn nguồn yêu cầu là không có trước khi phân tích bằng AI.")
         review = run_vlp(review)
-    with LOCK:
-        REVIEWS[review_id] = review
+    if persist:
+        with LOCK:
+            REVIEWS[review_id] = review
     return public_review(review)
 
 
@@ -674,6 +682,13 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/api/sample/figure3":
             self.respond(200, figure3_payload())
             return
+        if route == "/api/sample/repair":
+            self.respond(200, {"title": "Vòng sửa · Chặn giá trị trong khoảng", "prompt_source": "original",
+                "prompt": "Return x clamped to the interval [0, hi]. Assume hi >= 0.",
+                "acceptance_criteria": "With hi >= 0, the result must satisfy 0 <= result <= hi.",
+                "ai_generated_files": ["clamp.py"], "files": [{"path": "clamp.py", "content":
+                    "def clamp(x: int, hi: int) -> int:\n    if x < 0:\n        return 0\n    return x\n"}]})
+            return
         if route == "/api/sample":
             self.respond(200, sample_payload())
             return
@@ -735,6 +750,9 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if route.startswith("/api/reviews/") and route.endswith("/repair/apply"):
                 self.respond(201, apply_repair(route.split("/")[3], payload))
+                return
+            if route.startswith("/api/reviews/") and route.endswith("/repair/reject"):
+                self.respond(200, reject_repair(route.split("/")[3], payload))
                 return
             if route.startswith("/api/reviews/") and route.endswith("/checks/run"):
                 approved = payload.get("approved_check_ids")
@@ -822,6 +840,10 @@ class Handler(BaseHTTPRequestHandler):
 def invalidate_checks(review: dict[str, Any]) -> None:
     review.pop("derived_checks", None)
     review["crosshair"] = {"status": "not_run", "reason": "Nội dung rà soát đã thay đổi; cần chuẩn bị và phê duyệt lại kiểm tra."}
+    repair_tools.refresh_goals(review)
+    for proposal in review.get("repairs", []):
+        if proposal["status"] == "proposed":
+            proposal["status"] = "stale"
 
 
 def propose_checks(review_id: str) -> dict[str, Any]:
@@ -857,6 +879,7 @@ def propose_checks(review_id: str) -> dict[str, Any]:
                 checks.append({**contract, "status": "awaiting_reviewer_approval"})
         review["derived_checks"] = checks
         review["crosshair"] = {"status": "not_run", "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."}
+        repair_tools.refresh_goals(review)
         return {"checks": checks, "crosshair": review["crosshair"]}
 
 def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -874,14 +897,25 @@ def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("Hợp đồng phải gắn với một mệnh đề đã được xác nhận nguyên văn.")
         if not target:
             raise ValueError("Mệnh đề phải nằm trong hàm hoặc phương thức lớp cấp module.")
+        goal = None
+        if payload.get("goal_id"):
+            goal = next((g for g in review.get("required_checks", []) if g["id"] == payload["goal_id"]), None)
+            if not goal or goal["path"] != statement["path"] or goal["function"] != target:
+                raise ValueError("Mục tiêu cũ không thuộc hàm của mệnh đề đã chọn.")
+            if goal["kind"] == "contract" and contract != goal["contract"]:
+                raise ValueError("Cần giữ hợp đồng gốc để so sánh cùng mục tiêu kiểm chứng.")
         contracts = [c for c in review.setdefault("contracts", []) if c["source_statement"] != statement["id"]]
         contracts.append({
             "id": f"contract-{statement['id']}", "kind": "contract", "path": statement["path"],
             "line": statement["line"], "function": target,
             "property": f"pre: {contract['pre'] or 'True'}; post: {contract['post']}",
             "contract": contract, "source_statement": statement["id"],
+            "goal_id": goal["id"] if goal else None,
         })
         review["contracts"] = contracts
+        if goal and goal["kind"] == "existing_assertion":
+            goal["formalized_contract"] = contract
+            goal["reformulated"] = True
         invalidate_checks(review)
         return {"contract": contracts[-1]}
 
@@ -975,83 +1009,177 @@ def suggest_contract_for(review_id: str, payload: dict[str, Any]) -> dict[str, A
     return {"statement_id": statement["id"], "valid": True, "contract": contract, "rationale": draft["rationale_vi"], "status": "draft_not_saved"}
 
 
+def repair_round_limit() -> int:
+    try:
+        return max(1, min(20, int(os.environ.get("CODETRUST_MAX_REPAIR_ROUNDS", "3"))))
+    except ValueError:
+        return 3
+
+
+def repair_event(review: dict, proposal: dict, event: str) -> None:
+    review.setdefault("repair_history", []).append({
+        "at": datetime.now(timezone.utc).isoformat(), "repair_id": proposal["id"],
+        "event": event, "snapshot_sha256": review["snapshot_sha256"],
+    })
+
+
 def propose_repair_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-    """Draft a revised function from a CrossHair counterexample (check_id) or a reviewer-confirmed finding (finding_id)."""
+    """Generate a preview only. The model receives user evidence, never evaluator labels."""
     with LOCK:
         review = get_review(review_id)
-        require_consent(review)
-        if payload.get("check_id"):
-            check = next((c for c in review.get("derived_checks") or [] if c["id"] == str(payload["check_id"])), None)
-            if not check or check.get("result", {}).get("status") != "counterexample":
-                raise ValueError("Chỉ đề xuất sửa cho kiểm tra đã có phản ví dụ.")
-            path, function, evidence = check["path"], check["function"], {"kind": "counterexample", "property": check["property"], "result": {k: check["result"].get(k) for k in ("call", "violation", "assertion_line")}}
+        consent = payload.get("allow_external_ai", review.get("external_ai_consent", False))
+        if not isinstance(consent, bool) or not consent:
+            raise ValueError("Cần đồng ý gửi yêu cầu và ngữ cảnh sửa đến mô hình cho lần đề xuất này.")
+        if review.get("repair_round", 0) >= review.get("max_repair_rounds", repair_round_limit()):
+            raise ValueError("Đã đạt giới hạn số vòng sửa; hãy dừng và rà soát thủ công.")
+        keys = [k for k in ("check_id", "finding_id", "statement_id") if payload.get(k)]
+        if len(keys) != 1:
+            raise ValueError("Chọn đúng một nguồn sửa: kiểm tra, finding hoặc mệnh đề.")
+        note = payload.get("reviewer_note", "")
+        if not isinstance(note, str) or len(note) > 2000:
+            raise ValueError("Ghi chú reviewer tối đa 2.000 ký tự.")
+        source_kind = keys[0]
+        source_id = str(payload[source_kind])
+        statement = None
+        if source_kind == "check_id":
+            check = next((c for c in review.get("derived_checks", []) if c["id"] == source_id), None)
+            result = (check or {}).get("result", {})
+            if not check or result.get("status") != "counterexample" or result.get("snapshot_sha256") != review["snapshot_sha256"]:
+                raise ValueError("Cần phản ví dụ của kiểm tra hiện hành trên đúng snapshot.")
+            path, function = check["path"], check["function"]
+            evidence = {"kind": "counterexample", "property": check["property"], "contract": check.get("contract"),
+                        "result": {k: result.get(k) for k in ("call", "violation", "assertion_line")}}
+        elif source_kind == "finding_id":
+            finding = next((f for f in review["findings"] if f["id"] == source_id), None)
+            if not finding or finding.get("validation", {}).get("status") != "confirmed":
+                raise ValueError("Finding phải được reviewer xác nhận trước khi đề xuất sửa.")
+            statement = next((s for s in review["statements"] if s["id"] == finding.get("statement_id")), None)
+            path = statement["path"] if statement else str(payload.get("path", ""))
+            function = _statement_target(statement) if statement else str(payload.get("function", ""))
+            evidence = {"kind": "confirmed_mismatch", "mismatch_type": finding["kind"], "question": finding["question"],
+                        "evidence": finding.get("evidence"), "reviewer_note": finding["validation"].get("note", "")}
         else:
-            finding = next((f for f in review["findings"] if f["id"] == str(payload.get("finding_id", ""))), None)
-            statement = next((s for s in review["statements"] if s["id"] == (finding or {}).get("statement_id")), None)
-            if not finding or not statement or finding.get("validation", {}).get("status") != "confirmed" or not statement.get("function_context"):
-                raise ValueError("Cần finding đã được reviewer xác nhận và gắn với một mệnh đề trong hàm.")
-            path, function = statement["path"], statement["function_context"]
-            evidence = {"kind": "confirmed_mismatch", "mismatch_type": finding["kind"], "question": finding["question"], "evidence": finding.get("evidence"), "reviewer_note": finding["validation"].get("note", "")}
+            statement = next((s for s in review["statements"] if s["id"] == source_id), None)
+            if not statement or statement["validation"]["status"] != "edited":
+                raise ValueError("Hãy chỉnh mô tả hành vi mong muốn trước khi đề xuất sửa từ mệnh đề.")
+            path, function = statement["path"], _statement_target(statement)
+            # The function declaration itself has no function_context.
+            if not function and statement["kind"] == "function" and not statement.get("class_context"):
+                tree = ast.parse(next(f["content"] for f in review["files"] if f["path"] == path))
+                function = next((n.name for n in tree.body if isinstance(n, ast.FunctionDef) and n.lineno == statement["line"]), None)
+            evidence = {"kind": "edited_statement", "original_statement": statement["text"],
+                        "revised_statement": statement["revised_text"], "reviewer_note": statement["validation"].get("note", "")}
+        if statement and statement.get("class_context"):
+            raise ValueError("Vòng sửa hiện chỉ hỗ trợ hàm cấp module, chưa hỗ trợ phương thức lớp.")
+        if path not in review["ai_generated_files"]:
+            raise ValueError("Chỉ sửa hàm trong file thuộc phạm vi AI-generated.")
         source = next(f["content"] for f in review["files"] if f["path"] == path)
-        node = top_level_function(source, function or "")
-        if node is None:
-            raise ValueError("Chỉ sửa được hàm cấp module.")
-        prompt, function_source = review["prompt"], ast.get_source_segment(source, node) or ""
+        node = repair_tools.function_node(source, function or "")
+        function_source = repair_tools.function_source(source, node)
+        evidence.update({"reviewer_instruction": note, "acceptance_criteria": review.get("acceptance_criteria", ""),
+                         "prompt_source": review["prompt_source"]})
+        current = repair_tools.fingerprint(review)
+        files, prompt = copy.deepcopy(review["files"]), review["prompt"]
+        # Import context supplies names, without executing or sending unrelated file bodies.
+        evidence["imports"] = [ast.get_source_segment(source, n) for n in ast.parse(source).body if isinstance(n, (ast.Import, ast.ImportFrom))]
+        provenance = {"model": configured_model(), "endpoint_host": urlparse(vlp.base_url()).hostname,
+                      "prompt_version": repair_tools.PROMPT_VERSION, "consent": True}
     draft = propose_repair(prompt, function_source, evidence)
-    revised = str(draft["revised_function"]).strip() + "\n"
-    try:
-        new_node = top_level_function(revised, function or "")
-        single = len(ast.parse(revised).body) == 1
-    except SyntaxError as exc:
-        raise ValueError("Bản sửa do mô hình đề xuất không phải mã Python hợp lệ.") from exc
-    if new_node is None or not single or len(revised) > MAX_FILE_CHARS:
-        raise ValueError("Bản sửa phải là đúng một hàm cấp module cùng tên.")
+    proposed = repair_tools.candidate(files, path, function, draft.get("revised_function"), MAX_FILE_CHARS, MAX_TOTAL_CHARS)
     with LOCK:
-        repair = {"id": f"repair-{len(review.setdefault('repairs', [])) + 1}", "path": path, "function": function, "evidence": evidence,
-                  "original": function_source, "revised": revised.rstrip("\n"), "explanation": draft["explanation_vi"],
-                  "check_id": payload.get("check_id"), "status": "proposed"}
-        review["repairs"].append(repair)
-    return repair
+        if REVIEWS.get(review_id) is not review or repair_tools.fingerprint(review) != current:
+            raise ValueError("Nội dung rà soát đã đổi trong lúc chờ mô hình; hãy đề xuất lại.")
+        proposal = {"id": str(uuid.uuid4()), "path": path, "function": function,
+                    "source_kind": source_kind, "source_id": source_id, "evidence": evidence,
+                    "base_snapshot_sha256": review["snapshot_sha256"], "input_fingerprint": current,
+                    "requirements_sha256": repair_tools.requirements_hash(review),
+                    "explanation": str(draft.get("explanation_vi", ""))[:4000],
+                    "created_at": datetime.now(timezone.utc).isoformat(), "provenance": provenance,
+                    "status": "proposed", **proposed}
+        review.setdefault("repairs", []).append(proposal)
+        repair_event(review, proposal, "proposed")
+        return copy.deepcopy(proposal)
+
+
+def find_repair(review: dict, repair_id: str) -> dict:
+    proposal = next((p for p in review.get("repairs", []) if p["id"] == repair_id), None)
+    if not proposal:
+        raise ValueError("Không tìm thấy đề xuất sửa.")
+    return proposal
+
+
+def reject_repair(review_id: str, payload: dict) -> dict:
+    reason = payload.get("reason", "")
+    if not isinstance(reason, str) or len(reason) > 2000:
+        raise ValueError("Lý do bác bỏ tối đa 2.000 ký tự.")
+    with LOCK:
+        review = get_review(review_id)
+        proposal = find_repair(review, str(payload.get("repair_id", "")))
+        if proposal["status"] not in {"proposed", "stale"}:
+            raise ValueError("Chỉ bác bỏ đề xuất chưa áp dụng.")
+        proposal.update(status="rejected", rejection_reason=reason)
+        repair_event(review, proposal, "rejected")
+        return copy.deepcopy(proposal)
 
 
 def apply_repair(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-    """Reviewer-approved repair: build a NEW review from the patched snapshot (old one is kept) and re-run the failing check."""
+    """Publish one child atomically, with no model calls or execution. Retry is idempotent."""
     with LOCK:
         review = get_review(review_id)
-        repair = next((r for r in review.get("repairs", []) if r["id"] == str(payload.get("repair_id", ""))), None)
-        if not repair or repair["status"] != "proposed":
-            raise ValueError("Không tìm thấy bản sửa đang chờ duyệt.")
+        proposal = find_repair(review, str(payload.get("repair_id", "")))
         if payload.get("approved") is not True:
             raise ValueError("Cần reviewer phê duyệt bản sửa (approved=true).")
-        files = copy.deepcopy(review["files"])
-        base = {k: review[k] for k in ("title", "prompt", "prompt_source", "ai_generated_files")}
-        check = next((c for c in review.get("derived_checks") or [] if c["id"] == repair.get("check_id")), None)
-        repair["status"] = "applying"
+        if payload.get("expected_snapshot_sha256") != proposal["base_snapshot_sha256"]:
+            raise ValueError("Snapshot không khớp bản preview; hãy tải lại phiên.")
+        if proposal["status"] == "applied":
+            return public_review(get_review(proposal["child_review_id"]))
+        if proposal["status"] != "proposed":
+            raise ValueError("Đề xuất không còn chờ duyệt; hãy tải lại hoặc tạo đề xuất mới.")
+        if repair_tools.fingerprint(review) != proposal["input_fingerprint"]:
+            proposal["status"] = "stale"
+            raise ValueError("Bằng chứng đã thay đổi sau preview; hãy đề xuất lại.")
+        if review.get("repair_round", 0) >= review.get("max_repair_rounds", repair_round_limit()):
+            raise ValueError("Đã đạt giới hạn số vòng sửa.")
+        if repair_tools.digest(proposal["candidate_files"]) != proposal["candidate_sha256"]:
+            raise ValueError("Candidate không khớp nội dung preview.")
+        frozen = copy.deepcopy(review)
+        goals = repair_tools.goals(frozen, proposal["path"], proposal["function"])
+        base = {k: frozen[k] for k in ("title", "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria")}
+        files = copy.deepcopy(proposal["candidate_files"])
+        proposal["status"] = "applying"
     try:
-        for file in files:
-            if file["path"] != repair["path"]:
-                continue
-            node = top_level_function(file["content"], repair["function"])
-            if node is None:
-                raise ValueError("Hàm cần sửa không còn trong tệp.")
-            start, end = function_span(file["content"], node)
-            lines = file["content"].splitlines()
-            file["content"] = "\n".join([*lines[:start - 1], *repair["revised"].splitlines(), *lines[end:]]) + "\n"
-            break
-        else:
-            raise ValueError("Không tìm thấy tệp cần sửa.")
-        recheck = verifier.run_check(files, check["path"], check["function"], check["line"], check.get("contract")) if check else None
-        new_review = analyze({**base, "files": files, "allow_external_ai": False})
+        child = analyze({**base, "files": files, "allow_external_ai": False}, persist=False)
+        child["source"] = {**copy.deepcopy(frozen["source"]), "snapshot_kind": "repair", "commit_verified": False,
+                           "origin_commit_verified": frozen["source"].get("origin_commit_verified", frozen["source"].get("commit_verified", False)),
+                           "modified_from_commit": frozen["source"].get("head_commit"), "snapshot_sha256": child["snapshot_sha256"]}
+        child["manifest"] = [{"path": f["path"], "status": "accepted", "reason": None, "detail": "",
+                              "chars": len(f["content"]), "sha256": hashlib.sha256(f["content"].encode()).hexdigest()} for f in files]
+        child["source_manifest"] = copy.deepcopy(frozen.get("source_manifest", frozen.get("manifest", [])))
+        child["source_diff"] = copy.deepcopy(frozen.get("source_diff", frozen.get("diff", {})))
+        child["diff"] = child["repair_diff"] = {proposal["path"]: proposal["diff"]}
+        child["diff_base"] = {"kind": "parent_review", "review_id": review_id, "snapshot_sha256": frozen["snapshot_sha256"]}
+        child["changed_lines"] = {proposal["path"]: snapshot.parse_changed_lines(proposal["diff"])}
+        for statement in child["statements"]:
+            statement["in_diff"] = any(statement["line"] <= end and statement["end_line"] >= start
+                                       for start, end in child["changed_lines"].get(statement["path"], []))
+        child.update({"parent_review_id": review_id, "root_review_id": frozen.get("root_review_id", review_id),
+                      "repair_round": frozen.get("repair_round", 0) + 1, "max_repair_rounds": frozen["max_repair_rounds"],
+                      "required_checks": goals, "repair_of": {"review_id": review_id, "repair_id": proposal["id"]}})
+        repair_tools.refresh_goals(child)
+        with LOCK:
+            if REVIEWS.get(review_id) is not review or repair_tools.fingerprint(review) != proposal["input_fingerprint"]:
+                raise ValueError("Phiên/bằng chứng đã đổi trong lúc áp dụng; hãy đề xuất lại.")
+            REVIEWS[child["id"]] = child
+            review.setdefault("children", []).append({"id": child["id"], "repair_id": proposal["id"],
+                                                      "snapshot_sha256": child["snapshot_sha256"], "round": child["repair_round"]})
+            proposal.update(status="applied", child_review_id=child["id"])
+            repair_event(review, proposal, "applied")
+            return public_review(child)
     except Exception:
         with LOCK:
-            repair["status"] = "proposed"
+            if proposal["status"] == "applying":
+                proposal["status"] = "proposed" if REVIEWS.get(review_id) is review and repair_tools.fingerprint(review) == proposal["input_fingerprint"] else "stale"
         raise
-    with LOCK:
-        repair["status"] = "applied"
-        stored = REVIEWS[new_review["id"]]
-        stored["repair_of"] = {"review_id": review_id, "repair_id": repair["id"], "recheck": recheck}
-        new_review["repair_of"] = stored["repair_of"]
-    return new_review
 
 
 def run_checks(review_id: str, approved: list[str]) -> dict[str, Any]:
@@ -1072,14 +1200,19 @@ def run_checks(review_id: str, approved: list[str]) -> dict[str, Any]:
             raise ValueError("Xác nhận đã thay đổi trong lúc chạy; hãy đề xuất lại kiểm tra.")
         for c in todo:
             c["status"] = "approved"
-            c["result"] = results[c["id"]]
+            c["result"] = {**results[c["id"]], "snapshot_sha256": review["snapshot_sha256"],
+                           "requirements_sha256": repair_tools.requirements_hash(review),
+                           "property_sha256": repair_tools.digest(c.get("contract") or c["property"])}
         outcomes = {c["result"]["status"] for c in checks if "result" in c}
         review["crosshair"] = {
             "status": "ran", "outcomes": sorted(outcomes),
             "snapshot_sha256": review["snapshot_sha256"],
             "validation_sequence": len(review.get("validation_history", [])),
         }
-        return copy.deepcopy({"checks": checks, "crosshair": review["crosshair"]})
+        repair_tools.refresh_goals(review)
+        return copy.deepcopy({"checks": checks, "crosshair": review["crosshair"],
+                              "required_checks": review.get("required_checks", []),
+                              "repair_verification": review.get("repair_verification")})
 
 
 def figure3_payload() -> dict[str, Any]:
