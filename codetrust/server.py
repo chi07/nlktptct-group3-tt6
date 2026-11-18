@@ -21,6 +21,7 @@ import vlp
 from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 import apikb
 import snapshot
+import github_pr
 import verifier
 
 HOST = "127.0.0.1"
@@ -396,7 +397,7 @@ def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) ->
     if imported:
         info = {**imported["source"]}
         for key in ("repository", "base_commit", "head_commit"):
-            if values[key] and imported["kind"] == "git" and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
+            if values[key] and imported["kind"] in {"git", "github_pr"} and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
                 raise ValueError(f"{key} không khớp snapshot đã nhập.")
         return {**info, "acceptance_criteria": values["acceptance_criteria"], "manual_repository": values["repository"] or None}
     for key in ("base_commit", "head_commit"):
@@ -493,7 +494,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     for item in statements:
         item["ai_generated_scope"] = item["path"] in normalized_scope
         ranges = changed_lines.get(item["path"])
-        item["in_diff"] = None if not imported or not imported["diff"] else any(item["line"] <= end and item["end_line"] >= start for start, end in ranges or [])
+        item["in_diff"] = None if not imported or item["path"] in source_info.get("patch_unavailable", []) or not imported["diff"] else any(item["line"] <= end and item["end_line"] >= start for start, end in ranges or [])
 
     functions: dict[str, list[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef]]] = {}
     for path, _, _, visitor in parsed:
@@ -705,6 +706,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(201, store_snapshot(snapshot.import_zip(self.read_raw(MAX_ARCHIVE_BYTES))))
                 return
             payload = self.read_json()
+            if route == "/api/snapshots/github-pr":
+                result = github_pr.import_pr(str(payload.get("pr", "")).strip(), str(payload.get("repository", "")).strip())
+                self.respond(201, store_snapshot(result))
+                return
             if route == "/api/snapshots/git":
                 self.respond(201, import_snapshot_git(payload))
                 return
