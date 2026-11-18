@@ -1,5 +1,11 @@
 # Bàn giao CodeTrust
 
+- Guide demo Python và TypeScript có bước trình diễn đề xuất sửa, kiểm chứng và câu trả lời về phạm vi. Python dùng mẫu clamp để tái hiện phản ví dụ, TypeScript dùng test tổng bằng 0.
+
+- Form đánh dấu trường bắt buộc bằng `*`, chặn tải nếu thiếu PR/kho và chặn phân tích nếu chưa chọn tệp. Nút tải có màu tím. Mẫu Hình 3 vẫn có qua API tái tạo.
+
+- Form PR rút gọn. Kho GitHub hiện khi nhập số, phạm vi hiện sau khi tải, tiêu chí và mô hình nằm trong Tùy chọn. Chrome xác minh hai PR demo thật và chế độ cục bộ mặc định. `make test` đạt 95/95.
+
 - Rà soát codebase: bỏ hàm và CSS không dùng, dùng chung chuẩn hóa đường dẫn và tô màu diff, siết route phiên và đóng phản hồi HTTP lỗi của model. `make test` 95/95 và Chrome chạy trọn vòng sửa với model giả, CrossHair thật.
 
 - Rà soát PR demo thật: CodeTrust nạp token từ `.env` lúc khởi động và phân tích cục bộ hai PR #1, cho 41 mệnh đề Python và 34 mệnh đề TypeScript. Bộ đọc diff nhận đúng dòng thêm bắt đầu bằng `++`. `make test` đạt 94/94.

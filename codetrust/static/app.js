@@ -55,6 +55,27 @@ async function api(path, options = {}) {
   return data;
 }
 
+function updateRepositoryField() {
+  const usesNumber = /^\d+$/.test($('github-pr').value.trim());
+  $('source-repo-field').classList.toggle('hidden', !usesNumber);
+  $('source-repo').disabled = !usesNumber;
+  $('source-repo').required = usesNumber;
+}
+
+async function loadModelDestination() {
+  const destination = $('ai-destination');
+  try {
+    const { llm } = await api('/api/health');
+    if (!llm?.host || !llm.model) throw new Error();
+    destination.textContent = llm.local
+      ? `Dùng ${llm.model} trên máy này (${llm.host}).`
+      : `Gửi yêu cầu, mô tả hành vi và đoạn mã liên quan tới ${llm.host} (${llm.model}). Chỉ bật khi bạn có quyền chia sẻ.`;
+    $('ai-consent').disabled = false;
+  } catch {
+    destination.textContent = 'Chưa đọc được cấu hình mô hình. Bạn vẫn có thể phân tích cục bộ.';
+  }
+}
+
 function payloadFromForm() {
   return {
     prompt: $('prompt').value,
@@ -73,6 +94,7 @@ async function loadSample(path) {
     if (request !== snapshotRequest) return;
     $('github-pr').value = '';
     $('source-repo').value = '';
+    updateRepositoryField();
     $('prompt').value = data.prompt;
     $('prompt-source').value = data.prompt_source;
     $('acceptance').value = data.acceptance_criteria || '';
@@ -107,6 +129,7 @@ function clearSnapshot() {
   state.snapshotId = null;
   state.files = [];
   state.aiGeneratedFiles.clear();
+  $('ai-consent').checked = false;
   $('import-summary').textContent = 'Chưa tải pull request.';
   $('import-manifest').replaceChildren();
   $('analyze-button').disabled = true;
@@ -114,7 +137,7 @@ function clearSnapshot() {
 }
 
 async function reviewGithubPr(reference, previous = null) {
-  const repository = $('source-repo').value.trim();
+  const repository = $('source-repo').disabled ? '' : $('source-repo').value.trim();
   if (!previous) clearSnapshot();
   const request = ++snapshotRequest;
   try {
@@ -129,6 +152,7 @@ async function reviewGithubPr(reference, previous = null) {
     }
     $('github-pr').value = data.source.pr_url;
     $('source-repo').value = data.source.repository;
+    updateRepositoryField();
     resetRepairForm();
     applySnapshot(data);
     if (previous) {
@@ -163,6 +187,11 @@ function renderGithubHistory() {
 async function analyzeChange(payload = payloadFromForm()) {
   if (!payload.snapshot_id) {
     toast('Hãy tải pull request trước.', true);
+    return;
+  }
+  if (!payload.ai_generated_files.length) {
+    toast('Hãy chọn ít nhất một tệp do AI tạo hoặc chỉnh sửa.', true);
+    $('scope-list').querySelector('input')?.focus();
     return;
   }
   const button = $('analyze-button');
@@ -214,10 +243,7 @@ function renderReview() {
 
 function renderScopeList() {
   const target = $('scope-list');
-  if (!state.files.length) {
-    target.innerHTML = '<span class="scope-placeholder">Tải pull request để đánh dấu các tệp do AI tạo.</span>';
-    return;
-  }
+  $('scope-field').classList.toggle('hidden', !state.files.length);
   target.innerHTML = state.files.map((file) => `
     <label class="scope-chip"><input type="checkbox" data-ai-path="${escapeHtml(file.path)}" ${state.aiGeneratedFiles.has(file.path) ? 'checked' : ''}><span class="scope-check">✓</span><span class="scope-file">${escapeHtml(file.path)}</span><span class="scope-tag">AI</span></label>`).join('');
 }
@@ -484,7 +510,6 @@ async function deleteReview() {
 }
 
 $('sample-button').addEventListener('click', () => loadSample('/api/sample'));
-$('figure3-button').addEventListener('click', () => loadSample('/api/sample/figure3'));
 $('new-review-nav').addEventListener('click', async () => {
   if (state.review) {
     if (!window.confirm('Bắt đầu lượt rà soát mới và xóa phiên hiện tại khỏi bộ nhớ?')) return;
@@ -501,10 +526,24 @@ $('new-review-nav').addEventListener('click', async () => {
   clearSnapshot();
   $('github-pr').value = '';
   $('source-repo').value = '';
+  updateRepositoryField();
+  $('review-options').open = false;
   $('setup-card').scrollIntoView({ behavior: 'smooth' });
 });
-for (const id of ['github-pr', 'source-repo']) $(id).addEventListener('input', clearSnapshot);
-$('review-github-pr').addEventListener('click', () => reviewGithubPr($('github-pr').value.trim()));
+$('github-pr').addEventListener('input', () => {
+  updateRepositoryField();
+  clearSnapshot();
+});
+$('source-repo').addEventListener('input', clearSnapshot);
+updateRepositoryField();
+loadModelDestination();
+$('review-github-pr').addEventListener('click', () => {
+  const reference = $('github-pr');
+  const repository = $('source-repo');
+  reference.value = reference.value.trim();
+  repository.value = repository.value.trim();
+  if (reference.reportValidity() && repository.reportValidity()) reviewGithubPr(reference.value);
+});
 $('refresh-github-pr').addEventListener('click', () => reviewGithubPr(state.review.source.pr_url, state.review));
 $('github-review-history').addEventListener('change', async (event) => {
   await openReview(event.target.value);

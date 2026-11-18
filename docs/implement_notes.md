@@ -1,3 +1,18 @@
+# Hướng dẫn trình diễn đề xuất và kiểm chứng
+
+- Theo §IV-A và §IV-D của bài VLP, hướng dẫn Python mô tả nguồn phản hồi, xem diff, tạo phiên mới và kiểm chứng lại. Mẫu clamp độc lập được dùng vì snapshot PR GitHub chỉ có tệp thay đổi. TypeScript minh họa kiểm tra ca biên bằng `node --test`.
+- Chrome với mô hình giả và CrossHair 0.0.113 tái hiện `clamp(1, 0)` trước sửa và duyệt hết đường đi trong giới hạn sau khi chạy lại cùng hợp đồng. Trên bản sao tạm của repo demo TypeScript, đoạn test trong guide thất bại trước sửa và bộ test đạt 3/3 khi đổi điều kiện sang `<= 0`. `make test` đạt 95/95. Cú pháp JS và `git diff --check` đạt.
+
+# Trường bắt buộc và nút tải PR
+
+- Trang chính bỏ nút Hình 3. API mẫu, mã tái tạo và kiểm thử Hình 3 của bài VLP vẫn phục vụ tái lập. Form gắn dấu `*` cho PR, kho khi nhập số và phạm vi tệp. Nút tải dùng màu primary. Phân tích với yêu cầu trống vẫn hợp lệ.
+- `make test` đạt 95/95. `CODETRUST_PORT=8017 make run` và Chrome ở 390px xác nhận màu nút, trạng thái trường kho, chặn gửi nếu thiếu trường bắt buộc hoặc chưa chọn tệp, và chạy thành công khi bỏ trống yêu cầu. Cú pháp JS và `git diff --check` đạt.
+
+# Rút gọn form rà soát PR
+
+- Form phục vụ bước đầu của vòng §IV-A VLP. Trường kho xuất hiện khi nhập số PR, phạm vi AI xuất hiện sau khi tải. Tiêu chí và phân tích bằng mô hình nằm trong Tùy chọn. Giao diện lấy host/model từ `/api/health`, mặc định dùng heuristic và bỏ chọn mô hình khi đổi nguồn PR.
+- `CODETRUST_PORT=8016 make run` và Chrome đã kiểm tra PR Python #1 bằng URL và TypeScript #1 bằng số kèm kho. Mỗi PR có ba tệp chọn sẵn và phân tích cục bộ thành công. Kiểm tra nhãn endpoint loopback bằng health fixture. `make test` đạt 95/95, cú pháp JS và `git diff --check` đạt.
+
 # Rà soát mã và giảm trùng lặp
 
 - Soát đường gọi Python bằng AST và tìm tham chiếu, đối chiếu selector CSS với HTML/JS, đọc kiểm thử và danh sách tệp. Bỏ hai helper không có nơi gọi, selector không dùng và comment CSS chỉ nhắc lại vai trò hiển thị. Giữ các mẫu VLP, tài liệu IT5440 và số liệu benchmark phục vụ tái lập.

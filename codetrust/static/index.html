@@ -42,22 +42,28 @@
           <div class="page-heading">
             <div><div class="eyebrow"><span class="eyebrow-icon">✳</span> XÁC THỰC MÃ CÓ HƯỚNG DẪN CỦA CON NGƯỜI</div><h1>Rà soát mã do AI tạo</h1><p>Đối chiếu thay đổi với ý định ban đầu và hành vi của mã, sau đó xác thực những phần quan trọng.</p></div>
             <button class="button button-secondary" id="sample-button"><span>✦</span> Tải PR mẫu</button>
-            <button class="button button-secondary" id="figure3-button">Tải ví dụ Hình 3</button><button class="button button-secondary" id="repair-sample-button" type="button">Tải mẫu vòng sửa</button>
+            <button class="button button-secondary" id="repair-sample-button" type="button">Tải mẫu vòng sửa</button>
           </div>
 
           <section class="setup-card" id="setup-card">
-            <div class="section-title-row"><div><span class="step-number">01</span><div class="section-title-copy"><h2>Thông tin rà soát</h2><p>Một yêu cầu gộp · Kho mã Python hoặc TypeScript</p></div></div><span class="saved-indicator"><i></i> Bản nháp</span></div>
+            <div class="section-title-row"><div><span class="step-number">01</span><div class="section-title-copy"><h2>Thông tin rà soát</h2><p>Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p></div></div><span class="saved-indicator"><i></i> Bản nháp</span></div>
             <div class="form-grid">
-              <label class="field field-wide"><span>Pull request GitHub</span><input id="github-pr" placeholder="https://github.com/owner/repo/pull/42 hoặc 42" required /></label>
-              <label class="field"><span>Kho GitHub (khi nhập số PR)</span><input id="source-repo" placeholder="owner/repo" /></label>
-              <div class="field"><button class="button button-secondary" id="review-github-pr" type="button">Tải pull request</button></div>
-              <div class="field field-wide"><span>Pull request đã tải</span><small class="field-help" id="import-summary" role="status">Chưa tải pull request.</small><div id="import-manifest"></div></div>
+              <label class="field field-wide"><span>Pull request GitHub <span class="required-mark" aria-hidden="true">*</span></span><input id="github-pr" placeholder="https://github.com/owner/repo/pull/42 hoặc 42" required /></label>
+              <label class="field hidden" id="source-repo-field"><span>Kho GitHub <span class="required-mark" aria-hidden="true">*</span></span><input id="source-repo" placeholder="owner/repo" disabled /></label>
+              <div class="field"><button class="button button-primary" id="review-github-pr" type="button">Tải pull request</button></div>
+              <div class="field field-wide"><small class="field-help" id="import-summary" role="status">Chưa tải pull request.</small><div id="import-manifest"></div></div>
+              <div class="field field-wide hidden" id="scope-field"><span id="scope-label">Tệp được AI tạo hoặc chỉnh sửa <span class="required-mark" aria-hidden="true">*</span></span><div class="scope-list" id="scope-list" role="group" aria-labelledby="scope-label" aria-describedby="scope-help"></div><small class="field-help" id="scope-help">Chọn ít nhất một tệp.</small></div>
+              <label class="field field-wide"><span>Yêu cầu ban đầu hoặc tiêu chí nghiệm thu (tùy chọn)</span><textarea id="prompt" rows="3" placeholder="Dán yêu cầu dùng để tạo mã. Mỗi yêu cầu trên một dòng."></textarea></label>
               <label class="field"><span>Nguồn yêu cầu</span><select id="prompt-source"><option value="original">Yêu cầu ban đầu cho AI</option><option value="reconstructed">Yêu cầu được dựng lại</option><option value="unavailable">Không có yêu cầu ban đầu</option></select></label>
-              <label class="field field-wide"><span>Tiêu chí chấp nhận (tùy chọn)</span><textarea id="acceptance" rows="2" placeholder="Mỗi tiêu chí trên một dòng. Được dùng cùng yêu cầu để truy vết, không thay thế yêu cầu gốc."></textarea></label>
-              <div class="field field-wide"><span>Tệp được AI tạo hoặc chỉnh sửa</span><div class="scope-list" id="scope-list"><span class="scope-placeholder">Tải pull request để đánh dấu các tệp do AI tạo.</span></div></div>
-              <label class="field field-wide"><span>Yêu cầu ban đầu hoặc tiêu chí nghiệm thu</span><textarea id="prompt" rows="3" placeholder="Dán yêu cầu ban đầu dùng để tạo mã. Mỗi yêu cầu riêng biệt đặt trên một dòng."></textarea><small class="field-help">Nếu không có yêu cầu ban đầu, hãy đánh dấu nội dung là yêu cầu được dựng lại. CodeTrust sẽ không xem đó là yêu cầu gốc.</small></label>
+              <details class="field-wide review-options" id="review-options">
+                <summary>Tùy chọn</summary>
+                <label class="field"><span>Tiêu chí chấp nhận</span><textarea id="acceptance" rows="2" placeholder="Mỗi tiêu chí trên một dòng."></textarea></label>
+                <div class="ai-consent-block">
+                  <label><input id="ai-consent" type="checkbox" aria-describedby="ai-destination" disabled /> Phân tích bằng mô hình</label>
+                  <small id="ai-destination">Đang kiểm tra cấu hình mô hình…</small>
+                </div>
+              </details>
             </div>
-            <div class="ai-consent-block"><label><input id="ai-consent" type="checkbox" /> Gửi yêu cầu và mã nguồn đã chọn đến OpenAI API để phân tích bằng GPT-5.4.</label><small>Chỉ bật nếu bạn được phép chia sẻ nội dung này với nhà cung cấp. Bỏ chọn để chạy phân tích cục bộ bằng heuristic; mã khách hàng/BKplusSoft không được gửi khi chưa có phê duyệt.</small></div>
             <div class="form-footer"><span class="privacy-hint"><span>♧</span> Mặc định, mã chỉ được xử lý cục bộ; nội dung không được ghi vào log.</span><button class="button button-primary" id="analyze-button" disabled><span>✧</span> Phân tích PR <span class="arrow">→</span></button></div>
           </section>
 

@@ -12,6 +12,10 @@ S08 đã có luồng đề xuất/diff/apply/reject và snapshot con. Reviewer p
 
 Hai bộ dữ liệu minh họa nhiều tệp ở repo GitHub riêng [Python](https://github.com/chi07/codetrust-python-demo) và [TypeScript](https://github.com/chi07/codetrust-typescript-demo). Mỗi repo có baseline `main`, nhánh `codex/positive-total-validation` và yêu cầu gốc trong `PROMPT.md`.
 
+Form nhập PR chỉ hiện trường kho GitHub khi người dùng nhập số PR. Danh sách tệp thuộc phạm vi AI xuất hiện sau khi tải snapshot. Tiêu chí chấp nhận và tùy chọn phân tích bằng mô hình nằm trong mục **Tùy chọn**. Phân tích mặc định dùng heuristic cục bộ. Giao diện đọc host, model và trạng thái cục bộ từ `/api/health` trước khi bật lựa chọn mô hình.
+
+Trường định danh PR và kho đi kèm số PR có dấu `*`. Phân tích cần ít nhất một tệp trong phạm vi AI. Yêu cầu, tiêu chí chấp nhận và phân tích bằng mô hình là tùy chọn.
+
 ## Yêu cầu nghiệm thu chi tiết
 
 | ID | Yêu cầu | Đầu vào và đầu ra | Trường hợp lỗi và nghiệm thu |

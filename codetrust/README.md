@@ -44,7 +44,7 @@ LLM analysis is off unless the reviewer checks the explicit consent box. When en
 
 The next engineering steps are in `plan.md`; the requirement-to-evidence matrix is in `docs/traceability.md`. This repository contains the prototype; the current project plan and SRS are maintained in the original workspace.
 
-Choose **Tải ví dụ Hình 3** to review the paper-inspired file conflict case. The app loads the buggy fragment as a server-owned PR sample for static review. The local test suite checks the in-memory reproduction and its clarified variant with `python3 -m unittest discover -s tests`.
+The paper-inspired Figure 3 file conflict case is available via `GET /api/sample/figure3` as a server-owned PR sample for static review. The local test suite checks the in-memory reproduction and its clarified variant with `python3 -m unittest discover -s tests`.
 
 ## PR review API
 

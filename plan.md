@@ -2,6 +2,12 @@
 
 ## Giới hạn đầu vào theo PR — 2026-11-18
 
+- [x] Bổ sung hướng dẫn demo đề xuất sửa và kiểm chứng, gồm hợp đồng mẫu Python và test ca biên TypeScript.
+
+- [x] Đánh dấu trường bắt buộc, kiểm tra phạm vi ít nhất một tệp, làm nổi nút tải và bỏ nút Hình 3 trên trang chính.
+
+- [x] Rút gọn form và hiển thị đích mô hình theo cấu hình. Chrome tải PR Python bằng URL, TypeScript bằng số và kho, cả hai phân tích cục bộ.
+
 - [x] Dọn mã lặp và mã không dùng. Kiểm thử API từ chối route phiên sai cấu trúc, chạy 95 test và browser acceptance vòng sửa.
 
 - [x] Kiểm tra hai PR demo thật trên `main` qua HTTP cục bộ. Lần tải đầu chạy bằng token trong `.env`. Thêm kiểm thử hồi quy cho hunk có dòng bắt đầu bằng `++`.
