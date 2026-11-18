@@ -2,6 +2,8 @@
 
 ## Giới hạn đầu vào theo PR — 2026-11-18
 
+- [x] Xóa mã ZIP/Git cục bộ đã mất điểm vào, giữ kiểm thử HTTP từ chối upload. Chạy lại 93 test và ba PR mẫu.
+
 - [x] Chuẩn bị hướng dẫn copy nội dung form cho demo Python và TypeScript, gồm cách nhập PR bằng URL hoặc số.
 
 - [x] FR-02/FR-03. Tải PR GitHub chỉ đọc, xác nhận phạm vi AI trước khi phân tích. Server giữ mã và nguồn theo snapshot ID. PR mẫu có provenance riêng và chạy offline.

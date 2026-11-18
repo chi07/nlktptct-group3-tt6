@@ -1,8 +1,10 @@
 # Bàn giao CodeTrust
 
+- Dọn mã đầu vào cũ sau khi chuyển sang PR. Bỏ bộ nhập ZIP/Git cục bộ chỉ còn test nội bộ và hợp nhất hướng dẫn TypeScript vào Markdown. `make test` đạt 93/93 và cả ba PR mẫu phân tích được qua HTTP cục bộ.
+
 ## Repo demo GitHub — 2026-11-18
 
-- Hai hướng dẫn điền form và ô copy sẵn nằm ở `demo_python.md` và `typescript.py`.
+- Hai hướng dẫn điền form và ô copy sẵn nằm ở `demo_python.md` và `demo_typescript.md`.
 
 - Demo nhiều tệp đã tách sang `chi07/codetrust-python-demo` và `chi07/codetrust-typescript-demo`. Mỗi repo private có nhánh nền `main` và nhánh `codex/positive-total-validation`, đã đẩy qua SSH. Cả hai ví dụ cố ý lọt ca tổng bằng 0.
 - Đã xác minh diff remote gồm ba tệp mỗi repo và phân tích cục bộ sinh 41 mệnh đề Python, 34 mệnh đề TypeScript. Test demo dương/âm đạt và tái hiện lỗi bằng 0. `make test` đạt 99/99.

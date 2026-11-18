@@ -1,4 +1,3 @@
-"""
 # Demo CodeTrust — TypeScript
 
 1. Nếu chưa có PR, mở trang so sánh và bấm **Create pull request**. Tiêu đề có thể dùng `Validate order totals before saving`. [Mở trang so sánh](https://github.com/chi07/codetrust-typescript-demo/compare/main...codex%2Fpositive-total-validation?expand=1)
@@ -27,4 +26,3 @@ Add tests for invalid and valid totals.
 Để trống checkbox gửi dữ liệu đến OpenAI API, rồi bấm **Phân tích PR**.
 
 Khi xem kết quả, đối chiếu điều kiện chặn tổng tiền với yêu cầu tổng phải lớn hơn 0. Ca minh họa cần chú ý là `total = 0`.
-"""

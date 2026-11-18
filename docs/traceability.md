@@ -49,7 +49,7 @@ Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `r
 | FR | Nội dung | Triển khai | Trạng thái | Thiếu so với SRS |
 |---|---|---|---|---|
 | FR-01 | Đăng nhập, phân quyền | Không có. Server chỉ nghe `127.0.0.1` | Chưa | Toàn bộ; cần BKplusSoft duyệt cơ chế |
-| FR-02 | Tạo phiên, khai báo nguồn | `describe_source` trong `server.py`: repository, base/head commit, tiêu chí chấp nhận, nguồn prompt, phạm vi AI; `source.commit_verified` | Một phần | Chưa có đăng nhập/người tạo phiên. Commit gõ tay chỉ nhận mã băm hex và luôn `commit_verified=false`; chỉ nhập từ git mới xác minh. Tiêu chí chấp nhận được nối vào yêu cầu để truy vết (không phải prompt gốc) |
+| FR-02 | Tạo phiên, khai báo nguồn | `describe_source` trong `server.py`: repository, base/head commit, tiêu chí chấp nhận, nguồn prompt, phạm vi AI; `source.commit_verified` | Một phần | Chưa có đăng nhập/người tạo phiên. Commit gõ tay chỉ nhận mã băm hex và luôn `commit_verified=false`; GitHub PR cung cấp commit đã xác minh. Tiêu chí chấp nhận được nối vào yêu cầu để truy vết (không phải prompt gốc) |
 | FR-03 | Nhập snapshot PR an toàn | `github_pr.py` và `snapshot.py` nhập GitHub PR chỉ đọc, tạo manifest và giữ diff/dòng thay đổi. HTTP analyze nhận ID snapshot PR do server cấp. | Đã có test HTTP và GitHub giả lập | GitHub.com, giới hạn 100 tệp thay đổi, PR mẫu offline có provenance riêng |
 | FR-04 | Phân tích AST | `LiterateVisitor`, `call_edges` | Một phần | Chưa kiểm thử fixture nhiều file đầy đủ, chưa hiển thị file không phân tích được |
 | FR-05 | Tài liệu literate có cấu trúc | S04 | Một phần | Chưa parse lại được tài liệu, chưa có nhãn nguồn `LLM-assisted` |

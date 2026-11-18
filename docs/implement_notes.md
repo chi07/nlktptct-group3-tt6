@@ -1,3 +1,9 @@
+# Dọn mã và hướng dẫn demo
+
+- Sau khi chuyển đầu vào sang GitHub PR cho vòng rà soát ở §IV-A của bài VLP, bộ nhập ZIP/Git cục bộ chỉ còn được gọi từ test của chính chúng. Đã bỏ bộ nhập, biến cấu hình cũ và sáu test riêng. Test HTTP từ chối đầu vào cũ vẫn chạy. Loại bỏ lần cập nhật lịch sử PR trùng trong UI.
+- Hướng dẫn chính nằm ở `demo_python.md` và `demo_typescript.md`. Bản `typescript.py` chứa cùng nội dung nên được bỏ.
+- `make test` đạt 93/93. `make run` trên cổng 8013 xác nhận phân tích offline ba PR mẫu với 14, 6 và 4 mệnh đề. `node --check codetrust/static/app.js` và `git diff --check` đạt.
+
 # Tách repo demo Python và TypeScript — 2026-11-18
 
 - Bổ sung `demo_python.md` và `typescript.py` với yêu cầu, tiêu chí chấp nhận và thao tác phân tích cục bộ. File `typescript.py` lưu hướng dẫn trong docstring theo tên được yêu cầu và đã qua kiểm tra AST Python.

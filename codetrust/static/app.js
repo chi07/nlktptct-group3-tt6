@@ -174,7 +174,6 @@ async function analyzeChange(payload = payloadFromForm()) {
     $('setup-card').classList.add('collapsed');
     $('analysis-section').classList.remove('hidden');
     renderReview();
-    renderGithubHistory();
     toast(state.review.analysis_mode === 'vlp_partial'
       ? 'Đã hoàn tất phần phân tích VLP hiện có bằng mô hình. Hãy rà soát các liên kết và câu hỏi trước khi xác nhận.'
       : 'Đã tạo mô tả AST và gợi ý cục bộ. Đây chưa phải phân tích VLP bằng mô hình.');

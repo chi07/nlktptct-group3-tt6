@@ -389,7 +389,7 @@ def resolve_call_edges(parsed: list[tuple[str, str, ast.Module, "LiterateVisitor
 
 
 def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) -> dict[str, Any]:
-    """FR-02 metadata. Commits are `verified` only when they come from a git import; typed commits must be hex SHAs."""
+    """FR-02 metadata. Verified commits come from GitHub PRs. Internal callers may supply unverified SHAs."""
     values = {key: payload.get(key, "") for key in ("repository", "base_commit", "head_commit", "acceptance_criteria")}
     if not all(isinstance(v, str) for v in values.values()):
         raise ValueError("Thông tin nguồn (repository, commit, tiêu chí) phải là chuỗi.")
@@ -400,12 +400,12 @@ def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) ->
     if imported:
         info = {**imported["source"]}
         for key in ("repository", "base_commit", "head_commit"):
-            if values[key] and imported["kind"] in {"git", "github_pr"} and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
+            if values[key] and imported["kind"] == "github_pr" and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
                 raise ValueError(f"{key} không khớp snapshot đã nhập.")
         return {**info, "acceptance_criteria": values["acceptance_criteria"], "manual_repository": values["repository"] or None}
     for key in ("base_commit", "head_commit"):
         if values[key] and not snapshot.SHA_RE.match(values[key]):
-            raise ValueError(f"{key} thủ công phải là mã băm commit 7–40 ký tự hex; muốn dùng nhánh/tag hãy nhập từ git.")
+            raise ValueError(f"{key} thủ công phải là mã băm commit 7–40 ký tự hex.")
     return {"repository": values["repository"] or None, "base_commit": values["base_commit"] or None, "head_commit": values["head_commit"] or None,
             "snapshot_kind": "manual_upload", "commit_verified": False, "acceptance_criteria": values["acceptance_criteria"]}
 
@@ -418,14 +418,6 @@ def store_snapshot(result: dict[str, Any]) -> dict[str, Any]:
             SNAPSHOTS.pop(next(iter(SNAPSHOTS)))
         SNAPSHOTS[result["id"]] = result
     return result
-
-
-def import_snapshot_git(payload: dict[str, Any]) -> dict[str, Any]:
-    include_context = payload.get("include_context", True)
-    if not isinstance(include_context, bool):
-        raise ValueError("include_context phải là true/false.")
-    result = snapshot.import_git(str(payload.get("repository", "")), str(payload.get("base", "")).strip(), str(payload.get("head", "")).strip(), include_context)
-    return store_snapshot(result)
 
 
 def analyze_pr(payload: dict[str, Any]) -> dict[str, Any]:
