@@ -95,7 +95,7 @@ def import_pr(reference: str, repository: str) -> dict:
                 patches[path] = row["patch"]
     files, manifest = snapshot.build_manifest(entries)
     if not files:
-        raise ValueError("PR không có tệp Python phù hợp để phân tích.")
+        raise ValueError("PR không có tệp .py hoặc .ts phù hợp để phân tích.")
     diff, changed_lines = {}, {}
     budget = snapshot.MAX_DIFF_TOTAL
     for file in files:

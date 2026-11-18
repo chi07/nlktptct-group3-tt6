@@ -102,7 +102,7 @@ function applySnapshot(data, summary) {
   if (data.source.base_commit) $('source-base').value = data.source.base_commit;
   if (data.source.head_commit) $('source-head').value = data.source.head_commit;
   $('file-summary').textContent = summary;
-  $('import-summary').textContent = `Snapshot ${data.id.slice(0, 8)} · ${data.files.length} tệp Python · ${data.source.head_commit || 'chưa có SHA commit'}.`;
+  $('import-summary').textContent = `Snapshot ${data.id.slice(0, 8)} · ${data.files.length} tệp .py hoặc .ts · ${data.source.head_commit || 'chưa có SHA commit'}.`;
   renderManifest(data.manifest, $('import-manifest'));
   renderScopeList();
 }
@@ -127,7 +127,7 @@ async function importZip(file) {
     const response = await fetch('/api/snapshots/zip', { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: file });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Yêu cầu thất bại (${response.status})`);
-    applySnapshot(data, `Đã nhập ${data.files.length} tệp Python từ ${file.name}.`);
+    applySnapshot(data, `Đã nhập ${data.files.length} tệp .py hoặc .ts từ ${file.name}.`);
     toast('Đã nhập archive. Xem manifest để biết tệp nào bị bỏ qua và vì sao.');
   } catch (error) {
     toast(error.message, true);
@@ -144,8 +144,8 @@ async function readSelectedFiles(fileList) {
     })));
     state.files = parsed;
     state.snapshotId = null;
-    state.aiGeneratedFiles = new Set(parsed.filter((file) => file.path.endsWith('.py')).map((file) => file.path));
-    $('file-summary').textContent = `Đã chọn ${parsed.length} tệp. Tệp không phải Python sẽ được bỏ qua và ghi vào manifest; bộ mã vượt giới hạn bị từ chối.`;
+    state.aiGeneratedFiles = new Set(parsed.filter((file) => (file.path.endsWith('.py') || file.path.endsWith('.ts'))).map((file) => file.path));
+    $('file-summary').textContent = `Đã chọn ${parsed.length} tệp. Tệp ngoài .py và .ts sẽ được bỏ qua và ghi vào manifest; bộ mã vượt giới hạn bị từ chối.`;
     renderScopeList();
   } catch {
     toast('Không thể đọc một hoặc nhiều tệp đã chọn.', true);
@@ -165,7 +165,7 @@ async function reviewGithubPr(reference, previous = null) {
       toast('Bạn đang xem phiên mới nhất của PR.');
       return;
     }
-    applySnapshot(data, `Đã tải ${data.files.length} tệp Python thay đổi từ GitHub.`);
+    applySnapshot(data, `Đã tải ${data.files.length} tệp .py hoặc .ts thay đổi từ GitHub.`);
     $('review-title').value = data.title;
     const prompt = previous ? previous.prompt : form.prompt;
     const promptSource = prompt.trim() ? (previous ? previous.prompt_source : form.prompt_source) : 'unavailable';
@@ -199,7 +199,7 @@ function renderGithubHistory() {
 
 async function analyzeChange(payload = payloadFromForm()) {
   if (!payload.files.length) {
-    toast('Hãy tải PR mẫu hoặc chọn tệp Python trước.', true);
+    toast('Hãy tải PR mẫu hoặc chọn tệp .py hoặc .ts trước.', true);
     return;
   }
   const button = $('analyze-button');
@@ -251,7 +251,7 @@ function renderReview() {
 function renderScopeList() {
   const target = $('scope-list');
   if (!state.files.length) {
-    target.innerHTML = '<span class="scope-placeholder">Tải PR hoặc chọn tệp Python để đánh dấu phần do AI tạo.</span>';
+    target.innerHTML = '<span class="scope-placeholder">Tải PR hoặc chọn tệp .py hoặc .ts để đánh dấu phần do AI tạo.</span>';
     return;
   }
   target.innerHTML = state.files.map((file) => `
