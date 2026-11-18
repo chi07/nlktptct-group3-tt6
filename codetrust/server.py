@@ -22,6 +22,8 @@ import vlp
 from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 import apikb
 import snapshot
+import github_pr
+import subprocess
 import verifier
 import repair as repair_tools
 
@@ -49,8 +51,8 @@ def safe_path(raw_path: str) -> str:
     if path.is_absolute() or not path.parts or any(part in {"..", "."} for part in path.parts):
         raise ValueError("Đường dẫn tệp không hợp lệ.")
     normalized = str(path)
-    if not normalized.endswith(".py"):
-        raise ValueError(f"Chỉ nhận tệp Python (.py): {normalized}")
+    if not normalized.endswith((".py", ".ts")):
+        raise ValueError(f"Chỉ nhận tệp .py hoặc .ts: {normalized}")
     return normalized
 
 
@@ -398,7 +400,7 @@ def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) ->
     if imported:
         info = {**imported["source"]}
         for key in ("repository", "base_commit", "head_commit"):
-            if values[key] and imported["kind"] == "git" and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
+            if values[key] and imported["kind"] in {"git", "github_pr"} and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
                 raise ValueError(f"{key} không khớp snapshot đã nhập.")
         return {**info, "acceptance_criteria": values["acceptance_criteria"], "manual_repository": values["repository"] or None}
     for key in ("base_commit", "head_commit"):
@@ -434,7 +436,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
     title = str(payload.get("title", "Untitled PR"))[:160]
     files = payload.get("files")
     if not isinstance(files, list) or not files:
-        raise ValueError("Cần cung cấp ít nhất một tệp Python.")
+        raise ValueError("Cần cung cấp ít nhất một tệp .py hoặc .ts.")
     if len(files) > MAX_FILES:
         raise ValueError(f"Một phiên tối đa {MAX_FILES} tệp trong prototype.")
     if prompt_source not in {"original", "reconstructed", "unavailable"}:
@@ -453,6 +455,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
     parsed: list[tuple[str, str, ast.Module, LiterateVisitor]] = []
     skipped: list[dict[str, Any]] = []
     coverage: list[dict[str, Any]] = []
+    typescript_files = []
     total_chars = 0
     seen_paths: set[str] = set()
     for entry in files:
@@ -462,7 +465,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         source = entry.get("content", "")
         if not isinstance(source, str):
             raise ValueError(f"Nội dung không hợp lệ: {path}")
-        if not path.endswith(".py"):
+        if not path.endswith((".py", ".ts")):
             skipped.append({"path": path, "status": "skipped", "reason": "not_python", "detail": snapshot.REASONS["not_python"]})
             continue
         if imported and next((f["content"] for f in imported["files"] if f["path"] == path), None) != source:
@@ -475,6 +478,9 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         total_chars += len(source)
         if total_chars > MAX_TOTAL_CHARS:
             raise ValueError(f"Snapshot vượt giới hạn {MAX_TOTAL_CHARS:,} ký tự.")
+        if path.endswith(".ts"):
+            typescript_files.append({"path": path, "content": source})
+            continue
         try:
             tree = ast.parse(source, filename=path)
         except (SyntaxError, ValueError, RecursionError) as exc:
@@ -484,18 +490,31 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         coverage.append(visitor.finalize(tree))
         parsed.append((path, source, tree, visitor))
 
-    if not parsed:
-        raise ValueError("Cần cung cấp ít nhất một tệp Python.")
+    if not parsed and not typescript_files:
+        raise ValueError("Cần cung cấp ít nhất một tệp .py hoặc .ts.")
     statements = [item for _, _, _, visitor in parsed for item in visitor.items]
+    if typescript_files:
+        parser = Path(__file__).with_name("parse-typescript.cjs")
+        try:
+            result = subprocess.run(["node", str(parser)], input=json.dumps(typescript_files),
+                                    text=True, capture_output=True, timeout=15, check=True)
+        except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            raise ValueError("Không chạy được parser TypeScript. Kiểm tra Node.js, npm ci --prefix codetrust và giới hạn phân tích.") from exc
+        description = json.loads(result.stdout)
+        if "error" in description:
+            raise ValueError(description["error"])
+        statements.extend(description.pop("items"))
+        coverage.append(description)
     changed_lines = imported["changed_lines"] if imported else {}
     normalized_scope = {safe_path(path) for path in ai_generated_files}
-    known_paths = {path for path, _, _, _ in parsed}
+    reviewed_files = [{"path": path, "content": source} for path, source, _, _ in parsed] + typescript_files
+    known_paths = {file["path"] for file in reviewed_files}
     if not normalized_scope or not normalized_scope.issubset(known_paths):
         raise ValueError("Hãy chọn ít nhất một file AI-generated có trong snapshot.")
     for item in statements:
         item["ai_generated_scope"] = item["path"] in normalized_scope
         ranges = changed_lines.get(item["path"])
-        item["in_diff"] = None if not imported or not imported["diff"] else any(item["line"] <= end and item["end_line"] >= start for start, end in ranges or [])
+        item["in_diff"] = None if not imported or item["path"] in source_info.get("patch_unavailable", []) or not imported["diff"] else any(item["line"] <= end and item["end_line"] >= start for start, end in ranges or [])
 
     functions: dict[str, list[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef]]] = {}
     for path, _, _, visitor in parsed:
@@ -579,12 +598,12 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         "acceptance_criteria": criteria,
         "requirements_text": requirements_text,
         "source": source_info,
-        "manifest": imported["manifest"] if imported else [*({"path": p, "status": "accepted", "reason": None, "detail": ""} for p, _, _, _ in parsed), *skipped],
+        "manifest": imported["manifest"] if imported else [*({"path": f["path"], "status": "accepted", "reason": None, "detail": ""} for f in reviewed_files), *skipped],
         "diff": imported["diff"] if imported else {},
         "changed_lines": changed_lines,
         "prompt_source": prompt_source,
         "ai_generated_files": sorted(normalized_scope),
-        "files": [{"path": path, "content": source} for path, source, _, _ in parsed],
+        "files": reviewed_files,
         "statements": statements,
         "trace_links": links,
         "findings": findings,
@@ -720,6 +739,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(201, store_snapshot(snapshot.import_zip(self.read_raw(MAX_ARCHIVE_BYTES))))
                 return
             payload = self.read_json()
+            if route == "/api/snapshots/github-pr":
+                result = github_pr.import_pr(str(payload.get("pr", "")).strip(), str(payload.get("repository", "")).strip())
+                self.respond(201, store_snapshot(result))
+                return
             if route == "/api/snapshots/git":
                 self.respond(201, import_snapshot_git(payload))
                 return
@@ -921,6 +944,8 @@ def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _statement_target(statement: dict[str, Any]) -> str | None:
+    if not statement["path"].endswith(".py"):
+        return None
     fn_name = statement.get("function_context")
     cls_name = statement.get("class_context")
     if not fn_name or not str(fn_name).isidentifier():
@@ -1071,6 +1096,8 @@ def propose_repair_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any
                         "revised_statement": statement["revised_text"], "reviewer_note": statement["validation"].get("note", "")}
         if statement and statement.get("class_context"):
             raise ValueError("Vòng sửa hiện chỉ hỗ trợ hàm cấp module, chưa hỗ trợ phương thức lớp.")
+        if not path.endswith(".py"):
+            raise ValueError("Vòng sửa S08 hiện chỉ hỗ trợ Python (.py); TypeScript chỉ được phân tích và rà soát.")
         if path not in review["ai_generated_files"]:
             raise ValueError("Chỉ sửa hàm trong file thuộc phạm vi AI-generated.")
         source = next(f["content"] for f in review["files"] if f["path"] == path)

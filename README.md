@@ -2,6 +2,17 @@
 
 CodeTrust hỗ trợ rà soát mã Python do AI sinh bằng cách đối chiếu yêu cầu với mô tả hành vi được trích từ mã nguồn. Dự án tái tạo một phần phương pháp VLP và cung cấp ca xung đột tên tệp phỏng theo Hình 3.
 
+## Rà soát pull request GitHub
+
+- Dán URL `https://github.com/owner/repo/pull/42` hoặc điền `owner/repo` vào ô kho mã và nhập số PR. Chọn **Rà soát PR GitHub**.
+- Với repo private, sao chép `codetrust/.env.example` thành `codetrust/.env` và điền `CODETRUST_GITHUB_TOKEN`. Dùng fine-grained PAT giới hạn đúng repo, với quyền đọc **Pull requests** và **Contents**. Từ thư mục gốc, chạy `set -a; source codetrust/.env; set +a` trong Bash/Zsh trước khi chạy `make run` để token có sẵn ngay từ lần nhập PR đầu tiên.
+- CodeTrust ghi SHA base/head và phân tích cục bộ các tệp Python thay đổi. PR body được giữ ngoài prompt phân tích. Nếu có yêu cầu gốc, nhập vào ô yêu cầu và chọn đúng nguồn trước khi chạy.
+- **Rà soát bản mới nhất** tạo phiên mới khi SHA đổi. Dùng danh sách phiên trong tab hiện tại để mở lại kết quả cũ trong lúc server còn chạy. Giới hạn nhập 100 tệp thay đổi mỗi PR và áp dụng giới hạn snapshot hiện có.
+
+## Rà soát TypeScript
+
+Cài Node.js và chạy `npm ci --prefix codetrust` từ thư mục gốc. CodeTrust nhận tệp `.ts` từ PR GitHub, Git cục bộ, ZIP hoặc tải trực tiếp. Parser trích mô tả và vị trí từ AST, hỗ trợ luồng truy vết và xác nhận hiện có. CrossHair và kiểm tra API thư viện chuẩn vẫn dành cho Python.
+
 ## Chạy ứng dụng
 
 Máy cần Python 3.10 trở lên và Make. Từ thư mục chứa README này, chạy:

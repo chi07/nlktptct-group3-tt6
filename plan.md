@@ -1,5 +1,7 @@
 # Checklist nghiệm thu đến 100%
 
+- [x] Tích hợp main cf59ba3 vào s08: giữ kế hoạch S08 và phần GitHub PR/TypeScript; kiểm tra guard Python-only, snapshot hỗn hợp và đồng bộ lịch sử phiên. Nghiệm thu sau merge: 98 tests (95 đạt, 3 skipped), cú pháp JS/parser và browser S08 đạt; model giả, CrossHair thật.
+
 - [x] Đóng gói thay đổi S08 trên nhánh `s08` theo yêu cầu bàn giao: make test 91 ca (88 đạt, 3 skipped), JS syntax và git diff --check đạt; không phục hồi báo cáo sinh tự động đã bỏ khỏi workspace.
 
 - [x] S09 bổ sung theo ảnh: căn checkbox phê duyệt cạnh nhãn, kiểm tra desktop/tablet/mobile và thao tác nhãn/bàn phím; make test 91 ca, 3 skipped (2026-11-18).
@@ -110,6 +112,10 @@ Lần rà soát này phân tích và ghi bằng chứng, không triển khai s�
 - [ ] S11: đồng bộ README con, SRS, checklist cũ và nhãn UI với mã thực tế; phân biệt rõ artifact đã có và kết quả đã nghiệm thu.
 
 ## Checklist bàn giao trước lần rà soát
+
+Mở rộng TypeScript (.ts) theo hướng chuyển đổi dựa trên AST ở §IV-B. Tái dùng snapshot, truy vết và xác nhận. CrossHair, phân giải lời gọi liên tệp và kiểm tra API của Python chưa được mở rộng sang TypeScript. Kiểm chứng: 80 test đạt, gồm hai test TypeScript.
+
+Mốc FR-02/FR-03 (2026-11-18): nhập PR GitHub chỉ đọc theo URL hoặc số PR, ghi base/head và chạy phân tích cục bộ. Đây là phần tích hợp đầu vào cho luồng §IV-A, Hình 3 của bài báo. Giả định GitHub.com, chỉ tệp Python thay đổi. Ba test giả lập GitHub và toàn bộ 78 test đạt.
 
 Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùng bản sửa, đặt lại kết quả CrossHair khi xác nhận hoặc hợp đồng đổi, tổng hợp kết quả theo tập kiểm tra hiện hành. Kiểm thử cục bộ: 75/75 đạt, cú pháp JavaScript đạt.
 

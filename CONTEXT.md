@@ -1,5 +1,7 @@
 # Bàn giao CodeTrust
 
+- Merge `main` (`cf59ba3`) vào `s08`: gộp thông tin S08 với nhập PR GitHub và parser TypeScript, bảo toàn nội dung cả hai phía. `make test`: 98 ca, 95 đạt, 3 skipped (2 TypeAlias/Python 3.12, 1 isolation OS); npm ci cài TypeScript 5.9.3 theo lockfile, JS/parser syntax đạt. Browser S08 với model giả và CrossHair thật đạt toàn luồng ở 1440/768/390. Guard sửa/CrossHair chỉ cho Python; context TypeScript vẫn giữ trong snapshot con. Lịch sử PR đồng bộ khi chuyển phiên, refresh PR không nhầm bản vá bộ nhớ với commit gốc. Kết quả này là mốc hiện hành; số kiểm thử bên dưới thuộc lịch sử trước merge.
+
 - Đóng gói nhánh `s08` theo yêu cầu commit/push của người dùng: kiểm tra lại `make test` đạt 88/91 ca, 3 skipped; cú pháp JS và git diff --check đạt. Các artifact báo cáo sinh tự động hiện không có trong workspace; các đường dẫn reports S08 bên dưới ghi nhận lượt kiểm chứng trước, tái tạo bằng test/browser commands trong README. Không khôi phục artifact đã được bỏ khỏi workspace.
 
 - Chỉnh checkbox phê duyệt theo ảnh người dùng (2026-11-18): nhãn flex, checkbox 16×16 px, cách chữ 8 px, không còn chịu width:100% của input chung. Chrome xác nhận ở 1440/768/390, nhấn nhãn/Space đều hoạt động; node --check đạt, make test 91 ca (88 đạt, 3 skipped).
@@ -33,6 +35,12 @@
 - Thay đổi chưa commit của lần rà soát: tài liệu bàn giao/kế hoạch/ghi chú/ma trận và artifact baseline; không commit/push. IDE đã tạo `.venv` để kiểm thử; đã bỏ `pyproject.toml` phụ sinh vì dự án không yêu cầu thay đổi đóng gói.
 
 ## Bàn giao trước lần rà soát
+
+## Tích hợp từ main
+
+Mở rộng TypeScript (.ts) theo hướng chuyển đổi dựa trên AST ở §IV-B. Tái dùng snapshot, truy vết và xác nhận. CrossHair, phân giải lời gọi liên tệp và kiểm tra API của Python chưa được mở rộng sang TypeScript. Kiểm chứng: 80 test đạt, gồm hai test TypeScript.
+
+Mốc FR-02/FR-03 (2026-11-18): nhập PR GitHub chỉ đọc theo URL hoặc số PR, ghi base/head và chạy phân tích cục bộ. Đây là phần tích hợp đầu vào cho luồng §IV-A, Hình 3 của bài báo. Giả định GitHub.com, chỉ tệp Python thay đổi. Ba test giả lập GitHub và toàn bộ 78 test đạt.
 
 Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùng bản sửa, đặt lại kết quả CrossHair khi xác nhận hoặc hợp đồng đổi, tổng hợp kết quả theo tập kiểm tra hiện hành. Kiểm thử cục bộ: 75/75 đạt, cú pháp JavaScript đạt.
 

@@ -1,4 +1,5 @@
 const state = { files: [], aiGeneratedFiles: new Set(), review: null, activeFile: null, snapshotId: null };
+const githubHistory = new Map();
 const $ = (id) => document.getElementById(id);
 
 function escapeHtml(value) {
@@ -106,7 +107,7 @@ function applySnapshot(data, summary) {
   if (data.source.base_commit) $('source-base').value = data.source.base_commit;
   if (data.source.head_commit) $('source-head').value = data.source.head_commit;
   $('file-summary').textContent = summary;
-  $('import-summary').textContent = `Snapshot ${data.id.slice(0, 8)} · ${data.files.length} tệp Python · ${data.source.commit_verified ? 'commit đã được xác minh bằng git' : 'chưa có commit xác minh'}.`;
+  $('import-summary').textContent = `Snapshot ${data.id.slice(0, 8)} · ${data.files.length} tệp .py hoặc .ts · ${data.source.head_commit || 'chưa có SHA commit'}.`;
   renderManifest(data.manifest, $('import-manifest'));
   renderScopeList();
 }
@@ -131,7 +132,7 @@ async function importZip(file) {
     const response = await fetch('/api/snapshots/zip', { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: file });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Yêu cầu thất bại (${response.status})`);
-    applySnapshot(data, `Đã nhập ${data.files.length} tệp Python từ ${file.name}.`);
+    applySnapshot(data, `Đã nhập ${data.files.length} tệp .py hoặc .ts từ ${file.name}.`);
     toast('Đã nhập archive. Xem manifest để biết tệp nào bị bỏ qua và vì sao.');
   } catch (error) {
     toast(error.message, true);
@@ -148,18 +149,62 @@ async function readSelectedFiles(fileList) {
     })));
     state.files = parsed;
     state.snapshotId = null;
-    state.aiGeneratedFiles = new Set(parsed.filter((file) => file.path.endsWith('.py')).map((file) => file.path));
-    $('file-summary').textContent = `Đã chọn ${parsed.length} tệp. Tệp không phải Python sẽ được bỏ qua và ghi vào manifest; bộ mã vượt giới hạn bị từ chối.`;
+    state.aiGeneratedFiles = new Set(parsed.filter((file) => (file.path.endsWith('.py') || file.path.endsWith('.ts'))).map((file) => file.path));
+    $('file-summary').textContent = `Đã chọn ${parsed.length} tệp. Tệp ngoài .py và .ts sẽ được bỏ qua và ghi vào manifest; bộ mã vượt giới hạn bị từ chối.`;
     renderScopeList();
   } catch {
     toast('Không thể đọc một hoặc nhiều tệp đã chọn.', true);
   }
 }
 
-async function analyzeChange() {
-  const payload = payloadFromForm();
+async function reviewGithubPr(reference, previous = null) {
+  const buttons = [$('review-github-pr'), $('refresh-github-pr')];
+  buttons.forEach(button => { button.disabled = true; });
+  try {
+    const form = payloadFromForm();
+    const data = await api('/api/snapshots/github-pr', {
+      method: 'POST', body: JSON.stringify({ pr: reference, repository: form.repository }),
+    });
+    if (previous && previous.source.snapshot_kind !== 'repair' && previous.source.head_commit === data.source.head_commit
+        && previous.source.base_commit === data.source.base_commit) {
+      toast('Bạn đang xem phiên mới nhất của PR.');
+      return;
+    }
+    applySnapshot(data, `Đã tải ${data.files.length} tệp .py hoặc .ts thay đổi từ GitHub.`);
+    $('review-title').value = data.title;
+    const prompt = previous ? previous.prompt : form.prompt;
+    const promptSource = prompt.trim() ? (previous ? previous.prompt_source : form.prompt_source) : 'unavailable';
+    $('prompt-source').value = promptSource;
+    $('prompt').value = prompt;
+    $('ai-consent').checked = false;
+    await analyzeChange({
+      ...payloadFromForm(), prompt, prompt_source: promptSource,
+      ...(previous ? { acceptance_criteria: previous.acceptance_criteria || '' } : {}),
+    });
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    buttons.forEach(button => { button.disabled = false; });
+  }
+}
+
+function renderGithubHistory() {
+  const source = state.review.source;
+  const actions = $('github-review-actions');
+  actions.hidden = !source?.pr_url;
+  if (actions.hidden) return;
+  const history = githubHistory.get(source.pr_url) || new Map();
+  history.set(state.review.id, source.head_commit);
+  githubHistory.set(source.pr_url, history);
+  const select = $('github-review-history');
+  select.replaceChildren(...[...history].reverse().map(([id, sha]) => new Option(
+    `${sha.slice(0, 8)} · phiên ${id.slice(0, 8)}`, id, false, id === state.review.id,
+  )));
+}
+
+async function analyzeChange(payload = payloadFromForm()) {
   if (!payload.files.length) {
-    toast('Hãy tải PR mẫu hoặc chọn tệp Python trước.', true);
+    toast('Hãy tải PR mẫu hoặc chọn tệp .py hoặc .ts trước.', true);
     return;
   }
   const button = $('analyze-button');
@@ -171,6 +216,7 @@ async function analyzeChange() {
     $('setup-card').classList.add('collapsed');
     $('analysis-section').classList.remove('hidden');
     renderReview();
+    renderGithubHistory();
     toast(state.review.analysis_mode === 'vlp_partial'
       ? 'Đã hoàn tất phần phân tích VLP hiện có bằng mô hình. Hãy rà soát các liên kết và câu hỏi trước khi xác nhận.'
       : 'Đã tạo mô tả AST và gợi ý cục bộ. Đây chưa phải phân tích VLP bằng mô hình.');
@@ -206,12 +252,13 @@ function renderReview() {
   renderCallGraph();
   renderChecks();
   renderRepair();
+  renderGithubHistory();
 }
 
 function renderScopeList() {
   const target = $('scope-list');
   if (!state.files.length) {
-    target.innerHTML = '<span class="scope-placeholder">Tải PR hoặc chọn tệp Python để đánh dấu phần do AI tạo.</span>';
+    target.innerHTML = '<span class="scope-placeholder">Tải PR hoặc chọn tệp .py hoặc .ts để đánh dấu phần do AI tạo.</span>';
     return;
   }
   target.innerHTML = state.files.map((file) => `
@@ -343,7 +390,7 @@ function renderChecks() {
     const title = check.kind === 'contract' ? 'Hợp đồng pre/post' : 'Khẳng định từ mô tả đã xác nhận';
     return `<div class="check-card"><label class="check-approval">${runnable ? `<input type="checkbox" data-approve="${escapeHtml(check.id)}" />` : ''}<span>${runnable ? 'Phê duyệt chạy · ' : ''}<strong>${title}</strong></span></label><code>${escapeHtml(check.path)}:${check.line}${check.function ? ` · ${escapeHtml(check.function)}()` : ''}</code><br>${escapeHtml(check.property)}<br><span class="score-tag">${escapeHtml(CHECK_STATUS[check.status] || check.status)}</span>${check.reason ? `<div class="field-help">${escapeHtml(check.reason)}</div>` : ''}${renderResult(check.result)}</div>`;
   }).join('');
-  const confirmed = state.review.statements.filter((item) => item.validation?.status === 'confirmed' && item.function_context && (!item.class_context || !item.class_context.includes('.')));
+  const confirmed = state.review.statements.filter((item) => item.path.endsWith('.py') && item.validation?.status === 'confirmed' && item.function_context && (!item.class_context || !item.class_context.includes('.')));
   $('contract-statement').innerHTML = confirmed.length
     ? confirmed.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.path)}:${item.line} · ${escapeHtml((item.class_context ? `${item.class_context}.` : '') + item.function_context)}() · ${escapeHtml(item.text.slice(0, 60))}</option>`).join('')
     : '<option value="">Chưa có mệnh đề đã xác nhận trong hàm/phương thức</option>';
@@ -489,11 +536,16 @@ $('new-review-nav').addEventListener('click', async () => {
   $('setup-card').scrollIntoView({ behavior: 'smooth' });
 });
 $('import-git').addEventListener('click', importGit);
+$('review-github-pr').addEventListener('click', () => reviewGithubPr($('github-pr').value.trim()));
+$('refresh-github-pr').addEventListener('click', () => reviewGithubPr(state.review.source.pr_url, state.review));
+$('github-review-history').addEventListener('change', async (event) => {
+  await openReview(event.target.value);
+});
 $('import-zip').addEventListener('click', () => $('zip-input').click());
 $('zip-input').addEventListener('change', (event) => { importZip(event.target.files[0]); event.target.value = ''; });
 $('choose-files').addEventListener('click', () => $('file-input').click());
 $('file-input').addEventListener('change', (event) => readSelectedFiles(event.target.files));
-$('analyze-button').addEventListener('click', analyzeChange);
+$('analyze-button').addEventListener('click', () => analyzeChange());
 $('propose-checks').addEventListener('click', prepareChecks);
 $('run-checks').addEventListener('click', runChecks);
 $('suggest-local-contract').addEventListener('click', suggestLocalContract);
@@ -585,7 +637,7 @@ function renderRepair() {
   if (!r) return;
   const oldSource = $('repair-source').value;
   const options = [];
-  for (const s of r.statements) if (s.validation?.status === 'edited')
+  for (const s of r.statements) if (s.path.endsWith('.py') && s.validation?.status === 'edited')
     options.push([{statement_id:s.id}, `Mô tả đã chỉnh · ${s.path}:${s.line}`]);
   for (const f of r.findings) if (f.validation?.status === 'confirmed')
     options.push([{finding_id:f.id}, `Câu hỏi đã xác nhận · ${f.question.slice(0,90)}`]);
@@ -595,12 +647,12 @@ function renderRepair() {
     `<option value="${escapeHtml(JSON.stringify(value))}">${escapeHtml(label)}</option>`).join('')
     : '<option value="">Chưa có nguồn sửa đủ điều kiện</option>';
   if (options.some(([value]) => JSON.stringify(value) === oldSource)) $('repair-source').value = oldSource;
-  const targets = r.statements.filter(s => s.kind === 'function' && !s.class_context && !s.function_context && s.ai_generated_scope && !s.text.includes('bất đồng bộ'));
+  const targets = r.statements.filter(s => s.path.endsWith('.py') && s.kind === 'function' && !s.class_context && !s.function_context && s.ai_generated_scope && !s.text.includes('bất đồng bộ'));
   $('repair-target').innerHTML = targets.map(s => {
     const name = s.text.match(/`([\w]+)\(/)?.[1];
     return name ? `<option value="${escapeHtml(JSON.stringify({path:s.path,function:name}))}">${escapeHtml(s.path)} · ${escapeHtml(name)}()</option>` : '';
   }).join('');
-  $('propose-repair').disabled = !options.length || (r.repair_round || 0) >= r.max_repair_rounds;
+  $('propose-repair').disabled = !options.length || !targets.length || (r.repair_round || 0) >= r.max_repair_rounds;
   const lineage = [`<span>Vòng ${r.repair_round || 0}/${r.max_repair_rounds} · Phiên ${escapeHtml(r.id.slice(0,8))}</span>`];
   if (r.parent_review_id) {
     lineage.push(`<button class="button button-secondary" data-review-docs>Rà soát mô tả mới</button>`);

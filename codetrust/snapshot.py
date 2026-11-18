@@ -34,7 +34,7 @@ REASONS = {
     "bad_path": "Đường dẫn không hợp lệ (tuyệt đối, chứa .. hoặc ký tự cấm).",
     "symlink": "Liên kết tượng trưng (symlink) bị chặn.",
     "ignored_dir": "Nằm trong thư mục bị bỏ qua (.git, __pycache__, .venv, node_modules…).",
-    "not_python": "Không phải tệp Python (.py).",
+    "not_python": "Định dạng không hỗ trợ. Chọn .py hoặc .ts.",
     "duplicate": "Đường dẫn bị lặp.",
     "too_large": "Vượt giới hạn kích thước tệp.",
     "not_utf8": "Không phải văn bản UTF-8 hoặc chứa byte NUL.",
@@ -79,7 +79,7 @@ def build_manifest(entries: list[dict[str, Any]], max_files: int = MAX_FILES, ma
         data = entry.get("data", b"")
         checks = [
             (entry.get("force"), True), ("symlink", entry.get("symlink")), ("ignored_dir", any(p in IGNORED_DIRS for p in path.split("/")[:-1])),
-            ("not_python", not path.endswith(".py")), ("duplicate", path in seen), ("too_large", len(data) > max_file_chars * 4),
+            ("not_python", not path.endswith((".py", ".ts"))), ("duplicate", path in seen), ("too_large", len(data) > max_file_chars * 4),
         ]
         reason = next((name for name, hit in checks if hit and name), None)
         text = ""
@@ -140,7 +140,7 @@ def read_zip(data: bytes) -> list[dict[str, Any]]:
 def import_zip(data: bytes) -> dict[str, Any]:
     files, manifest = build_manifest(read_zip(data))
     if not files:
-        raise ValueError("Archive không chứa tệp Python hợp lệ nào.")
+        raise ValueError("Archive không chứa tệp .py hoặc .ts hợp lệ.")
     return {"kind": "zip", "files": files, "manifest": manifest, "diff": {}, "changed_lines": {},
             "source": {"repository": None, "base_commit": None, "head_commit": None, "snapshot_kind": "zip", "commit_verified": False,
                        "archive_sha256": hashlib.sha256(data).hexdigest()}}
@@ -212,7 +212,7 @@ def import_git(repository: str, base: str, head: str, include_context: bool = Tr
     entries: list[dict[str, Any]] = []
     ordered = [p for p in changed if changed[p] != "D"]
     if include_context:
-        ordered += sorted(p for p in modes if p not in changed and p.endswith(".py"))
+        ordered += sorted(p for p in modes if p not in changed and p.endswith((".py", ".ts")))
     for path in ordered[:MAX_FILES + 40]:
         role = "changed" if path in changed else "context"
         mode = modes.get(path)
@@ -221,7 +221,7 @@ def import_git(repository: str, base: str, head: str, include_context: bool = Tr
         if mode == "120000" or mode == "160000":
             entries.append({"path": path, "data": b"", "symlink": True, "role": role})
             continue
-        if not path.endswith(".py"):
+        if not path.endswith((".py", ".ts")):
             entries.append({"path": path, "data": b"", "role": role})
             continue
         if int(_git(repo, "cat-file", "-s", f"{sha['head']}:{path}") or 0) > MAX_FILE_CHARS * 4:
@@ -244,6 +244,6 @@ def import_git(repository: str, base: str, head: str, include_context: bool = Tr
         budget -= len(diff[file["path"]])
     changed_files = [f["path"] for f in files if roles.get(f["path"]) == "changed"]
     if not changed_files:
-        raise ValueError("Không có tệp Python nào thay đổi giữa hai commit.")
+        raise ValueError("Không có tệp .py hoặc .ts nào thay đổi giữa hai commit.")
     return {"kind": "git", "files": files, "manifest": manifest, "diff": diff, "changed_lines": changed_lines, "changed_files": changed_files,
             "source": {"repository": repo.name, "base_commit": sha["base"], "head_commit": sha["head"], "snapshot_kind": "git", "commit_verified": True}}

@@ -1,3 +1,11 @@
+# Resolve merge main vào s08
+
+- Merge đang dở có cha S08 `1c9d188` và main `cf59ba3`. Xung đột index ở CONTEXT.md/plan.md; ghép phần S08 và phần nhập PR GitHub/TypeScript, không chọn bỏ toàn bộ một phía. Các nội dung tự merge khác được giữ.
+- Đối chiếu §IV-A/Hình 3 và §IV-B: S08 tiếp tục sửa Python một hàm; TypeScript từ main chỉ tham gia phân tích/rà soát. Thêm guard trước Python AST/model và khi chọn target CrossHair; UI không đề xuất edited statement TypeScript. Test mới kiểm tra từ chối TypeScript trước gọi model và bảo toàn file TypeScript trong snapshot con sau sửa Python.
+- Đồng bộ lịch sử PR trong renderReview và dùng openReview chung khi đổi phiên để reset form/consent; bản snapshot repair không được coi là commit PR nguyên trạng khi refresh GitHub. Không gọi GitHub/LLM thật để kiểm thử; test GitHub giả lập đã có từ main được giữ nguyên.
+- Cài npm dependency theo package-lock (TypeScript 5.9.3, ignore-scripts). `make test`: 98 ca, 95 đạt, 3 skipped; hai ca cần Python 3.12, một ca cần isolation OS. Các test TypeScript và GitHub PR có chạy. `node --check` app.js và parse-typescript.cjs đạt, git diff --check đạt.
+- Browser acceptance `CODETRUST_PYTHON=<SDK> CODETRUST_PLAYWRIGHT=<module> node codetrust/tests/browser_repair.cjs` chạy thành công sau merge: model fixture giả, HTTP/UI và CrossHair thật, counterexample → diff → snapshot con → xác nhận/phê duyệt lại → confirmed_all_paths trong bound, điều hướng cha/con và export; không lỗi JS/tràn ngang 1440/768/390. Evidence tạm ở /tmp/codetrust-s08-browser, không khôi phục artifact reports đã bỏ từ lượt trước.
+
 # Đóng gói bàn giao trên nhánh s08
 
 Người dùng yêu cầu commit và push nhánh `s08`. Kiểm chứng trước commit: make test 91 ca, 88 đạt và 3 skipped; node --check cho app.js/browser_repair.cjs và git diff --check đạt. Remote được fetch, chưa có origin/s08; main đã tiến lên commit mới, không nhập thay đổi main vào phạm vi S08. Bảo toàn nội dung đang có, không phục hồi các artifact reports đã bỏ khỏi workspace; đường dẫn báo cáo trong các ghi chú lịch sử bên dưới không phải file đi kèm commit này. Tái tạo evidence bằng lệnh test/browser trong codetrust/README.md. Lượt bàn giao không gọi LLM ngoài.
@@ -87,6 +95,10 @@ assert s["per_kind"]["wrong_action_operation"]["fp"] == 0
 ```
 
 # Ghi chú lịch sử — từ ngày 16/11/2026
+
+Mở rộng TypeScript (.ts) theo hướng chuyển đổi dựa trên AST ở §IV-B. Tái dùng snapshot, truy vết và xác nhận. CrossHair, phân giải lời gọi liên tệp và kiểm tra API của Python chưa được mở rộng sang TypeScript. Kiểm chứng: 80 test đạt, gồm hai test TypeScript.
+
+Mốc FR-02/FR-03 (2026-11-18): nhập PR GitHub chỉ đọc theo URL hoặc số PR, ghi base/head và chạy phân tích cục bộ. Đây là phần tích hợp đầu vào cho luồng §IV-A, Hình 3 của bài báo. Giả định GitHub.com, chỉ tệp Python thay đổi. Ba test giả lập GitHub và toàn bộ 78 test đạt.
 
 Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùng bản sửa, đặt lại kết quả CrossHair khi xác nhận hoặc hợp đồng đổi, tổng hợp kết quả theo tập kiểm tra hiện hành. Kiểm thử cục bộ: 75/75 đạt, cú pháp JavaScript đạt.
 
