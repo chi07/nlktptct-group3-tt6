@@ -1,5 +1,19 @@
 # Bàn giao CodeTrust
 
+## Repo demo GitHub — 2026-11-18
+
+- Hai hướng dẫn điền form và ô copy sẵn nằm ở `demo_python.md` và `typescript.py`.
+
+- Demo nhiều tệp đã tách sang `chi07/codetrust-python-demo` và `chi07/codetrust-typescript-demo`. Mỗi repo private có nhánh nền `main` và nhánh `codex/positive-total-validation`, đã đẩy qua SSH. Cả hai ví dụ cố ý lọt ca tổng bằng 0.
+- Đã xác minh diff remote gồm ba tệp mỗi repo và phân tích cục bộ sinh 41 mệnh đề Python, 34 mệnh đề TypeScript. Test demo dương/âm đạt và tái hiện lỗi bằng 0. `make test` đạt 99/99.
+- GitHub API xác nhận token hiện tại đọc được hai repo nhưng từ chối thao tác tạo pull request. Link mở PR điền sẵn base/head nằm ở README. Kiểm thử import qua API PR chạy sau khi có số PR. Phần di chuyển và tài liệu ở working tree nhánh thử nghiệm.
+
+## Rà soát cấp pull request — 2026-11-18
+
+- Nhánh kiểm tra `codex/pr-only-review` tách từ `main`. Giao diện tải một PR GitHub theo URL hoặc số kèm kho, hiển thị manifest và cho chọn phạm vi AI trước khi phân tích. Ba PR mô phỏng tiếp tục chạy offline.
+- HTTP analyze chỉ dùng snapshot PR do server cấp. GitHub đọc base/head và tệp thay đổi, còn snapshot sửa giữ liên kết tới phiên cha. Test HTTP dùng GitHub giả lập và xác nhận API từ chối đầu vào file/ZIP/Git cục bộ. `make test` đạt 99/99, kiểm tra cú pháp JS đạt. Chrome kiểm tra tải PR giả lập, đổi số PR và phân tích mẫu Hình 3. Tích hợp với PR GitHub thật còn chờ lượt xác minh của người dùng.
+- Chạy `make run` rồi chọn **Tải pull request** hoặc **Tải PR mẫu**. Các thay đổi đang ở working tree trên nhánh thử nghiệm.
+
 - Merge `main` (`cf59ba3`) vào `s08`: gộp thông tin S08 với nhập PR GitHub và parser TypeScript, bảo toàn nội dung cả hai phía. `make test`: 98 ca, 95 đạt, 3 skipped (2 TypeAlias/Python 3.12, 1 isolation OS); npm ci cài TypeScript 5.9.3 theo lockfile, JS/parser syntax đạt. Browser S08 với model giả và CrossHair thật đạt toàn luồng ở 1440/768/390. Guard sửa/CrossHair chỉ cho Python; context TypeScript vẫn giữ trong snapshot con. Lịch sử PR đồng bộ khi chuyển phiên, refresh PR không nhầm bản vá bộ nhớ với commit gốc. Kết quả này là mốc hiện hành; số kiểm thử bên dưới thuộc lịch sử trước merge.
 
 - Đóng gói nhánh `s08` theo yêu cầu commit/push của người dùng: kiểm tra lại `make test` đạt 88/91 ca, 3 skipped; cú pháp JS và git diff --check đạt. Các artifact báo cáo sinh tự động hiện không có trong workspace; các đường dẫn reports S08 bên dưới ghi nhận lượt kiểm chứng trước, tái tạo bằng test/browser commands trong README. Không khôi phục artifact đã được bỏ khỏi workspace.

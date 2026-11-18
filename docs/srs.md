@@ -10,6 +10,8 @@ Trạng thái từng FR, từng mục bài báo và điểm lệch giữa SRS v�
 
 S08 đã có luồng đề xuất/diff/apply/reject và snapshot con. Reviewer phải xác nhận/phê duyệt lại trước CrossHair, với mục tiêu kiểm chứng giữ từ cha; contract cũ là bản nháp, assertion mất/đổi ngữ cảnh cần formalization. Phạm vi hiện hành là một hàm đồng bộ cấp module, giới hạn vòng cấu hình; không sửa cây Git. Provenance phân biệt commit nguồn với mã vá. API dùng `/api/reviews/{id}/repair/propose|apply|reject`, `/validation` và `/checks/contract|propose|run`; apply cần approved và expected_snapshot_sha256. Kiểm thử HTTP/UI và CrossHair thật có evidence trong `reports/`; đề xuất bằng LLM thật chưa nghiệm thu, xem đầu `implement_notes.md`.
 
+Hai bộ dữ liệu minh họa nhiều tệp ở repo GitHub riêng [Python](https://github.com/chi07/codetrust-python-demo) và [TypeScript](https://github.com/chi07/codetrust-typescript-demo). Mỗi repo có baseline `main`, nhánh `codex/positive-total-validation` và yêu cầu gốc trong `PROMPT.md`.
+
 ## Yêu cầu nghiệm thu chi tiết
 
 | ID | Yêu cầu | Đầu vào và đầu ra | Trường hợp lỗi và nghiệm thu |
@@ -80,14 +82,14 @@ Các từ **phải**, **nên**, **có thể** lần lượt biểu thị yêu c�
 
 - V0.1 giả định người dùng có quyền hợp pháp cung cấp PR/snapshot và prompt/yêu cầu liên quan.
 - Prompt gốc có thể thiếu hoặc không còn. Khi đó, người dùng nhập yêu cầu/tiêu chí thay thế và đánh dấu nguồn là `reconstructed`; hệ thống không được trình bày nó như prompt nguyên bản.
-- Một phiên xử lý một thay đổi; phiên bản đầu nhận snapshot ZIP/Git bundle hoặc một tích hợp read-only được duyệt. Đường nhập chính thức cần chọn trong khảo sát.
+- Một phiên gắn với một pull request GitHub chỉ đọc. PR mẫu do server tạo phục vụ demo cục bộ.
 - Giới hạn kích thước snapshot, số file, độ sâu phụ thuộc và thời gian chạy sẽ được cấu hình sau khi thử nghiệm với repository mẫu; mọi file bị bỏ qua phải được báo cho người dùng.
 - Kết quả phụ thuộc khả năng CrossHair biểu diễn/khám phá chương trình trong bound đã chọn; `unknown` không có nghĩa là chương trình đúng.
 
 ## 5. Quy trình nghiệp vụ chính
 
 1. Người dùng đăng nhập và tạo phiên rà soát.
-2. Người dùng chọn một PR/commit/thay đổi, cung cấp snapshot hoặc kết nối read-only, nhập yêu cầu/tiêu chí và đánh dấu phần mã AI sinh ra.
+2. Người dùng tải GitHub PR hoặc PR mẫu, nhập yêu cầu/tiêu chí và đánh dấu các tệp có mã AI sinh ra trước khi phân tích.
 3. CodeTrust kiểm tra định dạng/quyền truy cập, lập manifest file, xác định diff và thông báo giới hạn (file bỏ qua, kích thước, parse failure).
 4. Python AST parser trích hàm, lớp, điều kiện, lời gọi, imports, trả về, assertion và vị trí dòng; indexer lập quan hệ tham chiếu trong phạm vi đã chọn.
 5. Bộ chuyển đổi literate tạo các mệnh đề có cú pháp rõ ràng, giữ cấu trúc điều khiển/data flow và gắn từng mệnh đề với vị trí mã. Phần lời gọi API/biểu thức cần diễn giải được đánh dấu riêng, kèm docstring/tài liệu nếu có.
@@ -110,7 +112,7 @@ Các từ **phải**, **nên**, **có thể** lần lượt biểu thị yêu c�
 
 ### FR-02 — Tạo phiên và khai báo nguồn
 
-- Người dùng phải tạo được phiên gắn một PR/commit/thay đổi, repository, commit base/head (nếu có), prompt/yêu cầu và tiêu chí chấp nhận.
+- Người dùng phải tạo được phiên gắn với một PR, repository và commit base/head do server lấy từ GitHub, cùng prompt/yêu cầu và tiêu chí chấp nhận do người dùng nhập. PR mẫu có metadata nguồn riêng.
 - Người dùng phải có thể khai báo nguồn prompt: `original`, `reconstructed` hoặc `unavailable`.
 - Người dùng phải đánh dấu phạm vi mã AI tạo; có thể chọn một phần thay đổi nếu PR gồm cả mã viết tay.
 - Hệ thống phải giữ metadata nguồn (repository/commit/hash) nhưng không ghi mã thô vào log.
@@ -119,8 +121,8 @@ Các từ **phải**, **nên**, **có thể** lần lượt biểu thị yêu c�
 
 ### FR-03 — Nhập snapshot/diff an toàn
 
-- Hệ thống phải kiểm tra loại tệp, kích thước, đường dẫn, file trùng lặp và số lượng file trước khi giải nén/xử lý.
-- Hệ thống phải chặn path traversal, symlink escape và định dạng archive không được hỗ trợ.
+- Hệ thống phải kiểm tra loại tệp, kích thước, đường dẫn, file trùng lặp và số lượng file trước khi xử lý snapshot PR.
+- Hệ thống phải kiểm tra đường dẫn trong manifest PR. API chỉ phân tích snapshot nguồn PR do server tạo và trả HTTP 400 nếu nhận trường `files` hoặc thiếu snapshot hợp lệ.
 - Hệ thống phải tạo manifest gồm file nhận, file bỏ qua và lý do.
 - Hệ thống phải hỗ trợ xem diff của thay đổi đã chọn; không được tự lấy dữ liệu repository ngoài quyền read-only đã duyệt.
 
@@ -193,7 +195,7 @@ Các từ **phải**, **nên**, **có thể** lần lượt biểu thị yêu c�
 ## 7. Yêu cầu giao diện
 
 - **Danh sách phiên:** PR/commit, trạng thái, người tạo, thời gian, trạng thái kiểm tra.
-- **Tạo phiên:** chọn snapshot/PR, nhập yêu cầu, nguồn prompt, phạm vi AI-generated, cảnh báo về dữ liệu.
+- **Tạo phiên:** tải GitHub PR hoặc PR mẫu, nhập yêu cầu, nguồn prompt, phạm vi AI-generated, cảnh báo về dữ liệu.
 - **Màn hình rà soát:** ba vùng liên kết: yêu cầu/prompt phân cấp, diff + mã nhiều file, tài liệu literate/câu hỏi; chọn một mục làm nổi bật các vị trí tương ứng.
 - **Màn hình xác nhận:** thao tác xác nhận/sửa/bác bỏ/chưa rõ; lịch sử thay đổi và nguồn gốc AI/parser/user.
 - **Màn hình kiểm chứng:** danh sách properties/API checks đã duyệt, cấu hình CrossHair, bound/timeout, trạng thái và counterexample.
@@ -209,11 +211,13 @@ Giao diện phải hỗ trợ nội dung dài và điều hướng tới file/d�
 
 Mọi thực thể phân tích phải gắn với session và source hash để không trộn kết quả giữa các commit. Không lưu prompt/mã vào audit log.
 
-### 8.2 API khái niệm
+### 8.2 API hiện hành cho đầu vào PR
 
-- `POST /api/reviews` — tạo phiên.
-- `POST /api/reviews/{id}/source` — tải snapshot hoặc đăng ký nguồn read-only được phép.
-- `POST /api/reviews/{id}/analyze` — phân tích diff và file liên quan.
+- `POST /api/snapshots/github-pr` nhận URL PR hoặc số PR kèm kho `owner/repo`.
+- `GET /api/sample`, `/api/sample/figure3`, `/api/sample/repair` cung cấp snapshot PR mô phỏng cục bộ.
+- `POST /api/reviews/analyze` nhận snapshot ID và phạm vi tệp AI cùng metadata yêu cầu. Server lấy nội dung tệp và nguồn từ snapshot.
+
+Các API phiên dưới đây gồm cả tên định hướng.
 - `GET /api/reviews/{id}` — lấy trạng thái/kết quả.
 - `PATCH /api/reviews/{id}/statements/{statementId}` — sửa/xác nhận mệnh đề.
 - `PATCH /api/reviews/{id}/trace-links/{linkId}` — xác nhận/chỉnh trace link.
@@ -236,7 +240,7 @@ Mọi thực thể phân tích phải gắn với session và source hash để 
 ### NFR-02 Cô lập mã không tin cậy
 
 - CrossHair và test runner phải dùng worker/container không đặc quyền, không có credentials, không có outbound network, filesystem tạm và quota/timeout.
-- Input/archive phải chống path traversal, decompression bomb, symlink escape và file độc hại.
+- Snapshot PR phải kiểm tra đường dẫn và giới hạn nội dung trước khi phân tích.
 - Không chạy mã người dùng trong process của API hoặc frontend.
 
 ### NFR-03 Khả năng tái lập và truy vết
@@ -258,7 +262,7 @@ Mọi thực thể phân tích phải gắn với session và source hash để 
 
 ## 10. Tiêu chí nghiệm thu tổng hợp
 
-1. Reviewer tạo được một phiên cho một PR/commit Python nhiều file từ fixture/repository được phép.
+1. Reviewer tạo được một phiên cho một pull request Python hoặc TypeScript nhiều tệp từ GitHub hoặc PR mẫu.
 2. Manifest thể hiện file được phân tích/bỏ qua; parser AST trả line references chính xác cho cấu trúc được hỗ trợ.
 3. Tài liệu literate được tạo theo grammar đã đặc tả và truy ngược được về AST/source line.
 4. Prompt được chia thành đơn vị hành vi; trace links và mismatch questions có bằng chứng; người dùng có thể xác nhận/chỉnh/bác bỏ.

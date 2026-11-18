@@ -173,26 +173,68 @@ class SourceMetadataTests(unittest.TestCase):
 
 
 class SnapshotHttpTests(unittest.TestCase):
-    def post(self, base, headers, body):
-        try:
-            return urllib.request.urlopen(urllib.request.Request(base + "/api/snapshots/zip", data=body, method="POST", headers=headers))
-        except urllib.error.HTTPError as exc:
-            return exc
-
-    def test_zip_endpoint_accepts_only_zip_content_type_and_local_origin(self):
+    def setUp(self):
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         self.addCleanup(lambda: (httpd.shutdown(), httpd.server_close()))
-        base = f"http://127.0.0.1:{httpd.server_address[1]}"
-        data = make_zip([("p/a.py", "x = 1\n"), ("p/b.txt", "x")])
-        ok = self.post(base, {"Content-Type": "application/zip"}, data)
-        self.assertEqual(ok.status, 201)
-        body = json.load(ok)
-        self.assertEqual([f["path"] for f in body["files"]], ["a.py"])
-        self.assertIn(body["id"], server.SNAPSHOTS)
-        for headers in [{"Content-Type": "text/plain"}, {"Content-Type": "application/json"}, {"Content-Type": "application/zip", "Origin": "http://evil.example"}]:
-            self.assertEqual(self.post(base, headers, data).code, 403, headers)
-        self.assertEqual(self.post(base, {"Content-Type": "application/zip"}, b"not a zip").code, 400)
+        self.base = f"http://127.0.0.1:{httpd.server_address[1]}"
+
+    def post(self, path, payload, headers=None):
+        request = urllib.request.Request(
+            self.base + path, data=json.dumps(payload).encode(), method="POST",
+            headers={"Content-Type": "application/json", **(headers or {})},
+        )
+        try:
+            return urllib.request.urlopen(request)
+        except urllib.error.HTTPError as exc:
+            return exc
+
+    def test_http_requires_pr_snapshot_and_uses_server_metadata(self):
+        for route in ("/api/snapshots/zip", "/api/snapshots/git"):
+            with self.post(route, {}) as response:
+                self.assertEqual(response.code, 404)
+        with self.post("/api/snapshots/zip", {}, {"Content-Type": "application/zip"}) as response:
+            self.assertEqual(response.code, 403)
+        with urllib.request.urlopen(self.base + "/api/sample/repair") as response:
+            sample = json.load(response)
+        payload = {"snapshot_id": sample["id"], "ai_generated_files": sample["changed_files"]}
+        with self.post("/api/reviews/analyze", payload, {"Origin": "http://evil.example"}) as response:
+            self.assertEqual(response.code, 403)
+        for invalid in ({}, {"snapshot_id": "unknown"}, {**payload, "files": sample["files"]}):
+            with self.post("/api/reviews/analyze", invalid) as response:
+                self.assertEqual(response.code, 400)
+        with self.post("/api/reviews/analyze", {**payload, "title": "forged", "head_commit": "a" * 40}) as response:
+            self.assertEqual(response.status, 201)
+            review = json.load(response)
+        self.assertEqual(review["title"], sample["title"])
+        self.assertEqual(review["source"]["snapshot_kind"], "sample_pr")
+        self.assertIsNone(review["source"]["head_commit"])
+        self.assertEqual(review["files"], sample["files"])
+
+    def test_http_imports_and_analyzes_github_pr_by_snapshot_id(self):
+        file = {"path": "total.py", "content": "x = 2\n"}
+        imported = {
+            "kind": "github_pr", "title": "PR #42 · Total", "files": [file],
+            "manifest": [{"path": file["path"], "status": "accepted"}],
+            "diff": {file["path"]: "@@ -1 +1 @@\n-x = 1\n+x = 2"},
+            "changed_lines": {file["path"]: [[1, 1]]}, "changed_files": [file["path"]],
+            "source": {"pr_url": "https://github.com/team/demo/pull/42", "repository": "team/demo",
+                       "base_commit": "a" * 40, "head_commit": "b" * 40,
+                       "snapshot_kind": "github_pr", "commit_verified": True},
+        }
+        with patch("github_pr.import_pr", return_value=imported) as import_pr:
+            with self.post("/api/snapshots/github-pr", {"pr": "42", "repository": "team/demo"}) as response:
+                self.assertEqual(response.status, 201)
+                snap = json.load(response)
+        import_pr.assert_called_once_with("42", "team/demo")
+        with self.post("/api/reviews/analyze", {
+            "snapshot_id": snap["id"], "prompt_source": "unavailable", "ai_generated_files": snap["changed_files"],
+        }) as response:
+            self.assertEqual(response.status, 201)
+            review = json.load(response)
+        self.assertEqual(review["source"]["pr_url"], imported["source"]["pr_url"])
+        self.assertEqual(review["source"]["head_commit"], "b" * 40)
+        self.assertTrue(review["statements"][0]["in_diff"])
 
 
 if __name__ == "__main__":

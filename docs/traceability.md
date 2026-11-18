@@ -50,7 +50,7 @@ Quy ước trạng thái: **Xong** = đạt định nghĩa hoàn thành trong `r
 |---|---|---|---|---|
 | FR-01 | Đăng nhập, phân quyền | Không có. Server chỉ nghe `127.0.0.1` | Chưa | Toàn bộ; cần BKplusSoft duyệt cơ chế |
 | FR-02 | Tạo phiên, khai báo nguồn | `describe_source` trong `server.py`: repository, base/head commit, tiêu chí chấp nhận, nguồn prompt, phạm vi AI; `source.commit_verified` | Một phần | Chưa có đăng nhập/người tạo phiên. Commit gõ tay chỉ nhận mã băm hex và luôn `commit_verified=false`; chỉ nhập từ git mới xác minh. Tiêu chí chấp nhận được nối vào yêu cầu để truy vết (không phải prompt gốc) |
-| FR-03 | Nhập snapshot an toàn | `codetrust/snapshot.py`: manifest nhận/bỏ qua kèm lý do, zip kiểm tra trong bộ nhớ, git chỉ đọc theo danh sách thư mục duyệt, diff và dòng thay đổi | Một phần | Chỉ hỗ trợ zip (không tar/gz, bị từ chối); chỉ đọc commit đã commit (không có thay đổi chưa commit); git phụ thuộc quyền đọc của tiến trình; không có checksum người duyệt cho archive |
+| FR-03 | Nhập snapshot PR an toàn | `github_pr.py` và `snapshot.py` nhập GitHub PR chỉ đọc, tạo manifest và giữ diff/dòng thay đổi. HTTP analyze nhận ID snapshot PR do server cấp. | Đã có test HTTP và GitHub giả lập | GitHub.com, giới hạn 100 tệp thay đổi, PR mẫu offline có provenance riêng |
 | FR-04 | Phân tích AST | `LiterateVisitor`, `call_edges` | Một phần | Chưa kiểm thử fixture nhiều file đầy đủ, chưa hiển thị file không phân tích được |
 | FR-05 | Tài liệu literate có cấu trúc | S04 | Một phần | Chưa parse lại được tài liệu, chưa có nhãn nguồn `LLM-assisted` |
 | FR-06 | Phân rã yêu cầu, trace links | `vlp.py`, heuristic cục bộ | Chặn | Chưa kiểm chứng với mô hình thật |

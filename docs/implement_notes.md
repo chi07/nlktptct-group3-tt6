@@ -1,3 +1,18 @@
+# Tách repo demo Python và TypeScript — 2026-11-18
+
+- Bổ sung `demo_python.md` và `typescript.py` với yêu cầu, tiêu chí chấp nhận và thao tác phân tích cục bộ. File `typescript.py` lưu hướng dẫn trong docstring theo tên được yêu cầu và đã qua kiểm tra AST Python.
+
+- Tách ví dụ order service nhiều tệp thành hai repo GitHub để demo vòng rà soát ở §IV-A bài VLP. Python giữ mã feature gốc, TypeScript dùng cùng yêu cầu nghiệp vụ và một lỗi biên có chủ ý. `PROMPT.md` chứa yêu cầu và tiêu chí chấp nhận. Phép tái hiện lỗi bằng 0 được chạy cục bộ.
+- Remote mặc định `main` ở `b0533e8` (Python), `c1a548a` (TypeScript). Nhánh `codex/positive-total-validation` ở `bd34256` và `dfa5c77`. Xác minh qua SSH và API compare, mỗi nhánh hơn main một commit, thay đổi ba tệp. Phân tích cục bộ cùng mã đã push sinh 41 mệnh đề cho Python và 34 cho TypeScript.
+- Test demo Python chạy trực tiếp hai hàm test vì môi trường thiếu pytest, TypeScript dùng `node --test`. Mỗi demo có hai test đạt, kiểm tra bổ sung tái hiện lỗi tổng bằng 0. `make test` đạt 99/99, `node --check codetrust/static/app.js` và `git diff --check` đạt. `make run` cổng 8012 có health trả OK. Token có quyền đọc cả hai repo, GitHub trả `Resource not accessible by personal access token` khi tạo PR nháp. Link compare có sẵn trong README.
+
+# Đầu vào cấp pull request — 2026-11-18
+
+- §IV-A tr. 4 và Hình 3 tr. 5 của bài VLP mô tả vòng rà soát và sửa. CodeTrust dùng một GitHub PR làm đơn vị tích hợp cho vòng này. Đây là quyết định triển khai của dự án, phù hợp yêu cầu trình diễn trên phần mềm thực tế trong hướng dẫn IT5440 mục I.4.
+- `POST /api/snapshots/github-pr` trả snapshot mã thay đổi đọc theo blob, metadata base/head và manifest. `POST /api/reviews/analyze` lấy mã và provenance từ snapshot GitHub hoặc PR mẫu do server lập. Hai route nhập ZIP/Git cục bộ được bỏ khỏi HTTP. Hàm phân tích nội bộ vẫn phục vụ benchmark và vòng sửa. PR mẫu dùng source kind `sample_pr`, không mang SHA đã xác minh. Oracle Hình 3 nằm trong mã tái tạo và test.
+- `CODETRUST_PORT=8011 make run` mở ứng dụng cục bộ. `make test` chạy 99 ca, tất cả đạt, gồm GitHub giả lập, guard HTTP và vòng sửa từ mẫu. `node --check codetrust/static/app.js` và `git diff --check` đạt. Lượt này dùng dữ liệu mẫu, không gọi GitHub thật hoặc mô hình ngoài.
+- Playwright/Chrome với server cục bộ kiểm tra không có input upload, nút phân tích chỉ bật sau khi tải, sửa số PR vô hiệu hóa snapshot cũ, và PR mẫu Hình 3 phân tích thành công bằng payload có snapshot ID mà không gửi mã. Bước tải GitHub ở trình duyệt dùng phản hồi giả lập.
+
 # Resolve merge main vào s08
 
 - Merge đang dở có cha S08 `1c9d188` và main `cf59ba3`. Xung đột index ở CONTEXT.md/plan.md; ghép phần S08 và phần nhập PR GitHub/TypeScript, không chọn bỏ toàn bộ một phía. Các nội dung tự merge khác được giữ.

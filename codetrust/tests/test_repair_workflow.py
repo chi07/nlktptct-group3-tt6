@@ -246,7 +246,10 @@ class HttpWorkflowTests(unittest.TestCase):
                           headers={"Content-Type":"application/json"})
             with urlopen(req) as response: return json.load(response)
         try:
-            review = request("/api/reviews/analyze", {"files":[{"path":"m.py", "content":BUGGY}], "ai_generated_files":["m.py"], "prompt":"Clamp x"})
+            sample = request("/api/sample/repair")
+            review = request("/api/reviews/analyze", {
+                "snapshot_id": sample["id"], "ai_generated_files": sample["changed_files"], "prompt": sample["prompt"],
+            })
             prefix = "/api/reviews/" + review["id"]
             statement = next(s for s in review["statements"] if s["kind"] == "return")
             request(prefix + "/validation", {"item_id":statement["id"], "status":"edited", "text":"Use upper bound"})
