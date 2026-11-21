@@ -1,0 +1,2506 @@
+{
+ "labels": {
+  "s01_word_counts:6:12:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s01_word_counts:6:12:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s01_word_counts:6:12:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s01_word_counts:6:12:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s01_word_counts:6:12:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s01_word_counts:7:11:bogus_keyword": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s01_word_counts:7:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s01_word_counts:7:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:14:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:14:9:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:14:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:14:9:literal_empty": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s02_csv_report:14:9:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:14:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s02_csv_report:15:17:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:15:17:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:15:17:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s02_csv_report:16:18:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:16:18:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s02_csv_report:16:18:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:17:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:17:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:17:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:17:swap:statistics.fmean": {
+   "3.10": "error",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s02_csv_report:7:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:7:9:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:7:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:7:9:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:7:9:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:7:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s02_csv_report:8:17:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:8:17:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s02_csv_report:8:17:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s03_json_config:11:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:11:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:11:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:13:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:13:9:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:13:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:13:9:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:13:9:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:13:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s03_json_config:14:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:14:15:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:14:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:18:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:18:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:18:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:18:swap:json.loads": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:20:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:20:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:20:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:6:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:6:9:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:6:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:6:9:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:6:9:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:6:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s03_json_config:7:8:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:7:8:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:7:8:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s03_json_config:7:8:literal_negative": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s03_json_config:7:8:literal_zero": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s04_file_organizer:10:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:10:15:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:10:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:11:20:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:11:20:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:11:20:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:12:17:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:12:17:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s04_file_organizer:12:17:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:13:8:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:13:8:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:13:8:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:21:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s04_file_organizer:24:swap:shutil.rmtree": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s04_file_organizer:7:4:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:7:4:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:7:4:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:16:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:16:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:16:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:23:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:23:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:23:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:33:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:33:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s04_file_organizer:9:33:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s04_file_organizer:9:33:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s04_file_organizer:9:33:literal_junk": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s05_dates:11:10:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:11:10:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s05_dates:11:10:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:11:swap:datetime.UTC": {
+   "3.10": "error",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s05_dates:11:swap:datetime.datetime.utcnow": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s05_dates:16:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:16:13:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:16:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:17:21:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:17:21:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:5:12:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:5:12:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:5:12:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:5:12:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:5:12:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:6:10:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:6:10:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:6:10:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:6:10:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s05_dates:6:10:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:5:4:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:5:4:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s06_random_sampling:5:4:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s06_random_sampling:6:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:6:13:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:6:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:7:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:7:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s06_random_sampling:7:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:8:4:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:8:4:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:8:4:extra_positional": {
+   "3.10": "clean",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:8:swap:random.shuffle": {
+   "3.10": "warning",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:9:25:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:9:25:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:9:25:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:9:25:literal_negative": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s06_random_sampling:9:25:literal_zero": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s06_random_sampling:9:47:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:9:47:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s06_random_sampling:9:47:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:15:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:25:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:25:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:25:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:54:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:54:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:10:54:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:15:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s07_math_stats:11:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:15:literal_negative": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s07_math_stats:11:15:literal_zero": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s07_math_stats:11:21:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:21:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s07_math_stats:11:21:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:21:literal_negative": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:21:literal_zero": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:30:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:30:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:11:30:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:16:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:16:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:16:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:16:29:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:16:29:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:16:29:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:23:swap:math.cbrt": {
+   "3.10": "error",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s07_math_stats:7:16:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:7:16:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:7:16:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:8:18:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:8:18:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:8:18:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:9:17:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:9:17:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s07_math_stats:9:17:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:9:17:literal_negative": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s07_math_stats:9:17:literal_zero": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s07_math_stats:9:23:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:9:23:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s07_math_stats:9:23:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s08_text_wrap:11:39:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s08_text_wrap:11:39:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s08_text_wrap:11:39:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s08_text_wrap:6:12:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s08_text_wrap:6:12:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s08_text_wrap:6:12:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:10:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:10:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s09_heap_bisect:10:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:10:16:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:10:16:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s09_heap_bisect:10:16:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:14:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:14:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:14:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:6:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:6:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s09_heap_bisect:6:11:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s10_itertools:11:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:11:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s10_itertools:11:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:11:16:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:11:16:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s10_itertools:11:16:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:15:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:15:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s10_itertools:15:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:15:16:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:15:16:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:15:16:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:19:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:19:11:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s10_itertools:19:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:19:11:literal_negative": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s10_itertools:19:11:literal_zero": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s10_itertools:7:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:7:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s10_itertools:7:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:7:16:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:7:16:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:7:16:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:7:16:literal_negative": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s10_itertools:7:16:literal_zero": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s11_hashing:12:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s11_hashing:12:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s11_hashing:12:11:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s11_hashing:16:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s11_hashing:16:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s11_hashing:16:11:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s11_hashing:6:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s11_hashing:6:13:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s11_hashing:6:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s12_subprocess:12:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s12_subprocess:12:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s12_subprocess:12:11:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s12_subprocess:7:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s12_subprocess:7:13:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s12_subprocess:7:13:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s12_subprocess:7:13:literal_negative": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s12_subprocess:7:13:literal_zero": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:10:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:10:13:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:10:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:10:13:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:10:13:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:10:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s13_tempfiles:6:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:6:9:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s13_tempfiles:6:with": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s13_tempfiles:7:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:7:15:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s13_tempfiles:7:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:7:15:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s13_tempfiles:7:15:literal_junk": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s13_tempfiles:8:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:8:13:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:8:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:8:13:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:8:13:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s13_tempfiles:8:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s14_sqlite:5:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s14_sqlite:5:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s14_sqlite:5:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s14_sqlite:5:11:literal_empty": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s14_sqlite:5:11:literal_junk": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s15_zip_archive:13:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:13:9:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:13:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:13:with": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s15_zip_archive:14:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:14:15:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:14:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:6:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:6:9:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:6:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:6:9:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:6:9:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:6:with": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s15_zip_archive:9:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:9:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s15_zip_archive:9:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:11:24:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:11:24:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:11:24:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s16_url_parse:5:12:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:5:12:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:5:12:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:6:12:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:6:12:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s16_url_parse:6:12:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s17_logging:6:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s17_logging:6:13:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s17_logging:6:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s17_logging:6:13:literal_empty": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s17_logging:6:13:literal_junk": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s17_logging:8:14:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s17_logging:8:14:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s17_logging:8:14:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s17_logging:9:25:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s17_logging:9:25:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s17_logging:9:25:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s17_logging:9:25:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s17_logging:9:25:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s18_decimal_money:11:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s18_decimal_money:11:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s18_decimal_money:11:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s18_decimal_money:6:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s18_decimal_money:6:13:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s18_decimal_money:6:13:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s18_decimal_money:7:27:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s18_decimal_money:7:27:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s18_decimal_money:7:27:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s18_decimal_money:7:27:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s18_decimal_money:7:27:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:19:11:bogus_keyword": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s19_dedupe_paths:19:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s19_dedupe_paths:19:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:23:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:23:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:23:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:23:18:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:23:18:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s19_dedupe_paths:23:18:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:6:16:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:6:16:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:8:20:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:8:20:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s19_dedupe_paths:8:20:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:10:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:10:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:10:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:10:11:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s20_regex_cleanup:10:11:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:10:11:literal_negative": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s20_regex_cleanup:10:11:literal_zero": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s20_regex_cleanup:10:swap:re.split": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "warning"
+  },
+  "s20_regex_cleanup:14:14:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:14:14:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:14:14:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:14:14:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s20_regex_cleanup:14:14:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:5:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:5:13:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:5:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:5:13:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s20_regex_cleanup:5:13:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:5:13:literal_negative": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s20_regex_cleanup:5:13:literal_zero": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s20_regex_cleanup:5:swap:re.sub": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "warning"
+  },
+  "s20_regex_cleanup:6:21:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:6:21:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:6:21:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s20_regex_cleanup:6:21:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s20_regex_cleanup:6:21:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:14:13:bogus_keyword": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s21_deque_window:14:13:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s21_deque_window:14:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:16:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:16:15:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:16:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:17:11:bogus_keyword": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s21_deque_window:17:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s21_deque_window:17:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:5:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:5:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:9:19:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:9:19:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:9:19:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:9:33:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:9:33:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s21_deque_window:9:33:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:10:10:bogus_keyword": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s22_time_budget:10:10:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s22_time_budget:10:10:extra_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s22_time_budget:10:10:literal_empty": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s22_time_budget:10:10:literal_junk": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s22_time_budget:14:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:14:11:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s22_time_budget:14:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:14:11:literal_empty": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s22_time_budget:14:11:literal_junk": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s22_time_budget:14:31:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:14:31:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s22_time_budget:14:31:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:14:31:literal_negative": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s22_time_budget:14:31:literal_zero": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s22_time_budget:5:19:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:5:19:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:5:19:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:9:12:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:9:12:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s22_time_budget:9:12:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:10:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:10:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:10:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:10:swap:collections.Mapping": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:6:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:6:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:6:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:6:15:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:6:15:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:6:15:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s23_inspect_api:6:swap:inspect.getargspec": {
+   "3.10": "warning",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:11:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:11:9:drop_positional": {
+   "3.10": "clean",
+   "3.11": "clean",
+   "3.12": "clean",
+   "3.13": "clean"
+  },
+  "s24_encoding_io:11:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:11:9:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:11:9:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:11:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  },
+  "s24_encoding_io:16:13:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:16:13:drop_positional": {
+   "3.10": "other",
+   "3.11": "other",
+   "3.12": "other",
+   "3.13": "other"
+  },
+  "s24_encoding_io:16:13:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:17:11:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:17:11:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:17:11:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:6:9:bogus_keyword": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:6:9:drop_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:6:9:extra_positional": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:6:9:literal_empty": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:6:9:literal_junk": {
+   "3.10": "error",
+   "3.11": "error",
+   "3.12": "error",
+   "3.13": "error"
+  },
+  "s24_encoding_io:6:with": {
+   "3.10": "warning",
+   "3.11": "warning",
+   "3.12": "warning",
+   "3.13": "warning"
+  }
+ },
+ "pythons": [
+  "3.10",
+  "3.11",
+  "3.12",
+  "3.13"
+ ]
+}

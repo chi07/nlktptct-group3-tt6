@@ -65,7 +65,8 @@ function updateRepositoryField() {
 async function loadModelDestination() {
   const destination = $('ai-destination');
   try {
-    const { llm } = await api('/api/health');
+    const { llm, api_kb: apiKb } = await api('/api/health');
+    renderPythonTargets(apiKb);
     if (!llm?.host || !llm.model) throw new Error();
     destination.textContent = llm.local
       ? 'Yêu cầu và ngữ cảnh liên quan được xử lý trên máy này.'
@@ -77,6 +78,19 @@ async function loadModelDestination() {
   }
 }
 
+function renderPythonTargets(apiKb) {
+  const box = $('python-targets');
+  if (!box || !apiKb?.target_pythons) return;
+  const defaults = new Set(apiKb.default_pythons || apiKb.target_pythons);
+  box.innerHTML = apiKb.target_pythons.map((version) => `<label><input type="checkbox" data-python-target="${escapeHtml(version)}" ${defaults.has(version) ? 'checked' : ''} /> ${escapeHtml(version)}</label>`).join('');
+}
+
+function selectedPythonTargets() {
+  const boxes = [...document.querySelectorAll('[data-python-target]')];
+  const picked = boxes.filter((box) => box.checked).map((box) => box.dataset.pythonTarget);
+  return boxes.length && picked.length ? picked : undefined;
+}
+
 function payloadFromForm() {
   return {
     prompt: $('prompt').value,
@@ -84,6 +98,7 @@ function payloadFromForm() {
     ai_generated_files: [...state.aiGeneratedFiles],
     allow_external_ai: $('ai-consent').checked,
     acceptance_criteria: $('acceptance').value,
+    target_pythons: selectedPythonTargets(),
     snapshot_id: state.snapshotId,
   };
 }
@@ -168,6 +183,7 @@ async function reviewGithubPr(reference, previous = null) {
       await analyzeChange({
         ...payloadFromForm(), prompt: previous.prompt, prompt_source: previous.prompt_source,
         acceptance_criteria: previous.acceptance_criteria || '', allow_external_ai: false,
+        target_pythons: previous.target_pythons || selectedPythonTargets(),
         ai_generated_files: scope.length ? scope : data.changed_files,
       });
     } else {
@@ -405,15 +421,22 @@ function renderStaticChecks() {
   const hasPython = state.review.ai_generated_files.some(path => path.endsWith('.py'));
   let apiSummary = 'Kiểm tra API thư viện chuẩn áp dụng cho Python.';
   if (api && hasPython) {
+    const pythons = (api.pythons || []).join(', ');
     apiSummary = api.checked_calls
-      ? `Đã kiểm tra ${api.checked_calls} lời gọi API Python, ghi nhận ${api.violations.length} vi phạm.`
+      ? `Đã kiểm tra ${api.checked_calls} lời gọi API Python${pythons ? ` trên Python ${pythons}` : ''}, ghi nhận ${api.violations.length} vi phạm và ${(api.warnings || []).length} cảnh báo.`
       : 'Chưa có lời gọi API Python nào đủ điều kiện kiểm tra.';
+    if (api.coverage?.stdlib_calls) {
+      apiSummary += ` KB phủ ${api.coverage.in_kb}/${api.coverage.stdlib_calls} lời gọi thư viện chuẩn.`;
+    }
     if (api.unresolved.length) {
       apiSummary += ` Có ${api.unresolved.length} lời gọi có ứng viên API nhưng chưa được đối chiếu.`;
     }
   }
+  const card = (v) => `<div class="check-card ${v.status === 'warning' ? 'check-warning' : ''}"><code>${escapeHtml(v.path)}:${v.line}</code> <strong>${v.status === 'warning' ? 'Cảnh báo' : 'Vi phạm'}</strong> ${escapeHtml(v.message)}<br><a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer">Tài liệu API</a></div>`;
+  const misses = [...new Set((api?.kb_misses || []).map((m) => m.qualname))];
   $('api-checks').innerHTML = `<div class="field-help">${apiSummary}</div>`
-    + (api?.violations || []).map((v) => `<div class="check-card"><code>${escapeHtml(v.path)}:${v.line}</code> ${escapeHtml(v.message)}<br><a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer">Tài liệu API</a></div>`).join('');
+    + (api?.violations || []).map(card).join('') + (api?.warnings || []).map(card).join('')
+    + (misses.length ? `<div class="field-help">Ngoài KB, chưa kiểm tra: ${misses.slice(0, 12).map((name) => `<code>${escapeHtml(name)}</code>`).join(', ')}${misses.length > 12 ? '…' : ''}</div>` : '');
   const grammar = state.review.grammar_coverage;
   $('grammar-coverage').innerHTML = grammar
     ? `<div class="field-help">Đã mô tả ${grammar.described}/${grammar.statements} câu lệnh. ${grammar.unsupported.length ? 'Chưa hỗ trợ: ' + grammar.unsupported.map((u) => `${escapeHtml(u.node)} (${escapeHtml(u.path)}:${u.line})`).join(', ') : 'Không có câu lệnh nào ngoài bộ quy tắc.'}</div>`

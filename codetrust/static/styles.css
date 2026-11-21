@@ -72,3 +72,4 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 #refresh-github-pr .spinner{border-color:currentColor;border-right-color:transparent}
+.python-targets{border:0;padding:0;margin:0}.python-targets legend{padding:0;margin-bottom:6px}.python-targets-list{display:flex;flex-wrap:wrap;gap:12px}.python-targets-list label{display:flex;align-items:center;gap:6px;font-weight:400}.python-targets-list input{width:16px;height:16px;margin:0}.check-card.check-warning{background:#fffdf6;border-color:#f1e9db}

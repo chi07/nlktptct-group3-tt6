@@ -1,0 +1,1703 @@
+{
+ "seed_set": "dev",
+ "cases": 416,
+ "seeds": 24,
+ "oracle_pythons": [
+  "3.10",
+  "3.11",
+  "3.12",
+  "3.13"
+ ],
+ "operators": [
+  "bogus_keyword",
+  "drop_positional",
+  "extra_positional",
+  "literal_empty",
+  "literal_junk",
+  "literal_negative",
+  "literal_zero",
+  "unwrap_with",
+  "version_swap"
+ ],
+ "results": {
+  "baseline_kb_v1": {
+   "targets": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+   ],
+   "labels": {
+    "error": 1222,
+    "other": 204,
+    "clean": 196,
+    "warning": 42
+   },
+   "missed_in_kb": [
+    "s02_csv_report:7:9:extra_positional@3.10",
+    "s02_csv_report:7:9:extra_positional@3.11",
+    "s02_csv_report:7:9:extra_positional@3.12",
+    "s02_csv_report:7:9:extra_positional@3.13",
+    "s02_csv_report:7:9:drop_positional@3.10",
+    "s02_csv_report:7:9:drop_positional@3.11",
+    "s02_csv_report:7:9:drop_positional@3.12",
+    "s02_csv_report:7:9:drop_positional@3.13",
+    "s02_csv_report:14:9:extra_positional@3.10",
+    "s02_csv_report:14:9:extra_positional@3.11",
+    "s02_csv_report:14:9:extra_positional@3.12",
+    "s02_csv_report:14:9:extra_positional@3.13",
+    "s02_csv_report:14:9:drop_positional@3.10",
+    "s02_csv_report:14:9:drop_positional@3.11",
+    "s02_csv_report:14:9:drop_positional@3.12",
+    "s02_csv_report:14:9:drop_positional@3.13",
+    "s02_csv_report:14:9:literal_junk@3.10",
+    "s02_csv_report:14:9:literal_junk@3.11",
+    "s02_csv_report:14:9:literal_junk@3.12",
+    "s02_csv_report:14:9:literal_junk@3.13",
+    "s03_json_config:18:11:bogus_keyword@3.10",
+    "s03_json_config:18:11:bogus_keyword@3.11",
+    "s03_json_config:18:11:bogus_keyword@3.12",
+    "s03_json_config:18:11:bogus_keyword@3.13",
+    "s03_json_config:6:9:extra_positional@3.10",
+    "s03_json_config:6:9:extra_positional@3.11",
+    "s03_json_config:6:9:extra_positional@3.12",
+    "s03_json_config:6:9:extra_positional@3.13",
+    "s03_json_config:6:9:drop_positional@3.10",
+    "s03_json_config:6:9:drop_positional@3.11",
+    "s03_json_config:6:9:drop_positional@3.12",
+    "s03_json_config:6:9:drop_positional@3.13",
+    "s03_json_config:13:9:extra_positional@3.10",
+    "s03_json_config:13:9:extra_positional@3.11",
+    "s03_json_config:13:9:extra_positional@3.12",
+    "s03_json_config:13:9:extra_positional@3.13",
+    "s03_json_config:13:9:drop_positional@3.10",
+    "s03_json_config:13:9:drop_positional@3.11",
+    "s03_json_config:13:9:drop_positional@3.12",
+    "s03_json_config:13:9:drop_positional@3.13",
+    "s03_json_config:13:9:literal_empty@3.10",
+    "s03_json_config:13:9:literal_empty@3.11",
+    "s03_json_config:13:9:literal_empty@3.12",
+    "s03_json_config:13:9:literal_empty@3.13",
+    "s03_json_config:13:9:literal_junk@3.10",
+    "s03_json_config:13:9:literal_junk@3.11",
+    "s03_json_config:13:9:literal_junk@3.12",
+    "s03_json_config:13:9:literal_junk@3.13",
+    "s03_json_config:18:swap:json.loads@3.10",
+    "s03_json_config:18:swap:json.loads@3.11",
+    "s03_json_config:18:swap:json.loads@3.12",
+    "s03_json_config:18:swap:json.loads@3.13",
+    "s13_tempfiles:8:13:extra_positional@3.10",
+    "s13_tempfiles:8:13:extra_positional@3.11",
+    "s13_tempfiles:8:13:extra_positional@3.12",
+    "s13_tempfiles:8:13:extra_positional@3.13",
+    "s13_tempfiles:8:13:drop_positional@3.10",
+    "s13_tempfiles:8:13:drop_positional@3.11",
+    "s13_tempfiles:8:13:drop_positional@3.12",
+    "s13_tempfiles:8:13:drop_positional@3.13",
+    "s13_tempfiles:10:13:extra_positional@3.10",
+    "s13_tempfiles:10:13:extra_positional@3.11",
+    "s13_tempfiles:10:13:extra_positional@3.12",
+    "s13_tempfiles:10:13:extra_positional@3.13",
+    "s13_tempfiles:10:13:drop_positional@3.10",
+    "s13_tempfiles:10:13:drop_positional@3.11",
+    "s13_tempfiles:10:13:drop_positional@3.12",
+    "s13_tempfiles:10:13:drop_positional@3.13",
+    "s13_tempfiles:10:13:literal_empty@3.10",
+    "s13_tempfiles:10:13:literal_empty@3.11",
+    "s13_tempfiles:10:13:literal_empty@3.12",
+    "s13_tempfiles:10:13:literal_empty@3.13",
+    "s13_tempfiles:10:13:literal_junk@3.10",
+    "s13_tempfiles:10:13:literal_junk@3.11",
+    "s13_tempfiles:10:13:literal_junk@3.12",
+    "s13_tempfiles:10:13:literal_junk@3.13",
+    "s22_time_budget:5:19:extra_positional@3.10",
+    "s22_time_budget:5:19:extra_positional@3.11",
+    "s22_time_budget:5:19:extra_positional@3.12",
+    "s22_time_budget:5:19:extra_positional@3.13",
+    "s24_encoding_io:6:9:extra_positional@3.10",
+    "s24_encoding_io:6:9:extra_positional@3.11",
+    "s24_encoding_io:6:9:extra_positional@3.12",
+    "s24_encoding_io:6:9:extra_positional@3.13",
+    "s24_encoding_io:6:9:drop_positional@3.10",
+    "s24_encoding_io:6:9:drop_positional@3.11",
+    "s24_encoding_io:6:9:drop_positional@3.12",
+    "s24_encoding_io:6:9:drop_positional@3.13",
+    "s24_encoding_io:11:9:extra_positional@3.10",
+    "s24_encoding_io:11:9:extra_positional@3.11",
+    "s24_encoding_io:11:9:extra_positional@3.12",
+    "s24_encoding_io:11:9:extra_positional@3.13"
+   ],
+   "metrics": {
+    "all": {
+     "errors": {
+      "tp": 136,
+      "fp": 0,
+      "fn": 1086,
+      "precision": 1.0,
+      "recall": 0.1113,
+      "f1": 0.2003
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 42,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "api in kb": {
+     "errors": {
+      "tp": 136,
+      "fp": 0,
+      "fn": 92,
+      "precision": 1.0,
+      "recall": 0.5965,
+      "f1": 0.7473
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 36,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "api not in kb": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 994,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "group generic": {
+     "errors": {
+      "tp": 136,
+      "fp": 0,
+      "fn": 1067,
+      "precision": 1.0,
+      "recall": 0.1131,
+      "f1": 0.2032
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 38,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "group version": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 19,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op bogus_keyword": {
+     "errors": {
+      "tp": 52,
+      "fp": 0,
+      "fn": 364,
+      "precision": 1.0,
+      "recall": 0.125,
+      "f1": 0.2222
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op drop_positional": {
+     "errors": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 260,
+      "precision": 1.0,
+      "recall": 0.0845,
+      "f1": 0.1558
+     }
+    },
+    "op extra_positional": {
+     "errors": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 347,
+      "precision": 1.0,
+      "recall": 0.0545,
+      "f1": 0.1034
+     }
+    },
+    "op literal_empty": {
+     "errors": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 24,
+      "precision": 1.0,
+      "recall": 0.4545,
+      "f1": 0.625
+     }
+    },
+    "op literal_junk": {
+     "errors": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 52,
+      "precision": 1.0,
+      "recall": 0.2778,
+      "f1": 0.4348
+     }
+    },
+    "op literal_negative": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 12,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op literal_zero": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op unwrap_with": {
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 36,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op version_swap": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 19,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.10": {
+     "errors": {
+      "tp": 34,
+      "fp": 0,
+      "fn": 272,
+      "precision": 1.0,
+      "recall": 0.1111,
+      "f1": 0.2
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 11,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.11": {
+     "errors": {
+      "tp": 34,
+      "fp": 0,
+      "fn": 272,
+      "precision": 1.0,
+      "recall": 0.1111,
+      "f1": 0.2
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 9,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.12": {
+     "errors": {
+      "tp": 34,
+      "fp": 0,
+      "fn": 271,
+      "precision": 1.0,
+      "recall": 0.1115,
+      "f1": 0.2006
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.13": {
+     "errors": {
+      "tp": 34,
+      "fp": 0,
+      "fn": 271,
+      "precision": 1.0,
+      "recall": 0.1115,
+      "f1": 0.2006
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 12,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    }
+   },
+   "clean_seeds": {
+    "violations": 0,
+    "warnings": 0,
+    "details": []
+   },
+   "coverage": {
+    "seeds": {
+     "stdlib_calls": 131,
+     "in_kb": 15,
+     "ratio": 0.1145,
+     "top_misses": [
+      [
+       "len",
+       9
+      ],
+      [
+       "list",
+       6
+      ],
+      [
+       "os.path.join",
+       5
+      ],
+      [
+       "sorted",
+       4
+      ],
+      [
+       "os.makedirs",
+       3
+      ],
+      [
+       "datetime.datetime.strptime",
+       2
+      ],
+      [
+       "decimal.Decimal",
+       2
+      ],
+      [
+       "fractions.Fraction",
+       2
+      ],
+      [
+       "os.path.getsize",
+       2
+      ],
+      [
+       "os.path.splitext",
+       2
+      ],
+      [
+       "round",
+       2
+      ],
+      [
+       "statistics.mean",
+       2
+      ],
+      [
+       "sum",
+       2
+      ],
+      [
+       "zipfile.ZipFile",
+       2
+      ],
+      [
+       "base64.b64decode",
+       1
+      ]
+     ]
+    },
+    "codetrust_source": {
+     "stdlib_calls": 820,
+     "in_kb": 33,
+     "ratio": 0.0402,
+     "top_misses": [
+      [
+       "isinstance",
+       150
+      ],
+      [
+       "len",
+       107
+      ],
+      [
+       "str",
+       61
+      ],
+      [
+       "next",
+       36
+      ],
+      [
+       "any",
+       33
+      ],
+      [
+       "sorted",
+       28
+      ],
+      [
+       "pathlib.Path",
+       25
+      ],
+      [
+       "copy.deepcopy",
+       20
+      ],
+      [
+       "ast.walk",
+       17
+      ],
+      [
+       "all",
+       16
+      ],
+      [
+       "ast.parse",
+       14
+      ],
+      [
+       "json.dumps",
+       14
+      ],
+      [
+       "sum",
+       12
+      ],
+      [
+       "enumerate",
+       11
+      ],
+      [
+       "getattr",
+       11
+      ]
+     ]
+    }
+   }
+  },
+  "kb_v2_no_version_facts": {
+   "targets": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+   ],
+   "labels": {
+    "error": 1222,
+    "other": 204,
+    "clean": 196,
+    "warning": 42
+   },
+   "missed_in_kb": [
+    "s01_word_counts:6:12:extra_positional@3.10",
+    "s01_word_counts:6:12:extra_positional@3.11",
+    "s01_word_counts:6:12:extra_positional@3.12",
+    "s01_word_counts:6:12:extra_positional@3.13",
+    "s02_csv_report:7:9:extra_positional@3.10",
+    "s02_csv_report:7:9:extra_positional@3.11",
+    "s02_csv_report:7:9:extra_positional@3.12",
+    "s02_csv_report:7:9:extra_positional@3.13",
+    "s02_csv_report:7:9:drop_positional@3.10",
+    "s02_csv_report:7:9:drop_positional@3.11",
+    "s02_csv_report:7:9:drop_positional@3.12",
+    "s02_csv_report:7:9:drop_positional@3.13",
+    "s02_csv_report:14:9:extra_positional@3.10",
+    "s02_csv_report:14:9:extra_positional@3.11",
+    "s02_csv_report:14:9:extra_positional@3.12",
+    "s02_csv_report:14:9:extra_positional@3.13",
+    "s02_csv_report:17:swap:statistics.fmean@3.10",
+    "s03_json_config:6:9:extra_positional@3.10",
+    "s03_json_config:6:9:extra_positional@3.11",
+    "s03_json_config:6:9:extra_positional@3.12",
+    "s03_json_config:6:9:extra_positional@3.13",
+    "s03_json_config:6:9:drop_positional@3.10",
+    "s03_json_config:6:9:drop_positional@3.11",
+    "s03_json_config:6:9:drop_positional@3.12",
+    "s03_json_config:6:9:drop_positional@3.13",
+    "s03_json_config:13:9:extra_positional@3.10",
+    "s03_json_config:13:9:extra_positional@3.11",
+    "s03_json_config:13:9:extra_positional@3.12",
+    "s03_json_config:13:9:extra_positional@3.13",
+    "s04_file_organizer:7:4:extra_positional@3.10",
+    "s04_file_organizer:7:4:extra_positional@3.11",
+    "s04_file_organizer:7:4:extra_positional@3.12",
+    "s04_file_organizer:7:4:extra_positional@3.13",
+    "s04_file_organizer:12:17:extra_positional@3.10",
+    "s04_file_organizer:12:17:extra_positional@3.11",
+    "s04_file_organizer:12:17:extra_positional@3.12",
+    "s04_file_organizer:12:17:extra_positional@3.13",
+    "s04_file_organizer:9:33:extra_positional@3.10",
+    "s04_file_organizer:9:33:extra_positional@3.11",
+    "s04_file_organizer:9:33:extra_positional@3.12",
+    "s04_file_organizer:9:33:extra_positional@3.13",
+    "s05_dates:5:12:literal_empty@3.10",
+    "s05_dates:5:12:literal_empty@3.11",
+    "s05_dates:5:12:literal_empty@3.12",
+    "s05_dates:5:12:literal_empty@3.13",
+    "s05_dates:5:12:literal_junk@3.10",
+    "s05_dates:5:12:literal_junk@3.11",
+    "s05_dates:5:12:literal_junk@3.12",
+    "s05_dates:5:12:literal_junk@3.13",
+    "s05_dates:6:10:literal_empty@3.10",
+    "s05_dates:6:10:literal_empty@3.11",
+    "s05_dates:6:10:literal_empty@3.12",
+    "s05_dates:6:10:literal_empty@3.13",
+    "s05_dates:6:10:literal_junk@3.10",
+    "s05_dates:6:10:literal_junk@3.11",
+    "s05_dates:6:10:literal_junk@3.12",
+    "s05_dates:6:10:literal_junk@3.13",
+    "s05_dates:17:21:extra_positional@3.10",
+    "s05_dates:17:21:extra_positional@3.11",
+    "s05_dates:17:21:extra_positional@3.12",
+    "s05_dates:17:21:extra_positional@3.13",
+    "s05_dates:11:swap:datetime.UTC@3.10",
+    "s07_math_stats:10:25:extra_positional@3.10",
+    "s07_math_stats:10:25:extra_positional@3.11",
+    "s07_math_stats:10:25:extra_positional@3.12",
+    "s07_math_stats:10:25:extra_positional@3.13",
+    "s07_math_stats:11:30:extra_positional@3.10",
+    "s07_math_stats:11:30:extra_positional@3.11",
+    "s07_math_stats:11:30:extra_positional@3.12",
+    "s07_math_stats:11:30:extra_positional@3.13",
+    "s07_math_stats:23:swap:math.cbrt@3.10",
+    "s12_subprocess:7:13:literal_negative@3.10",
+    "s12_subprocess:7:13:literal_negative@3.11",
+    "s12_subprocess:7:13:literal_negative@3.12",
+    "s12_subprocess:7:13:literal_negative@3.13",
+    "s12_subprocess:7:13:literal_zero@3.10",
+    "s12_subprocess:7:13:literal_zero@3.11",
+    "s12_subprocess:7:13:literal_zero@3.12",
+    "s12_subprocess:7:13:literal_zero@3.13",
+    "s13_tempfiles:7:15:extra_positional@3.10",
+    "s13_tempfiles:7:15:extra_positional@3.11",
+    "s13_tempfiles:7:15:extra_positional@3.12",
+    "s13_tempfiles:7:15:extra_positional@3.13",
+    "s13_tempfiles:8:13:extra_positional@3.10",
+    "s13_tempfiles:8:13:extra_positional@3.11",
+    "s13_tempfiles:8:13:extra_positional@3.12",
+    "s13_tempfiles:8:13:extra_positional@3.13",
+    "s13_tempfiles:8:13:drop_positional@3.10",
+    "s13_tempfiles:8:13:drop_positional@3.11",
+    "s13_tempfiles:8:13:drop_positional@3.12",
+    "s13_tempfiles:8:13:drop_positional@3.13",
+    "s13_tempfiles:10:13:extra_positional@3.10",
+    "s13_tempfiles:10:13:extra_positional@3.11",
+    "s13_tempfiles:10:13:extra_positional@3.12",
+    "s13_tempfiles:10:13:extra_positional@3.13",
+    "s14_sqlite:5:11:extra_positional@3.10",
+    "s14_sqlite:5:11:extra_positional@3.11",
+    "s14_sqlite:5:11:extra_positional@3.12",
+    "s14_sqlite:5:11:extra_positional@3.13",
+    "s15_zip_archive:6:9:extra_positional@3.10",
+    "s15_zip_archive:6:9:extra_positional@3.11",
+    "s15_zip_archive:6:9:extra_positional@3.12",
+    "s15_zip_archive:6:9:extra_positional@3.13",
+    "s15_zip_archive:6:9:drop_positional@3.10",
+    "s15_zip_archive:6:9:drop_positional@3.11",
+    "s15_zip_archive:6:9:drop_positional@3.12",
+    "s15_zip_archive:6:9:drop_positional@3.13",
+    "s15_zip_archive:13:9:extra_positional@3.10",
+    "s15_zip_archive:13:9:extra_positional@3.11",
+    "s15_zip_archive:13:9:extra_positional@3.12",
+    "s15_zip_archive:13:9:extra_positional@3.13",
+    "s16_url_parse:5:12:extra_positional@3.10",
+    "s16_url_parse:5:12:extra_positional@3.11",
+    "s16_url_parse:5:12:extra_positional@3.12",
+    "s16_url_parse:5:12:extra_positional@3.13",
+    "s19_dedupe_paths:19:11:extra_positional@3.10",
+    "s19_dedupe_paths:19:11:extra_positional@3.11",
+    "s19_dedupe_paths:19:11:extra_positional@3.12",
+    "s19_dedupe_paths:19:11:extra_positional@3.13",
+    "s19_dedupe_paths:6:16:extra_positional@3.10",
+    "s19_dedupe_paths:6:16:extra_positional@3.11",
+    "s19_dedupe_paths:6:16:extra_positional@3.12",
+    "s19_dedupe_paths:6:16:extra_positional@3.13",
+    "s20_regex_cleanup:14:14:extra_positional@3.10",
+    "s20_regex_cleanup:14:14:extra_positional@3.11",
+    "s20_regex_cleanup:14:14:extra_positional@3.12",
+    "s20_regex_cleanup:14:14:extra_positional@3.13",
+    "s20_regex_cleanup:6:21:extra_positional@3.10",
+    "s20_regex_cleanup:6:21:extra_positional@3.11",
+    "s20_regex_cleanup:6:21:extra_positional@3.12",
+    "s20_regex_cleanup:6:21:extra_positional@3.13",
+    "s21_deque_window:5:13:extra_positional@3.10",
+    "s21_deque_window:5:13:extra_positional@3.11",
+    "s21_deque_window:5:13:extra_positional@3.12",
+    "s21_deque_window:5:13:extra_positional@3.13",
+    "s21_deque_window:14:13:extra_positional@3.10",
+    "s21_deque_window:14:13:extra_positional@3.11",
+    "s21_deque_window:14:13:extra_positional@3.12",
+    "s21_deque_window:14:13:extra_positional@3.13",
+    "s21_deque_window:9:19:extra_positional@3.10",
+    "s21_deque_window:9:19:extra_positional@3.11",
+    "s21_deque_window:9:19:extra_positional@3.12",
+    "s21_deque_window:9:19:extra_positional@3.13",
+    "s22_time_budget:5:19:extra_positional@3.10",
+    "s22_time_budget:5:19:extra_positional@3.11",
+    "s22_time_budget:5:19:extra_positional@3.12",
+    "s22_time_budget:5:19:extra_positional@3.13",
+    "s23_inspect_api:10:swap:collections.Mapping@3.10",
+    "s23_inspect_api:10:swap:collections.Mapping@3.11",
+    "s23_inspect_api:10:swap:collections.Mapping@3.12",
+    "s23_inspect_api:10:swap:collections.Mapping@3.13",
+    "s23_inspect_api:6:swap:inspect.getargspec@3.11",
+    "s23_inspect_api:6:swap:inspect.getargspec@3.12",
+    "s23_inspect_api:6:swap:inspect.getargspec@3.13",
+    "s24_encoding_io:6:9:extra_positional@3.10",
+    "s24_encoding_io:6:9:extra_positional@3.11",
+    "s24_encoding_io:6:9:extra_positional@3.12",
+    "s24_encoding_io:6:9:extra_positional@3.13",
+    "s24_encoding_io:6:9:drop_positional@3.10",
+    "s24_encoding_io:6:9:drop_positional@3.11",
+    "s24_encoding_io:6:9:drop_positional@3.12",
+    "s24_encoding_io:6:9:drop_positional@3.13",
+    "s24_encoding_io:11:9:extra_positional@3.10",
+    "s24_encoding_io:11:9:extra_positional@3.11",
+    "s24_encoding_io:11:9:extra_positional@3.12",
+    "s24_encoding_io:11:9:extra_positional@3.13"
+   ],
+   "metrics": {
+    "all": {
+     "errors": {
+      "tp": 912,
+      "fp": 2,
+      "fn": 310,
+      "precision": 0.9978,
+      "recall": 0.7463,
+      "f1": 0.8539
+     },
+     "warnings": {
+      "tp": 37,
+      "fp": 8,
+      "fn": 5,
+      "precision": 0.8222,
+      "recall": 0.881,
+      "f1": 0.8506
+     }
+    },
+    "api in kb": {
+     "errors": {
+      "tp": 912,
+      "fp": 2,
+      "fn": 166,
+      "precision": 0.9978,
+      "recall": 0.846,
+      "f1": 0.9157
+     },
+     "warnings": {
+      "tp": 37,
+      "fp": 8,
+      "fn": 5,
+      "precision": 0.8222,
+      "recall": 0.881,
+      "f1": 0.8506
+     }
+    },
+    "api not in kb": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 144,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "group generic": {
+     "errors": {
+      "tp": 903,
+      "fp": 1,
+      "fn": 300,
+      "precision": 0.9989,
+      "recall": 0.7506,
+      "f1": 0.8571
+     },
+     "warnings": {
+      "tp": 36,
+      "fp": 8,
+      "fn": 2,
+      "precision": 0.8182,
+      "recall": 0.9474,
+      "f1": 0.8781
+     }
+    },
+    "group version": {
+     "errors": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 10,
+      "precision": 0.9,
+      "recall": 0.4737,
+      "f1": 0.6207
+     },
+     "warnings": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+     }
+    },
+    "op bogus_keyword": {
+     "errors": {
+      "tp": 352,
+      "fp": 0,
+      "fn": 64,
+      "precision": 1.0,
+      "recall": 0.8462,
+      "f1": 0.9167
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op drop_positional": {
+     "errors": {
+      "tp": 236,
+      "fp": 0,
+      "fn": 48,
+      "precision": 1.0,
+      "recall": 0.831,
+      "f1": 0.9077
+     }
+    },
+    "op extra_positional": {
+     "errors": {
+      "tp": 215,
+      "fp": 1,
+      "fn": 152,
+      "precision": 0.9954,
+      "recall": 0.5858,
+      "f1": 0.7375
+     }
+    },
+    "op literal_empty": {
+     "errors": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.7273,
+      "f1": 0.8421
+     }
+    },
+    "op literal_junk": {
+     "errors": {
+      "tp": 56,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "f1": 0.875
+     }
+    },
+    "op literal_negative": {
+     "errors": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+     }
+    },
+    "op literal_zero": {
+     "errors": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     }
+    },
+    "op unwrap_with": {
+     "warnings": {
+      "tp": 36,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.8182,
+      "recall": 1.0,
+      "f1": 0.9
+     }
+    },
+    "op version_swap": {
+     "errors": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 10,
+      "precision": 0.9,
+      "recall": 0.4737,
+      "f1": 0.6207
+     },
+     "warnings": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+     }
+    },
+    "python 3.10": {
+     "errors": {
+      "tp": 227,
+      "fp": 2,
+      "fn": 79,
+      "precision": 0.9913,
+      "recall": 0.7418,
+      "f1": 0.8486
+     },
+     "warnings": {
+      "tp": 10,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696
+     }
+    },
+    "python 3.11": {
+     "errors": {
+      "tp": 229,
+      "fp": 0,
+      "fn": 77,
+      "precision": 1.0,
+      "recall": 0.7484,
+      "f1": 0.8561
+     },
+     "warnings": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.8182,
+      "recall": 1.0,
+      "f1": 0.9
+     }
+    },
+    "python 3.12": {
+     "errors": {
+      "tp": 228,
+      "fp": 0,
+      "fn": 77,
+      "precision": 1.0,
+      "recall": 0.7475,
+      "f1": 0.8555
+     },
+     "warnings": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.8182,
+      "recall": 0.9,
+      "f1": 0.8572
+     }
+    },
+    "python 3.13": {
+     "errors": {
+      "tp": 228,
+      "fp": 0,
+      "fn": 77,
+      "precision": 1.0,
+      "recall": 0.7475,
+      "f1": 0.8555
+     },
+     "warnings": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.8182,
+      "recall": 0.75,
+      "f1": 0.7826
+     }
+    }
+   },
+   "clean_seeds": {
+    "violations": 0,
+    "warnings": 0,
+    "details": []
+   },
+   "coverage": {
+    "seeds": {
+     "stdlib_calls": 131,
+     "in_kb": 107,
+     "ratio": 0.8168,
+     "top_misses": [
+      [
+       "decimal.Decimal",
+       2
+      ],
+      [
+       "fractions.Fraction",
+       2
+      ],
+      [
+       "os.path.getsize",
+       2
+      ],
+      [
+       "bisect.bisect_left",
+       1
+      ],
+      [
+       "heapq.merge",
+       1
+      ],
+      [
+       "heapq.nsmallest",
+       1
+      ],
+      [
+       "io.BytesIO",
+       1
+      ],
+      [
+       "io.StringIO",
+       1
+      ],
+      [
+       "itertools.accumulate",
+       1
+      ],
+      [
+       "itertools.chain.from_iterable",
+       1
+      ],
+      [
+       "itertools.count",
+       1
+      ],
+      [
+       "itertools.islice",
+       1
+      ],
+      [
+       "logging.Formatter",
+       1
+      ],
+      [
+       "logging.StreamHandler",
+       1
+      ],
+      [
+       "math.pow",
+       1
+      ]
+     ]
+    },
+    "codetrust_source": {
+     "stdlib_calls": 820,
+     "in_kb": 770,
+     "ratio": 0.939,
+     "top_misses": [
+      [
+       "ast.Constant",
+       4
+      ],
+      [
+       "argparse.ArgumentParser",
+       3
+      ],
+      [
+       "importlib.import_module",
+       3
+      ],
+      [
+       "resource.setrlimit",
+       3
+      ],
+      [
+       "sys.platform.startswith",
+       3
+      ],
+      [
+       "warnings.catch_warnings",
+       3
+      ],
+      [
+       "warnings.simplefilter",
+       3
+      ],
+      [
+       "ast.Name",
+       2
+      ],
+      [
+       "id",
+       2
+      ],
+      [
+       "issubclass",
+       2
+      ],
+      [
+       "os.chdir",
+       2
+      ],
+      [
+       "sys.path.insert",
+       2
+      ],
+      [
+       "ast.Call",
+       1
+      ],
+      [
+       "ast.FunctionDef",
+       1
+      ],
+      [
+       "ast.Load",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "kb_v2_full": {
+   "targets": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+   ],
+   "labels": {
+    "error": 1222,
+    "other": 204,
+    "clean": 196,
+    "warning": 42
+   },
+   "missed_in_kb": [
+    "s01_word_counts:6:12:extra_positional@3.10",
+    "s01_word_counts:6:12:extra_positional@3.11",
+    "s01_word_counts:6:12:extra_positional@3.12",
+    "s01_word_counts:6:12:extra_positional@3.13",
+    "s02_csv_report:7:9:extra_positional@3.10",
+    "s02_csv_report:7:9:extra_positional@3.11",
+    "s02_csv_report:7:9:extra_positional@3.12",
+    "s02_csv_report:7:9:extra_positional@3.13",
+    "s02_csv_report:7:9:drop_positional@3.10",
+    "s02_csv_report:7:9:drop_positional@3.11",
+    "s02_csv_report:7:9:drop_positional@3.12",
+    "s02_csv_report:7:9:drop_positional@3.13",
+    "s02_csv_report:14:9:extra_positional@3.10",
+    "s02_csv_report:14:9:extra_positional@3.11",
+    "s02_csv_report:14:9:extra_positional@3.12",
+    "s02_csv_report:14:9:extra_positional@3.13",
+    "s03_json_config:6:9:extra_positional@3.10",
+    "s03_json_config:6:9:extra_positional@3.11",
+    "s03_json_config:6:9:extra_positional@3.12",
+    "s03_json_config:6:9:extra_positional@3.13",
+    "s03_json_config:6:9:drop_positional@3.10",
+    "s03_json_config:6:9:drop_positional@3.11",
+    "s03_json_config:6:9:drop_positional@3.12",
+    "s03_json_config:6:9:drop_positional@3.13",
+    "s03_json_config:13:9:extra_positional@3.10",
+    "s03_json_config:13:9:extra_positional@3.11",
+    "s03_json_config:13:9:extra_positional@3.12",
+    "s03_json_config:13:9:extra_positional@3.13",
+    "s04_file_organizer:7:4:extra_positional@3.10",
+    "s04_file_organizer:7:4:extra_positional@3.11",
+    "s04_file_organizer:7:4:extra_positional@3.12",
+    "s04_file_organizer:7:4:extra_positional@3.13",
+    "s04_file_organizer:12:17:extra_positional@3.10",
+    "s04_file_organizer:12:17:extra_positional@3.11",
+    "s04_file_organizer:12:17:extra_positional@3.12",
+    "s04_file_organizer:12:17:extra_positional@3.13",
+    "s04_file_organizer:9:33:extra_positional@3.10",
+    "s04_file_organizer:9:33:extra_positional@3.11",
+    "s04_file_organizer:9:33:extra_positional@3.12",
+    "s04_file_organizer:9:33:extra_positional@3.13",
+    "s05_dates:5:12:literal_empty@3.10",
+    "s05_dates:5:12:literal_empty@3.11",
+    "s05_dates:5:12:literal_empty@3.12",
+    "s05_dates:5:12:literal_empty@3.13",
+    "s05_dates:5:12:literal_junk@3.10",
+    "s05_dates:5:12:literal_junk@3.11",
+    "s05_dates:5:12:literal_junk@3.12",
+    "s05_dates:5:12:literal_junk@3.13",
+    "s05_dates:6:10:literal_empty@3.10",
+    "s05_dates:6:10:literal_empty@3.11",
+    "s05_dates:6:10:literal_empty@3.12",
+    "s05_dates:6:10:literal_empty@3.13",
+    "s05_dates:6:10:literal_junk@3.10",
+    "s05_dates:6:10:literal_junk@3.11",
+    "s05_dates:6:10:literal_junk@3.12",
+    "s05_dates:6:10:literal_junk@3.13",
+    "s05_dates:17:21:extra_positional@3.10",
+    "s05_dates:17:21:extra_positional@3.11",
+    "s05_dates:17:21:extra_positional@3.12",
+    "s05_dates:17:21:extra_positional@3.13",
+    "s07_math_stats:10:25:extra_positional@3.10",
+    "s07_math_stats:10:25:extra_positional@3.11",
+    "s07_math_stats:10:25:extra_positional@3.12",
+    "s07_math_stats:10:25:extra_positional@3.13",
+    "s07_math_stats:11:30:extra_positional@3.10",
+    "s07_math_stats:11:30:extra_positional@3.11",
+    "s07_math_stats:11:30:extra_positional@3.12",
+    "s07_math_stats:11:30:extra_positional@3.13",
+    "s12_subprocess:7:13:literal_negative@3.10",
+    "s12_subprocess:7:13:literal_negative@3.11",
+    "s12_subprocess:7:13:literal_negative@3.12",
+    "s12_subprocess:7:13:literal_negative@3.13",
+    "s12_subprocess:7:13:literal_zero@3.10",
+    "s12_subprocess:7:13:literal_zero@3.11",
+    "s12_subprocess:7:13:literal_zero@3.12",
+    "s12_subprocess:7:13:literal_zero@3.13",
+    "s13_tempfiles:7:15:extra_positional@3.10",
+    "s13_tempfiles:7:15:extra_positional@3.11",
+    "s13_tempfiles:7:15:extra_positional@3.12",
+    "s13_tempfiles:7:15:extra_positional@3.13",
+    "s13_tempfiles:8:13:extra_positional@3.10",
+    "s13_tempfiles:8:13:extra_positional@3.11",
+    "s13_tempfiles:8:13:extra_positional@3.12",
+    "s13_tempfiles:8:13:extra_positional@3.13",
+    "s13_tempfiles:8:13:drop_positional@3.10",
+    "s13_tempfiles:8:13:drop_positional@3.11",
+    "s13_tempfiles:8:13:drop_positional@3.12",
+    "s13_tempfiles:8:13:drop_positional@3.13",
+    "s13_tempfiles:10:13:extra_positional@3.10",
+    "s13_tempfiles:10:13:extra_positional@3.11",
+    "s13_tempfiles:10:13:extra_positional@3.12",
+    "s13_tempfiles:10:13:extra_positional@3.13",
+    "s14_sqlite:5:11:extra_positional@3.10",
+    "s14_sqlite:5:11:extra_positional@3.11",
+    "s14_sqlite:5:11:extra_positional@3.12",
+    "s14_sqlite:5:11:extra_positional@3.13",
+    "s15_zip_archive:6:9:extra_positional@3.10",
+    "s15_zip_archive:6:9:extra_positional@3.11",
+    "s15_zip_archive:6:9:extra_positional@3.12",
+    "s15_zip_archive:6:9:extra_positional@3.13",
+    "s15_zip_archive:6:9:drop_positional@3.10",
+    "s15_zip_archive:6:9:drop_positional@3.11",
+    "s15_zip_archive:6:9:drop_positional@3.12",
+    "s15_zip_archive:6:9:drop_positional@3.13",
+    "s15_zip_archive:13:9:extra_positional@3.10",
+    "s15_zip_archive:13:9:extra_positional@3.11",
+    "s15_zip_archive:13:9:extra_positional@3.12",
+    "s15_zip_archive:13:9:extra_positional@3.13",
+    "s16_url_parse:5:12:extra_positional@3.10",
+    "s16_url_parse:5:12:extra_positional@3.11",
+    "s16_url_parse:5:12:extra_positional@3.12",
+    "s16_url_parse:5:12:extra_positional@3.13",
+    "s19_dedupe_paths:19:11:extra_positional@3.10",
+    "s19_dedupe_paths:19:11:extra_positional@3.11",
+    "s19_dedupe_paths:19:11:extra_positional@3.12",
+    "s19_dedupe_paths:19:11:extra_positional@3.13",
+    "s19_dedupe_paths:6:16:extra_positional@3.10",
+    "s19_dedupe_paths:6:16:extra_positional@3.11",
+    "s19_dedupe_paths:6:16:extra_positional@3.12",
+    "s19_dedupe_paths:6:16:extra_positional@3.13",
+    "s20_regex_cleanup:14:14:extra_positional@3.10",
+    "s20_regex_cleanup:14:14:extra_positional@3.11",
+    "s20_regex_cleanup:14:14:extra_positional@3.12",
+    "s20_regex_cleanup:14:14:extra_positional@3.13",
+    "s20_regex_cleanup:6:21:extra_positional@3.10",
+    "s20_regex_cleanup:6:21:extra_positional@3.11",
+    "s20_regex_cleanup:6:21:extra_positional@3.12",
+    "s20_regex_cleanup:6:21:extra_positional@3.13",
+    "s21_deque_window:5:13:extra_positional@3.10",
+    "s21_deque_window:5:13:extra_positional@3.11",
+    "s21_deque_window:5:13:extra_positional@3.12",
+    "s21_deque_window:5:13:extra_positional@3.13",
+    "s21_deque_window:14:13:extra_positional@3.10",
+    "s21_deque_window:14:13:extra_positional@3.11",
+    "s21_deque_window:14:13:extra_positional@3.12",
+    "s21_deque_window:14:13:extra_positional@3.13",
+    "s21_deque_window:9:19:extra_positional@3.10",
+    "s21_deque_window:9:19:extra_positional@3.11",
+    "s21_deque_window:9:19:extra_positional@3.12",
+    "s21_deque_window:9:19:extra_positional@3.13",
+    "s22_time_budget:5:19:extra_positional@3.10",
+    "s22_time_budget:5:19:extra_positional@3.11",
+    "s22_time_budget:5:19:extra_positional@3.12",
+    "s22_time_budget:5:19:extra_positional@3.13",
+    "s24_encoding_io:6:9:extra_positional@3.10",
+    "s24_encoding_io:6:9:extra_positional@3.11",
+    "s24_encoding_io:6:9:extra_positional@3.12",
+    "s24_encoding_io:6:9:extra_positional@3.13",
+    "s24_encoding_io:6:9:drop_positional@3.10",
+    "s24_encoding_io:6:9:drop_positional@3.11",
+    "s24_encoding_io:6:9:drop_positional@3.12",
+    "s24_encoding_io:6:9:drop_positional@3.13",
+    "s24_encoding_io:11:9:extra_positional@3.10",
+    "s24_encoding_io:11:9:extra_positional@3.11",
+    "s24_encoding_io:11:9:extra_positional@3.12",
+    "s24_encoding_io:11:9:extra_positional@3.13"
+   ],
+   "metrics": {
+    "all": {
+     "errors": {
+      "tp": 922,
+      "fp": 0,
+      "fn": 300,
+      "precision": 1.0,
+      "recall": 0.7545,
+      "f1": 0.8601
+     },
+     "warnings": {
+      "tp": 38,
+      "fp": 8,
+      "fn": 4,
+      "precision": 0.8261,
+      "recall": 0.9048,
+      "f1": 0.8637
+     }
+    },
+    "api in kb": {
+     "errors": {
+      "tp": 922,
+      "fp": 0,
+      "fn": 156,
+      "precision": 1.0,
+      "recall": 0.8553,
+      "f1": 0.922
+     },
+     "warnings": {
+      "tp": 38,
+      "fp": 8,
+      "fn": 4,
+      "precision": 0.8261,
+      "recall": 0.9048,
+      "f1": 0.8637
+     }
+    },
+    "api not in kb": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 144,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "group generic": {
+     "errors": {
+      "tp": 903,
+      "fp": 0,
+      "fn": 300,
+      "precision": 1.0,
+      "recall": 0.7506,
+      "f1": 0.8575
+     },
+     "warnings": {
+      "tp": 36,
+      "fp": 8,
+      "fn": 2,
+      "precision": 0.8182,
+      "recall": 0.9474,
+      "f1": 0.8781
+     }
+    },
+    "group version": {
+     "errors": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "warnings": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     }
+    },
+    "op bogus_keyword": {
+     "errors": {
+      "tp": 352,
+      "fp": 0,
+      "fn": 64,
+      "precision": 1.0,
+      "recall": 0.8462,
+      "f1": 0.9167
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op drop_positional": {
+     "errors": {
+      "tp": 236,
+      "fp": 0,
+      "fn": 48,
+      "precision": 1.0,
+      "recall": 0.831,
+      "f1": 0.9077
+     }
+    },
+    "op extra_positional": {
+     "errors": {
+      "tp": 215,
+      "fp": 0,
+      "fn": 152,
+      "precision": 1.0,
+      "recall": 0.5858,
+      "f1": 0.7388
+     }
+    },
+    "op literal_empty": {
+     "errors": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.7273,
+      "f1": 0.8421
+     }
+    },
+    "op literal_junk": {
+     "errors": {
+      "tp": 56,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "f1": 0.875
+     }
+    },
+    "op literal_negative": {
+     "errors": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+     }
+    },
+    "op literal_zero": {
+     "errors": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     }
+    },
+    "op unwrap_with": {
+     "warnings": {
+      "tp": 36,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.8182,
+      "recall": 1.0,
+      "f1": 0.9
+     }
+    },
+    "op version_swap": {
+     "errors": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "warnings": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     }
+    },
+    "python 3.10": {
+     "errors": {
+      "tp": 231,
+      "fp": 0,
+      "fn": 75,
+      "precision": 1.0,
+      "recall": 0.7549,
+      "f1": 0.8603
+     },
+     "warnings": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.8182,
+      "recall": 0.8182,
+      "f1": 0.8182
+     }
+    },
+    "python 3.11": {
+     "errors": {
+      "tp": 231,
+      "fp": 0,
+      "fn": 75,
+      "precision": 1.0,
+      "recall": 0.7549,
+      "f1": 0.8603
+     },
+     "warnings": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.8182,
+      "recall": 1.0,
+      "f1": 0.9
+     }
+    },
+    "python 3.12": {
+     "errors": {
+      "tp": 230,
+      "fp": 0,
+      "fn": 75,
+      "precision": 1.0,
+      "recall": 0.7541,
+      "f1": 0.8598
+     },
+     "warnings": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.8182,
+      "recall": 0.9,
+      "f1": 0.8572
+     }
+    },
+    "python 3.13": {
+     "errors": {
+      "tp": 230,
+      "fp": 0,
+      "fn": 75,
+      "precision": 1.0,
+      "recall": 0.7541,
+      "f1": 0.8598
+     },
+     "warnings": {
+      "tp": 11,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.8462,
+      "recall": 0.9167,
+      "f1": 0.88
+     }
+    }
+   },
+   "clean_seeds": {
+    "violations": 0,
+    "warnings": 0,
+    "details": []
+   },
+   "coverage": {
+    "seeds": {
+     "stdlib_calls": 131,
+     "in_kb": 107,
+     "ratio": 0.8168,
+     "top_misses": [
+      [
+       "decimal.Decimal",
+       2
+      ],
+      [
+       "fractions.Fraction",
+       2
+      ],
+      [
+       "os.path.getsize",
+       2
+      ],
+      [
+       "bisect.bisect_left",
+       1
+      ],
+      [
+       "heapq.merge",
+       1
+      ],
+      [
+       "heapq.nsmallest",
+       1
+      ],
+      [
+       "io.BytesIO",
+       1
+      ],
+      [
+       "io.StringIO",
+       1
+      ],
+      [
+       "itertools.accumulate",
+       1
+      ],
+      [
+       "itertools.chain.from_iterable",
+       1
+      ],
+      [
+       "itertools.count",
+       1
+      ],
+      [
+       "itertools.islice",
+       1
+      ],
+      [
+       "logging.Formatter",
+       1
+      ],
+      [
+       "logging.StreamHandler",
+       1
+      ],
+      [
+       "math.pow",
+       1
+      ]
+     ]
+    },
+    "codetrust_source": {
+     "stdlib_calls": 820,
+     "in_kb": 770,
+     "ratio": 0.939,
+     "top_misses": [
+      [
+       "ast.Constant",
+       4
+      ],
+      [
+       "argparse.ArgumentParser",
+       3
+      ],
+      [
+       "importlib.import_module",
+       3
+      ],
+      [
+       "resource.setrlimit",
+       3
+      ],
+      [
+       "sys.platform.startswith",
+       3
+      ],
+      [
+       "warnings.catch_warnings",
+       3
+      ],
+      [
+       "warnings.simplefilter",
+       3
+      ],
+      [
+       "ast.Name",
+       2
+      ],
+      [
+       "id",
+       2
+      ],
+      [
+       "issubclass",
+       2
+      ],
+      [
+       "os.chdir",
+       2
+      ],
+      [
+       "sys.path.insert",
+       2
+      ],
+      [
+       "ast.Call",
+       1
+      ],
+      [
+       "ast.FunctionDef",
+       1
+      ],
+      [
+       "ast.Load",
+       1
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

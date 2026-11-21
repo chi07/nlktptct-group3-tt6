@@ -415,7 +415,7 @@ def analyze_pr(payload: dict[str, Any]) -> dict[str, Any]:
     if not imported or imported["kind"] not in {"github_pr", "sample_pr"}:
         raise ValueError("Cần tải pull request GitHub hoặc PR mẫu trước khi phân tích.")
     inputs = {key: payload[key] for key in (
-        "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria", "allow_external_ai",
+        "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria", "allow_external_ai", "target_pythons",
     ) if key in payload}
     return analyze({
         **inputs, "snapshot_id": imported["id"], "files": imported["files"], "title": imported["title"],
@@ -439,6 +439,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         raise ValueError("Lựa chọn gửi dữ liệu ra dịch vụ AI không hợp lệ.")
     if not isinstance(ai_generated_files, list) or not all(isinstance(path, str) for path in ai_generated_files):
         raise ValueError("Danh sách AI-generated files không hợp lệ.")
+    target_pythons = apikb.target_pythons(payload.get("target_pythons"))
 
     imported = SNAPSHOTS.get(str(payload["snapshot_id"])) if payload.get("snapshot_id") else None
     if payload.get("snapshot_id") and not imported:
@@ -576,10 +577,11 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
                 "validation": {"status": "pending", "note": ""},
             })
 
-    api_checks = apikb.verify_review_files([{"path": path, "content": source} for path, source, _, _ in parsed], sorted(normalized_scope))
+    api_checks = apikb.verify_review_files([{"path": path, "content": source} for path, source, _, _ in parsed], sorted(normalized_scope), target_pythons)
     review_id = str(uuid.uuid4())
     review = {
         "api_checks": api_checks,
+        "target_pythons": target_pythons,
         "external_ai_consent": allow_external_ai,
         "grammar_coverage": {
             "statements": sum(c["statements"] for c in coverage), "described": sum(c["described"] for c in coverage),
@@ -680,7 +682,9 @@ class Handler(BaseHTTPRequestHandler):
         route = urlparse(self.path).path
         if route == "/api/health":
             self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "available" if verifier.crosshair_command() else "not-installed",
-                                "llm": {"host": urlparse(vlp.base_url()).hostname, "local": vlp.endpoint_is_local(), "model": configured_model()}})
+                                "llm": {"host": urlparse(vlp.base_url()).hostname, "local": vlp.endpoint_is_local(), "model": configured_model()},
+                                "api_kb": {"entries": len(apikb.load_kb()["entries"]), "target_pythons": apikb.load_kb()["target_pythons"],
+                                           "default_pythons": apikb.target_pythons(), "verified_with": sorted(apikb.load_kb().get("verified_with", {}), key=apikb._vkey)}})
             return
         if route in {"/api/sample", "/api/sample/figure3", "/api/sample/repair"}:
             self.respond(200, sample_pr_snapshot(route))
@@ -1126,6 +1130,7 @@ def apply_repair(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         frozen = copy.deepcopy(review)
         goals = repair_tools.goals(frozen, proposal["path"], proposal["function"])
         base = {k: frozen[k] for k in ("title", "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria")}
+        base["target_pythons"] = frozen.get("target_pythons")
         files = copy.deepcopy(proposal["candidate_files"])
         proposal["status"] = "applying"
     try:
