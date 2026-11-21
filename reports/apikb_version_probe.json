@@ -1166,7 +1166,9 @@
      "required": true
     }
    ],
-   "probes": [],
+   "probes": [
+    "warn:DeprecationWarning"
+   ],
    "signature": "(func)"
   },
   "inspect.signature": {
@@ -2077,7 +2079,9 @@
      "required": false
     }
    ],
-   "probes": [],
+   "probes": [
+    "warn:DeprecationWarning"
+   ],
    "signature": "(x, random=None)"
   },
   "random.uniform": {
@@ -2376,7 +2380,7 @@
     }
    ],
    "probes": [],
-   "signature": "(src, dst, copy_function=<function copy2 at 0x7fc008003370>)"
+   "signature": "(src, dst, copy_function=<function copy2 at 0x7fae32e03370>)"
   },
   "shutil.rmtree": {
    "exists": true,
@@ -2977,7 +2981,7 @@
     }
    ],
    "probes": [],
-   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7fc007b79000>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7fae3297d000>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "unittest.makeSuite": {
    "exists": true,
@@ -3005,7 +3009,7 @@
     }
    ],
    "probes": [],
-   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7fc007b79000>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7fae3297d000>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "urllib.parse.urlencode": {
    "exists": true,
@@ -3043,7 +3047,7 @@
     }
    ],
    "probes": [],
-   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7fc0080a9c60>)"
+   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7fae32ea9c60>)"
   },
   "urllib.parse.urlparse": {
    "exists": true,
@@ -3147,7 +3151,7 @@
     }
    ],
    "probes": [],
-   "signature": "(url, data=None, timeout=<object object at 0x7fc008388cc0>, *, cafile=None, capath=None, cadefault=False, context=None)"
+   "signature": "(url, data=None, timeout=<object object at 0x7fae33188cc0>, *, cafile=None, capath=None, cadefault=False, context=None)"
   },
   "uu": {
    "exists": true,
@@ -4458,7 +4462,9 @@
   },
   "inspect.getargspec": {
    "exists": false,
-   "probes": []
+   "probes": [
+    "AttributeError"
+   ]
   },
   "inspect.signature": {
    "exists": true,
@@ -5374,7 +5380,9 @@
      "required": true
     }
    ],
-   "probes": [],
+   "probes": [
+    "TypeError"
+   ],
    "signature": "(x)"
   },
   "random.uniform": {
@@ -5673,7 +5681,7 @@
     }
    ],
    "probes": [],
-   "signature": "(src, dst, copy_function=<function copy2 at 0x7fb1ab173b00>)"
+   "signature": "(src, dst, copy_function=<function copy2 at 0x7f288c2c7b00>)"
   },
   "shutil.rmtree": {
    "exists": true,
@@ -6307,7 +6315,7 @@
     }
    ],
    "probes": [],
-   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7fb1aa3520c0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7f288b4860c0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "unittest.makeSuite": {
    "exists": true,
@@ -6335,7 +6343,7 @@
     }
    ],
    "probes": [],
-   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7fb1aa3520c0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7f288b4860c0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "urllib.parse.urlencode": {
    "exists": true,
@@ -6373,7 +6381,7 @@
     }
    ],
    "probes": [],
-   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7fb1ab01bba0>)"
+   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7f288c15bba0>)"
   },
   "urllib.parse.urlparse": {
    "exists": true,
@@ -6477,7 +6485,7 @@
     }
    ],
    "probes": [],
-   "signature": "(url, data=None, timeout=<object object at 0x7fb1ab32c900>, *, cafile=None, capath=None, cadefault=False, context=None)"
+   "signature": "(url, data=None, timeout=<object object at 0x7f288c6d0900>, *, cafile=None, capath=None, cadefault=False, context=None)"
   },
   "uu": {
    "exists": true,
@@ -7770,7 +7778,9 @@
   },
   "inspect.getargspec": {
    "exists": false,
-   "probes": []
+   "probes": [
+    "AttributeError"
+   ]
   },
   "inspect.signature": {
    "exists": true,
@@ -8723,7 +8733,9 @@
      "required": true
     }
    ],
-   "probes": [],
+   "probes": [
+    "TypeError"
+   ],
    "signature": "(x)"
   },
   "random.uniform": {
@@ -9022,7 +9034,7 @@
     }
    ],
    "probes": [],
-   "signature": "(src, dst, copy_function=<function copy2 at 0x7f9a597b3f60>)"
+   "signature": "(src, dst, copy_function=<function copy2 at 0x7f23248bbf60>)"
   },
   "shutil.rmtree": {
    "exists": true,
@@ -9622,7 +9634,7 @@
     }
    ],
    "probes": [],
-   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7f9a58967ba0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7f2323a43ba0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "unittest.makeSuite": {
    "exists": true,
@@ -9650,7 +9662,7 @@
     }
    ],
    "probes": [],
-   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7f9a58967ba0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7f2323a43ba0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "urllib.parse.urlencode": {
    "exists": true,
@@ -9688,7 +9700,7 @@
     }
    ],
    "probes": [],
-   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7f9a5963b100>)"
+   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7f2324723100>)"
   },
   "urllib.parse.urlparse": {
    "exists": true,
@@ -9792,7 +9804,7 @@
     }
    ],
    "probes": [],
-   "signature": "(url, data=None, timeout=<object object at 0x7f9a59978ab0>, *, cafile=None, capath=None, cadefault=False, context=None)"
+   "signature": "(url, data=None, timeout=<object object at 0x7f2324ca4ab0>, *, cafile=None, capath=None, cadefault=False, context=None)"
   },
   "uu": {
    "exists": true,
@@ -11191,7 +11203,9 @@
   },
   "inspect.getargspec": {
    "exists": false,
-   "probes": []
+   "probes": [
+    "AttributeError"
+   ]
   },
   "inspect.signature": {
    "exists": true,
@@ -12164,7 +12178,9 @@
      "required": true
     }
    ],
-   "probes": [],
+   "probes": [
+    "TypeError"
+   ],
    "signature": "(x)"
   },
   "random.uniform": {
@@ -12463,7 +12479,7 @@
     }
    ],
    "probes": [],
-   "signature": "(src, dst, copy_function=<function copy2 at 0x7fb2e0371260>)"
+   "signature": "(src, dst, copy_function=<function copy2 at 0x7fa7a2271260>)"
   },
   "shutil.rmtree": {
    "exists": true,
@@ -13088,7 +13104,7 @@
     }
    ],
    "probes": [],
-   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7fb2e0012700>)"
+   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7fa7a1f0e700>)"
   },
   "urllib.parse.urlparse": {
    "exists": true,
@@ -13177,7 +13193,7 @@
     }
    ],
    "probes": [],
-   "signature": "(url, data=None, timeout=<object object at 0x7fb2e0934a80>, *, context=None)"
+   "signature": "(url, data=None, timeout=<object object at 0x7fa7a2580a80>, *, context=None)"
   },
   "uu": {
    "exists": false,
@@ -14391,7 +14407,9 @@
      "required": true
     }
    ],
-   "probes": [],
+   "probes": [
+    "warn:DeprecationWarning"
+   ],
    "signature": "(func)"
   },
   "inspect.signature": {
@@ -15278,7 +15296,9 @@
      "required": false
     }
    ],
-   "probes": [],
+   "probes": [
+    "warn:DeprecationWarning"
+   ],
    "signature": "(x, random=None)"
   },
   "random.uniform": {
@@ -15577,7 +15597,7 @@
     }
    ],
    "probes": [],
-   "signature": "(src, dst, copy_function=<function copy2 at 0x7f94f03ed550>)"
+   "signature": "(src, dst, copy_function=<function copy2 at 0x7f9a5306d550>)"
   },
   "shutil.rmtree": {
    "exists": true,
@@ -16166,7 +16186,7 @@
     }
    ],
    "probes": [],
-   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7f94efe57ee0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(module, prefix='test', sortUsing=<function three_way_cmp at 0x7f9a52ad8f70>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "unittest.makeSuite": {
    "exists": true,
@@ -16194,7 +16214,7 @@
     }
    ],
    "probes": [],
-   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7f94efe57ee0>, suiteClass=<class 'unittest.suite.TestSuite'>)"
+   "signature": "(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7f9a52ad8f70>, suiteClass=<class 'unittest.suite.TestSuite'>)"
   },
   "urllib.parse.urlencode": {
    "exists": true,
@@ -16232,7 +16252,7 @@
     }
    ],
    "probes": [],
-   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7f94f0300ee0>)"
+   "signature": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7f9a52f80ee0>)"
   },
   "urllib.parse.urlparse": {
    "exists": true,
@@ -16336,7 +16356,7 @@
     }
    ],
    "probes": [],
-   "signature": "(url, data=None, timeout=<object object at 0x7f94f0892c80>, *, cafile=None, capath=None, cadefault=False, context=None)"
+   "signature": "(url, data=None, timeout=<object object at 0x7f9a534dcc80>, *, cafile=None, capath=None, cadefault=False, context=None)"
   },
   "uu": {
    "exists": true,

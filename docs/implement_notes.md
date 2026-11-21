@@ -1,3 +1,11 @@
+# S06 — API knowledge base, đối chiếu phiên bản và đo verifier
+
+- Căn cứ bài VLP: §IV-C (với cặp có API, truy hồi docstring và 3 API tương tự từ KB mở rộng dần), §IV-D (API verifier cho API có trạng thái, ràng buộc đối số/giá trị trả về, khởi tạo/dọn dẹp), §V-F (bỏ KB làm pass@1 giảm 91,9→85,1% với GPT-5.4). Bài không mô tả cấu trúc KB, không nói về phiên bản Python và không đo riêng verifier; S06 bổ sung ba điểm này.
+- Thiết kế: dữ kiện do người soạn từ tài liệu (added/deprecated/removed, quy tắc, raises, pitfalls, probe); trường suy ra (`params`, `shapes`, `signature`, `min_args`/`max_args`/`keywords`, `verified`) do `apikb_versions.py` ghi sau khi khảo sát từng trình thông dịch. `-S` để shim setuptools không che việc distutils bị xóa. Khi gộp tham số theo tên không tái tạo đúng một phiên bản (hashlib.sha256 đổi `string`→`data` ở 3.13), lưu nguyên chữ ký từng phiên bản.
+- Giả định: phiên bản đích mặc định 3.10–3.13 theo README "Python 3.10 trở lên"; 3.9 chỉ dùng làm mốc trước khi khảo sát. Lời gọi hàm tạo ngoại lệ builtin không tính là KB miss vì nhận tham số tùy ý. Cảnh báo tài nguyên dựa trên phân tích trong một phạm vi hàm, có thể bỏ sót khi tài nguyên được chuyển qua hàm khác.
+- Bộ đo `benchmark/api_run.py`: nhãn lấy từ việc chạy mã lỗi trên từng phiên bản, không từ KB; toán tử sinh lỗi chung áp dụng cho mọi lời gọi thư viện chuẩn, kể cả ngoài KB. Bộ held-out `api_seeds_heldout.py` viết sau commit đóng băng `fb687cc` và chạy một lần. Sau khi đóng băng chỉ sửa bộ chạy (xử lý mã lỗi chạy vô hạn) và hai dữ kiện deprecated phát hiện từ bộ dev; cả hai không ảnh hưởng số held-out. Kết quả và giới hạn ở `reports/s06_results.md`.
+- Kiểm chứng: `make test` 116 ca đạt trên CPython 3.10.20, 3.11.18, 3.12.3, 3.13.18 (17–19 skipped do thiếu CrossHair/sandbox và 2 ca cần 3.12, như trước); `node --check codetrust/static/app.js` đạt. Chưa kiểm tra giao diện bằng trình duyệt trong lượt này.
+
 # Tổng hợp đóng góp
 
 - Tách câu hướng dẫn xử lý dữ liệu khỏi tên mô hình và đích xử lý. Kiểm tra cú pháp JS và diff đạt.

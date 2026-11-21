@@ -370,8 +370,12 @@ def _version_warnings(call: ast.Call, entry: dict[str, Any], version: str) -> li
     q, out = entry["qualname"], []
     if entry.get("deprecated_in") and _vkey(version) >= _vkey(entry["deprecated_in"]):
         out.append(("deprecated", f"{q} bị deprecated từ Python {entry['deprecated_in']}"))
+    positional = [p["name"] for p in (_params_for(entry, version) or []) if p["kind"] in ("pos_only", "pos_or_kw")]
     for name, since in (entry.get("deprecated_params") or {}).items():
-        if _vkey(version) >= _vkey(since) and any(k.arg == name for k in call.keywords):
+        index = positional.index(name) if name in positional else None
+        value = call.args[index] if index is not None and index < len(call.args) else next((k.value for k in call.keywords if k.arg == name), None)
+        passes = value is not None and not (isinstance(value, ast.Constant) and value.value is None)
+        if _vkey(version) >= _vkey(since) and passes:
             out.append(("deprecated", f"{q}: tham số `{name}` bị deprecated từ Python {since}"))
     for rule in entry["rules"]:
         if rule["kind"] == "positional_deprecated" and _vkey(version) >= _vkey(rule["since"]) and _check_rule(rule, call):

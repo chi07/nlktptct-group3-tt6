@@ -471,17 +471,17 @@
      ]
     },
     "codetrust_source": {
-     "stdlib_calls": 820,
+     "stdlib_calls": 822,
      "in_kb": 33,
-     "ratio": 0.0402,
+     "ratio": 0.0401,
      "top_misses": [
       [
        "isinstance",
-       150
+       151
       ],
       [
        "len",
-       107
+       108
       ],
       [
        "str",
@@ -489,11 +489,11 @@
       ],
       [
        "next",
-       36
+       37
       ],
       [
        "any",
-       33
+       32
       ],
       [
        "sorted",
@@ -1056,9 +1056,9 @@
      ]
     },
     "codetrust_source": {
-     "stdlib_calls": 820,
-     "in_kb": 770,
-     "ratio": 0.939,
+     "stdlib_calls": 822,
+     "in_kb": 772,
+     "ratio": 0.9392,
      "top_misses": [
       [
        "ast.Constant",
@@ -1306,12 +1306,12 @@
       "f1": 0.8601
      },
      "warnings": {
-      "tp": 38,
+      "tp": 40,
       "fp": 8,
-      "fn": 4,
-      "precision": 0.8261,
-      "recall": 0.9048,
-      "f1": 0.8637
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9524,
+      "f1": 0.8889
      }
     },
     "api in kb": {
@@ -1324,12 +1324,12 @@
       "f1": 0.922
      },
      "warnings": {
-      "tp": 38,
+      "tp": 40,
       "fp": 8,
-      "fn": 4,
-      "precision": 0.8261,
-      "recall": 0.9048,
-      "f1": 0.8637
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9524,
+      "f1": 0.8889
      }
     },
     "api not in kb": {
@@ -1370,12 +1370,12 @@
       "f1": 1.0
      },
      "warnings": {
-      "tp": 2,
+      "tp": 4,
       "fp": 0,
-      "fn": 2,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.5,
-      "f1": 0.6667
+      "recall": 1.0,
+      "f1": 1.0
      }
     },
     "op bogus_keyword": {
@@ -1476,12 +1476,12 @@
       "f1": 1.0
      },
      "warnings": {
-      "tp": 2,
+      "tp": 4,
       "fp": 0,
-      "fn": 2,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.5,
-      "f1": 0.6667
+      "recall": 1.0,
+      "f1": 1.0
      }
     },
     "python 3.10": {
@@ -1494,12 +1494,12 @@
       "f1": 0.8603
      },
      "warnings": {
-      "tp": 9,
+      "tp": 11,
       "fp": 2,
-      "fn": 2,
-      "precision": 0.8182,
-      "recall": 0.8182,
-      "f1": 0.8182
+      "fn": 0,
+      "precision": 0.8462,
+      "recall": 1.0,
+      "f1": 0.9167
      }
     },
     "python 3.11": {
@@ -1631,9 +1631,9 @@
      ]
     },
     "codetrust_source": {
-     "stdlib_calls": 820,
-     "in_kb": 770,
-     "ratio": 0.939,
+     "stdlib_calls": 822,
+     "in_kb": 772,
+     "ratio": 0.9392,
      "top_misses": [
       [
        "ast.Constant",

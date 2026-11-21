@@ -109,6 +109,8 @@ class VersionAwareVerifierTests(unittest.TestCase):
         self.assertEqual(sorted((w["kb_id"], tuple(w["pythons"])) for w in result["warnings"]),
                          [("datetime.datetime.utcnow", ("3.12", "3.13")), ("re.sub", ("3.13",))])
         self.assertEqual(run("import re\nr = re.sub('a', 'b', s, count=1)\n")["warnings"], [])
+        self.assertEqual(found("import random\nrandom.shuffle(xs, random.random)\n", "warnings"),
+                         [("random.shuffle", "deprecated", ("3.10",))])
 
     def test_resource_handling(self):
         leak = "def f(p):\n    fh = open(p)\n    return fh.read()\n"

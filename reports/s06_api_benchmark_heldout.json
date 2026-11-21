@@ -1,0 +1,1424 @@
+{
+ "seed_set": "heldout",
+ "cases": 185,
+ "seeds": 12,
+ "oracle_pythons": [
+  "3.10",
+  "3.11",
+  "3.12",
+  "3.13"
+ ],
+ "operators": [
+  "bogus_keyword",
+  "drop_positional",
+  "extra_positional",
+  "literal_empty",
+  "literal_junk",
+  "literal_negative",
+  "literal_zero",
+  "unwrap_with"
+ ],
+ "results": {
+  "baseline_kb_v1": {
+   "targets": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+   ],
+   "labels": {
+    "error": 568,
+    "other": 88,
+    "clean": 62,
+    "warning": 22
+   },
+   "missed_in_kb": [
+    "h04_password:8:61:extra_positional@3.10",
+    "h04_password:8:61:extra_positional@3.11",
+    "h04_password:8:61:extra_positional@3.12",
+    "h04_password:8:61:extra_positional@3.13",
+    "h09_json_lines:5:9:extra_positional@3.10",
+    "h09_json_lines:5:9:extra_positional@3.11",
+    "h09_json_lines:5:9:extra_positional@3.12",
+    "h09_json_lines:5:9:extra_positional@3.13",
+    "h09_json_lines:5:9:drop_positional@3.10",
+    "h09_json_lines:5:9:drop_positional@3.11",
+    "h09_json_lines:5:9:drop_positional@3.12",
+    "h09_json_lines:5:9:drop_positional@3.13",
+    "h09_json_lines:11:9:extra_positional@3.10",
+    "h09_json_lines:11:9:extra_positional@3.11",
+    "h09_json_lines:11:9:extra_positional@3.12",
+    "h09_json_lines:11:9:extra_positional@3.13",
+    "h09_json_lines:11:9:drop_positional@3.10",
+    "h09_json_lines:11:9:drop_positional@3.11",
+    "h09_json_lines:11:9:drop_positional@3.12",
+    "h09_json_lines:11:9:drop_positional@3.13",
+    "h09_json_lines:11:9:literal_empty@3.10",
+    "h09_json_lines:11:9:literal_empty@3.11",
+    "h09_json_lines:11:9:literal_empty@3.12",
+    "h09_json_lines:11:9:literal_empty@3.13",
+    "h09_json_lines:11:9:literal_junk@3.10",
+    "h09_json_lines:11:9:literal_junk@3.11",
+    "h09_json_lines:11:9:literal_junk@3.12",
+    "h09_json_lines:11:9:literal_junk@3.13",
+    "h09_json_lines:12:16:bogus_keyword@3.10",
+    "h09_json_lines:12:16:bogus_keyword@3.11",
+    "h09_json_lines:12:16:bogus_keyword@3.12",
+    "h09_json_lines:12:16:bogus_keyword@3.13",
+    "h11_checksums:8:13:extra_positional@3.10",
+    "h11_checksums:8:13:extra_positional@3.11",
+    "h11_checksums:8:13:extra_positional@3.12",
+    "h11_checksums:8:13:extra_positional@3.13"
+   ],
+   "metrics": {
+    "all": {
+     "errors": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 524,
+      "precision": 1.0,
+      "recall": 0.0775,
+      "f1": 0.1439
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 22,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "api in kb": {
+     "errors": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 36,
+      "precision": 1.0,
+      "recall": 0.55,
+      "f1": 0.7097
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 20,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "api not in kb": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 488,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "group generic": {
+     "errors": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 524,
+      "precision": 1.0,
+      "recall": 0.0775,
+      "f1": 0.1439
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 22,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op bogus_keyword": {
+     "errors": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 164,
+      "precision": 1.0,
+      "recall": 0.0889,
+      "f1": 0.1633
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op drop_positional": {
+     "errors": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 124,
+      "precision": 1.0,
+      "recall": 0.0606,
+      "f1": 0.1143
+     }
+    },
+    "op extra_positional": {
+     "errors": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 168,
+      "precision": 1.0,
+      "recall": 0.0233,
+      "f1": 0.0455
+     }
+    },
+    "op literal_empty": {
+     "errors": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 24,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+     }
+    },
+    "op literal_junk": {
+     "errors": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 32,
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333
+     }
+    },
+    "op literal_negative": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op literal_zero": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op unwrap_with": {
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 20,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.10": {
+     "errors": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 131,
+      "precision": 1.0,
+      "recall": 0.0775,
+      "f1": 0.1439
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.11": {
+     "errors": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 131,
+      "precision": 1.0,
+      "recall": 0.0775,
+      "f1": 0.1439
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.12": {
+     "errors": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 131,
+      "precision": 1.0,
+      "recall": 0.0775,
+      "f1": 0.1439
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "python 3.13": {
+     "errors": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 131,
+      "precision": 1.0,
+      "recall": 0.0775,
+      "f1": 0.1439
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    }
+   },
+   "clean_seeds": {
+    "violations": 0,
+    "warnings": 0,
+    "details": []
+   },
+   "coverage": {
+    "seeds": {
+     "stdlib_calls": 68,
+     "in_kb": 8,
+     "ratio": 0.1176,
+     "top_misses": [
+      [
+       "os.path.join",
+       6
+      ],
+      [
+       "datetime.date",
+       4
+      ],
+      [
+       "sorted",
+       4
+      ],
+      [
+       "dict",
+       3
+      ],
+      [
+       "any",
+       2
+      ],
+      [
+       "datetime.datetime.fromisoformat",
+       2
+      ],
+      [
+       "datetime.timedelta",
+       2
+      ],
+      [
+       "list",
+       2
+      ],
+      [
+       "operator.itemgetter",
+       2
+      ],
+      [
+       "os.makedirs",
+       2
+      ],
+      [
+       "pathlib.Path",
+       2
+      ],
+      [
+       "sum",
+       2
+      ],
+      [
+       "tarfile.open",
+       2
+      ],
+      [
+       "calendar.monthrange",
+       1
+      ],
+      [
+       "collections.Counter",
+       1
+      ]
+     ]
+    },
+    "codetrust_source": {
+     "stdlib_calls": 822,
+     "in_kb": 33,
+     "ratio": 0.0401,
+     "top_misses": [
+      [
+       "isinstance",
+       151
+      ],
+      [
+       "len",
+       108
+      ],
+      [
+       "str",
+       61
+      ],
+      [
+       "next",
+       37
+      ],
+      [
+       "any",
+       32
+      ],
+      [
+       "sorted",
+       28
+      ],
+      [
+       "pathlib.Path",
+       25
+      ],
+      [
+       "copy.deepcopy",
+       20
+      ],
+      [
+       "ast.walk",
+       17
+      ],
+      [
+       "all",
+       16
+      ],
+      [
+       "ast.parse",
+       14
+      ],
+      [
+       "json.dumps",
+       14
+      ],
+      [
+       "sum",
+       12
+      ],
+      [
+       "enumerate",
+       11
+      ],
+      [
+       "getattr",
+       11
+      ]
+     ]
+    }
+   }
+  },
+  "kb_v2_no_version_facts": {
+   "targets": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+   ],
+   "labels": {
+    "error": 568,
+    "other": 88,
+    "clean": 62,
+    "warning": 22
+   },
+   "missed_in_kb": [
+    "h01_log_parser:5:7:extra_positional@3.10",
+    "h01_log_parser:5:7:extra_positional@3.11",
+    "h01_log_parser:5:7:extra_positional@3.12",
+    "h01_log_parser:5:7:extra_positional@3.13",
+    "h01_log_parser:15:16:literal_empty@3.10",
+    "h01_log_parser:15:16:literal_empty@3.11",
+    "h01_log_parser:15:16:literal_empty@3.12",
+    "h01_log_parser:15:16:literal_empty@3.13",
+    "h01_log_parser:15:16:literal_junk@3.10",
+    "h01_log_parser:15:16:literal_junk@3.11",
+    "h01_log_parser:15:16:literal_junk@3.12",
+    "h01_log_parser:15:16:literal_junk@3.13",
+    "h02_dir_sizes:7:16:extra_positional@3.10",
+    "h02_dir_sizes:7:16:extra_positional@3.11",
+    "h02_dir_sizes:7:16:extra_positional@3.12",
+    "h02_dir_sizes:7:16:extra_positional@3.13",
+    "h02_dir_sizes:7:36:extra_positional@3.10",
+    "h02_dir_sizes:7:36:extra_positional@3.11",
+    "h02_dir_sizes:7:36:extra_positional@3.12",
+    "h02_dir_sizes:7:36:extra_positional@3.13",
+    "h03_matrix_stats:8:25:extra_positional@3.10",
+    "h03_matrix_stats:8:25:extra_positional@3.11",
+    "h03_matrix_stats:8:25:extra_positional@3.12",
+    "h03_matrix_stats:8:25:extra_positional@3.13",
+    "h03_matrix_stats:6:19:bogus_keyword@3.10",
+    "h03_matrix_stats:6:19:bogus_keyword@3.11",
+    "h03_matrix_stats:6:19:bogus_keyword@3.12",
+    "h03_matrix_stats:6:19:bogus_keyword@3.13",
+    "h04_password:8:61:extra_positional@3.10",
+    "h04_password:8:61:extra_positional@3.11",
+    "h04_password:8:61:extra_positional@3.12",
+    "h04_password:8:61:extra_positional@3.13",
+    "h05_emails:7:11:extra_positional@3.10",
+    "h05_emails:7:11:extra_positional@3.11",
+    "h05_emails:7:11:extra_positional@3.12",
+    "h05_emails:7:11:extra_positional@3.13",
+    "h06_grouping:9:22:extra_positional@3.10",
+    "h06_grouping:9:22:extra_positional@3.11",
+    "h06_grouping:9:22:extra_positional@3.12",
+    "h06_grouping:9:22:extra_positional@3.13",
+    "h07_tar_backup:6:9:bogus_keyword@3.10",
+    "h07_tar_backup:6:9:bogus_keyword@3.11",
+    "h07_tar_backup:6:9:bogus_keyword@3.12",
+    "h07_tar_backup:6:9:bogus_keyword@3.13",
+    "h07_tar_backup:6:9:drop_positional@3.10",
+    "h07_tar_backup:6:9:drop_positional@3.11",
+    "h07_tar_backup:6:9:drop_positional@3.12",
+    "h07_tar_backup:6:9:drop_positional@3.13",
+    "h07_tar_backup:6:9:literal_empty@3.10",
+    "h07_tar_backup:6:9:literal_empty@3.11",
+    "h07_tar_backup:6:9:literal_empty@3.12",
+    "h07_tar_backup:6:9:literal_empty@3.13",
+    "h07_tar_backup:6:9:literal_junk@3.10",
+    "h07_tar_backup:6:9:literal_junk@3.11",
+    "h07_tar_backup:6:9:literal_junk@3.12",
+    "h07_tar_backup:6:9:literal_junk@3.13",
+    "h07_tar_backup:9:9:bogus_keyword@3.10",
+    "h07_tar_backup:9:9:bogus_keyword@3.11",
+    "h07_tar_backup:9:9:bogus_keyword@3.12",
+    "h07_tar_backup:9:9:bogus_keyword@3.13",
+    "h07_tar_backup:9:9:literal_empty@3.10",
+    "h07_tar_backup:9:9:literal_empty@3.11",
+    "h07_tar_backup:9:9:literal_empty@3.12",
+    "h07_tar_backup:9:9:literal_empty@3.13",
+    "h07_tar_backup:9:9:literal_junk@3.10",
+    "h07_tar_backup:9:9:literal_junk@3.11",
+    "h07_tar_backup:9:9:literal_junk@3.12",
+    "h07_tar_backup:9:9:literal_junk@3.13",
+    "h07_tar_backup:8:20:extra_positional@3.10",
+    "h07_tar_backup:8:20:extra_positional@3.11",
+    "h07_tar_backup:8:20:extra_positional@3.12",
+    "h07_tar_backup:8:20:extra_positional@3.13",
+    "h08_time_buckets:15:52:extra_positional@3.10",
+    "h08_time_buckets:15:52:extra_positional@3.11",
+    "h08_time_buckets:15:52:extra_positional@3.12",
+    "h08_time_buckets:15:52:extra_positional@3.13",
+    "h09_json_lines:5:9:extra_positional@3.10",
+    "h09_json_lines:5:9:extra_positional@3.11",
+    "h09_json_lines:5:9:extra_positional@3.12",
+    "h09_json_lines:5:9:extra_positional@3.13",
+    "h09_json_lines:5:9:drop_positional@3.10",
+    "h09_json_lines:5:9:drop_positional@3.11",
+    "h09_json_lines:5:9:drop_positional@3.12",
+    "h09_json_lines:5:9:drop_positional@3.13",
+    "h09_json_lines:11:9:extra_positional@3.10",
+    "h09_json_lines:11:9:extra_positional@3.11",
+    "h09_json_lines:11:9:extra_positional@3.12",
+    "h09_json_lines:11:9:extra_positional@3.13",
+    "h10_command:9:13:literal_negative@3.10",
+    "h10_command:9:13:literal_negative@3.11",
+    "h10_command:9:13:literal_negative@3.12",
+    "h10_command:9:13:literal_negative@3.13",
+    "h10_command:9:13:literal_zero@3.10",
+    "h10_command:9:13:literal_zero@3.11",
+    "h10_command:9:13:literal_zero@3.12",
+    "h10_command:9:13:literal_zero@3.13",
+    "h11_checksums:8:13:extra_positional@3.10",
+    "h11_checksums:8:13:extra_positional@3.11",
+    "h11_checksums:8:13:extra_positional@3.12",
+    "h11_checksums:8:13:extra_positional@3.13",
+    "h11_checksums:7:23:extra_positional@3.10",
+    "h11_checksums:7:23:extra_positional@3.11",
+    "h11_checksums:7:23:extra_positional@3.12",
+    "h11_checksums:7:23:extra_positional@3.13",
+    "h12_calendar:15:19:extra_positional@3.10",
+    "h12_calendar:15:19:extra_positional@3.11",
+    "h12_calendar:15:19:extra_positional@3.12",
+    "h12_calendar:15:19:extra_positional@3.13",
+    "h12_calendar:15:19:literal_negative@3.10",
+    "h12_calendar:15:19:literal_negative@3.11",
+    "h12_calendar:15:19:literal_negative@3.12",
+    "h12_calendar:15:19:literal_negative@3.13"
+   ],
+   "metrics": {
+    "all": {
+     "errors": {
+      "tp": 308,
+      "fp": 0,
+      "fn": 260,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696
+     }
+    },
+    "api in kb": {
+     "errors": {
+      "tp": 308,
+      "fp": 0,
+      "fn": 112,
+      "precision": 1.0,
+      "recall": 0.7333,
+      "f1": 0.8461
+     },
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696
+     }
+    },
+    "api not in kb": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 148,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "group generic": {
+     "errors": {
+      "tp": 308,
+      "fp": 0,
+      "fn": 260,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696
+     }
+    },
+    "op bogus_keyword": {
+     "errors": {
+      "tp": 120,
+      "fp": 0,
+      "fn": 60,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op drop_positional": {
+     "errors": {
+      "tp": 84,
+      "fp": 0,
+      "fn": 48,
+      "precision": 1.0,
+      "recall": 0.6364,
+      "f1": 0.7778
+     }
+    },
+    "op extra_positional": {
+     "errors": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 100,
+      "precision": 1.0,
+      "recall": 0.4186,
+      "f1": 0.5902
+     }
+    },
+    "op literal_empty": {
+     "errors": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1": 0.5455
+     }
+    },
+    "op literal_junk": {
+     "errors": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     }
+    },
+    "op literal_negative": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op literal_zero": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op unwrap_with": {
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+     }
+    },
+    "python 3.10": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+     }
+    },
+    "python 3.11": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+     }
+    },
+    "python 3.12": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333
+     }
+    },
+    "python 3.13": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333
+     }
+    }
+   },
+   "clean_seeds": {
+    "violations": 0,
+    "warnings": 0,
+    "details": []
+   },
+   "coverage": {
+    "seeds": {
+     "stdlib_calls": 68,
+     "in_kb": 51,
+     "ratio": 0.75,
+     "top_misses": [
+      [
+       "datetime.date",
+       4
+      ],
+      [
+       "operator.itemgetter",
+       2
+      ],
+      [
+       "calendar.monthrange",
+       1
+      ],
+      [
+       "collections.OrderedDict",
+       1
+      ],
+      [
+       "email.utils.parseaddr",
+       1
+      ],
+      [
+       "hashlib.sha1",
+       1
+      ],
+      [
+       "math.fsum",
+       1
+      ],
+      [
+       "os.path.getsize",
+       1
+      ],
+      [
+       "os.path.relpath",
+       1
+      ],
+      [
+       "secrets.choice",
+       1
+      ],
+      [
+       "shlex.quote",
+       1
+      ],
+      [
+       "shlex.split",
+       1
+      ],
+      [
+       "statistics.pstdev",
+       1
+      ]
+     ]
+    },
+    "codetrust_source": {
+     "stdlib_calls": 822,
+     "in_kb": 772,
+     "ratio": 0.9392,
+     "top_misses": [
+      [
+       "ast.Constant",
+       4
+      ],
+      [
+       "argparse.ArgumentParser",
+       3
+      ],
+      [
+       "importlib.import_module",
+       3
+      ],
+      [
+       "resource.setrlimit",
+       3
+      ],
+      [
+       "sys.platform.startswith",
+       3
+      ],
+      [
+       "warnings.catch_warnings",
+       3
+      ],
+      [
+       "warnings.simplefilter",
+       3
+      ],
+      [
+       "ast.Name",
+       2
+      ],
+      [
+       "id",
+       2
+      ],
+      [
+       "issubclass",
+       2
+      ],
+      [
+       "os.chdir",
+       2
+      ],
+      [
+       "sys.path.insert",
+       2
+      ],
+      [
+       "ast.Call",
+       1
+      ],
+      [
+       "ast.FunctionDef",
+       1
+      ],
+      [
+       "ast.Load",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "kb_v2_full": {
+   "targets": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+   ],
+   "labels": {
+    "error": 568,
+    "other": 88,
+    "clean": 62,
+    "warning": 22
+   },
+   "missed_in_kb": [
+    "h01_log_parser:5:7:extra_positional@3.10",
+    "h01_log_parser:5:7:extra_positional@3.11",
+    "h01_log_parser:5:7:extra_positional@3.12",
+    "h01_log_parser:5:7:extra_positional@3.13",
+    "h01_log_parser:15:16:literal_empty@3.10",
+    "h01_log_parser:15:16:literal_empty@3.11",
+    "h01_log_parser:15:16:literal_empty@3.12",
+    "h01_log_parser:15:16:literal_empty@3.13",
+    "h01_log_parser:15:16:literal_junk@3.10",
+    "h01_log_parser:15:16:literal_junk@3.11",
+    "h01_log_parser:15:16:literal_junk@3.12",
+    "h01_log_parser:15:16:literal_junk@3.13",
+    "h02_dir_sizes:7:16:extra_positional@3.10",
+    "h02_dir_sizes:7:16:extra_positional@3.11",
+    "h02_dir_sizes:7:16:extra_positional@3.12",
+    "h02_dir_sizes:7:16:extra_positional@3.13",
+    "h02_dir_sizes:7:36:extra_positional@3.10",
+    "h02_dir_sizes:7:36:extra_positional@3.11",
+    "h02_dir_sizes:7:36:extra_positional@3.12",
+    "h02_dir_sizes:7:36:extra_positional@3.13",
+    "h03_matrix_stats:8:25:extra_positional@3.10",
+    "h03_matrix_stats:8:25:extra_positional@3.11",
+    "h03_matrix_stats:8:25:extra_positional@3.12",
+    "h03_matrix_stats:8:25:extra_positional@3.13",
+    "h03_matrix_stats:6:19:bogus_keyword@3.10",
+    "h03_matrix_stats:6:19:bogus_keyword@3.11",
+    "h03_matrix_stats:6:19:bogus_keyword@3.12",
+    "h03_matrix_stats:6:19:bogus_keyword@3.13",
+    "h04_password:8:61:extra_positional@3.10",
+    "h04_password:8:61:extra_positional@3.11",
+    "h04_password:8:61:extra_positional@3.12",
+    "h04_password:8:61:extra_positional@3.13",
+    "h05_emails:7:11:extra_positional@3.10",
+    "h05_emails:7:11:extra_positional@3.11",
+    "h05_emails:7:11:extra_positional@3.12",
+    "h05_emails:7:11:extra_positional@3.13",
+    "h06_grouping:9:22:extra_positional@3.10",
+    "h06_grouping:9:22:extra_positional@3.11",
+    "h06_grouping:9:22:extra_positional@3.12",
+    "h06_grouping:9:22:extra_positional@3.13",
+    "h07_tar_backup:6:9:bogus_keyword@3.10",
+    "h07_tar_backup:6:9:bogus_keyword@3.11",
+    "h07_tar_backup:6:9:bogus_keyword@3.12",
+    "h07_tar_backup:6:9:bogus_keyword@3.13",
+    "h07_tar_backup:6:9:drop_positional@3.10",
+    "h07_tar_backup:6:9:drop_positional@3.11",
+    "h07_tar_backup:6:9:drop_positional@3.12",
+    "h07_tar_backup:6:9:drop_positional@3.13",
+    "h07_tar_backup:6:9:literal_empty@3.10",
+    "h07_tar_backup:6:9:literal_empty@3.11",
+    "h07_tar_backup:6:9:literal_empty@3.12",
+    "h07_tar_backup:6:9:literal_empty@3.13",
+    "h07_tar_backup:6:9:literal_junk@3.10",
+    "h07_tar_backup:6:9:literal_junk@3.11",
+    "h07_tar_backup:6:9:literal_junk@3.12",
+    "h07_tar_backup:6:9:literal_junk@3.13",
+    "h07_tar_backup:9:9:bogus_keyword@3.10",
+    "h07_tar_backup:9:9:bogus_keyword@3.11",
+    "h07_tar_backup:9:9:bogus_keyword@3.12",
+    "h07_tar_backup:9:9:bogus_keyword@3.13",
+    "h07_tar_backup:9:9:literal_empty@3.10",
+    "h07_tar_backup:9:9:literal_empty@3.11",
+    "h07_tar_backup:9:9:literal_empty@3.12",
+    "h07_tar_backup:9:9:literal_empty@3.13",
+    "h07_tar_backup:9:9:literal_junk@3.10",
+    "h07_tar_backup:9:9:literal_junk@3.11",
+    "h07_tar_backup:9:9:literal_junk@3.12",
+    "h07_tar_backup:9:9:literal_junk@3.13",
+    "h07_tar_backup:8:20:extra_positional@3.10",
+    "h07_tar_backup:8:20:extra_positional@3.11",
+    "h07_tar_backup:8:20:extra_positional@3.12",
+    "h07_tar_backup:8:20:extra_positional@3.13",
+    "h08_time_buckets:15:52:extra_positional@3.10",
+    "h08_time_buckets:15:52:extra_positional@3.11",
+    "h08_time_buckets:15:52:extra_positional@3.12",
+    "h08_time_buckets:15:52:extra_positional@3.13",
+    "h09_json_lines:5:9:extra_positional@3.10",
+    "h09_json_lines:5:9:extra_positional@3.11",
+    "h09_json_lines:5:9:extra_positional@3.12",
+    "h09_json_lines:5:9:extra_positional@3.13",
+    "h09_json_lines:5:9:drop_positional@3.10",
+    "h09_json_lines:5:9:drop_positional@3.11",
+    "h09_json_lines:5:9:drop_positional@3.12",
+    "h09_json_lines:5:9:drop_positional@3.13",
+    "h09_json_lines:11:9:extra_positional@3.10",
+    "h09_json_lines:11:9:extra_positional@3.11",
+    "h09_json_lines:11:9:extra_positional@3.12",
+    "h09_json_lines:11:9:extra_positional@3.13",
+    "h10_command:9:13:literal_negative@3.10",
+    "h10_command:9:13:literal_negative@3.11",
+    "h10_command:9:13:literal_negative@3.12",
+    "h10_command:9:13:literal_negative@3.13",
+    "h10_command:9:13:literal_zero@3.10",
+    "h10_command:9:13:literal_zero@3.11",
+    "h10_command:9:13:literal_zero@3.12",
+    "h10_command:9:13:literal_zero@3.13",
+    "h11_checksums:8:13:extra_positional@3.10",
+    "h11_checksums:8:13:extra_positional@3.11",
+    "h11_checksums:8:13:extra_positional@3.12",
+    "h11_checksums:8:13:extra_positional@3.13",
+    "h11_checksums:7:23:extra_positional@3.10",
+    "h11_checksums:7:23:extra_positional@3.11",
+    "h11_checksums:7:23:extra_positional@3.12",
+    "h11_checksums:7:23:extra_positional@3.13",
+    "h12_calendar:15:19:extra_positional@3.10",
+    "h12_calendar:15:19:extra_positional@3.11",
+    "h12_calendar:15:19:extra_positional@3.12",
+    "h12_calendar:15:19:extra_positional@3.13",
+    "h12_calendar:15:19:literal_negative@3.10",
+    "h12_calendar:15:19:literal_negative@3.11",
+    "h12_calendar:15:19:literal_negative@3.12",
+    "h12_calendar:15:19:literal_negative@3.13"
+   ],
+   "metrics": {
+    "all": {
+     "errors": {
+      "tp": 308,
+      "fp": 0,
+      "fn": 260,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696
+     }
+    },
+    "api in kb": {
+     "errors": {
+      "tp": 308,
+      "fp": 0,
+      "fn": 112,
+      "precision": 1.0,
+      "recall": 0.7333,
+      "f1": 0.8461
+     },
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696
+     }
+    },
+    "api not in kb": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 148,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "group generic": {
+     "errors": {
+      "tp": 308,
+      "fp": 0,
+      "fn": 260,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696
+     }
+    },
+    "op bogus_keyword": {
+     "errors": {
+      "tp": 120,
+      "fp": 0,
+      "fn": 60,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+     },
+     "warnings": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op drop_positional": {
+     "errors": {
+      "tp": 84,
+      "fp": 0,
+      "fn": 48,
+      "precision": 1.0,
+      "recall": 0.6364,
+      "f1": 0.7778
+     }
+    },
+    "op extra_positional": {
+     "errors": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 100,
+      "precision": 1.0,
+      "recall": 0.4186,
+      "f1": 0.5902
+     }
+    },
+    "op literal_empty": {
+     "errors": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1": 0.5455
+     }
+    },
+    "op literal_junk": {
+     "errors": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     }
+    },
+    "op literal_negative": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op literal_zero": {
+     "errors": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     }
+    },
+    "op unwrap_with": {
+     "warnings": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+     }
+    },
+    "python 3.10": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+     }
+    },
+    "python 3.11": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+     }
+    },
+    "python 3.12": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333
+     }
+    },
+    "python 3.13": {
+     "errors": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.5423,
+      "f1": 0.7032
+     },
+     "warnings": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333
+     }
+    }
+   },
+   "clean_seeds": {
+    "violations": 0,
+    "warnings": 0,
+    "details": []
+   },
+   "coverage": {
+    "seeds": {
+     "stdlib_calls": 68,
+     "in_kb": 51,
+     "ratio": 0.75,
+     "top_misses": [
+      [
+       "datetime.date",
+       4
+      ],
+      [
+       "operator.itemgetter",
+       2
+      ],
+      [
+       "calendar.monthrange",
+       1
+      ],
+      [
+       "collections.OrderedDict",
+       1
+      ],
+      [
+       "email.utils.parseaddr",
+       1
+      ],
+      [
+       "hashlib.sha1",
+       1
+      ],
+      [
+       "math.fsum",
+       1
+      ],
+      [
+       "os.path.getsize",
+       1
+      ],
+      [
+       "os.path.relpath",
+       1
+      ],
+      [
+       "secrets.choice",
+       1
+      ],
+      [
+       "shlex.quote",
+       1
+      ],
+      [
+       "shlex.split",
+       1
+      ],
+      [
+       "statistics.pstdev",
+       1
+      ]
+     ]
+    },
+    "codetrust_source": {
+     "stdlib_calls": 822,
+     "in_kb": 772,
+     "ratio": 0.9392,
+     "top_misses": [
+      [
+       "ast.Constant",
+       4
+      ],
+      [
+       "argparse.ArgumentParser",
+       3
+      ],
+      [
+       "importlib.import_module",
+       3
+      ],
+      [
+       "resource.setrlimit",
+       3
+      ],
+      [
+       "sys.platform.startswith",
+       3
+      ],
+      [
+       "warnings.catch_warnings",
+       3
+      ],
+      [
+       "warnings.simplefilter",
+       3
+      ],
+      [
+       "ast.Name",
+       2
+      ],
+      [
+       "id",
+       2
+      ],
+      [
+       "issubclass",
+       2
+      ],
+      [
+       "os.chdir",
+       2
+      ],
+      [
+       "sys.path.insert",
+       2
+      ],
+      [
+       "ast.Call",
+       1
+      ],
+      [
+       "ast.FunctionDef",
+       1
+      ],
+      [
+       "ast.Load",
+       1
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

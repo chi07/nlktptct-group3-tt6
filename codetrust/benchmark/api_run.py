@@ -167,7 +167,10 @@ def mutants(seeds=None):
 def execute(exe: str, code: str) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, "mod.py").write_text(code, encoding="utf-8")
-        proc = subprocess.run([exe, "-I", "-S", "-c", HARNESS], cwd=tmp, capture_output=True, text=True, timeout=60)
+        try:
+            proc = subprocess.run([exe, "-I", "-S", "-c", HARNESS], cwd=tmp, capture_output=True, text=True, timeout=20)
+        except subprocess.TimeoutExpired:
+            return {"outcome": "Timeout", "frame_line": None, "warnings": []}
     if proc.returncode or not proc.stdout.strip():
         return {"outcome": "HarnessError", "frame_line": None, "warnings": [], "stderr": proc.stderr[-500:]}
     return json.loads(proc.stdout.strip().splitlines()[-1])

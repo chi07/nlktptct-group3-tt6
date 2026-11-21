@@ -247,7 +247,7 @@ def check_entry(entry, observed):
             should = (since is None or vkey(v) >= vkey(since)) and (until is None or vkey(v) < vkey(until))
             if (outcome == spec["expect"]) != should:
                 problems.append(f"{v}: probe {i} `{spec['code']}` gave {outcome}, expected {spec['expect'] if should else 'not ' + spec['expect']}")
-    if entry.get("deprecated_params"):
+    if entry.get("deprecated_params") and not any(p.get("expect", "").startswith("warn:") for p in entry.get("probes", [])):
         unprobed.append("deprecated_params")
     if entry.get("signature_source") == "manual":
         unprobed.append("signature")
@@ -326,7 +326,7 @@ def main(argv=None):
     if args.report:
         REPORT_CSV.parent.mkdir(exist_ok=True)
         with REPORT_CSV.open("w", newline="", encoding="utf-8") as fh:
-            writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
         REPORT_JSON.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n", encoding="utf-8")

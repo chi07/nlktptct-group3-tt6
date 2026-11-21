@@ -1,5 +1,12 @@
 # Bàn giao CodeTrust
 
+## S06 — API knowledge base và verifier theo phiên bản (nhánh `feat/s06`, 2026-11-21)
+
+- KB `codetrust/apikb/python_stdlib.json` tăng từ 10 lên 186 mục. Mỗi mục có tham số theo từng phiên bản, dữ kiện added/deprecated/removed, raises, pitfalls, alternatives. `apikb_versions.py` khảo sát từng mục trên CPython 3.9–3.13 (`-I -S`), đã bác bỏ và sửa 6 dữ kiện soạn tay; hiện 186/186 khớp. Chạy lại sau mỗi lần sửa KB.
+- `apikb.verify_file` kiểm tra từng phiên bản đích (mặc định 3.10–3.13, đổi bằng `target_pythons` trong payload hoặc `CODETRUST_TARGET_PYTHONS`): vi phạm (API/tham số không có, gán đối số, quy tắc giá trị) tách khỏi cảnh báo (deprecated, tài nguyên, kết quả bỏ qua). `api_checks` có `warnings`, `kb_misses`, `coverage`, `pythons`. `lookup()`/`alternatives()` là giao diện cho S05.
+- Đánh giá `reports/s06_results.md`: held-out precision 100%, recall 54,2% tổng (73,3% trên API trong KB), 0 báo nhầm trên mã đúng; nhóm thay đổi phiên bản 19/19 lỗi, 4/4 cảnh báo (bỏ thông tin phiên bản: 9/19, 1/4); độ phủ mã nguồn CodeTrust 93,9%. `make test` 116 ca đạt trên Python 3.10/3.11/3.12/3.13 (17–19 skipped như trước).
+- Chưa làm: chọn ứng viên bằng LLM, nối với `detect_mismatches`, kiểu tham số (typeshed), numpy/pandas, ablation pass@1.
+
 - Hai gợi ý trên form dùng câu chữ chung cho dịch vụ mô hình. Tên mô hình và đích xử lý hiển thị riêng.
 
 - [codetrust.md](codetrust.md) trình bày đóng góp, bằng chứng và hướng cải tiến so với VLP gốc.
