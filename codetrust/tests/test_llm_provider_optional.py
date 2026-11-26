@@ -25,7 +25,7 @@ def chat_reply(content):
 class EnvCase(unittest.TestCase):
     def setUp(self):
         self.addCleanup(vlp_patch.restore)
-        for patcher in (patch.dict(os.environ, {k: "" for k in ENV_KEYS}), patch.object(vlp, "_load_local_env")):
+        for patcher in (patch.dict(os.environ, {k: "" for k in ENV_KEYS}), patch.object(vlp, "load_local_env")):
             patcher.start()
             self.addCleanup(patcher.stop)
 
@@ -54,6 +54,20 @@ class SelectionAndInstallTests(EnvCase):
         self.assertEqual(llm_provider.api_key("https://example.test/v1"), "o")
         self.env(LLM_API_KEY="x")
         self.assertEqual(llm_provider.api_key("https://api.groq.com/openai/v1"), "x")
+
+    def test_embedding_provider_override(self):
+        self.env(LLM_BASE_URL="https://example.test/v1", LLM_API_KEY="chat", EMBEDDING_PROVIDER="remote",
+                 EMBEDDING_BASE_URL="https://emb.test/v1/", EMBEDDING_MODEL="e", EMBEDDING_API_KEY="ek")
+        reply = {"data": [{"index": 1, "embedding": [2.0]}, {"index": 0, "embedding": [1.0]}]}
+        with patch.object(llm_provider, "post_json", return_value=reply) as post:
+            self.assertEqual(llm_provider.embeddings(["a", "b"]), [[1.0], [2.0]])
+        url, payload, key = post.call_args.args
+        self.assertEqual((url, payload["model"], key), ("https://emb.test/v1/embeddings", "e", "ek"))
+        self.env(EMBEDDING_PROVIDER="lexical")  # explicit lexical wins even with EMBEDDING_BASE_URL set
+        with patch.object(llm_provider, "post_json") as post:
+            self.assertEqual(len(llm_provider.embeddings(["a"])), 1)
+        post.assert_not_called()
+        self.assertEqual(llm_provider.embedding_model(), "lexical-hash-v1")
 
     def test_install_patches_and_restore_undoes(self):
         self.env(LLM_BASE_URL="https://example.test/v1", LLM_MODEL="m")

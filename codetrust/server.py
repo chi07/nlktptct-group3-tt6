@@ -5,30 +5,34 @@ from __future__ import annotations
 import ast
 import copy
 import hashlib
-from datetime import datetime, timezone
 import json
 import re
+import os
+import subprocess
 import sys
 import threading
 import traceback
 import uuid
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-import vlp
-from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 import apikb
-import snapshot
 import github_pr
+import repair as repair_tools
+import snapshot
 import verifier
+import vlp
+from snapshot import MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
+from vlp import VLPError, configured_model, propose_repair, run_vlp, suggest_contract
 
 HOST = "127.0.0.1"
-PORT = 8000
+PORT = int(os.environ.get("CODETRUST_PORT", "8000"))
 MAX_BODY = 600_000
-from snapshot import MAX_ARCHIVE_BYTES, MAX_FILE_CHARS, MAX_FILES, MAX_TOTAL_CHARS
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
+REVIEW_ROUTE = re.compile(r"/api/reviews/([^/]+)(?:/([^/]+(?:/[^/]+)?))?")
 
 REVIEWS: dict[str, dict[str, Any]] = {}
 SNAPSHOTS: dict[str, dict[str, Any]] = {}
@@ -41,16 +45,6 @@ def words(text: str) -> set[str]:
     """Lowercase word set; snake_case and camelCase identifiers are split so `order_total` matches "order total"."""
     text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
     return {word.lower() for word in re.findall(r"[^\W_]{3,}", text)}
-
-
-def safe_path(raw_path: str) -> str:
-    path = PurePosixPath(raw_path.replace("\\", "/"))
-    if path.is_absolute() or not path.parts or any(part in {"..", "."} for part in path.parts):
-        raise ValueError("Đường dẫn tệp không hợp lệ.")
-    normalized = str(path)
-    if not normalized.endswith(".py"):
-        raise ValueError(f"Chỉ nhận tệp Python (.py): {normalized}")
-    return normalized
 
 
 BINARY_OPERATORS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.FloorDiv: "//", ast.Mod: "%", ast.Pow: "**", ast.MatMult: "@",
@@ -121,19 +115,15 @@ class LiterateVisitor(ast.NodeVisitor):
         if node.orelse:
             self.add(node.orelse[0], "condition", "Nếu vòng lặp kết thúc mà không gặp `break` thì thực hiện khối `else` của vòng lặp.")
 
-    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:  # noqa: N802
-        self.add(node, "function", f"Khai báo hàm `{self.signature(node)}`.{self.decorators(node)}")
+    def visit_FunctionDef(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:  # noqa: N802
+        label = "hàm bất đồng bộ" if isinstance(node, ast.AsyncFunctionDef) else "hàm"
+        self.add(node, "function", f"Khai báo {label} `{self.signature(node)}`.{self.decorators(node)}")
         self.functions.append(node.name)
         self.function_defs.append((node.name, node))
         self.generic_visit(node)
         self.functions.pop()
 
-    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:  # noqa: N802
-        self.add(node, "function", f"Khai báo hàm bất đồng bộ `{self.signature(node)}`.{self.decorators(node)}")
-        self.functions.append(node.name)
-        self.function_defs.append((node.name, node))
-        self.generic_visit(node)
-        self.functions.pop()
+    visit_AsyncFunctionDef = visit_FunctionDef  # noqa: N815
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:  # noqa: N802
         bases = f" kế thừa từ `{', '.join(self.render(base) for base in node.bases)}`" if node.bases else ""
@@ -386,7 +376,7 @@ def resolve_call_edges(parsed: list[tuple[str, str, ast.Module, "LiterateVisitor
 
 
 def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) -> dict[str, Any]:
-    """FR-02 metadata. Commits are `verified` only when they come from a git import; typed commits must be hex SHAs."""
+    """FR-02 metadata. Verified commits come from GitHub PRs. Internal callers may supply unverified SHAs."""
     values = {key: payload.get(key, "") for key in ("repository", "base_commit", "head_commit", "acceptance_criteria")}
     if not all(isinstance(v, str) for v in values.values()):
         raise ValueError("Thông tin nguồn (repository, commit, tiêu chí) phải là chuỗi.")
@@ -397,12 +387,12 @@ def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) ->
     if imported:
         info = {**imported["source"]}
         for key in ("repository", "base_commit", "head_commit"):
-            if values[key] and imported["kind"] in {"git", "github_pr"} and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
+            if values[key] and imported["kind"] == "github_pr" and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
                 raise ValueError(f"{key} không khớp snapshot đã nhập.")
         return {**info, "acceptance_criteria": values["acceptance_criteria"], "manual_repository": values["repository"] or None}
     for key in ("base_commit", "head_commit"):
         if values[key] and not snapshot.SHA_RE.match(values[key]):
-            raise ValueError(f"{key} thủ công phải là mã băm commit 7–40 ký tự hex; muốn dùng nhánh/tag hãy nhập từ git.")
+            raise ValueError(f"{key} thủ công phải là mã băm commit 7–40 ký tự hex.")
     return {"repository": values["repository"] or None, "base_commit": values["base_commit"] or None, "head_commit": values["head_commit"] or None,
             "snapshot_kind": "manual_upload", "commit_verified": False, "acceptance_criteria": values["acceptance_criteria"]}
 
@@ -417,15 +407,22 @@ def store_snapshot(result: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
-def import_snapshot_git(payload: dict[str, Any]) -> dict[str, Any]:
-    include_context = payload.get("include_context", True)
-    if not isinstance(include_context, bool):
-        raise ValueError("include_context phải là true/false.")
-    result = snapshot.import_git(str(payload.get("repository", "")), str(payload.get("base", "")).strip(), str(payload.get("head", "")).strip(), include_context)
-    return store_snapshot(result)
+def analyze_pr(payload: dict[str, Any]) -> dict[str, Any]:
+    if "files" in payload:
+        raise ValueError("Hãy phân tích snapshot PR đã tải từ server.")
+    with LOCK:
+        imported = SNAPSHOTS.get(str(payload.get("snapshot_id", "")))
+    if not imported or imported["kind"] not in {"github_pr", "sample_pr"}:
+        raise ValueError("Cần tải pull request GitHub hoặc PR mẫu trước khi phân tích.")
+    inputs = {key: payload[key] for key in (
+        "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria", "allow_external_ai", "target_pythons",
+    ) if key in payload}
+    return analyze({
+        **inputs, "snapshot_id": imported["id"], "files": imported["files"], "title": imported["title"],
+    })
 
 
-def analyze(payload: dict[str, Any]) -> dict[str, Any]:
+def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
     prompt = str(payload.get("prompt", "")).strip()
     prompt_source = str(payload.get("prompt_source", "original"))
     allow_external_ai = payload.get("allow_external_ai", False)
@@ -433,7 +430,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     title = str(payload.get("title", "Untitled PR"))[:160]
     files = payload.get("files")
     if not isinstance(files, list) or not files:
-        raise ValueError("Cần cung cấp ít nhất một tệp Python.")
+        raise ValueError("Cần cung cấp ít nhất một tệp .py hoặc .ts.")
     if len(files) > MAX_FILES:
         raise ValueError(f"Một phiên tối đa {MAX_FILES} tệp trong prototype.")
     if prompt_source not in {"original", "reconstructed", "unavailable"}:
@@ -442,6 +439,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("Lựa chọn gửi dữ liệu ra dịch vụ AI không hợp lệ.")
     if not isinstance(ai_generated_files, list) or not all(isinstance(path, str) for path in ai_generated_files):
         raise ValueError("Danh sách AI-generated files không hợp lệ.")
+    target_pythons = apikb.target_pythons(payload.get("target_pythons"))
 
     imported = SNAPSHOTS.get(str(payload["snapshot_id"])) if payload.get("snapshot_id") else None
     if payload.get("snapshot_id") and not imported:
@@ -452,6 +450,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     parsed: list[tuple[str, str, ast.Module, LiterateVisitor]] = []
     skipped: list[dict[str, Any]] = []
     coverage: list[dict[str, Any]] = []
+    typescript_files = []
     total_chars = 0
     seen_paths: set[str] = set()
     for entry in files:
@@ -461,7 +460,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         source = entry.get("content", "")
         if not isinstance(source, str):
             raise ValueError(f"Nội dung không hợp lệ: {path}")
-        if not path.endswith(".py"):
+        if not path.endswith((".py", ".ts")):
             skipped.append({"path": path, "status": "skipped", "reason": "not_python", "detail": snapshot.REASONS["not_python"]})
             continue
         if imported and next((f["content"] for f in imported["files"] if f["path"] == path), None) != source:
@@ -474,6 +473,9 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         total_chars += len(source)
         if total_chars > MAX_TOTAL_CHARS:
             raise ValueError(f"Snapshot vượt giới hạn {MAX_TOTAL_CHARS:,} ký tự.")
+        if path.endswith(".ts"):
+            typescript_files.append({"path": path, "content": source})
+            continue
         try:
             tree = ast.parse(source, filename=path)
         except (SyntaxError, ValueError, RecursionError) as exc:
@@ -483,12 +485,25 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         coverage.append(visitor.finalize(tree))
         parsed.append((path, source, tree, visitor))
 
-    if not parsed:
-        raise ValueError("Cần cung cấp ít nhất một tệp Python.")
+    if not parsed and not typescript_files:
+        raise ValueError("Cần cung cấp ít nhất một tệp .py hoặc .ts.")
     statements = [item for _, _, _, visitor in parsed for item in visitor.items]
+    if typescript_files:
+        parser = Path(__file__).with_name("parse-typescript.cjs")
+        try:
+            result = subprocess.run(["node", str(parser)], input=json.dumps(typescript_files),
+                                    text=True, capture_output=True, timeout=15, check=True)
+        except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            raise ValueError("Không chạy được parser TypeScript. Kiểm tra Node.js, npm ci --prefix codetrust và giới hạn phân tích.") from exc
+        description = json.loads(result.stdout)
+        if "error" in description:
+            raise ValueError(description["error"])
+        statements.extend(description.pop("items"))
+        coverage.append(description)
     changed_lines = imported["changed_lines"] if imported else {}
-    normalized_scope = {safe_path(path) for path in ai_generated_files}
-    known_paths = {path for path, _, _, _ in parsed}
+    normalized_scope = {snapshot.normalize_path(path) for path in ai_generated_files}
+    reviewed_files = [{"path": path, "content": source} for path, source, _, _ in parsed] + typescript_files
+    known_paths = {file["path"] for file in reviewed_files}
     if not normalized_scope or not normalized_scope.issubset(known_paths):
         raise ValueError("Hãy chọn ít nhất một file AI-generated có trong snapshot.")
     for item in statements:
@@ -562,10 +577,11 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
                 "validation": {"status": "pending", "note": ""},
             })
 
-    api_checks = apikb.verify_review_files([{"path": path, "content": source} for path, source, _, _ in parsed], sorted(normalized_scope))
+    api_checks = apikb.verify_review_files([{"path": path, "content": source} for path, source, _, _ in parsed], sorted(normalized_scope), target_pythons)
     review_id = str(uuid.uuid4())
     review = {
         "api_checks": api_checks,
+        "target_pythons": target_pythons,
         "external_ai_consent": allow_external_ai,
         "grammar_coverage": {
             "statements": sum(c["statements"] for c in coverage), "described": sum(c["described"] for c in coverage),
@@ -578,36 +594,41 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         "acceptance_criteria": criteria,
         "requirements_text": requirements_text,
         "source": source_info,
-        "manifest": imported["manifest"] if imported else [*({"path": p, "status": "accepted", "reason": None, "detail": ""} for p, _, _, _ in parsed), *skipped],
+        "manifest": imported["manifest"] if imported else [*({"path": f["path"], "status": "accepted", "reason": None, "detail": ""} for f in reviewed_files), *skipped],
         "diff": imported["diff"] if imported else {},
         "changed_lines": changed_lines,
         "prompt_source": prompt_source,
         "ai_generated_files": sorted(normalized_scope),
-        "files": [{"path": path, "content": source} for path, source, _, _ in parsed],
+        "files": reviewed_files,
         "statements": statements,
         "trace_links": links,
         "findings": findings,
         "call_edges": call_edges,
-        "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
         "crosshair": {"status": "not_run", "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."},
     }
     snapshot_text = json.dumps({"prompt": prompt, "files": sorted(review["files"], key=lambda item: item["path"]), "scope": sorted(normalized_scope)}, sort_keys=True, ensure_ascii=False)
     review["snapshot_sha256"] = hashlib.sha256(snapshot_text.encode("utf-8")).hexdigest()
     review["source"]["snapshot_sha256"] = review["snapshot_sha256"]
     review["validation_history"] = []
+    review["requirements_sha256"] = repair_tools.requirements_hash(review)
+    review["root_review_id"] = review_id
+    review["repair_round"] = 0
+    review["max_repair_rounds"] = repair_round_limit()
+    review["children"] = []
     review["analysis_mode"] = "local_heuristic"
     review["vlp"] = {"model": configured_model(), "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."}
     if allow_external_ai:
         if not prompt.strip() and prompt_source != "unavailable":
             raise ValueError("Hãy nhập yêu cầu hoặc chọn nguồn yêu cầu là không có trước khi phân tích bằng AI.")
         review = run_vlp(review)
-    with LOCK:
-        REVIEWS[review_id] = review
+    if persist:
+        with LOCK:
+            REVIEWS[review_id] = review
     return public_review(review)
 
 
 def public_review(review: dict[str, Any]) -> dict[str, Any]:
-    # This prototype binds to loopback only and returns the source to its local reviewer UI.
     return copy.deepcopy(review)
 
 
@@ -628,15 +649,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:")
         self.end_headers()
         self.wfile.write(body)
-
-    def read_raw(self, limit: int) -> bytes:
-        try:
-            length = int(self.headers.get("Content-Length", "0"))
-        except ValueError as exc:
-            raise ValueError("Content-Length không hợp lệ.") from exc
-        if length <= 0 or length > limit:
-            raise ValueError(f"Payload phải trong khoảng 1–{limit:,} byte.")
-        return self.rfile.read(length)
 
     def read_json(self) -> dict[str, Any]:
         try:
@@ -670,16 +682,16 @@ class Handler(BaseHTTPRequestHandler):
         route = urlparse(self.path).path
         if route == "/api/health":
             self.respond(200, {"status": "ok", "scope": "local-demo-only", "crosshair": "available" if verifier.crosshair_command() else "not-installed",
-                                "llm": {"host": urlparse(vlp.base_url()).hostname, "local": vlp.endpoint_is_local(), "model": configured_model()}})
+                                "llm": {"host": urlparse(vlp.base_url()).hostname, "local": vlp.endpoint_is_local(), "model": configured_model()},
+                                "api_kb": {"entries": len(apikb.load_kb()["entries"]), "target_pythons": apikb.load_kb()["target_pythons"],
+                                           "default_pythons": apikb.target_pythons(), "verified_with": sorted(apikb.load_kb().get("verified_with", {}), key=apikb._vkey)}})
             return
-        if route == "/api/sample/figure3":
-            self.respond(200, figure3_payload())
+        if route in {"/api/sample", "/api/sample/figure3", "/api/sample/repair"}:
+            self.respond(200, sample_pr_snapshot(route))
             return
-        if route == "/api/sample":
-            self.respond(200, sample_payload())
-            return
-        if route.startswith("/api/reviews/"):
-            review_id = route.rsplit("/", 1)[-1]
+        match = REVIEW_ROUTE.fullmatch(route)
+        if match and match[2] is None:
+            review_id = match[1]
             with LOCK:
                 review = REVIEWS.get(review_id)
             if review:
@@ -698,55 +710,44 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         route = urlparse(self.path).path
-        if not self.trusted_request(("application/zip",) if route == "/api/snapshots/zip" else ("application/json",)):
+        if not self.trusted_request(("application/json",)):
             self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận từ giao diện cục bộ với đúng loại nội dung."})
             return
         try:
-            if route == "/api/snapshots/zip":
-                self.respond(201, store_snapshot(snapshot.import_zip(self.read_raw(MAX_ARCHIVE_BYTES))))
-                return
             payload = self.read_json()
             if route == "/api/snapshots/github-pr":
                 result = github_pr.import_pr(str(payload.get("pr", "")).strip(), str(payload.get("repository", "")).strip())
                 self.respond(201, store_snapshot(result))
                 return
-            if route == "/api/snapshots/git":
-                self.respond(201, import_snapshot_git(payload))
-                return
             if route == "/api/reviews/analyze":
-                self.respond(201, analyze(payload))
+                self.respond(201, analyze_pr(payload))
                 return
-            if route.startswith("/api/reviews/") and route.endswith("/validation"):
-                review_id = route.split("/")[3]
-                result = self.save_validation(review_id, payload)
-                self.respond(200, result)
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/propose"):
-                review_id = route.split("/")[3]
-                result = propose_checks(review_id)
-                self.respond(200, result)
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/contract"):
-                self.respond(201, add_contract(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/suggest_contract"):
-                self.respond(200, suggest_contract_for(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/suggest_local_contract"):
-                self.respond(200, suggest_local_contract_for(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/repair/propose"):
-                self.respond(201, propose_repair_for(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/repair/apply"):
-                self.respond(201, apply_repair(route.split("/")[3], payload))
-                return
-            if route.startswith("/api/reviews/") and route.endswith("/checks/run"):
-                approved = payload.get("approved_check_ids")
-                if not isinstance(approved, list):
-                    raise ValueError("Cần danh sách approved_check_ids.")
-                self.respond(200, run_checks(route.split("/")[3], [str(x) for x in approved]))
-                return
+            match = REVIEW_ROUTE.fullmatch(route)
+            if match:
+                review_id, action = match.groups()
+                if action == "checks/run":
+                    approved = payload.get("approved_check_ids")
+                    if not isinstance(approved, list):
+                        raise ValueError("Cần danh sách approved_check_ids.")
+                    self.respond(200, run_checks(review_id, [str(item) for item in approved]))
+                    return
+
+                actions = {
+                    "validation": (200, self.save_validation),
+                    "checks/contract": (201, add_contract),
+                    "checks/suggest_contract": (200, suggest_contract_for),
+                    "checks/suggest_local_contract": (200, suggest_local_contract_for),
+                    "repair/propose": (201, propose_repair_for),
+                    "repair/apply": (201, apply_repair),
+                    "repair/reject": (200, reject_repair),
+                }
+                if action == "checks/propose":
+                    self.respond(200, propose_checks(review_id))
+                    return
+                if action in actions:
+                    status, handler = actions[action]
+                    self.respond(status, handler(review_id, payload))
+                    return
             self.respond(404, {"error": "Không tìm thấy API."})
         except ValueError as exc:
             self.respond(400, {"error": str(exc)})
@@ -762,8 +763,9 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(403, {"error": "Yêu cầu bị từ chối: chỉ nhận từ giao diện cục bộ."})
             return
         route = urlparse(self.path).path
-        if route.startswith("/api/reviews/"):
-            review_id = route.rsplit("/", 1)[-1]
+        match = REVIEW_ROUTE.fullmatch(route)
+        if match and match[2] is None:
+            review_id = match[1]
             with LOCK:
                 existed = REVIEWS.pop(review_id, None) is not None
             self.respond(200 if existed else 404, {"deleted": existed})
@@ -808,7 +810,7 @@ class Handler(BaseHTTPRequestHandler):
             return {"ok": True, "item_id": item_id, "validation": item["validation"]}
 
     def serve_static(self, filename: str, content_type: str) -> None:
-        root = __import__("pathlib").Path(__file__).parent / "static"
+        root = Path(__file__).parent / "static"
         file_path = root / filename
         try:
             body = file_path.read_bytes()
@@ -827,6 +829,10 @@ class Handler(BaseHTTPRequestHandler):
 def invalidate_checks(review: dict[str, Any]) -> None:
     review.pop("derived_checks", None)
     review["crosshair"] = {"status": "not_run", "reason": "Nội dung rà soát đã thay đổi; cần chuẩn bị và phê duyệt lại kiểm tra."}
+    repair_tools.refresh_goals(review)
+    for proposal in review.get("repairs", []):
+        if proposal["status"] == "proposed":
+            proposal["status"] = "stale"
 
 
 def propose_checks(review_id: str) -> dict[str, Any]:
@@ -862,6 +868,7 @@ def propose_checks(review_id: str) -> dict[str, Any]:
                 checks.append({**contract, "status": "awaiting_reviewer_approval"})
         review["derived_checks"] = checks
         review["crosshair"] = {"status": "not_run", "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."}
+        repair_tools.refresh_goals(review)
         return {"checks": checks, "crosshair": review["crosshair"]}
 
 def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -879,19 +886,32 @@ def add_contract(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("Hợp đồng phải gắn với một mệnh đề đã được xác nhận nguyên văn.")
         if not target:
             raise ValueError("Mệnh đề phải nằm trong hàm hoặc phương thức lớp cấp module.")
+        goal = None
+        if payload.get("goal_id"):
+            goal = next((g for g in review.get("required_checks", []) if g["id"] == payload["goal_id"]), None)
+            if not goal or goal["path"] != statement["path"] or goal["function"] != target:
+                raise ValueError("Mục tiêu cũ không thuộc hàm của mệnh đề đã chọn.")
+            if goal["kind"] == "contract" and contract != goal["contract"]:
+                raise ValueError("Cần giữ hợp đồng gốc để so sánh cùng mục tiêu kiểm chứng.")
         contracts = [c for c in review.setdefault("contracts", []) if c["source_statement"] != statement["id"]]
         contracts.append({
             "id": f"contract-{statement['id']}", "kind": "contract", "path": statement["path"],
             "line": statement["line"], "function": target,
             "property": f"pre: {contract['pre'] or 'True'}; post: {contract['post']}",
             "contract": contract, "source_statement": statement["id"],
+            "goal_id": goal["id"] if goal else None,
         })
         review["contracts"] = contracts
+        if goal and goal["kind"] == "existing_assertion":
+            goal["formalized_contract"] = contract
+            goal["reformulated"] = True
         invalidate_checks(review)
         return {"contract": contracts[-1]}
 
 
 def _statement_target(statement: dict[str, Any]) -> str | None:
+    if not statement["path"].endswith(".py"):
+        return None
     fn_name = statement.get("function_context")
     cls_name = statement.get("class_context")
     if not fn_name or not str(fn_name).isidentifier():
@@ -912,14 +932,6 @@ def find_function_node(source: str, target: str) -> ast.FunctionDef | None:
     if cls_node is None:
         return None
     return next((n for n in cls_node.body if isinstance(n, ast.FunctionDef) and n.name == fn_name), None)
-
-
-def top_level_function(source: str, name: str) -> ast.FunctionDef | None:
-    return find_function_node(source, name)
-
-
-def function_span(source: str, node: ast.FunctionDef) -> tuple[int, int]:
-    return min([node.lineno, *(d.lineno for d in node.decorator_list)]), node.end_lineno or node.lineno
 
 
 def get_review(review_id: str) -> dict[str, Any]:
@@ -980,83 +992,180 @@ def suggest_contract_for(review_id: str, payload: dict[str, Any]) -> dict[str, A
     return {"statement_id": statement["id"], "valid": True, "contract": contract, "rationale": draft["rationale_vi"], "status": "draft_not_saved"}
 
 
+def repair_round_limit() -> int:
+    try:
+        return max(1, min(20, int(os.environ.get("CODETRUST_MAX_REPAIR_ROUNDS", "3"))))
+    except ValueError:
+        return 3
+
+
+def repair_event(review: dict, proposal: dict, event: str) -> None:
+    review.setdefault("repair_history", []).append({
+        "at": datetime.now(timezone.utc).isoformat(), "repair_id": proposal["id"],
+        "event": event, "snapshot_sha256": review["snapshot_sha256"],
+    })
+
+
 def propose_repair_for(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-    """Draft a revised function from a CrossHair counterexample (check_id) or a reviewer-confirmed finding (finding_id)."""
+    """Generate a preview only. The model receives user evidence, never evaluator labels."""
     with LOCK:
         review = get_review(review_id)
-        require_consent(review)
-        if payload.get("check_id"):
-            check = next((c for c in review.get("derived_checks") or [] if c["id"] == str(payload["check_id"])), None)
-            if not check or check.get("result", {}).get("status") != "counterexample":
-                raise ValueError("Chỉ đề xuất sửa cho kiểm tra đã có phản ví dụ.")
-            path, function, evidence = check["path"], check["function"], {"kind": "counterexample", "property": check["property"], "result": {k: check["result"].get(k) for k in ("call", "violation", "assertion_line")}}
+        consent = payload.get("allow_external_ai", review.get("external_ai_consent", False))
+        if not isinstance(consent, bool) or not consent:
+            raise ValueError("Cần đồng ý gửi yêu cầu và ngữ cảnh sửa đến mô hình cho lần đề xuất này.")
+        if review.get("repair_round", 0) >= review.get("max_repair_rounds", repair_round_limit()):
+            raise ValueError("Đã đạt giới hạn số vòng sửa; hãy dừng và rà soát thủ công.")
+        keys = [k for k in ("check_id", "finding_id", "statement_id") if payload.get(k)]
+        if len(keys) != 1:
+            raise ValueError("Chọn đúng một nguồn sửa: kiểm tra, finding hoặc mệnh đề.")
+        note = payload.get("reviewer_note", "")
+        if not isinstance(note, str) or len(note) > 2000:
+            raise ValueError("Ghi chú reviewer tối đa 2.000 ký tự.")
+        source_kind = keys[0]
+        source_id = str(payload[source_kind])
+        statement = None
+        if source_kind == "check_id":
+            check = next((c for c in review.get("derived_checks", []) if c["id"] == source_id), None)
+            result = (check or {}).get("result", {})
+            if not check or result.get("status") != "counterexample" or result.get("snapshot_sha256") != review["snapshot_sha256"]:
+                raise ValueError("Cần phản ví dụ của kiểm tra hiện hành trên đúng snapshot.")
+            path, function = check["path"], check["function"]
+            evidence = {"kind": "counterexample", "property": check["property"], "contract": check.get("contract"),
+                        "result": {k: result.get(k) for k in ("call", "violation", "assertion_line")}}
+        elif source_kind == "finding_id":
+            finding = next((f for f in review["findings"] if f["id"] == source_id), None)
+            if not finding or finding.get("validation", {}).get("status") != "confirmed":
+                raise ValueError("Finding phải được reviewer xác nhận trước khi đề xuất sửa.")
+            statement = next((s for s in review["statements"] if s["id"] == finding.get("statement_id")), None)
+            path = statement["path"] if statement else str(payload.get("path", ""))
+            function = _statement_target(statement) if statement else str(payload.get("function", ""))
+            evidence = {"kind": "confirmed_mismatch", "mismatch_type": finding["kind"], "question": finding["question"],
+                        "evidence": finding.get("evidence"), "reviewer_note": finding["validation"].get("note", "")}
         else:
-            finding = next((f for f in review["findings"] if f["id"] == str(payload.get("finding_id", ""))), None)
-            statement = next((s for s in review["statements"] if s["id"] == (finding or {}).get("statement_id")), None)
-            if not finding or not statement or finding.get("validation", {}).get("status") != "confirmed" or not statement.get("function_context"):
-                raise ValueError("Cần finding đã được reviewer xác nhận và gắn với một mệnh đề trong hàm.")
-            path, function = statement["path"], statement["function_context"]
-            evidence = {"kind": "confirmed_mismatch", "mismatch_type": finding["kind"], "question": finding["question"], "evidence": finding.get("evidence"), "reviewer_note": finding["validation"].get("note", "")}
+            statement = next((s for s in review["statements"] if s["id"] == source_id), None)
+            if not statement or statement["validation"]["status"] != "edited":
+                raise ValueError("Hãy chỉnh mô tả hành vi mong muốn trước khi đề xuất sửa từ mệnh đề.")
+            path, function = statement["path"], _statement_target(statement)
+            evidence = {"kind": "edited_statement", "original_statement": statement["text"],
+                        "revised_statement": statement["revised_text"], "reviewer_note": statement["validation"].get("note", "")}
+        if statement and statement.get("class_context"):
+            raise ValueError("Vòng sửa hiện chỉ hỗ trợ hàm cấp module, chưa hỗ trợ phương thức lớp.")
+        if not path.endswith(".py"):
+            raise ValueError("Vòng sửa S08 hiện chỉ hỗ trợ Python (.py); TypeScript chỉ được phân tích và rà soát.")
+        if path not in review["ai_generated_files"]:
+            raise ValueError("Chỉ sửa hàm trong file thuộc phạm vi AI-generated.")
         source = next(f["content"] for f in review["files"] if f["path"] == path)
-        node = top_level_function(source, function or "")
-        if node is None:
-            raise ValueError("Chỉ sửa được hàm cấp module.")
-        prompt, function_source = review["prompt"], ast.get_source_segment(source, node) or ""
+        if source_kind == "statement_id" and not function and statement["kind"] == "function":
+            # The function declaration itself has no function_context.
+            tree = ast.parse(source)
+            function = next((n.name for n in tree.body if isinstance(n, ast.FunctionDef) and n.lineno == statement["line"]), None)
+        node = repair_tools.function_node(source, function or "")
+        function_source = repair_tools.function_source(source, node)
+        evidence.update({"reviewer_instruction": note, "acceptance_criteria": review.get("acceptance_criteria", ""),
+                         "prompt_source": review["prompt_source"]})
+        current = repair_tools.fingerprint(review)
+        files, prompt = copy.deepcopy(review["files"]), review["prompt"]
+        # Import context supplies names, without executing or sending unrelated file bodies.
+        evidence["imports"] = [ast.get_source_segment(source, n) for n in ast.parse(source).body if isinstance(n, (ast.Import, ast.ImportFrom))]
+        provenance = {"model": configured_model(), "endpoint_host": urlparse(vlp.base_url()).hostname,
+                      "prompt_version": repair_tools.PROMPT_VERSION, "consent": True}
     draft = propose_repair(prompt, function_source, evidence)
-    revised = str(draft["revised_function"]).strip() + "\n"
-    try:
-        new_node = top_level_function(revised, function or "")
-        single = len(ast.parse(revised).body) == 1
-    except SyntaxError as exc:
-        raise ValueError("Bản sửa do mô hình đề xuất không phải mã Python hợp lệ.") from exc
-    if new_node is None or not single or len(revised) > MAX_FILE_CHARS:
-        raise ValueError("Bản sửa phải là đúng một hàm cấp module cùng tên.")
+    proposed = repair_tools.candidate(files, path, function, draft.get("revised_function"), MAX_FILE_CHARS, MAX_TOTAL_CHARS)
     with LOCK:
-        repair = {"id": f"repair-{len(review.setdefault('repairs', [])) + 1}", "path": path, "function": function, "evidence": evidence,
-                  "original": function_source, "revised": revised.rstrip("\n"), "explanation": draft["explanation_vi"],
-                  "check_id": payload.get("check_id"), "status": "proposed"}
-        review["repairs"].append(repair)
-    return repair
+        if REVIEWS.get(review_id) is not review or repair_tools.fingerprint(review) != current:
+            raise ValueError("Nội dung rà soát đã đổi trong lúc chờ mô hình; hãy đề xuất lại.")
+        proposal = {"id": str(uuid.uuid4()), "path": path, "function": function,
+                    "source_kind": source_kind, "source_id": source_id, "evidence": evidence,
+                    "base_snapshot_sha256": review["snapshot_sha256"], "input_fingerprint": current,
+                    "requirements_sha256": repair_tools.requirements_hash(review),
+                    "explanation": str(draft.get("explanation_vi", ""))[:4000],
+                    "created_at": datetime.now(timezone.utc).isoformat(), "provenance": provenance,
+                    "status": "proposed", **proposed}
+        review.setdefault("repairs", []).append(proposal)
+        repair_event(review, proposal, "proposed")
+        return copy.deepcopy(proposal)
+
+
+def find_repair(review: dict, repair_id: str) -> dict:
+    proposal = next((p for p in review.get("repairs", []) if p["id"] == repair_id), None)
+    if not proposal:
+        raise ValueError("Không tìm thấy đề xuất sửa.")
+    return proposal
+
+
+def reject_repair(review_id: str, payload: dict) -> dict:
+    reason = payload.get("reason", "")
+    if not isinstance(reason, str) or len(reason) > 2000:
+        raise ValueError("Lý do bác bỏ tối đa 2.000 ký tự.")
+    with LOCK:
+        review = get_review(review_id)
+        proposal = find_repair(review, str(payload.get("repair_id", "")))
+        if proposal["status"] not in {"proposed", "stale"}:
+            raise ValueError("Chỉ bác bỏ đề xuất chưa áp dụng.")
+        proposal.update(status="rejected", rejection_reason=reason)
+        repair_event(review, proposal, "rejected")
+        return copy.deepcopy(proposal)
 
 
 def apply_repair(review_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-    """Reviewer-approved repair: build a NEW review from the patched snapshot (old one is kept) and re-run the failing check."""
+    """Publish one child atomically, with no model calls or execution. Retry is idempotent."""
     with LOCK:
         review = get_review(review_id)
-        repair = next((r for r in review.get("repairs", []) if r["id"] == str(payload.get("repair_id", ""))), None)
-        if not repair or repair["status"] != "proposed":
-            raise ValueError("Không tìm thấy bản sửa đang chờ duyệt.")
+        proposal = find_repair(review, str(payload.get("repair_id", "")))
         if payload.get("approved") is not True:
             raise ValueError("Cần reviewer phê duyệt bản sửa (approved=true).")
-        files = copy.deepcopy(review["files"])
-        base = {k: review[k] for k in ("title", "prompt", "prompt_source", "ai_generated_files")}
-        check = next((c for c in review.get("derived_checks") or [] if c["id"] == repair.get("check_id")), None)
-        repair["status"] = "applying"
+        if payload.get("expected_snapshot_sha256") != proposal["base_snapshot_sha256"]:
+            raise ValueError("Snapshot không khớp bản preview; hãy tải lại phiên.")
+        if proposal["status"] == "applied":
+            return public_review(get_review(proposal["child_review_id"]))
+        if proposal["status"] != "proposed":
+            raise ValueError("Đề xuất không còn chờ duyệt; hãy tải lại hoặc tạo đề xuất mới.")
+        if repair_tools.fingerprint(review) != proposal["input_fingerprint"]:
+            proposal["status"] = "stale"
+            raise ValueError("Bằng chứng đã thay đổi sau preview; hãy đề xuất lại.")
+        if review.get("repair_round", 0) >= review.get("max_repair_rounds", repair_round_limit()):
+            raise ValueError("Đã đạt giới hạn số vòng sửa.")
+        if repair_tools.digest(proposal["candidate_files"]) != proposal["candidate_sha256"]:
+            raise ValueError("Candidate không khớp nội dung preview.")
+        frozen = copy.deepcopy(review)
+        goals = repair_tools.goals(frozen, proposal["path"], proposal["function"])
+        base = {k: frozen[k] for k in ("title", "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria")}
+        base["target_pythons"] = frozen.get("target_pythons")
+        files = copy.deepcopy(proposal["candidate_files"])
+        proposal["status"] = "applying"
     try:
-        for file in files:
-            if file["path"] != repair["path"]:
-                continue
-            node = top_level_function(file["content"], repair["function"])
-            if node is None:
-                raise ValueError("Hàm cần sửa không còn trong tệp.")
-            start, end = function_span(file["content"], node)
-            lines = file["content"].splitlines()
-            file["content"] = "\n".join([*lines[:start - 1], *repair["revised"].splitlines(), *lines[end:]]) + "\n"
-            break
-        else:
-            raise ValueError("Không tìm thấy tệp cần sửa.")
-        recheck = verifier.run_check(files, check["path"], check["function"], check["line"], check.get("contract")) if check else None
-        new_review = analyze({**base, "files": files, "allow_external_ai": False})
+        child = analyze({**base, "files": files, "allow_external_ai": False}, persist=False)
+        child["source"] = {**copy.deepcopy(frozen["source"]), "snapshot_kind": "repair", "commit_verified": False,
+                           "origin_commit_verified": frozen["source"].get("origin_commit_verified", frozen["source"].get("commit_verified", False)),
+                           "modified_from_commit": frozen["source"].get("head_commit"), "snapshot_sha256": child["snapshot_sha256"]}
+        child["manifest"] = [{"path": f["path"], "status": "accepted", "reason": None, "detail": "",
+                              "chars": len(f["content"]), "sha256": hashlib.sha256(f["content"].encode()).hexdigest()} for f in files]
+        child["source_manifest"] = copy.deepcopy(frozen.get("source_manifest", frozen.get("manifest", [])))
+        child["source_diff"] = copy.deepcopy(frozen.get("source_diff", frozen.get("diff", {})))
+        child["diff"] = child["repair_diff"] = {proposal["path"]: proposal["diff"]}
+        child["diff_base"] = {"kind": "parent_review", "review_id": review_id, "snapshot_sha256": frozen["snapshot_sha256"]}
+        child["changed_lines"] = {proposal["path"]: snapshot.parse_changed_lines(proposal["diff"])}
+        for statement in child["statements"]:
+            statement["in_diff"] = any(statement["line"] <= end and statement["end_line"] >= start
+                                       for start, end in child["changed_lines"].get(statement["path"], []))
+        child.update({"parent_review_id": review_id, "root_review_id": frozen.get("root_review_id", review_id),
+                      "repair_round": frozen.get("repair_round", 0) + 1, "max_repair_rounds": frozen["max_repair_rounds"],
+                      "required_checks": goals, "repair_of": {"review_id": review_id, "repair_id": proposal["id"]}})
+        repair_tools.refresh_goals(child)
+        with LOCK:
+            if REVIEWS.get(review_id) is not review or repair_tools.fingerprint(review) != proposal["input_fingerprint"]:
+                raise ValueError("Phiên/bằng chứng đã đổi trong lúc áp dụng; hãy đề xuất lại.")
+            REVIEWS[child["id"]] = child
+            review.setdefault("children", []).append({"id": child["id"], "repair_id": proposal["id"],
+                                                      "snapshot_sha256": child["snapshot_sha256"], "round": child["repair_round"]})
+            proposal.update(status="applied", child_review_id=child["id"])
+            repair_event(review, proposal, "applied")
+            return public_review(child)
     except Exception:
         with LOCK:
-            repair["status"] = "proposed"
+            if proposal["status"] == "applying":
+                proposal["status"] = "proposed" if REVIEWS.get(review_id) is review and repair_tools.fingerprint(review) == proposal["input_fingerprint"] else "stale"
         raise
-    with LOCK:
-        repair["status"] = "applied"
-        stored = REVIEWS[new_review["id"]]
-        stored["repair_of"] = {"review_id": review_id, "repair_id": repair["id"], "recheck": recheck}
-        new_review["repair_of"] = stored["repair_of"]
-    return new_review
 
 
 def run_checks(review_id: str, approved: list[str]) -> dict[str, Any]:
@@ -1077,14 +1186,19 @@ def run_checks(review_id: str, approved: list[str]) -> dict[str, Any]:
             raise ValueError("Xác nhận đã thay đổi trong lúc chạy; hãy đề xuất lại kiểm tra.")
         for c in todo:
             c["status"] = "approved"
-            c["result"] = results[c["id"]]
+            c["result"] = {**results[c["id"]], "snapshot_sha256": review["snapshot_sha256"],
+                           "requirements_sha256": repair_tools.requirements_hash(review),
+                           "property_sha256": repair_tools.digest(c.get("contract") or c["property"])}
         outcomes = {c["result"]["status"] for c in checks if "result" in c}
         review["crosshair"] = {
             "status": "ran", "outcomes": sorted(outcomes),
             "snapshot_sha256": review["snapshot_sha256"],
             "validation_sequence": len(review.get("validation_history", [])),
         }
-        return copy.deepcopy({"checks": checks, "crosshair": review["crosshair"]})
+        repair_tools.refresh_goals(review)
+        return copy.deepcopy({"checks": checks, "crosshair": review["crosshair"],
+                              "required_checks": review.get("required_checks", []),
+                              "repair_verification": review.get("repair_verification")})
 
 
 def figure3_payload() -> dict[str, Any]:
@@ -1116,7 +1230,33 @@ def sample_payload() -> dict[str, Any]:
     }
 
 
+def sample_pr_snapshot(route: str) -> dict[str, Any]:
+    if route == "/api/sample/figure3":
+        payload = figure3_payload()
+    elif route == "/api/sample/repair":
+        payload = {"title": "Vòng sửa · Chặn giá trị trong khoảng", "prompt_source": "original",
+                   "prompt": "Return x clamped to the interval [0, hi]. Assume hi >= 0.",
+                   "acceptance_criteria": "With hi >= 0, the result must satisfy 0 <= result <= hi.",
+                   "ai_generated_files": ["clamp.py"], "files": [{"path": "clamp.py", "content":
+                       "def clamp(x: int, hi: int) -> int:\n    if x < 0:\n        return 0\n    return x\n"}]}
+    else:
+        payload = sample_payload()
+    changed = payload["ai_generated_files"]
+    files, manifest = snapshot.build_manifest([
+        {"path": file["path"], "data": file["content"].encode("utf-8"),
+         "role": "changed" if file["path"] in changed else "context"}
+        for file in payload["files"]
+    ])
+    return store_snapshot({
+        **payload, "kind": "sample_pr", "files": files, "manifest": manifest,
+        "changed_files": changed, "diff": {}, "changed_lines": {},
+        "source": {"repository": None, "base_commit": None, "head_commit": None,
+                   "snapshot_kind": "sample_pr", "commit_verified": False},
+    })
+
+
 def main() -> None:
+    vlp.load_local_env()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f"CodeTrust local demo: http://{HOST}:{PORT}")
     print("Local-only prototype. Do not bind to a public interface or submit company source code.")

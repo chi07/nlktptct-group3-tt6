@@ -1,5 +1,152 @@
 # Checklist nghiệm thu đến 100%
 
+- [x] Tổng quát hóa gợi ý trên form khi bật mô hình và khi chạy cục bộ.
+
+- [x] Tổng hợp đóng góp và hướng đánh giá trong [codetrust.md](codetrust.md).
+
+## Giới hạn đầu vào theo PR — 2026-11-18
+
+- [x] Rút gọn tiêu đề và mô tả trang rà soát PR, xác nhận giao diện được phục vụ qua HTTP.
+
+- [x] Hiển thị trạng thái tải PR, chuyển mẫu sang link trực tiếp và chạy lại demo vòng sửa trên Chrome.
+
+- [x] Rút gọn câu chữ giao diện, kiểm tra trạng thái CrossHair và API trên Chrome.
+
+- [x] Bổ sung hướng dẫn demo đề xuất sửa và kiểm chứng, gồm hợp đồng mẫu Python và test ca biên TypeScript.
+
+- [x] Đánh dấu trường bắt buộc, kiểm tra phạm vi ít nhất một tệp, làm nổi nút tải và bỏ nút Hình 3 trên trang chính.
+
+- [x] Rút gọn form và hiển thị đích mô hình theo cấu hình. Chrome tải PR Python bằng URL, TypeScript bằng số và kho, cả hai phân tích cục bộ.
+
+- [x] Dọn mã lặp và mã không dùng. Kiểm thử API từ chối route phiên sai cấu trúc, chạy 95 test và browser acceptance vòng sửa.
+
+- [x] Kiểm tra hai PR demo thật trên `main` qua HTTP cục bộ. Lần tải đầu chạy bằng token trong `.env`. Thêm kiểm thử hồi quy cho hunk có dòng bắt đầu bằng `++`.
+
+- [x] Xóa mã ZIP/Git cục bộ đã mất điểm vào, giữ kiểm thử HTTP từ chối upload. Chạy lại 93 test và ba PR mẫu.
+
+- [x] Chuẩn bị hướng dẫn copy nội dung form cho demo Python và TypeScript, gồm cách nhập PR bằng URL hoặc số.
+
+- [x] FR-02/FR-03. Tải PR GitHub chỉ đọc, xác nhận phạm vi AI trước khi phân tích. Server giữ mã và nguồn theo snapshot ID. PR mẫu có provenance riêng và chạy offline.
+- [x] Kiểm thử nhập PR giả lập, thiếu/sai snapshot ID, từ chối upload, guard cục bộ và vòng sửa từ PR mẫu. `make test` đạt 99/99 và `node --check codetrust/static/app.js` đạt.
+- [x] Chrome xác nhận luồng tải PR giả lập, vô hiệu hóa snapshot khi đổi số PR và phân tích mẫu Hình 3 offline.
+- [x] Đẩy hai repo demo Python và TypeScript cùng nhánh nền và nhánh thay đổi. Xác minh mỗi diff remote có ba tệp và CodeTrust phân tích được cả hai bộ mã cục bộ.
+- [x] Xác minh luồng import PR thật trên `main` với hai PR demo #1 đã mở.
+
+- [x] Tích hợp main cf59ba3 vào s08: giữ kế hoạch S08 và phần GitHub PR/TypeScript; kiểm tra guard Python-only, snapshot hỗn hợp và đồng bộ lịch sử phiên. Nghiệm thu sau merge: 98 tests (95 đạt, 3 skipped), cú pháp JS/parser và browser S08 đạt; model giả, CrossHair thật.
+
+- [x] Đóng gói thay đổi S08 trên nhánh `s08` theo yêu cầu bàn giao: make test 91 ca (88 đạt, 3 skipped), JS syntax và git diff --check đạt; không phục hồi báo cáo sinh tự động đã bỏ khỏi workspace.
+
+- [x] S09 bổ sung theo ảnh: căn checkbox phê duyệt cạnh nhãn, kiểm tra desktop/tablet/mobile và thao tác nhãn/bàn phím; make test 91 ca, 3 skipped (2026-11-18).
+
+## Kế hoạch S08 — vòng đề xuất sửa, diff, snapshot mới, xác nhận lại và kiểm tra lại
+
+**Đề tài:** Xây dựng phần mềm CodeTrust hỗ trợ LTV rà soát mã do AI tạo ra tại BKplusSoft dựa trên VLP.
+
+**Phạm vi được giao ngày 2026-11-18:** cập nhật phần S08 và phần giao diện/kiểm thử trực tiếp phục vụ S08 theo kế hoạch đã lập và yêu cầu triển khai tiếp theo. Kế thừa Python stdlib + HTML/CSS/JavaScript hiện có; không đưa chuyển React, cloud, đăng nhập hay sửa benchmark vào hạng mục này.
+
+**Cập nhật sau yêu cầu triển khai:** đã thực hiện S08.1–S08.5 và kiểm thử logic/HTTP/UI/CrossHair thật. `make test`: 91 ca, 88 đạt, 3 skipped; browser không lỗi/tràn ngang 1440/768/390. Evidence tại `reports/s08-tests.txt`, `reports/s08_browser_evidence.json`; mô hình sinh patch trong test là fixture giả xác định. S08.6 còn kiểm chứng đề xuất bằng LLM thật được phép, nên chưa đóng S08 toàn bộ. Thiết kế chi tiết dưới đây được giữ làm căn cứ; mục “hiện trạng” là ảnh chụp trước triển khai.
+
+### 1. Căn cứ và hiện trạng đã kiểm tra
+
+- Nguồn người dùng chỉ định: `/home/hoangbui/Downloads/2607.02333v1.pdf`, SHA-256 `d760e10fe8c6746ff2d0bd4318223be31bcedd6db206b7bb9d5209333a9607b5`; trùng từng byte với `papers/2607.02333v1.pdf`.
+- Bài báo §IV-A (tr. 4): review–repair nhiều vòng; reviewer sửa tài liệu thì sửa Python và dịch lại tài liệu; sau xác nhận mới kiểm chứng; phản ví dụ quay lại vòng sửa; có giới hạn số vòng. Hình 3 (tr. 5) minh họa luồng này. §IV-D (tr. 7): gửi đầu vào gây lỗi và assertion vi phạm cho LLM, kiểm chứng thuộc tính được người dùng xác nhận. Diff, cách lưu snapshot và chính sách vô hiệu hóa xác nhận là thiết kế của CodeTrust, không phải chi tiết được bài báo quy định.
+- Đã có `vlp.propose_repair`, `server.propose_repair_for`, `server.apply_repair` và hai API `/repair/propose`, `/repair/apply`. Có bảo vệ áp dụng trùng và tạo review mới; chưa có preview diff hay UI vòng sửa. `app.js::renderDiff` chỉ đang hiển thị diff nhập Git.
+- Đầu vào hiện chỉ có counterexample hoặc finding đã xác nhận; chưa nhận trực tiếp mệnh đề reviewer sửa và chưa đưa đủ acceptance criteria/revised_text vào payload sửa. Việc giữ nguyên chữ ký mới là chỉ dẫn cho LLM, chưa được kiểm tra bằng AST. `function_span` tính cả decorator nhưng đoạn nguồn đưa cho LLM bắt đầu ở `def`, nên phải xử lý nhất quán để không mất decorator.
+- `apply_repair` bỏ metadata nguồn/criteria, tự chạy CrossHair trước khi người dùng xác nhận snapshot mới và không mang mục tiêu kiểm tra cũ sang luồng chuẩn bị kiểm tra của review con. Hash hiện chưa phân biệt acceptance criteria. Các điểm này phải sửa trong S08.
+- Kiểm thử tập trung hiện tại: `PYTHONPATH=codetrust .venv/bin/python -m unittest discover -s codetrust/tests -p test_repair_loop.py -v`: 9 test, 7 đạt, 2 skipped vì chưa có CrossHair. Không gọi mô hình thật trong lần lập kế hoạch.
+
+### 2. Luồng đích và các quyết định cho bản đầu
+
+`Phản hồi reviewer / counterexample → đề xuất → xem diff → áp dụng → review/snapshot con → xác nhận lại → chuẩn bị thuộc tính → phê duyệt chạy → CrossHair → kết quả hoặc vòng sửa tiếp`.
+
+- Một đề xuất sửa đúng một hàm đồng bộ cấp module trong file AI-generated; giữ nguyên tên, chữ ký, annotations và decorator. Không mở rộng ngay sang class method, async, thêm/xóa hàm, thêm imports hay nhiều file. Trường hợp ngoài phạm vi phải báo rõ; alias `top_level_function` hiện còn tìm được method nên cần chặn tường minh ở đường sửa. Những file ngữ cảnh vẫn có trong snapshot để phân tích/kiểm tra, không bị vá.
+- Đề xuất không làm đổi mã, xác nhận hoặc kết quả cũ. Áp dụng chỉ vá snapshot trong bộ nhớ, không ghi cây Git hay tự commit. Duyệt áp dụng mã và duyệt thực thi mã là hai thao tác riêng trong sản phẩm.
+- Giữ nguyên review cha; review con có ID và hash mới, liên kết cha/root/repair và số vòng. Đặt mọi xác nhận/link/finding của review con về pending, CrossHair not_run; chưa tối ưu tự kế thừa xác nhận của phần không đổi. Đây là lựa chọn bảo thủ, cần công bố ảnh hưởng tới công sức review.
+- Sau áp dụng chạy lại AST, API checks tĩnh, call edges và gợi ý local; nhãn analysis_mode phải phản ánh local. Không tự gọi lại LLM. Chạy lại VLP bằng LLM khi người dùng chọn rõ là phần mở rộng tùy chọn, không phải điều kiện hoàn thành luồng S08 local.
+- Đồng ý dùng AI ở review cha không tự trở thành phê duyệt chạy mã hoặc tự gửi snapshot con. UI cho đồng ý dùng mô hình ở lần đề xuất trên snapshot con; `/repair/propose` nhận lựa chọn cho lời gọi đó và lưu provenance, không cần phân tích lại chỉ để cấp quyền. Vẫn giữ tương thích với consent hiện có của phiên gốc.
+- Giới hạn mặc định đề xuất cho bản đầu: tối đa 3 snapshot sửa đã áp dụng trên một nhánh, có cấu hình; đây là giả định của nhóm, bài báo chỉ nêu giới hạn số vòng mà không quy định con số trong §IV-A. Mỗi vòng do reviewer chủ động; đề xuất bị bác bỏ/lỗi không tự tạo vòng tiếp hoặc dùng hết số snapshot.
+
+### 3. Các bước cập nhật code theo thứ tự phụ thuộc
+
+| Bước | File/chức năng | Thay đổi dự kiến | Điều kiện kiểm tra |
+|---|---|---|---|
+| S08.1 | `server.py`, `vlp.py` | Chuẩn hóa đầu vào từ edited statement, confirmed finding hoặc counterexample; giữ nguyên văn prompt, criteria, mệnh đề gốc/sửa, ghi chú reviewer, property và counterexample; chỉ gửi ngữ cảnh cần thiết | Payload đủ ý định mới, không có oracle/credentials; từ chối nhiều nguồn kích hoạt mâu thuẫn, ID sai, finding chưa xác nhận, counterexample hết hiệu lực |
+| S08.2 | `codetrust/repair.py` mới, tích hợp `server.py` | Tách helper thuần cho chọn hàm, kiểm tra AST/chữ ký/decorator, dựng toàn bộ candidate file, unified diff và fingerprint; server vẫn điều phối review/LOCK/HTTP | Diff được tính từ snapshot cha và chính candidate sẽ áp dụng; không chấp nhận sai tên/chữ ký, nhiều hàm, mã lỗi, sửa ngoài scope, no-op hoặc vượt giới hạn snapshot |
+| S08.3 | `server.py::propose_repair_for/apply_repair` | Lưu đề xuất và version bằng chứng; áp dụng nguyên candidate đã preview, bảo toàn metadata, tạo snapshot/review con, lưu lineage; bỏ chạy CrossHair trong apply | Cha không đổi; con giữ criteria/nguồn; không kế thừa kết quả/xác nhận; từ chối stale/duplicate, xử lý retry và lỗi không tạo con mồ côi |
+| S08.4 | `server.py::save_validation/propose_checks/run_checks`, `verifier.py` nếu cần | Khôi phục mục tiêu kiểm chứng cũ dưới dạng cần xác nhận; ánh xạ hàm/mệnh đề trên AST mới; giữ contract làm bản nháp, tạo check mới sau duyệt | Không dùng ID/dòng cũ làm bằng chứng hiện hành; không coi xóa/làm yếu assertion là sửa thành công; kết quả gắn hash snapshot/property hiện tại |
+| S08.5 | `static/index.html`, `app.js`, `styles.css` | Thêm thao tác đề xuất từ tài liệu/finding/counterexample, panel giải thích + diff, áp dụng/bác bỏ, điều hướng cha–con và nhắc xác nhận lại; nối với Bước 4 hiện có | Người dùng hoàn tất luồng qua UI, không cần tự gọi API; không có thao tác áp dụng nào tự chạy mã; đổi phiên không hiển thị dữ liệu/form/check cũ |
+| S08.6 | `tests/test_repair_loop.py`, test HTTP/UI, README và tài liệu | Cập nhật test cũ vốn kỳ vọng recheck ngay trong apply; bổ sung test lifecycle, dùng CrossHair thật cho nghiệm thu và ghi bằng chứng demo | Kiểm tra đủ luồng thành công/thất bại, phân biệt mô hình giả với mô hình thật; chỉ đóng S08 khi đủ bằng chứng theo mục 7 |
+
+Tách module repair ở bước S08.2 nhằm kiểm thử phép vá và diff độc lập; không tái cấu trúc các pipeline khác. `snapshot.py` chỉ cần helper hash/manifest nếu tái sử dụng hợp lý, không thay đổi quyền đọc Git/ZIP.
+
+### 4. Hợp đồng dữ liệu/API dự kiến
+
+Giữ hai route hiện có để giảm ảnh hưởng phần việc các thành viên khác:
+
+- `POST /api/reviews/{id}/repair/propose`: chọn đúng một `check_id`, `finding_id` hoặc `statement_id`; `reviewer_note` tùy chọn và lựa chọn dùng AI. Với finding chưa có statement (ví dụ missing_steps), reviewer chọn rõ file/hàm đích hiện có và server kiểm tra phạm vi. Trả ID, nguồn bằng chứng, nguyên văn cũ/mới, giải thích, unified diff, hash cha/candidate, fingerprint phản hồi, trạng thái proposed. Không áp dụng.
+- `POST /api/reviews/{id}/repair/apply`: `repair_id`, `approved=true`, `expected_snapshot_sha256`; server tự đối chiếu fingerprint hiện hành. Trả review con và lineage; không gọi verifier. Cùng một đề xuất chỉ tạo được một con; retry sau thành công trả lại con đã tạo, không nhân đôi.
+- Thêm `POST /api/reviews/{id}/repair/reject` để lưu bác bỏ có lý do; dùng GET review hiện có để tải lại proposal/lịch sử và điều hướng cha–con. GET/export không tự làm phát sinh công việc.
+- Tái sử dụng `/validation`, `/checks/contract`, `/checks/propose`, `/checks/run` cho xác nhận và kiểm tra lại; không thêm endpoint riêng tự bỏ qua cơ chế phê duyệt.
+
+Các trường tối thiểu cần bổ sung cho `repair`: nguồn kích hoạt, target path/function, nội dung phản hồi và property gốc, base/candidate hash, fingerprint yêu cầu/xác nhận/hợp đồng/kết quả, diff, model/endpoint-host/prompt-version/timestamp (không secrets), status và child_review_id. Fingerprint phải thay đổi khi reviewer đổi validation/contract/kết quả liên quan; kiểm tra lại sau lúc chờ mô hình và trước khi apply. Đề xuất cũ chuyển stale và yêu cầu tạo lại.
+
+Trạng thái đề xuất: `proposed → applying → applied`, hoặc `rejected`/`stale`; thất bại áp dụng có thể khôi phục proposed nếu bằng chứng vẫn hiện hành. Mã nguồn review cha bất biến, nhưng trạng thái đề xuất và liên kết con được ghi như sự kiện lịch sử. Dùng LOCK cho reservation/publication, không giữ LOCK khi chờ mô hình/checker. Kiểm tra phiên còn tồn tại và version còn khớp trước khi publish; rollback lỗi không để snapshot/review con mồ côi.
+
+Snapshot con cần giữ prompt/source/scope/criteria và provenance gốc. Head commit gốc là nguồn xuất phát, không khẳng định mã đã vá chính là nội dung của commit Git đó: gắn `modified_from_commit`/`snapshot_kind=repair` và trạng thái xác minh nguồn phân biệt. Không gắn lại snapshot_id của Git cũ cho nội dung đã thay đổi. Lập lại manifest/hash theo file mới, giữ danh sách file bị bỏ qua của nguồn gốc với nhãn lịch sử; lưu `source_diff` của PR ban đầu riêng, `repair_diff` là cha→con và có `diff_base` rõ ràng trên UI. Không hiển thị diff Git cũ như diff của mã đã vá.
+
+Giữ snapshot hash hiện hữu tương thích; bổ sung hash yêu cầu/cấu hình (có prompt_source và acceptance criteria) cho fingerprint và provenance. Quyền dùng mô hình được ghi riêng, không dùng thay cho tính bất biến của nội dung hay phê duyệt thực thi.
+
+### 5. Quy tắc xác nhận lại và kiểm tra lại
+
+1. Apply tạo con và lập lại tài liệu; mọi item pending, chưa có check được phê duyệt/kết quả hiện hành. Lịch sử cũ vẫn xem được qua lineage, không chép thành xác nhận mới.
+2. Lưu `required_checks` tham chiếu property/contract đã dẫn tới sửa; kèm fingerprint AST của assertion và symbol, không dựa riêng line number vì phép vá có thể dịch dòng. Thông báo các thuộc tính đã duyệt khác trong hàm bị sửa cũng cần xét lại.
+3. Reviewer xác nhận mệnh đề mới. Contract cũ được đưa ra dạng nháp để đối chiếu và nhập lại qua form trên statement mới; không tự lưu/runnable. Assertion mất/thay đổi/không ánh xạ duy nhất phải đánh dấu needs_formalization; reviewer cần mô tả và duyệt property mới, không tự coi “không còn assert” là hết lỗi. Lưu liên hệ nếu mục tiêu đã được chủ động sửa, không so sánh hai property khác nhau như cùng một phép kiểm tra.
+4. Chuẩn bị check mới, chọn phê duyệt rồi mới `/checks/run`. Recheck dùng snapshot con và đúng property đã xác nhận. So sánh với kết quả cha chỉ khi property tương ứng và có đủ provenance.
+5. Có counterexample thì có thể đề xuất vòng tiếp; timeout/error/unsupported/thiếu CrossHair/thiếu property không phải đã sửa thành công. `no_counterexample_found` vẫn là kết quả trong giới hạn, không phải chứng minh; `confirmed_all_paths` cũng giữ cảnh báo giới hạn công cụ. Không tự đóng các finding chỉ vì một check không thấy lỗi; UI nêu rõ số mục tiêu đã kiểm tra/còn thiếu.
+
+### 6. Kiểm thử và kịch bản demo
+
+| Nhóm | Ca bắt buộc |
+|---|---|
+| Đề xuất | Edited statement thực sự có revised_text trong payload; finding chưa xác nhận bị chặn; nguồn requirement không có statement chọn target hợp lệ; counterexample phải thuộc version hiện hành; không rò oracle |
+| Candidate/diff | Đổi điều kiện biên, thêm dòng, decorator, default/keyword-only/return annotation; từ chối sai signature, mã lỗi, nhiều hàm, ngoài scope/no-op; candidate preview bằng candidate apply |
+| Snapshot/lịch sử | Cha và file ngữ cảnh không đổi, con có hash/lineage mới, criteria/metadata đủ; phân biệt source commit với patched source; manifest/diff mới hợp lệ; mọi validation/check pending |
+| Đồng thời/lỗi | Validation/contract/result đổi khi chờ model hoặc sau preview, phiên bị xóa, apply kép/retry, đề xuất đã reject, lỗi analyze; không chạy stale hoặc sinh nhiều con; giới hạn số vòng |
+| Recheck | Apply không gọi `verifier.run_check`; xác nhận/phê duyệt lại mới chạy; line assertion dịch được ánh xạ; xóa/làm yếu assert không tạo kết luận thành công; contract độc lập phát hiện bản vá giả; unknown/timeout/error không đổi thành pass |
+| HTTP/UI | Đề xuất→diff→reject hoặc apply→xác nhận→kiểm tra→về cha→vòng tiếp; escape mã trong diff; loading/lỗi/retry; form và checkbox không giữ từ snapshot trước; export chứa lineage và kết quả đúng version |
+
+Demo chính nên dùng fixture hàm có kiểu số nguyên và contract rõ ràng, ví dụ `clamp(x, hi)` được yêu cầu trả giá trị trong `[0, hi]` với `hi >= 0`, bản lỗi chỉ chặn biên dưới. CrossHair tìm phản ví dụ cho postcondition, đề xuất sửa cả biên trên, reviewer xem diff, tạo con, xác nhận/duyệt lại cùng contract rồi chạy lại. Thêm demo “bản vá chỉ xóa assertion” phải bị phát hiện là mất mục tiêu. Đây là fixture của nhóm; không gọi là ví dụ nguyên bản của bài báo. Mã tham chiếu/expected patch chỉ nằm trong test/evaluator, không đưa cho model sửa.
+
+Phát triển dùng mô hình giả xác định để test logic, không cần API ngoài. Nghiệm thu riêng một lượt đề xuất với endpoint được phép (ưu tiên local nếu có) và CrossHair thật; lưu model/config, diff, snapshot IDs/hashes, phản hồi reviewer, kết quả trước/sau, timeout và giới hạn. Mô hình giả không chứng minh chất lượng đề xuất của LLM thật.
+
+### 7. Checklist hoàn thành phần việc được giao
+
+- [x] Đọc đúng PDF người dùng chỉ định, đối chiếu với bản repo, đọc mã/tests/UI và chạy test S08 hiện hành; hoàn thành kế hoạch này.
+- [x] S08.1 Đề xuất nhận đúng phản hồi/criteria/counterexample và bảo vệ quyền gửi dữ liệu.
+- [x] S08.2 Có candidate/diff được kiểm tra và version bằng chứng để chặn stale.
+- [x] S08.3 Áp dụng tạo snapshot mới đúng provenance, giữ cha, không thực thi mã và không kế thừa xác nhận.
+- [x] S08.4 Reviewer xác nhận/duyệt lại rồi mới recheck đúng property; phát hiện bản vá xóa nghĩa vụ.
+- [x] S08.5 Dùng được toàn bộ luồng trong trình duyệt, xem diff và điều hướng cha–con.
+- [ ] S08.6 Test hồi quy/HTTP/UI/CrossHair thật đã đạt, tài liệu đã cập nhật. Còn một lượt đề xuất bằng LLM thật tại endpoint được phép để khép nghiệm thu đầy đủ; model giả chỉ xác nhận logic ứng dụng.
+
+Lệnh kiểm tra khi triển khai: từ gốc `make test` với interpreter của IDE, `node --check codetrust/static/app.js`, `make run` rồi chạy kịch bản trình duyệt. Kết quả toàn suite lần rà soát trước có lỗi do Python 3.10/Git 2.25.1 và thiếu CrossHair; cần xử lý/ghi rõ điều kiện môi trường, không nhận skipped là đạt. Chưa cài công cụ/gọi dịch vụ mới trong lần lập kế hoạch này. Chỉ đóng S08 sau nghiệm thu các ô trên; S10 và các mục cloud/nghiên cứu còn lại do nhóm theo dõi riêng.
+
+## Kết quả rà soát độc lập ngày 2026-11-18
+
+Lần rà soát này phân tích và ghi bằng chứng, không triển khai sửa ứng dụng. Chi tiết ở đầu `docs/implement_notes.md`; các kết quả cũ bên dưới được giữ làm lịch sử.
+
+- [x] Đọc lại yêu cầu, bài VLP §III–V, Bảng I–II/Hình 3 và hướng dẫn tiểu luận §I.4/IV; kiểm tra mã cùng artifact hiện có.
+- [x] Kiểm thử trên Python 3.10.18/Git 2.25.1: 56 đạt, 6 lỗi, 13 skipped trên 75 test; JavaScript đạt kiểm tra cú pháp; HTTP local mẫu Hình 3 hoạt động. Chưa tái xác nhận CrossHair vì môi trường này chưa cài.
+- [x] Chạy baseline local trên 21 ca, lưu `reports/benchmark_local_2026-11-18.json` (recall 0 cả 7 nhóm); nhận diện hai artifact LLM cũ nhưng chưa đủ provenance để nghiệm thu.
+- [ ] Làm rõ phiên bản Python/Git hỗ trợ và sửa test fixture tương ứng; hai test hiện đòi Python 3.12 dù README ghi 3.10+.
+- [ ] S08/FR-02: bảo toàn acceptance criteria và metadata nguồn khi tạo phiên sau sửa; bổ sung định danh requirements/config để phân biệt các lần phân tích khác yêu cầu.
+- [ ] S03/S10: sửa cách phân bổ false positive theo taxonomy dự đoán, thống nhất đơn vị chấm điểm và chạy lại benchmark trước khi công bố precision.
+- [ ] S11: đồng bộ README con, SRS, checklist cũ và nhãn UI với mã thực tế; phân biệt rõ artifact đã có và kết quả đã nghiệm thu.
+
+## Checklist bàn giao trước lần rà soát
+
+Mở rộng TypeScript (.ts) theo hướng chuyển đổi dựa trên AST ở §IV-B. Tái dùng snapshot, truy vết và xác nhận. CrossHair, phân giải lời gọi liên tệp và kiểm tra API của Python chưa được mở rộng sang TypeScript. Kiểm chứng: 80 test đạt, gồm hai test TypeScript.
+
 Mốc FR-02/FR-03 (2026-11-18): nhập PR GitHub chỉ đọc theo URL hoặc số PR, ghi base/head và chạy phân tích cục bộ. Đây là phần tích hợp đầu vào cho luồng §IV-A, Hình 3 của bài báo. Giả định GitHub.com, chỉ tệp Python thay đổi. Ba test giả lập GitHub và toàn bộ 78 test đạt.
 
 Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùng bản sửa, đặt lại kết quả CrossHair khi xác nhận hoặc hợp đồng đổi, tổng hợp kết quả theo tập kiểm tra hiện hành. Kiểm thử cục bộ: 75/75 đạt, cú pháp JavaScript đạt.
@@ -8,10 +155,10 @@ Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùn
 
 - [x] S01 Đối chiếu mục III–V, Bảng I–II và Hình 3 với kiến trúc hiện tại.
 - [x] S02 Tái tạo Hình 3, kiểm thử trùng tên và không trùng tên, ghi giả định quy tắc đặt tên sau làm rõ.
-- [ ] S03 Bổ sung ca kiểm chứng cho đủ bảy nhóm mismatch, giữ oracle ngoài dữ liệu gửi detector. (Đã xong: corpus 21 ca = 7 nhóm x 2 dương + 1 âm, oracle tách riêng, harness tính precision/recall/định vị, test chống rò oracle. Còn mở: chạy detector LLM thật, cần --allow-external-ai và API khả dụng; chưa có số liệu detector.)
+- [ ] S03 Bổ sung ca kiểm chứng cho đủ bảy nhóm mismatch, giữ oracle ngoài dữ liệu gửi detector. (Đã xong: corpus 21 ca = 7 nhóm x 2 dương + 1 âm, oracle tách riêng, harness tính precision/recall/định vị, test chống rò oracle. Detector LLM đã chạy thật (nhánh `feat/s05`): Qwen3.8-27B/Groq, 4 add-on, 21/21 ca, P=0,54, R=0,50, `reports/s03_groq_qwen3.8-27b_addons.json`, lệnh `python3 -m benchmark.run_resumable`. Còn mở: chạy lại sau merge main 26/11 (server.py đổi), thêm model thứ hai, corpus lớn hơn; số liệu hiện chỉ mang tính thăm dò.)
 - [ ] S04 Hoàn thiện tài liệu phân cấp, grammar và kiểm tra giới hạn cú pháp Python. (Đã xong một phần: thêm with, augassign, walrus, del, import, global/nonlocal, break/continue, await, yield, lambda, ifexp, comprehension, match, try-else/TryStar; parent_id phân cấp; review.grammar_coverage liệt kê câu lệnh chưa hỗ trợ như TypeAlias; 5 test. Còn mở: chưa có đánh giá chất lượng bản dịch với người dùng, câu lệnh type/def generic, decorator và f-string chưa mô tả riêng, giao diện chưa hiển thị cây phân cấp và grammar_coverage, chưa kiểm tra trên mã thực tế.)
-- [ ] S05 Kiểm chứng prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, xử lý unit không có liên kết.
-- [ ] S06 Xây API knowledge base có nguồn và phiên bản, truy hồi ba lựa chọn, verifier sử dụng API. (Đã xong một phần: codetrust/apikb.py + apikb/python_stdlib.json, 10 mục có URL nguồn, truy hồi top-3 từ vựng, verifier tĩnh phân giải qua import, kết quả ở review.api_checks, 8 test. Còn mở: KB nhỏ, soạn tay chưa kiểm chứng từng mục theo phiên bản Python đích; bước LLM chọn trong ba ứng viên chưa làm; chưa có giao diện hiển thị.)
+- [ ] S05 Kiểm chứng prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, xử lý unit không có liên kết. (Nhánh `feat/s05`, 2026-11-26, dạng add-on không sửa `vlp.py`: `vlp_extras.py` lưu mọi ứng viên top-3 kèm quyết định judge vào `review.rejected_candidates`, tính unit chưa liên kết bằng mã vào `review.unlinked` và đưa cho bước mismatch; judge chỉ xét tương ứng, không xét đúng sai; prompt phân rã chặt hơn và gộp unit trùng; `llm_provider.py` cho OpenRouter/Groq/Qwen. 44 test mô hình giả lập (gồm test cho `retrieve_candidates`/`judge_links` chung), đã chạy thật trên corpus S03. Còn mở: chưa có nhãn trace chuẩn nên chưa đo precision/recall của truy hồi và judge; embedding đang là lexical cục bộ; giao diện chưa hiển thị `rejected_candidates` và `unlinked`; add-on chưa vào luồng mặc định của server.)
+- [x] S06 Xây API knowledge base có nguồn và phiên bản, truy hồi ba lựa chọn, verifier sử dụng API. (Nhánh `feat/s06`, 2026-11-21: KB 186 mục, mỗi mục khảo sát thật trên CPython 3.9–3.13 bằng `apikb_versions.py`, 186/186 khớp, bảng `reports/apikb_version_diff.csv`; verifier kiểm tra từng phiên bản đích 3.10–3.13 (API/tham số bị xóa hoặc chưa có, gán đối số theo chữ ký phiên bản, quy tắc giá trị), cảnh báo deprecated/tài nguyên/kết quả bỏ qua, `kb_misses` và độ phủ; `lookup()`/`alternatives()` cho S05; chọn phiên bản đích trên UI. Bộ đo nhãn bằng thực thi: held-out precision 100%, recall 73,3% trên API trong KB, 0 báo nhầm; nhóm thay đổi phiên bản 19/19 lỗi so với 9/19 khi bỏ thông tin phiên bản; độ phủ mã nguồn 93,9%. Chi tiết `reports/s06_results.md`. Còn mở: chọn ứng viên top-3 bằng LLM và nối vào `detect_mismatches` (S05), kiểu tham số, ablation pass@1 §V-F khi có API LLM.)
 - [x] S07 Worker CrossHair chạy thực, thuộc tính được xác nhận, counterexample, timeout và trạng thái unknown. (Đã xong: codetrust/verifier.py + POST /api/reviews/<id>/checks/run, chạy thật CrossHair 0.0.113 trong codetrust/.venv trên Windows/Unix, chỉ assert đã xác nhận và được phê duyệt; tách trạng thái counterexample/confirmed_all_paths/no_counterexample_found/timeout/unsupported/error; hợp đồng pre/post/raises do reviewer nhập qua POST /checks/contract; bổ sung gợi ý hợp đồng cục bộ từ AST qua POST /checks/suggest_local_contract + nút UI Bước 4; hỗ trợ hàm cấp module và phương thức trong class cấp module (instance, @staticmethod, @classmethod); 14/14 test trong tests/test_verifier.py đạt. Lưu ý: sandbox cô lập OS chỉ áp dụng trên macOS/Linux.)
 - [ ] S08 Vòng đề xuất sửa, diff, snapshot mới, xác nhận lại và kiểm tra lại.
 - [ ] S09 Hoàn thiện nâng cấp lịch sử, báo cáo, điều hướng bằng chứng và kiểm tra giao diện end-to-end. (Đã xong một phần: giao diện có phê duyệt và chạy CrossHair, nhập hợp đồng pre/post, hiển thị api_checks, grammar_coverage, thụt lề theo parent_id; API end-to-end đã chạy bằng HTTP thật. Chưa kiểm tra bằng trình duyệt tự động; còn mở: nâng cấp lịch sử/báo cáo, điều hướng từ finding tới mã, kiểm thử giao diện trong trình duyệt.)
@@ -309,7 +456,7 @@ Trong khi chờ các quyết định này, phát triển và demo chỉ dùng d�
 1. Xin BKplusSoft xác nhận các quyết định trong mục 14 và chọn một use case pilot.
 2. Chuyển mục tiêu/phạm vi/câu hỏi nghiên cứu thành đề cương được giảng viên và công ty duyệt.
 3. Rà soát bản SRS nháp tại [`docs/srs.md`](docs/srs.md) với BKplusSoft/giảng viên; chốt use case, nguồn PR Python, cloud/data policy và các giới hạn CrossHair; sau đó hoàn thiện wireframe.
-4. Tiếp tục prototype local trong [`codetrust/`](codetrust/) bằng repository Python nhiều file tại [`demo-repo/`](demo-repo/); hiện chưa có xác thực hoặc lưu trữ bền vững.
+4. Tiếp tục prototype local trong [`codetrust/`](codetrust/) bằng repository Python nhiều file tại [repo demo Python](https://github.com/chi07/codetrust-python-demo); hiện chưa có xác thực hoặc lưu trữ bền vững.
 5. Chuyển spike HTML/JS + Python stdlib sang stack sản phẩm đã chọn (React + Node API, Python AST/CrossHair worker), sau khi luồng trải nghiệm được góp ý; bổ sung Git base/head diff ingestion và nâng trace links từ lexical candidate thành retrieval/judge theo thiết kế VLP.
 6. Triển khai API checks và CrossHair bounded model checking trên thuộc tính đã xác nhận; bổ sung test sandbox.
 7. Triển khai staging sau khi cloud và điều kiện xử lý dữ liệu được phê duyệt.

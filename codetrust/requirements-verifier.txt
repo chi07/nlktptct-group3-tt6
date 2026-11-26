@@ -1,0 +1,2 @@
+# Optional local verifier, exercised by the S08 acceptance tests.
+crosshair-tool==0.0.113

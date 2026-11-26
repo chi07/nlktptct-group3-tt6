@@ -1,33 +1,13 @@
-import io
 import json
-import os
-import subprocess
-import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
-import zipfile
 from http.server import ThreadingHTTPServer
-from pathlib import Path
 from unittest.mock import patch
 
 import server
 import snapshot
-
-GIT_ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-
-
-def make_zip(members):
-    buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
-        for name, content in members:
-            if isinstance(content, zipfile.ZipInfo):
-                archive.writestr(content, "target")
-            else:
-                archive.writestr(name, content)
-    return buffer.getvalue()
-
 
 def reasons(manifest):
     return {(m["path"], m["reason"]) for m in manifest}
@@ -54,97 +34,14 @@ class ManifestTests(unittest.TestCase):
     def test_changed_line_ranges(self):
         self.assertEqual(snapshot.parse_changed_lines("@@ -1,3 +1,4 @@\n a\n+b\n+c\n d\n@@ -10 +20,2 @@\n-x\n+y\n+z\n"), [[2, 3], [20, 21]])
 
-
-class ZipTests(unittest.TestCase):
-    def test_hostile_members_are_skipped_with_reasons(self):
-        link = zipfile.ZipInfo("proj/link.py")
-        link.external_attr = 0o120777 << 16
-        data = make_zip([("proj/a.py", "x = 1\n"), ("proj/../../evil.py", "x"), ("proj/data.json", "{}"), ("proj/.git/hooks.py", "x"), ("proj/link.py", link)])
-        result = snapshot.import_zip(data)
-        self.assertEqual([f["path"] for f in result["files"]], ["a.py"])
-        self.assertEqual(reasons(result["manifest"]), {("a.py", None), ("../../evil.py", "bad_path"), ("data.json", "not_python"), (".git/hooks.py", "ignored_dir"), ("link.py", "symlink")})
-        self.assertFalse(result["source"]["commit_verified"])
-
-    def test_unsupported_corrupt_and_bomb_archives_are_rejected(self):
-        for data in [b"\x1f\x8b\x08gzip", b"PK\x03\x04junk", b"", make_zip([("a.py", "x" * 100)]) + b"x" * (snapshot.MAX_ARCHIVE_BYTES + 1)]:
-            with self.assertRaises(ValueError):
-                snapshot.import_zip(data)
-        with self.assertRaises(ValueError):
-            snapshot.import_zip(make_zip([("a.py", "0" * 5_000_000), ("b.py", "0" * 5_000_000)]))
-        with self.assertRaises(ValueError):
-            snapshot.import_zip(make_zip([("only.txt", "no python here")]))
-
-
-def git(repo, *args):
-    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=GIT_ENV)
-
-
-class GitTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.repo = Path(self.tmp.name).resolve() / "shop"
-        self.repo.mkdir()
-        git(self.repo, "init", "-q", "-b", "main")
-        (self.repo / "svc.py").write_text("def total(x):\n    return x\n")
-        (self.repo / "util.py").write_text("def helper():\n    return 1\n")
-        (self.repo / "old.py").write_text("x = 1\n")
-        git(self.repo, "add", "."); git(self.repo, "commit", "-qm", "base")
-        self.base = "main"
-        git(self.repo, "checkout", "-qb", "feature")
-        (self.repo / "svc.py").write_text("def total(x):\n    if x < 0:\n        raise ValueError('neg')\n    return x * 2\n")
-        (self.repo / "old.py").unlink()
-        (self.repo / "notes.md").write_text("hi")
-        os.symlink("/etc/passwd", self.repo / "evil.py")
-        git(self.repo, "add", "-A"); git(self.repo, "commit", "-qm", "change")
-        env = patch.dict(os.environ, {"CODETRUST_REPO_ROOTS": self.tmp.name})
-        env.start()
-        self.addCleanup(env.stop)
-
-    def test_import_reads_only_the_diff_with_manifest_and_changed_lines(self):
-        result = snapshot.import_git(str(self.repo), self.base, "feature")
-        self.assertEqual(result["changed_files"], ["svc.py"])
-        self.assertEqual({f["path"] for f in result["files"]}, {"svc.py", "util.py"})
-        self.assertEqual(result["changed_lines"], {"svc.py": [[2, 4]]})
-        self.assertIn("+    return x * 2", result["diff"]["svc.py"])
-        self.assertTrue(result["source"]["commit_verified"])
-        self.assertEqual(len(result["source"]["head_commit"]), 40)
-        self.assertEqual(reasons(result["manifest"]) - {("util.py", None)}, {("svc.py", None), ("old.py", "deleted"), ("notes.md", "not_python"), ("evil.py", "symlink")})
-
-    def test_context_can_be_disabled(self):
-        self.assertEqual([f["path"] for f in snapshot.import_git(str(self.repo), self.base, "feature", include_context=False)["files"]], ["svc.py"])
-
-    def test_unapproved_or_malformed_requests_are_rejected(self):
-        for repo, base, head in [(self.tmp.name + "/../etc", "main", "feature"), ("/", "main", "feature"), (str(self.repo), "--output=/tmp/x", "feature"),
-                                 (str(self.repo), "main", "nope"), (str(self.repo / "nodir"), "main", "feature"), (str(self.repo), "main", "main")]:
-            with self.assertRaises(ValueError, msg=(repo, base, head)):
-                snapshot.import_git(repo, base, head)
-        with patch.dict(os.environ, {"CODETRUST_REPO_ROOTS": "/nonexistent-root"}):
-            with self.assertRaises(ValueError):
-                snapshot.import_git(str(self.repo), "main", "feature")
-        (self.repo / "sub").mkdir()
-        with self.assertRaises(ValueError):
-            snapshot.import_git(str(self.repo / "sub"), "main", "feature")
-
-    def test_analyze_uses_snapshot_metadata_and_marks_diff_statements(self):
-        snap = server.import_snapshot_git({"repository": str(self.repo), "base": "main", "head": "feature"})
-        review = server.analyze({"prompt": "Reject negative totals.", "acceptance_criteria": "Double the total.", "snapshot_id": snap["id"], "files": snap["files"],
-                                 "ai_generated_files": snap["changed_files"], "base_commit": "main"[:0], "head_commit": snap["source"]["head_commit"][:10]})
-        self.assertEqual(review["source"]["head_commit"], snap["source"]["head_commit"])
-        self.assertTrue(review["source"]["commit_verified"])
-        self.assertEqual(review["source"]["snapshot_kind"], "git")
-        self.assertIn("svc.py", review["diff"])
-        raise_item = next(s for s in review["statements"] if s["kind"] == "exception")
-        self.assertTrue(raise_item["in_diff"])
-        self.assertFalse(next(s for s in review["statements"] if s["path"] == "util.py")["in_diff"])
-        self.assertIn("Double the total.", review["requirements_text"])
-        self.assertEqual(review["acceptance_criteria"], "Double the total.")
-        with self.assertRaises(ValueError):
-            server.analyze({"snapshot_id": snap["id"], "files": [{"path": "svc.py", "content": "tampered = 1\n"}], "ai_generated_files": ["svc.py"]})
-        with self.assertRaises(ValueError):
-            server.analyze({"snapshot_id": "missing", "files": snap["files"], "ai_generated_files": snap["changed_files"]})
-        with self.assertRaises(ValueError):
-            server.analyze({"snapshot_id": snap["id"], "files": snap["files"], "ai_generated_files": snap["changed_files"], "head_commit": "0" * 40})
+    def test_diff_counts_added_prefix_increment_but_not_file_headers(self):
+        diff = (
+            "--- a/count.ts\n+++ b/count.ts\n"
+            "@@ -1 +1,3 @@\n const count = 0;\n+++count;\n+return count;\n"
+            "--- a/other.ts\n+++ b/other.ts\n"
+            "@@ -5 +4,0 @@\n-removed\n"
+        )
+        self.assertEqual(snapshot.parse_changed_lines(diff), [[2, 3]])
 
 
 class SourceMetadataTests(unittest.TestCase):
@@ -172,26 +69,90 @@ class SourceMetadataTests(unittest.TestCase):
 
 
 class SnapshotHttpTests(unittest.TestCase):
-    def post(self, base, headers, body):
-        try:
-            return urllib.request.urlopen(urllib.request.Request(base + "/api/snapshots/zip", data=body, method="POST", headers=headers))
-        except urllib.error.HTTPError as exc:
-            return exc
-
-    def test_zip_endpoint_accepts_only_zip_content_type_and_local_origin(self):
+    def setUp(self):
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         self.addCleanup(lambda: (httpd.shutdown(), httpd.server_close()))
-        base = f"http://127.0.0.1:{httpd.server_address[1]}"
-        data = make_zip([("p/a.py", "x = 1\n"), ("p/b.txt", "x")])
-        ok = self.post(base, {"Content-Type": "application/zip"}, data)
-        self.assertEqual(ok.status, 201)
-        body = json.load(ok)
-        self.assertEqual([f["path"] for f in body["files"]], ["a.py"])
-        self.assertIn(body["id"], server.SNAPSHOTS)
-        for headers in [{"Content-Type": "text/plain"}, {"Content-Type": "application/json"}, {"Content-Type": "application/zip", "Origin": "http://evil.example"}]:
-            self.assertEqual(self.post(base, headers, data).code, 403, headers)
-        self.assertEqual(self.post(base, {"Content-Type": "application/zip"}, b"not a zip").code, 400)
+        self.base = f"http://127.0.0.1:{httpd.server_address[1]}"
+
+    def post(self, path, payload, headers=None):
+        request = urllib.request.Request(
+            self.base + path, data=json.dumps(payload).encode(), method="POST",
+            headers={"Content-Type": "application/json", **(headers or {})},
+        )
+        try:
+            return urllib.request.urlopen(request)
+        except urllib.error.HTTPError as exc:
+            return exc
+
+    def test_http_requires_pr_snapshot_and_uses_server_metadata(self):
+        for route in ("/api/snapshots/zip", "/api/snapshots/git"):
+            with self.post(route, {}) as response:
+                self.assertEqual(response.code, 404)
+        with self.post("/api/snapshots/zip", {}, {"Content-Type": "application/zip"}) as response:
+            self.assertEqual(response.code, 403)
+        with urllib.request.urlopen(self.base + "/api/sample/repair") as response:
+            sample = json.load(response)
+        payload = {"snapshot_id": sample["id"], "ai_generated_files": sample["changed_files"]}
+        with self.post("/api/reviews/analyze", payload, {"Origin": "http://evil.example"}) as response:
+            self.assertEqual(response.code, 403)
+        for invalid in ({}, {"snapshot_id": "unknown"}, {**payload, "files": sample["files"]}):
+            with self.post("/api/reviews/analyze", invalid) as response:
+                self.assertEqual(response.code, 400)
+        with self.post("/api/reviews/analyze", {**payload, "title": "forged", "head_commit": "a" * 40}) as response:
+            self.assertEqual(response.status, 201)
+            review = json.load(response)
+        self.assertEqual(review["title"], sample["title"])
+        self.assertEqual(review["source"]["snapshot_kind"], "sample_pr")
+        self.assertIsNone(review["source"]["head_commit"])
+        self.assertEqual(review["files"], sample["files"])
+
+    def test_review_endpoints_require_exact_routes(self):
+        review = server.analyze_pr({
+            "snapshot_id": server.sample_pr_snapshot("/api/sample/repair")["id"],
+            "ai_generated_files": ["clamp.py"],
+        })
+        path = f"/api/reviews/{review['id']}"
+        for method, route in (
+            ("GET", f"/api/reviews/extra/{review['id']}"),
+            ("DELETE", f"/api/reviews/extra/{review['id']}"),
+            ("POST", path + "/extra/validation"),
+        ):
+            request = urllib.request.Request(
+                self.base + route, method=method, data=b"{}" if method == "POST" else None,
+                headers={"Content-Type": "application/json"},
+            )
+            with self.assertRaises(urllib.error.HTTPError) as raised:
+                urllib.request.urlopen(request)
+            with raised.exception as response:
+                self.assertEqual(response.code, 404)
+        with urllib.request.urlopen(self.base + path) as response:
+            self.assertEqual(json.load(response)["id"], review["id"])
+
+    def test_http_imports_and_analyzes_github_pr_by_snapshot_id(self):
+        file = {"path": "total.py", "content": "x = 2\n"}
+        imported = {
+            "kind": "github_pr", "title": "PR #42 · Total", "files": [file],
+            "manifest": [{"path": file["path"], "status": "accepted"}],
+            "diff": {file["path"]: "@@ -1 +1 @@\n-x = 1\n+x = 2"},
+            "changed_lines": {file["path"]: [[1, 1]]}, "changed_files": [file["path"]],
+            "source": {"pr_url": "https://github.com/team/demo/pull/42", "repository": "team/demo",
+                       "base_commit": "a" * 40, "head_commit": "b" * 40,
+                       "snapshot_kind": "github_pr", "commit_verified": True},
+        }
+        with patch("github_pr.import_pr", return_value=imported) as import_pr:
+            with self.post("/api/snapshots/github-pr", {"pr": "42", "repository": "team/demo"}) as response:
+                self.assertEqual(response.status, 201)
+                snap = json.load(response)
+        import_pr.assert_called_once_with("42", "team/demo")
+        with self.post("/api/reviews/analyze", {
+            "snapshot_id": snap["id"], "prompt_source": "unavailable", "ai_generated_files": snap["changed_files"],
+        }) as response:
+            self.assertEqual(response.status, 201)
+            review = json.load(response)
+        self.assertEqual(review["source"]["pr_url"], imported["source"]["pr_url"])
+        self.assertEqual(review["source"]["head_commit"], "b" * 40)
+        self.assertTrue(review["statements"][0]["in_diff"])
 
 
 if __name__ == "__main__":

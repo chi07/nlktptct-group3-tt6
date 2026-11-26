@@ -27,7 +27,7 @@
           <button class="recent-item muted"><span class="status-dot gray"></span><span>Xử lý thử lại hoàn tiền</span></button>
         </div>
         <div class="sidebar-bottom">
-          <div class="local-notice"><span class="notice-dot"></span><span><strong>Bản thử nghiệm cục bộ</strong><small>Chỉ dùng dữ liệu mẫu</small></span></div>
+          <div class="local-notice"><span class="notice-dot"></span><span><strong>Phân tích cục bộ mặc định</strong></span></div>
           <div class="profile-row"><div class="avatar">DV</div><div><strong>Người rà soát mẫu</strong><small>Lập trình viên</small></div><button class="more-button" aria-label="Thêm tùy chọn">···</button></div>
         </div>
       </aside>
@@ -35,34 +35,39 @@
       <main class="main-area">
         <header class="topbar">
           <div class="breadcrumbs"><span>Rà soát PR</span><span class="crumb-slash">/</span><strong id="crumb-title">Rà soát mới</strong></div>
-          <div class="top-actions"><span class="prototype-badge"><i></i> Bản thử nghiệm</span><button class="icon-button" title="Trợ giúp">?</button><div class="avatar small-avatar">DV</div></div>
+          <div class="top-actions"><button class="icon-button" title="Trợ giúp">?</button><div class="avatar small-avatar">DV</div></div>
         </header>
 
         <section class="page-content">
           <div class="page-heading">
-            <div><div class="eyebrow"><span class="eyebrow-icon">✳</span> XÁC THỰC MÃ CÓ HƯỚNG DẪN CỦA CON NGƯỜI</div><h1>Rà soát mã do AI tạo</h1><p>Đối chiếu thay đổi với ý định ban đầu và hành vi của mã, sau đó xác thực những phần quan trọng.</p></div>
-            <button class="button button-secondary" id="sample-button"><span>✦</span> Tải PR mẫu</button>
-            <button class="button button-secondary" id="figure3-button">Tải ví dụ Hình 3</button>
+            <div>
+              <h1>Rà soát pull request</h1>
+              <p>Đối soát mã nguồn thay đổi đúng với yêu cầu hay không?.</p>
+            </div>
           </div>
 
           <section class="setup-card" id="setup-card">
-            <div class="section-title-row"><div><span class="step-number">01</span><div class="section-title-copy"><h2>Thông tin rà soát</h2><p>Một yêu cầu gộp · Kho mã Python</p></div></div><span class="saved-indicator"><i></i> Bản nháp</span></div>
+            <div class="section-title-row"><div><span class="step-number">01</span><div class="section-title-copy"><h2>Tạo phiên rà soát</h2><p>Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p></div></div><span class="saved-indicator"><i></i> Bản nháp</span></div>
             <div class="form-grid">
-              <label class="field field-wide"><span>Yêu cầu gộp hoặc thay đổi</span><div class="input-with-icon"><span class="input-icon">⑂</span><input id="review-title" placeholder="VD: PR #42 — Kiểm tra tổng đơn hàng trước khi lưu" value="" /></div></label>
-              <label class="field field-wide"><span>Kho mã (đường dẫn cục bộ, chỉ đọc) hoặc tên kho</span><input id="source-repo" placeholder="VD: /Users/me/projects/shop — phải nằm trong CODETRUST_REPO_ROOTS khi nhập từ git" /></label>
-              <label class="field"><span>Commit base</span><input id="source-base" placeholder="VD: main hoặc mã băm" /></label>
-              <label class="field"><span>Commit head</span><input id="source-head" placeholder="VD: feature-x hoặc mã băm" /></label>
-              <div class="field field-wide"><span>Nhập snapshot an toàn</span><div class="import-actions"><button class="button button-secondary" id="import-git" type="button">Nhập diff từ git (base → head)</button><button class="button button-secondary" id="import-zip" type="button">Nhập archive .zip</button><input type="file" id="zip-input" accept=".zip,application/zip" hidden /></div><small class="field-help" id="import-summary">Chưa nhập snapshot. Nhập từ git chỉ đọc commit đã chọn; zip được kiểm tra trong bộ nhớ, không giải nén ra đĩa.</small><div id="import-manifest"></div></div>
-              <label class="field"><span>Pull request GitHub</span><input id="github-pr" placeholder="https://github.com/owner/repo/pull/42 hoặc 42" /><small class="field-help">Nếu chỉ nhập số PR, điền owner/repo vào ô kho mã.</small></label>
-              <div class="field"><button class="button button-secondary" id="review-github-pr" type="button">Rà soát PR GitHub</button></div>
+              <label class="field field-wide"><span>Pull request <span class="required-mark" aria-hidden="true">*</span></span><input id="github-pr" placeholder="https://github.com/owner/repo/pull/42 hoặc 42" required /></label>
+              <label class="field hidden" id="source-repo-field"><span>Kho GitHub <span class="required-mark" aria-hidden="true">*</span></span><input id="source-repo" placeholder="owner/repo" disabled /></label>
+              <div class="field"><button class="button button-primary" id="review-github-pr" type="button">Tải pull request</button></div>
+              <div class="field field-wide"><small class="field-help" id="import-summary" role="status">Chưa tải pull request.</small><div id="import-manifest"></div></div>
+              <div class="field field-wide hidden" id="scope-field"><span id="scope-label">Tệp được AI tạo hoặc chỉnh sửa <span class="required-mark" aria-hidden="true">*</span></span><div class="scope-list" id="scope-list" role="group" aria-labelledby="scope-label" aria-describedby="scope-help"></div><small class="field-help" id="scope-help">Chọn ít nhất một tệp.</small></div>
+              <label class="field field-wide"><span>Yêu cầu ban đầu hoặc tiêu chí nghiệm thu (tùy chọn)</span><textarea id="prompt" rows="3" placeholder="Dán yêu cầu dùng để tạo mã. Mỗi yêu cầu trên một dòng."></textarea></label>
               <label class="field"><span>Nguồn yêu cầu</span><select id="prompt-source"><option value="original">Yêu cầu ban đầu cho AI</option><option value="reconstructed">Yêu cầu được dựng lại</option><option value="unavailable">Không có yêu cầu ban đầu</option></select></label>
-              <label class="field field-wide"><span>Tiêu chí chấp nhận (tùy chọn)</span><textarea id="acceptance" rows="2" placeholder="Mỗi tiêu chí trên một dòng. Được dùng cùng yêu cầu để truy vết, không thay thế yêu cầu gốc."></textarea></label>
-              <div class="field field-wide"><span>Tệp được AI tạo hoặc chỉnh sửa</span><div class="scope-list" id="scope-list"><span class="scope-placeholder">Tải PR hoặc chọn tệp Python để đánh dấu phần do AI tạo.</span></div></div>
-              <label class="field field-wide"><span>Yêu cầu ban đầu hoặc tiêu chí nghiệm thu</span><textarea id="prompt" rows="3" placeholder="Dán yêu cầu ban đầu dùng để tạo mã. Mỗi yêu cầu riêng biệt đặt trên một dòng."></textarea><small class="field-help">Nếu không có yêu cầu ban đầu, hãy đánh dấu nội dung là yêu cầu được dựng lại. CodeTrust sẽ không xem đó là yêu cầu gốc.</small></label>
-              <div class="field field-wide"><span>Ảnh chụp kho mã</span><div class="drop-zone" id="drop-zone"><div class="drop-icon">↥</div><div><strong>Chọn các tệp Python thuộc thay đổi này</strong><small id="file-summary">Bản demo hỗ trợ tệp .py. Dữ liệu mẫu gồm mô-đun dịch vụ, kho dữ liệu và mô hình.</small></div><button class="button button-small" id="choose-files">Chọn tệp</button><input type="file" id="file-input" accept=".py,text/x-python" multiple hidden /></div></div>
+              <details class="field-wide review-options" id="review-options">
+                <summary>Tùy chọn</summary>
+                <label class="field"><span>Tiêu chí chấp nhận</span><textarea id="acceptance" rows="2" placeholder="Mỗi tiêu chí trên một dòng."></textarea></label>
+                <fieldset class="field python-targets" id="python-targets-field"><legend>Phiên bản Python đích (kiểm tra API)</legend><div class="python-targets-list" id="python-targets" role="group" aria-describedby="python-targets-help"></div><small class="field-help" id="python-targets-help">API bị xóa, chưa có hoặc deprecated ở phiên bản đã chọn sẽ được báo.</small></fieldset>
+                <div class="ai-consent-block">
+                  <label><input id="ai-consent" type="checkbox" aria-describedby="ai-destination ai-model-details" disabled /> Phân tích bằng mô hình</label>
+                  <small id="ai-destination">Đang kiểm tra cấu hình mô hình…</small>
+                  <small id="ai-model-details"></small>
+                </div>
+              </details>
             </div>
-            <div class="ai-consent-block"><label><input id="ai-consent" type="checkbox" /> Gửi yêu cầu và mã nguồn đã chọn đến OpenAI API để phân tích bằng GPT-5.4.</label><small>Chỉ bật nếu bạn được phép chia sẻ nội dung này với nhà cung cấp. Bỏ chọn để chạy phân tích cục bộ bằng heuristic; mã khách hàng/BKplusSoft không được gửi khi chưa có phê duyệt.</small></div>
-            <div class="form-footer"><span class="privacy-hint"><span>♧</span> Mặc định, mã chỉ được xử lý cục bộ; nội dung không được ghi vào log.</span><button class="button button-primary" id="analyze-button"><span>✧</span> Phân tích thay đổi <span class="arrow">→</span></button></div>
+            <div class="form-footer"><span class="privacy-hint"><span>♧</span> Mặc định, phân tích chạy trên máy này.</span><button class="button button-primary" id="analyze-button" disabled><span>✧</span> Phân tích PR <span class="arrow">→</span></button></div>
           </section>
 
           <section id="analysis-section" class="analysis-section hidden">
@@ -101,28 +106,42 @@
 
               <section class="panel docs-panel">
                 <div class="panel-heading"><div><div class="panel-kicker">BƯỚC 3</div><h3>Mô tả hành vi dễ đọc</h3></div><span class="source-badge"><span class="source-dot"></span> Trích xuất từ AST</span></div>
-                <div class="panel-subtitle">Mô tả được trích xuất theo cú pháp kèm vị trí trong mã. Liên kết tiềm năng chưa phải là xác nhận.</div>
+                <div class="panel-subtitle">Đối chiếu từng mô tả với dòng mã tương ứng trước khi xác nhận.</div>
                 <div class="document-list" id="document-list"></div>
-                <div class="docs-footer"><span class="lock-icon">▣</span><span>Bản thử nghiệm này chưa tích hợp phát hiện sai lệch bằng mô hình ngôn ngữ lớn.</span></div>
+                <div class="docs-footer"><span class="lock-icon">▣</span><span>Có thể chỉnh mô tả để làm đầu vào đề xuất sửa mã.</span></div>
               </section>
             </div>
 
+            <section class="repair-panel panel" id="repair-panel" aria-labelledby="repair-heading">
+              <div class="repair-heading"><div><h3 id="repair-heading">Đề xuất sửa mã</h3><p>Xem thay đổi trước khi áp dụng. Phiên mới cần được xác nhận và phê duyệt kiểm tra lại.</p></div><div id="repair-lineage" class="repair-lineage"></div></div>
+              <div id="repair-goals" aria-live="polite"></div>
+              <div class="repair-form">
+                <label for="repair-source">Nguồn phản hồi</label><select id="repair-source"></select>
+                <label for="repair-target">Hàm cần sửa <span class="field-help">Dùng khi câu hỏi chưa gắn với vị trí mã.</span></label><select id="repair-target"></select>
+                <label for="repair-note">Hướng dẫn sửa bổ sung</label><textarea id="repair-note" rows="3" maxlength="2000" placeholder="Mô tả hành vi mong muốn hoặc làm rõ quy tắc còn thiếu."></textarea>
+                <label class="repair-consent"><input type="checkbox" id="repair-ai-consent" /> Tôi đồng ý gửi yêu cầu, phản hồi và ngữ cảnh hàm đến mô hình đã cấu hình cho lần đề xuất này.</label>
+                <button class="button button-primary" id="propose-repair" type="button">Tạo đề xuất sửa</button>
+                <p class="field-help" id="repair-feedback" role="status">Chỉnh mô tả, xác nhận một câu hỏi hoặc chạy kiểm tra để chọn nguồn sửa. Chỉ hỗ trợ hàm đồng bộ cấp module trong phần AI tạo.</p>
+              </div>
+              <div id="repair-proposals" class="repair-proposals"></div>
+            </section>
+
             <section class="verification-panel panel">
-              <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Chỉ khẳng định (assert) hoặc hợp đồng gắn với mệnh đề đã xác nhận mới được đề xuất. Mỗi kiểm tra cần bạn tích chọn phê duyệt trước khi chạy CrossHair. CrossHair import và thực thi mã đã tải lên trong thư mục tạm có giới hạn thời gian và CPU, không phải sandbox bảo mật; chỉ chạy mã bạn tin cậy. Kết quả “không tìm thấy phản ví dụ” không phải chứng minh.</p></div>
+              <div class="verification-copy"><div class="panel-kicker">BƯỚC 4</div><h3>Kiểm chứng nội dung đã xác nhận</h3><p>Xác nhận mệnh đề, sau đó chọn kiểm tra cho câu lệnh <code>assert</code> hoặc hợp đồng của mệnh đề đó. CrossHair chỉ chạy các kiểm tra bạn phê duyệt.</p><p>CrossHair thực thi mã Python trên máy này. Chỉ chạy mã bạn tin cậy. Kết quả chỉ có giá trị trong phạm vi kiểm tra.</p></div>
               <div class="verification-actions"><span id="crosshair-state" class="status-pill neutral-pill">CrossHair · chưa chạy</span><button class="button button-secondary" id="propose-checks">Chuẩn bị kiểm tra</button><button class="button button-primary" id="run-checks">Chạy kiểm tra đã phê duyệt</button></div>
               <div id="checks-list" class="checks-list"></div>
               <div class="contract-form"><strong>Thêm hợp đồng pre/post cho mệnh đề đã xác nhận</strong>
-                <select id="contract-statement"></select>
-                <input id="contract-pre" placeholder="pre (tùy chọn), VD: hi >= 0" />
-                <input id="contract-post" placeholder="post (bắt buộc), VD: __return__ <= hi" />
-                <input id="contract-raises" placeholder="raises (tùy chọn), VD: ValueError, KeyError" />
+                <label for="contract-goal">Mục tiêu cần kiểm tra lại</label><select id="contract-goal"><option value="">Hợp đồng mới</option></select>
+                <label for="contract-statement">Mệnh đề đã xác nhận</label><select id="contract-statement"></select>
+                <label for="contract-pre">Tiền điều kiện (tùy chọn)</label><input id="contract-pre" placeholder="VD: hi >= 0" />
+                <label for="contract-post">Hậu điều kiện (bắt buộc)</label><input id="contract-post" placeholder="VD: 0 <= __return__ <= hi" />
+                <label for="contract-raises">Ngoại lệ được phép (tùy chọn)</label><input id="contract-raises" placeholder="VD: ValueError, KeyError" />
                 <button class="button button-secondary" id="suggest-local-contract" type="button">Gợi ý hợp đồng (cục bộ)</button>
                 <button class="button button-secondary" id="add-contract">Thêm hợp đồng</button>
                 <div id="contract-suggestion-note" class="field-help"></div>
               </div>
               <div class="static-checks"><strong>Kiểm tra API cục bộ</strong><div id="api-checks"></div><strong>Phạm vi cú pháp</strong><div id="grammar-coverage"></div></div>
             </section>
-            <div class="prototype-footnote"><span>ⓘ</span> Bản thử nghiệm cục bộ dùng độ trùng lặp từ vựng để gợi ý liên kết truy vết. Bản này chưa triển khai bộ đánh giá bằng mô hình ngôn ngữ lớn của bài báo và không tuyên bố đã kiểm chứng hình thức.</div>
           </section>
         </section>
       </main>

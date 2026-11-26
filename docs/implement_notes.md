@@ -1,4 +1,179 @@
-# Cập nhật ngày 16/11/2026
+# S06 — API knowledge base, đối chiếu phiên bản và đo verifier
+
+- Căn cứ bài VLP: §IV-C (với cặp có API, truy hồi docstring và 3 API tương tự từ KB mở rộng dần), §IV-D (API verifier cho API có trạng thái, ràng buộc đối số/giá trị trả về, khởi tạo/dọn dẹp), §V-F (bỏ KB làm pass@1 giảm 91,9→85,1% với GPT-5.4). Bài không mô tả cấu trúc KB, không nói về phiên bản Python và không đo riêng verifier; S06 bổ sung ba điểm này.
+- Thiết kế: dữ kiện do người soạn từ tài liệu (added/deprecated/removed, quy tắc, raises, pitfalls, probe); trường suy ra (`params`, `shapes`, `signature`, `min_args`/`max_args`/`keywords`, `verified`) do `apikb_versions.py` ghi sau khi khảo sát từng trình thông dịch. `-S` để shim setuptools không che việc distutils bị xóa. Khi gộp tham số theo tên không tái tạo đúng một phiên bản (hashlib.sha256 đổi `string`→`data` ở 3.13), lưu nguyên chữ ký từng phiên bản.
+- Giả định: phiên bản đích mặc định 3.10–3.13 theo README "Python 3.10 trở lên"; 3.9 chỉ dùng làm mốc trước khi khảo sát. Lời gọi hàm tạo ngoại lệ builtin không tính là KB miss vì nhận tham số tùy ý. Cảnh báo tài nguyên dựa trên phân tích trong một phạm vi hàm, có thể bỏ sót khi tài nguyên được chuyển qua hàm khác.
+- Bộ đo `benchmark/api_run.py`: nhãn lấy từ việc chạy mã lỗi trên từng phiên bản, không từ KB; toán tử sinh lỗi chung áp dụng cho mọi lời gọi thư viện chuẩn, kể cả ngoài KB. Bộ held-out `api_seeds_heldout.py` viết sau commit đóng băng `fb687cc` và chạy một lần. Sau khi đóng băng chỉ sửa bộ chạy (xử lý mã lỗi chạy vô hạn) và hai dữ kiện deprecated phát hiện từ bộ dev; cả hai không ảnh hưởng số held-out. Kết quả và giới hạn ở `reports/s06_results.md`.
+- Kiểm chứng: `make test` 116 ca đạt trên CPython 3.10.20, 3.11.18, 3.12.3, 3.13.18 (17–19 skipped do thiếu CrossHair/sandbox và 2 ca cần 3.12, như trước); `node --check codetrust/static/app.js` đạt. Chưa kiểm tra giao diện bằng trình duyệt trong lượt này.
+
+# Tổng hợp đóng góp
+
+- Tách câu hướng dẫn xử lý dữ liệu khỏi tên mô hình và đích xử lý. Kiểm tra cú pháp JS và diff đạt.
+
+- [codetrust.md](../codetrust.md) đối chiếu các phần mở rộng với §IV-A–D và §V của VLP, dựa trên bằng chứng PR và vòng sửa đã ghi bên dưới.
+
+# Câu chữ trang rà soát
+
+- Rút gọn phần giới thiệu bước rà soát PR theo luồng §IV-A của VLP, dùng tiêu đề «Rà soát pull request» và «Tạo phiên rà soát». `make run` phục vụ đúng nội dung qua HTTP trên cổng tạm đã đóng sau khi kiểm tra. `make test` đạt 95/95.
+
+# Trạng thái tải PR và link demo
+
+- Trang chính chỉ giữ luồng tải PR GitHub. Mẫu PR và mẫu vòng sửa VLP §IV-A được mở bằng `/?sample=pr` và `/?sample=repair`. Khi chờ API tải PR, nút hiển thị vòng xoay và trạng thái bận. API trả một phản hồi sau khi hoàn tất nên giao diện dùng trạng thái chờ không định lượng.
+- `CODETRUST_PORT=8020 make run` và Chrome 390px xác nhận nút được khôi phục sau thành công hoặc lỗi, kết quả cũ bị bỏ khi đổi PR và link PR mẫu hoạt động. Browser acceptance chạy trọn vòng sửa từ link mẫu với CrossHair thật, mô hình giả. `make test` đạt 95/95, cú pháp JS và `git diff --check` đạt.
+
+# Nội dung hiển thị cho người rà soát
+
+- Rút gọn lời hướng dẫn CrossHair (VLP §IV-D), giữ thao tác phê duyệt, việc thực thi mã Python cục bộ và phạm vi kết quả. Tóm tắt API theo số lời gọi đã kiểm tra và số ứng viên chưa đối chiếu. TypeScript hiển thị phạm vi hỗ trợ Python. Bỏ dòng cuối trang lặp thông tin và nhãn thử nghiệm trên giao diện.
+- `CODETRUST_PORT=8019 make run`, Chrome dùng mẫu vòng sửa và trạng thái kiểm tra API giả lập cho hai nhánh hiển thị còn lại. `make test` đạt 95/95, cú pháp JS và `git diff --check` đạt.
+
+# Hướng dẫn trình diễn đề xuất và kiểm chứng
+
+- Theo §IV-A và §IV-D của bài VLP, hướng dẫn Python mô tả nguồn phản hồi, xem diff, tạo phiên mới và kiểm chứng lại. Mẫu clamp độc lập được dùng vì snapshot PR GitHub chỉ có tệp thay đổi. TypeScript minh họa kiểm tra ca biên bằng `node --test`.
+- Chrome với mô hình giả và CrossHair 0.0.113 tái hiện `clamp(1, 0)` trước sửa và duyệt hết đường đi trong giới hạn sau khi chạy lại cùng hợp đồng. Trên bản sao tạm của repo demo TypeScript, đoạn test trong guide thất bại trước sửa và bộ test đạt 3/3 khi đổi điều kiện sang `<= 0`. `make test` đạt 95/95. Cú pháp JS và `git diff --check` đạt.
+
+# Trường bắt buộc và nút tải PR
+
+- Trang chính bỏ nút Hình 3. API mẫu, mã tái tạo và kiểm thử Hình 3 của bài VLP vẫn phục vụ tái lập. Form gắn dấu `*` cho PR, kho khi nhập số và phạm vi tệp. Nút tải dùng màu primary. Phân tích với yêu cầu trống vẫn hợp lệ.
+- `make test` đạt 95/95. `CODETRUST_PORT=8017 make run` và Chrome ở 390px xác nhận màu nút, trạng thái trường kho, chặn gửi nếu thiếu trường bắt buộc hoặc chưa chọn tệp, và chạy thành công khi bỏ trống yêu cầu. Cú pháp JS và `git diff --check` đạt.
+
+# Rút gọn form rà soát PR
+
+- Form phục vụ bước đầu của vòng §IV-A VLP. Trường kho xuất hiện khi nhập số PR, phạm vi AI xuất hiện sau khi tải. Tiêu chí và phân tích bằng mô hình nằm trong Tùy chọn. Giao diện lấy host/model từ `/api/health`, mặc định dùng heuristic và bỏ chọn mô hình khi đổi nguồn PR.
+- `CODETRUST_PORT=8016 make run` và Chrome đã kiểm tra PR Python #1 bằng URL và TypeScript #1 bằng số kèm kho. Mỗi PR có ba tệp chọn sẵn và phân tích cục bộ thành công. Kiểm tra nhãn endpoint loopback bằng health fixture. `make test` đạt 95/95, cú pháp JS và `git diff --check` đạt.
+
+# Rà soát mã và giảm trùng lặp
+
+- Soát đường gọi Python bằng AST và tìm tham chiếu, đối chiếu selector CSS với HTML/JS, đọc kiểm thử và danh sách tệp. Bỏ hai helper không có nơi gọi, selector không dùng và comment CSS chỉ nhắc lại vai trò hiển thị. Giữ các mẫu VLP, tài liệu IT5440 và số liệu benchmark phục vụ tái lập.
+- Chuẩn hóa đường dẫn theo một hàm cho snapshot và phạm vi AI. Dùng chung visitor hàm Python đồng bộ/bất đồng bộ, và một formatter diff cho PR lẫn bản vá trong vòng §IV-A/Hình 3. Các API phiên định tuyến theo cấu trúc đầy đủ. Test HTTP xác nhận route thừa segment trả 404 và phiên vẫn đọc được qua route chính xác.
+- Luồng xử lý lỗi VLP đóng phản hồi HTTP và chấp nhận trường lỗi 429 sai kiểu mà vẫn dùng retry. Bộ test chạy cục bộ, không gọi model thật.
+- `make test` đạt 95/95. `make run` mở trên loopback. `node --check` cho JS giao diện, parser TypeScript và browser test đạt. Playwright/Chrome chạy toàn bộ vòng sửa với fixture model và CrossHair 0.0.113 ở 1440/768/390, gồm hiển thị diff, áp dụng, xác nhận lại và xuất JSON. Trước sửa có phản ví dụ `clamp(1, 0)`, sau sửa công cụ trả `confirmed_all_paths` trong giới hạn.
+
+# Rà soát luồng GitHub PR
+
+- Nạp cấu hình cục bộ trước khi nhận request đầu tiên. Khởi động bằng `env -u CODETRUST_GITHUB_TOKEN CODETRUST_PORT=8014 make run`, rồi gọi thẳng API nhập PR để kiểm chứng token được đọc từ `.env` trước health hoặc analyze.
+- Gắn dòng thay đổi cho VLP §IV-A/Hình 3 theo số dòng phía mới của từng hunk. Regression test phân biệt tiền tố `++` ở mã TypeScript với header `+++` của diff.
+- Với prompt và tiêu chí trong hai hướng dẫn demo, API nhận 3 tệp mỗi PR. Python #1 có 41 mệnh đề, 32 trong diff. TypeScript #1 có 34 mệnh đề, 27 trong diff. Phân tích chạy cục bộ. `make test` đạt 94/94, cú pháp JavaScript và `git diff --check` đạt.
+
+# Dọn mã và hướng dẫn demo
+
+- Sau khi chuyển đầu vào sang GitHub PR cho vòng rà soát ở §IV-A của bài VLP, bộ nhập ZIP/Git cục bộ chỉ còn được gọi từ test của chính chúng. Đã bỏ bộ nhập, biến cấu hình cũ và sáu test riêng. Test HTTP từ chối đầu vào cũ vẫn chạy. Loại bỏ lần cập nhật lịch sử PR trùng trong UI.
+- Hướng dẫn chính nằm ở `demo_python.md` và `demo_typescript.md`. Bản `typescript.py` chứa cùng nội dung nên được bỏ.
+- `make test` đạt 93/93. `make run` trên cổng 8013 xác nhận phân tích offline ba PR mẫu với 14, 6 và 4 mệnh đề. `node --check codetrust/static/app.js` và `git diff --check` đạt.
+
+# Tách repo demo Python và TypeScript — 2026-11-18
+
+- Bổ sung `demo_python.md` và `typescript.py` với yêu cầu, tiêu chí chấp nhận và thao tác phân tích cục bộ. File `typescript.py` lưu hướng dẫn trong docstring theo tên được yêu cầu và đã qua kiểm tra AST Python.
+
+- Tách ví dụ order service nhiều tệp thành hai repo GitHub để demo vòng rà soát ở §IV-A bài VLP. Python giữ mã feature gốc, TypeScript dùng cùng yêu cầu nghiệp vụ và một lỗi biên có chủ ý. `PROMPT.md` chứa yêu cầu và tiêu chí chấp nhận. Phép tái hiện lỗi bằng 0 được chạy cục bộ.
+- Remote mặc định `main` ở `b0533e8` (Python), `c1a548a` (TypeScript). Nhánh `codex/positive-total-validation` ở `bd34256` và `dfa5c77`. Xác minh qua SSH và API compare, mỗi nhánh hơn main một commit, thay đổi ba tệp. Phân tích cục bộ cùng mã đã push sinh 41 mệnh đề cho Python và 34 cho TypeScript.
+- Test demo Python chạy trực tiếp hai hàm test vì môi trường thiếu pytest, TypeScript dùng `node --test`. Mỗi demo có hai test đạt, kiểm tra bổ sung tái hiện lỗi tổng bằng 0. `make test` đạt 99/99, `node --check codetrust/static/app.js` và `git diff --check` đạt. `make run` cổng 8012 có health trả OK. Token có quyền đọc cả hai repo, GitHub trả `Resource not accessible by personal access token` khi tạo PR nháp. Link compare có sẵn trong README.
+
+# Đầu vào cấp pull request — 2026-11-18
+
+- §IV-A tr. 4 và Hình 3 tr. 5 của bài VLP mô tả vòng rà soát và sửa. CodeTrust dùng một GitHub PR làm đơn vị tích hợp cho vòng này. Đây là quyết định triển khai của dự án, phù hợp yêu cầu trình diễn trên phần mềm thực tế trong hướng dẫn IT5440 mục I.4.
+- `POST /api/snapshots/github-pr` trả snapshot mã thay đổi đọc theo blob, metadata base/head và manifest. `POST /api/reviews/analyze` lấy mã và provenance từ snapshot GitHub hoặc PR mẫu do server lập. Hai route nhập ZIP/Git cục bộ được bỏ khỏi HTTP. Hàm phân tích nội bộ vẫn phục vụ benchmark và vòng sửa. PR mẫu dùng source kind `sample_pr`, không mang SHA đã xác minh. Oracle Hình 3 nằm trong mã tái tạo và test.
+- `CODETRUST_PORT=8011 make run` mở ứng dụng cục bộ. `make test` chạy 99 ca, tất cả đạt, gồm GitHub giả lập, guard HTTP và vòng sửa từ mẫu. `node --check codetrust/static/app.js` và `git diff --check` đạt. Lượt này dùng dữ liệu mẫu, không gọi GitHub thật hoặc mô hình ngoài.
+- Playwright/Chrome với server cục bộ kiểm tra không có input upload, nút phân tích chỉ bật sau khi tải, sửa số PR vô hiệu hóa snapshot cũ, và PR mẫu Hình 3 phân tích thành công bằng payload có snapshot ID mà không gửi mã. Bước tải GitHub ở trình duyệt dùng phản hồi giả lập.
+
+# Resolve merge main vào s08
+
+- Merge đang dở có cha S08 `1c9d188` và main `cf59ba3`. Xung đột index ở CONTEXT.md/plan.md; ghép phần S08 và phần nhập PR GitHub/TypeScript, không chọn bỏ toàn bộ một phía. Các nội dung tự merge khác được giữ.
+- Đối chiếu §IV-A/Hình 3 và §IV-B: S08 tiếp tục sửa Python một hàm; TypeScript từ main chỉ tham gia phân tích/rà soát. Thêm guard trước Python AST/model và khi chọn target CrossHair; UI không đề xuất edited statement TypeScript. Test mới kiểm tra từ chối TypeScript trước gọi model và bảo toàn file TypeScript trong snapshot con sau sửa Python.
+- Đồng bộ lịch sử PR trong renderReview và dùng openReview chung khi đổi phiên để reset form/consent; bản snapshot repair không được coi là commit PR nguyên trạng khi refresh GitHub. Không gọi GitHub/LLM thật để kiểm thử; test GitHub giả lập đã có từ main được giữ nguyên.
+- Cài npm dependency theo package-lock (TypeScript 5.9.3, ignore-scripts). `make test`: 98 ca, 95 đạt, 3 skipped; hai ca cần Python 3.12, một ca cần isolation OS. Các test TypeScript và GitHub PR có chạy. `node --check` app.js và parse-typescript.cjs đạt, git diff --check đạt.
+- Browser acceptance `CODETRUST_PYTHON=<SDK> CODETRUST_PLAYWRIGHT=<module> node codetrust/tests/browser_repair.cjs` chạy thành công sau merge: model fixture giả, HTTP/UI và CrossHair thật, counterexample → diff → snapshot con → xác nhận/phê duyệt lại → confirmed_all_paths trong bound, điều hướng cha/con và export; không lỗi JS/tràn ngang 1440/768/390. Evidence tạm ở /tmp/codetrust-s08-browser, không khôi phục artifact reports đã bỏ từ lượt trước.
+
+# Đóng gói bàn giao trên nhánh s08
+
+Người dùng yêu cầu commit và push nhánh `s08`. Kiểm chứng trước commit: make test 91 ca, 88 đạt và 3 skipped; node --check cho app.js/browser_repair.cjs và git diff --check đạt. Remote được fetch, chưa có origin/s08; main đã tiến lên commit mới, không nhập thay đổi main vào phạm vi S08. Bảo toàn nội dung đang có, không phục hồi các artifact reports đã bỏ khỏi workspace; đường dẫn báo cáo trong các ghi chú lịch sử bên dưới không phải file đi kèm commit này. Tái tạo evidence bằng lệnh test/browser trong codetrust/README.md. Lượt bàn giao không gọi LLM ngoài.
+
+# Chỉnh vị trí checkbox phê duyệt ngày 2026-11-18
+
+Theo ảnh người dùng, input chung width:100% khiến checkbox bị căn giữa cả dòng. `renderChecks` giờ bọc chữ trong span và dùng nhãn `.check-approval` dạng flex; CSS chỉ định checkbox 16×16 px, flex-basis 16 px, gap 8 px và căn theo dòng đầu. Kiểm tra Chrome với dữ liệu báo cáo mẫu ở 1440/768/390: kích thước 16×16, gap 8, offset trên 2 px; nhấn nhãn và Space đều đổi trạng thái. Ảnh kiểm chứng `/tmp/codetrust-checkbox-{1440,768,390}.png`; node --check đạt; make test chạy 91 ca, 88 đạt, 3 skipped. Thay đổi chỉ thuộc markup/CSS của nhãn phê duyệt, giữ cơ chế consent/run hiện có.
+
+# Triển khai và kiểm chứng S08 ngày 2026-11-18
+
+Đối chiếu bài VLP §IV-A (tr. 4), Hình 3 (tr. 5), §IV-D (tr. 7), VLP-07/EXT-02 trong SRS và kế hoạch S08.1–S08.6. Đã thực hiện sau yêu cầu cập nhật mã nguồn; các ghi chú lập kế hoạch/rà soát bên dưới là lịch sử.
+
+- `codetrust/repair.py`: helper thuần, không chạy mã tải lên; bảo toàn header AST (tên, tham số/default/annotations/decorator), một hàm đồng bộ cấp module, dựng candidate đầy đủ, diff và SHA-256. Diff line-based xử lý cả nguồn thiếu newline cuối. Không vá context file/no-op/ngoài giới hạn. `requirements_sha256` tách yêu cầu khỏi snapshot hash cũ để giữ tương thích; fingerprint có nội dung, validation, contract, kết quả và cấu hình phân tích.
+- API `repair/propose` hỗ trợ edited statement, confirmed finding (chưa định vị thì chọn hàm đích) hoặc counterexample hiện hành. Payload gồm prompt nguyên văn, criteria, sửa mô tả, ghi chú, imports và bằng chứng; không có oracle. Lưu model/host/prompt-version/thời điểm/consent. Kiểm tra version sau lúc chờ mô hình. Chưa đo chất lượng model bằng test giả.
+- Apply cần `approved=true`, expected snapshot hash, candidate hash và fingerprint đúng. Dùng reservation, phân tích con với `persist=False`, publish dưới LOCK sau kiểm tra version. Retry cùng proposal đã áp dụng trả cùng child; lỗi/phiên bị xóa/validation đổi không publish con mồ côi. Reject lưu lý do và sự kiện. Không giữ LOCK khi chờ model/AST analysis. Không chạy CrossHair trong apply.
+- Con giữ nguyên prompt/source/criteria/scope; metadata `snapshot_kind=repair`, `modified_from_commit`, `origin_commit_verified`, không nhận mã đã vá là head commit gốc. Lập lại manifest/hash, `source_manifest`/`source_diff` lưu nguồn gốc, `repair_diff`/`diff_base` cho cha→con. Lineage parent/root/children/round, tất cả validation pending, checks not_run, không tự gửi con đến AI. Mặc định 3 vòng (cấu hình 1–20) là giả định CodeTrust, không phải con số của bài báo.
+- Giữ `required_checks`: contract cũ chỉ là draft, assertion ánh xạ qua predicate AST và ngữ cảnh thực thi/prefix. Thay đổi luồng trước assertion, xóa/đổi predicate hoặc ánh xạ mơ hồ dẫn tới needs_formalization. Reviewer nhập contract gắn goal_id trên mệnh đề đã xác nhận; hợp đồng gốc phải giữ nguyên để so sánh, formalization của assertion được đánh dấu reformulated. Đây là chính sách bảo thủ, không chứng minh tương đương ngữ nghĩa. Không suy từ một check ra toàn bộ finding đã giải quyết. Kết quả có snapshot/requirements/property hash, tool/bounds và thông tin isolation.
+- UI: nguồn phản hồi, ghi chú, consent theo lần đề xuất, candidate diff, apply/reject, trạng thái cũ/hết hiệu lực, lịch sử cha–con, nút mở mô tả mới, draft contract/goal, pending và kết quả recheck. Refetch dữ liệu chuẩn sau mutation; reset form/checkbox khi đổi phiên; mở sẵn nhóm mô tả thay đổi. Giới hạn một toast để không che thao tác. Thêm mẫu clamp không kèm đáp án qua `/api/sample/repair`. Giữ stack và bố cục hiện hữu.
+- Phụ thuộc: cài CrossHair 0.0.113 vào root `.venv`, ghi version trong `requirements-verifier.txt`; Make tự dùng root venv khi có và cho override PYTHON. IDE hiện báo file không thuộc module khi dò SDK; dùng đúng môi trường root `.venv` đã cấu hình ở lượt trước, không đổi interpreter khác. Test TypeAlias skip tường minh trước Python 3.12; fixture Git dùng init + symbolic-ref tương thích Git 2.25.1.
+
+## Bằng chứng nghiệm thu
+
+1. Từ gốc `make test`: **91 tests, 88 đạt, 3 skipped**; không error/failure. Log đầy đủ `reports/s08-tests.txt`. Hai skip do TypeAlias cần Python 3.12, một do không có isolation OS. Test mới gồm race khi chờ model/apply, rollback, idempotency, metadata, nguồn requirement chưa định vị, consent, nguồn không newline, no-op/header/scope, model error không đổi state, assertion mất/bị giấu, contract formalize, dòng dịch chuyển, nhiều vòng và HTTP lifecycle.
+2. `node --check codetrust/static/app.js`, `node --check codetrust/tests/browser_repair.cjs`: exit 0.
+3. Browser command (Playwright đã có trong máy): `CODETRUST_PYTHON="$PWD/.venv/bin/python" CODETRUST_PLAYWRIGHT=/path/to/playwright node codetrust/tests/browser_repair.cjs`. Test khởi động server riêng với fake model xác định (không import vào ứng dụng), đi qua UI thật và CrossHair thật. Evidence và ảnh đã chép vào `reports/s08_browser_evidence.json`, `reports/s08-ui/`. Module Playwright không phải dependency runtime của ứng dụng.
+4. Demo: nguồn clamp chỉ chặn dưới, contract pre `hi >= 0`, post `0 <= __return__ <= hi`. CrossHair tìm `clamp(1, 0)` trả 1; sau candidate thêm min(x, hi), áp dụng, xác nhận mới và phê duyệt cùng contract, kết quả `confirmed_all_paths`. Hai kết quả có cùng property/requirements hash và khác snapshot hash. Không coi đây là chứng minh toàn cục. Mục test cụ thể thuộc fixture nhóm, không phải ca gốc của bài báo.
+5. Chrome kiểm tra ở 1440/768/390: không page errors/horizontal overflow, apply không chạy checker, con pending, revalidation/contract/recheck, reject, điều hướng và JSON export đúng lineage. Inspector trước/sau ở `/tmp/codetrust-before`, `/tmp/codetrust-after` đều không overflow; vẫn báo các thiết bị trang trí/contrast/font nhỏ có sẵn ở shell cũ. Detector Impeccable cũng báo các màu cũ. Không tuyên bố toàn giao diện đạt audit; khu vực mới giữ bố cục, bổ sung focus/labels/responsive và diff chỉ dùng màu cho thêm/xóa.
+
+**Chưa kiểm chứng:** không có endpoint LLM thật local ở 11434 và chưa có quyền dùng provider ngoài cho lượt thử này; chưa chạy đề xuất LLM thật, không công bố pass@1/chất lượng sửa. Các file JSON LLM benchmark cũ không thay cho bằng chứng này. CrossHair isolation trên host báo network_blocked=false/fs_write_restricted=false, do đó chỉ chạy fixture tin cậy. S08.1–S08.5 có triển khai và evidence; S08.6 còn ô LLM thật, chưa đóng toàn bộ S08 theo định nghĩa nghiệm thu. Không triển khai các mục cloud/SSO/benchmark của nhóm trong thay đổi này.
+
+# Lập kế hoạch phần việc S08 ngày 2026-11-18
+
+- Yêu cầu mới: đọc nguồn chuẩn và source hiện có, lập kế hoạch vòng đề xuất sửa/diff/snapshot mới/xác nhận lại/recheck cho đề tài “Xây dựng phần mềm CodeTrust hỗ trợ LTV rà soát mã do AI tạo ra tại BKplusSoft dựa trên VLP”. Chỉ cập nhật tài liệu ở lượt này, không triển khai thay đổi ứng dụng.
+- Đã đối chiếu SHA-256 bản PDF Downloads với bản papers: cùng `d760e10fe8c6746ff2d0bd4318223be31bcedd6db206b7bb9d5209333a9607b5`. Đọc lại §IV-A tr. 4, Hình 3 tr. 5 và §IV-D tr. 7: sửa theo phản hồi, dịch lại tài liệu, kiểm chứng sau xác nhận, đưa counterexample quay lại vòng sửa và giới hạn số vòng. Thiết kế diff/snapshot/khóa version là phần nhóm bổ sung, không gán cho tác giả.
+- Đọc lại `vlp.propose_repair`, `server.propose_repair_for/apply_repair/save_validation/propose_checks/run_checks`, harness trong verifier, UI diff/validation/checks và `tests/test_repair_loop.py`. Xác nhận thêm: chưa có đầu vào edited statement, payload chưa có đầy đủ criteria, chữ ký/decorator chưa được kiểm tra đầy đủ, apply chạy CrossHair trước xác nhận con; UI chỉ có diff nhập Git.
+- Chạy từ gốc bằng môi trường `.venv` đã có: `PYTHONPATH=codetrust .venv/bin/python -m unittest discover -s codetrust/tests -p test_repair_loop.py -v`: 9 tests, 7 đạt, 2 skipped (CrossHair chưa cài). Không gọi mô hình hoặc mạng ngoài, không coi hai ca bỏ qua là đã nghiệm thu.
+- Kế hoạch có phụ thuộc, data/API/state và ca nghiệm thu ở đầu `plan.md`. Quyết định cho bản đầu: một hàm đồng bộ cấp module, candidate đã preview phải là candidate apply, child giữ nguồn/criteria nhưng pending và not_run, contract cũ là draft, property mất/thay đổi cần formalize lại; mặc định 3 vòng là giả định triển khai. Đánh dấu tất cả công việc triển khai chưa hoàn thành.
+
+# Rà soát dự án ngày 2026-11-18
+
+Phạm vi: phân tích theo yêu cầu người dùng, không sửa mã ứng dụng, không gửi payload tới dịch vụ ngoài. Git ban đầu sạch. Đã đọc các nguồn chuẩn và đối chiếu với mã/kết quả chạy; các mục phía dưới là ghi chú lịch sử, không mặc định là trạng thái hiện hành.
+
+## Kiến trúc và mức tái tạo
+
+- `server.py`: HTTP stdlib, AST → mệnh đề tiếng Việt, tham chiếu xuyên file, quản lý review và lịch sử trong RAM; `snapshot.py`: file/ZIP/Git chỉ đọc; `static/`: HTML/CSS/JavaScript thuần.
+- `vlp.py`: phân rã prompt, embedding top-3, judge, bảy nhóm mismatch; `apikb.py`: KB 10 mục và quy tắc tĩnh; `verifier.py`: subprocess CrossHair sau xác nhận/phê duyệt, cô lập best-effort. Có API đề xuất/áp dụng bản sửa nhưng chưa có UI cho vòng sửa.
+- Căn cứ VLP: §IV-B/Bảng I (tr. 4–6) đòi grammar LALR(1), dịch theo cú pháp và mô tả API; CodeTrust mới có luật AST tiếng Việt, chưa có grammar/parser literate đầy đủ. §IV-C/Bảng II (tr. 6–7) có truy vết và bảy loại mismatch; chưa lưu mọi ứng viên bị bác bỏ, chưa tách bước phát hiện theo từng scope như bảng. §IV-D (tr. 7) dùng API verifier/CrossHair; kết quả trong bound không chứng minh toàn cục. §V (tr. 7–10) đánh giá benchmark, baseline, người dùng, token/thời gian và ablation; CodeTrust chưa tái tạo đầy đủ.
+- Hướng dẫn tiểu luận §I.4 (tr. 3–4), §IV (tr. 9): hướng triển khai thực tế cần tối thiểu ba RQs, khảo sát/quy trình công ty, phương pháp đo và báo cáo có bằng chứng/xác nhận. Mã prototype và unit tests chưa đủ nghiệm thu phạm vi này.
+
+## Kiểm chứng thực tế
+
+- IDE tạo `.venv` Python 3.10.18 để kiểm thử; Git 2.25.1; CrossHair chưa cài. File `pyproject.toml` phụ sinh của IDE đã được bỏ, không thay đổi cách đóng gói dự án.
+- Từ gốc: `make test PYTHON="$PWD/.venv/bin/python"` sau khi cho phép socket loopback: **75 test = 56 đạt + 6 errors + 13 skipped**. Hai errors ở `tests/test_grammar.py:77,81` dùng cú pháp `type Alias = int` của Python 3.12; bốn errors ở `tests/test_snapshot.py:88` vì `git init -b` không có trên Git 2.25.1. Trong sandbox không cho mở socket còn có ba errors HTTP; đó là giới hạn môi trường, đã loại trừ bằng lần chạy có quyền loopback. Chưa thể xác nhận lại kết quả CrossHair trong lần này; không diễn giải skipped là pass.
+- `node --check codetrust/static/app.js`: exit 0.
+- `make run PYTHON="$PWD/.venv/bin/python"`: cổng 8000 bận. Chạy riêng từ `codetrust/` bằng `../.venv/bin/python -u -c 'import server; server.PORT = 8011; server.main()'`; GET health trả `ok`, CrossHair `not-installed`; GET mẫu Hình 3 rồi POST `/api/reviews/analyze` trả `local_heuristic`, 1 file, 6 mệnh đề, 3 liên kết, 2 câu hỏi, CrossHair `not_run`. Đã dừng tiến trình kiểm tra; chưa chạy browser end-to-end.
+- Từ `codetrust/`: `../.venv/bin/python -m benchmark.run --detector local --out ../reports/benchmark_local_2026-11-18.json`: 21 ca, errors 0, TP 0/FN 2 và recall 0 cho từng nhóm. Chỉ là baseline heuristic; precision theo nhóm chưa đáng tin vì lỗi scorer bên dưới.
+- Repo đã có `reports/benchmark_llm_llama3_local.json` và `reports/benchmark_llm_qwen3.6_local.json`, mỗi file ghi detector `llm`, 21 ca và errors 0. Tên file gợi ý mô hình, nhưng nội dung không lưu tên/model digest, embedding, endpoint, timestamp, phiên bản prompt/mã, latency/token hoặc đầy đủ phản hồi để tái lập. Do đó ghi chú cũ “chưa có số liệu LLM” không phản ánh artifact hiện có; cũng chưa đủ bằng chứng công bố hiệu quả hoặc đóng S03/S05/S10. Không chạy lại LLM trong đợt này.
+
+## Phát hiện đã tái hiện, còn mở
+
+1. **S08/FR-02 — mất ngữ cảnh khi sửa**: `server.py:1027` chỉ sao chép title/prompt/prompt_source/ai_generated_files; lời gọi `analyze` ở dòng 1044 không truyền acceptance_criteria/repository/base_commit/head_commit. Với fixture có criteria “positive”, repository `analysis-fixture` và base SHA, phiên sau `apply_repair` có criteria rỗng, repository/base/head null. `repair_of` giữ liên kết cha nhưng không giữ ngữ cảnh này trong phiên phân tích mới. Đây là kiểm tra bản sửa fixture trực tiếp, không phải kết quả mô hình.
+2. **NFR-03 — định danh yêu cầu chưa đầy đủ**: `server.py:593` băm prompt/files/scope nhưng bỏ acceptance_criteria và prompt_source. Hai phiên cùng mã/prompt nhưng criteria trái nhau có cùng snapshot hash và requirements_text khác nhau. Nên tách source hash và analysis/requirements hash để truy nguyên cấu hình cùng yêu cầu; chưa sửa trong lần phân tích này.
+3. **S03/S10 — precision theo nhóm sai**: `benchmark/run.py:42,44` cộng FP vào `stats[truth_kind]`. Dự đoán `wrong_action_operation` trên case_01 (`missing_steps`) làm FP của missing_steps tăng 1, FP của wrong_action_operation vẫn 0. Cần phân bổ theo nhóm dự đoán, chốt đơn vị case/finding và chống đếm lặp trước khi đo lại; không dùng precision hiện có để kết luận mô hình tốt hơn.
+4. **S11 — tài liệu lệch mã**: README con còn nói chưa có nhập Git/vòng sửa; SRS đầu file nói checker chỉ có ba trạng thái; UI `index.html:100,119` nói chưa tích hợp LLM dù có luồng tùy chọn trong mã. Số test 10/21/37/65/75 trong tài liệu thuộc các lần chạy khác nhau; luôn kèm môi trường và điều kiện skip.
+
+Cách tái hiện tối thiểu các phát hiện 1–3 (từ `codetrust/`, dùng interpreter đã cấu hình; không có mạng):
+
+```python
+import server
+from benchmark.cases import CASES
+from benchmark.run import evaluate
+p = {"prompt": "Return x.", "files": [{"path": "m.py", "content": "def f(x: int):\n    return x\n"}],
+     "ai_generated_files": ["m.py"], "allow_external_ai": False,
+     "repository": "analysis-fixture", "base_commit": "a" * 40, "head_commit": "b" * 40}
+a = server.analyze({**p, "acceptance_criteria": "The result must be positive."})
+b = server.analyze({**p, "acceptance_criteria": "The result must be negative."})
+assert a["snapshot_sha256"] == b["snapshot_sha256"]
+assert a["requirements_text"] != b["requirements_text"]
+server.REVIEWS[a["id"]]["repairs"] = [{"id": "fixture", "status": "proposed", "path": "m.py",
+    "function": "f", "revised": "def f(x: int):\n    return x + 1"}]
+c = server.apply_repair(a["id"], {"repair_id": "fixture", "approved": True})
+assert c["acceptance_criteria"] == "" and c["source"]["repository"] is None
+assert c["source"]["base_commit"] is None and c["source"]["head_commit"] is None
+s = evaluate(lambda _: [{"kind": "wrong_action_operation", "line": 1}], cases=[CASES[0]])
+assert s["per_kind"]["missing_steps"]["fp"] == 1
+assert s["per_kind"]["wrong_action_operation"]["fp"] == 0
+```
+
+# Ghi chú lịch sử — từ ngày 16/11/2026
+
+Mở rộng TypeScript (.ts) theo hướng chuyển đổi dựa trên AST ở §IV-B. Tái dùng snapshot, truy vết và xác nhận. CrossHair, phân giải lời gọi liên tệp và kiểm tra API của Python chưa được mở rộng sang TypeScript. Kiểm chứng: 80 test đạt, gồm hai test TypeScript.
 
 Mốc FR-02/FR-03 (2026-11-18): nhập PR GitHub chỉ đọc theo URL hoặc số PR, ghi base/head và chạy phân tích cục bộ. Đây là phần tích hợp đầu vào cho luồng §IV-A, Hình 3 của bài báo. Giả định GitHub.com, chỉ tệp Python thay đổi. Ba test giả lập GitHub và toàn bộ 78 test đạt.
 
@@ -151,3 +326,15 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Gợi ý hợp đồng cục bộ không cần LLM: `suggest_local_contract()` trong `verifier.py` suy diễn bản nháp `pre`/`post`/`raises` từ AST (nhánh `if ...: raise ...`, kiểu trả về, `return`, `assert` trên tham số) qua `POST /api/reviews/<id>/checks/suggest_local_contract` và nút **Gợi ý hợp đồng (cục bộ)** ở Bước 4; luôn trả `draft_not_saved` để reviewer kiểm tra trước khi lưu.
 - Hỗ trợ phương thức trong class cấp module: `build_harness()` và `server.py` hỗ trợ `ClassName.method` (instance method tự gắn `self: ClassName`, `@staticmethod`, `@classmethod`) và hiển thị trong dropdown Bước 4.
 - Kiểm chứng trên Windows (Python 3.13.14, `crosshair-tool==0.0.113` trong `codetrust/.venv`): `python -m unittest discover -s tests` chạy 73 tests — 68 đạt (gồm 14/14 `tests/test_verifier.py`), 1 skipped (`IsolationTests` trên Windows), 4 errors ở `tests/test_snapshot.py` (`os.symlink` gặp `WinError 1314`); `node --check codetrust/static/app.js` đạt.
+
+## S05: add-on truy vết và provider chat-completions (nhánh `feat/s05`, 2026-11-26)
+
+- Bối cảnh: OpenAI hết quota (HTTP 429) nên cần nhà cung cấp khác để chạy S03/S05. Để không đụng mã chung của nhóm, mọi thay đổi nằm trong module tùy chọn và chỉ thay hàm của `vlp` trong tiến trình khi gọi `install()`; `vlp_patch.restore()` hoàn tác. `check_compat()` báo lỗi ngay nếu upstream đổi chữ ký hàm bị thay. Chi tiết: `docs/optional_llm_provider.md`.
+- `llm_provider.py`: chọn endpoint qua `LLM_BASE_URL` (hoặc chỉ `OPENROUTER_API_KEY`), khóa theo host, `LLM_MODEL` bắt buộc; `response_format` json_schema strict và ghi schema vào prompt (Groq/Qwen tự đặt tên khóa); lỗi định dạng thử lại với temperature 0, 0.3, 0.6; lọc hàng sai schema; chấp nhận JSON bọc ```; phân biệt hạn mức ngày (`VLPQuotaError`) với giới hạn theo phút (thử lại 5 lần); User-Agent riêng vì Cloudflare chặn mặc định của urllib; lỗi không chứa nội dung gửi đi. Embedding lexical cục bộ (hash từ + bigram, tách camelCase) là giả định thay embedding thần kinh, ảnh hưởng recall truy hồi top-3; phải ghi trong S10.
+- Lỗi thiết kế phát hiện qua S03 (bài báo §IV-C): judge chung hỏi "mã có triển khai đúng yêu cầu không", nên mã sai bị loại khỏi liên kết và bước mismatch không nhận cặp nào (case_16: model giải thích đúng "price*0.15 không phải giá sau giảm" nhưng finding rỗng). Theo bài báo, truy vết chỉ xác định tương ứng; đúng sai thuộc bước mismatch. Add-on `judge` sửa điều này.
+- Add-on `trace`: `build_trace` (thuần, không gọi LLM) ghi mọi ứng viên top-3 với trạng thái accepted/rejected/no_judgment kèm lý do, tính unit prompt chưa liên kết (bỏ `kind=context`; `had_candidates` phân biệt "có ứng viên nhưng bị bác" với "không có đoạn mã nào giống") và unit tài liệu chưa liên kết (rỗng khi không có prompt unit), rồi đưa hai danh sách vào bước mismatch. Đây là thay đổi hành vi có chủ đích, chưa đo riêng tác động.
+- Add-on `decomposition`/`dedupe`: prompt phân rã không lồng lặp, định nghĩa 4 nhãn; gộp unit trùng nguyên văn và ánh xạ lại `parent_id`. Mẫu một prompt: 11 unit lồng lặp, mọi nhãn `constraint` → 6 unit, nhãn đúng (particle-1 và nemotron trên OpenRouter); chưa là số liệu đánh giá.
+- `benchmark/run_resumable.py`: dùng lại corpus, oracle và detector của `run.py`; lưu sau từng ca; dừng khi hết quota (kể cả thông báo quota của đường OpenAI gốc trong `vlp._post_json`), các ca còn lại ghi `not_run`; `--resume` chỉ chạy ca thiếu hoặc lỗi và từ chối nếu provider, model, embedding, add-on hoặc hash mã đường chấm điểm (vlp, server, apikb, add-on, run, cases, oracle) đổi; ca lỗi nhà cung cấp loại khỏi điểm (`run.py` gốc tính là "không phát hiện", làm recall tụt giả).
+- Kết quả: `reports/s03_groq_qwen3.8-27b_addons.json` (Qwen3.8-27B/Groq, 4 add-on, embedding lexical, 21/21 ca, 18/11/2026): tp=7 fp=6 fn=7, P=0,54, R=0,50. Các lượt chạy trên bản nháp sửa trực tiếp `vlp.py` (P=0,69, R=0,64) không đưa vào repo vì không tái lập được. Sau merge main 26/11 `server.py` đã đổi, cần chạy lại.
+- Merge main 26/11: main đổi `vlp._load_local_env` thành `vlp.load_local_env`; đã cập nhật `llm_provider.py` và test. `codetrust/.env.example` gộp cấu hình của main với khối provider tùy chọn.
+- Kiểm thử: 44 test mô hình giả lập, không gọi mạng (`test_llm_provider_optional.py`, `test_vlp_extras.py`, `test_run_resumable.py`, `test_vlp_retrieval_judge.py`). Test dừng khi hết quota trên đường OpenAI đã kiểm bằng đột biến (bỏ nhận diện thì test thất bại). `make test`: 160 test đạt, 18 skip.

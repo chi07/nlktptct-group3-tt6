@@ -33,6 +33,12 @@ def usable(row):
     return bool(row) and "findings" in row and "error" not in row and "status" not in row
 
 
+def is_quota(exc):
+    """Quota exhausted: from the add-on provider, or from upstream vlp.py's OpenAI path, which raises a
+    plain VLPError whose (fixed, user-facing) message names the quota. Retrying today cannot succeed."""
+    return isinstance(exc, llm_provider.VLPQuotaError) or (isinstance(exc, vlp.VLPError) and "quota" in str(exc).lower())
+
+
 def evaluate(detector, cases=CASES, cache=None, on_progress=None):
     """detector(payload) -> [{'kind', 'line'}]. cache: earlier rows by case id (resume)."""
     cache = cache or {}
@@ -48,11 +54,12 @@ def evaluate(detector, cases=CASES, cache=None, on_progress=None):
             try:
                 found = detector(json.loads(json.dumps(case)))
                 rows.append({**base, "found": [f["kind"] for f in found], "findings": found})
-            except llm_provider.VLPQuotaError as exc:
-                quota_hit = True
-                rows.append({**base, "status": "not_run", "error": f"{type(exc).__name__}: {exc}"})
             except Exception as exc:  # provider failure: record, never count as "found nothing"
-                rows.append({**base, "error": f"{type(exc).__name__}: {exc}"})
+                if is_quota(exc):
+                    quota_hit = True
+                    rows.append({**base, "status": "not_run", "error": f"{type(exc).__name__}: {exc}"})
+                else:
+                    rows.append({**base, "error": f"{type(exc).__name__}: {exc}"})
         if on_progress:
             on_progress(rows)
     return summarize(rows, cases)

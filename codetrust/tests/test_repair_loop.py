@@ -36,13 +36,15 @@ class RepairLoopTests(unittest.TestCase):
 
     def test_apply_reserves_repair_and_releases_on_failure(self):
         review = make(consent=False)
-        repair = {"id": "r1", "status": "proposed", "path": "m.py",
-                  "function": "clamp", "revised": FIXED}
-        server.REVIEWS[review["id"]]["repairs"] = [repair]
-        payload = {"repair_id": "r1", "approved": True}
+        statement = next(s for s in review["statements"] if s["kind"] == "assertion")
+        handler.save_validation(review["id"], {"item_id": statement["id"], "status": "edited", "text": "Never return 7."})
+        with patch.object(server, "propose_repair", return_value={"revised_function": FIXED, "explanation_vi": "fixed"}):
+            proposal = server.propose_repair_for(review["id"], {"statement_id": statement["id"], "allow_external_ai": True})
+        repair = server.REVIEWS[review["id"]]["repairs"][0]
+        payload = {"repair_id": proposal["id"], "approved": True, "expected_snapshot_sha256": review["snapshot_sha256"]}
         entered, resume = Event(), Event()
 
-        def fail_analysis(_):
+        def fail_analysis(_, **kwargs):
             entered.set()
             if not resume.wait(5):
                 raise TimeoutError("test synchronization")
@@ -105,13 +107,29 @@ class RepairLoopTests(unittest.TestCase):
         self.assertIn("assert x != 7", server.REVIEWS[review["id"]]["files"][0]["content"])
         with self.assertRaises(ValueError):
             server.apply_repair(review["id"], {"repair_id": repair["id"]})
-        new = server.apply_repair(review["id"], {"repair_id": repair["id"], "approved": True})
+        apply_payload = {"repair_id": repair["id"], "approved": True, "expected_snapshot_sha256": review["snapshot_sha256"]}
+        with patch.object(verifier, "run_check") as run:
+            new = server.apply_repair(review["id"], apply_payload)
+            run.assert_not_called()
         self.assertNotEqual(new["id"], review["id"])
         self.assertIn("return 6", new["files"][0]["content"])
         self.assertIn("assert x != 7", server.REVIEWS[review["id"]]["files"][0]["content"])
-        self.assertIn(new["repair_of"]["recheck"]["status"], {"confirmed_all_paths", "no_counterexample_found"})
-        with self.assertRaises(ValueError):
-            server.apply_repair(review["id"], {"repair_id": repair["id"], "approved": True})
+        self.assertEqual(new["crosshair"]["status"], "not_run")
+        self.assertTrue(all(s["validation"]["status"] == "pending" for s in new["statements"]))
+        repeated = server.apply_repair(review["id"], apply_payload)
+        self.assertEqual(new["id"], repeated["id"])
+        new_check = self.confirmed_check(new)
+        results = server.run_checks(new["id"], [new_check["id"]])
+        self.assertIn(results["checks"][0]["result"]["status"], {"confirmed_all_paths", "no_counterexample_found"})
+        self.assertEqual(results["required_checks"][0]["status"], "needs_formalization")
+        returned = next(s for s in new["statements"] if s["kind"] == "return")
+        handler.save_validation(new["id"], {"item_id": returned["id"], "status": "confirmed"})
+        server.add_contract(new["id"], {"statement_id": returned["id"], "goal_id": results["required_checks"][0]["id"],
+            "pre": "", "post": "__return__ != 7"})
+        checks = server.propose_checks(new["id"])["checks"]
+        contract_check = next(c for c in checks if c["kind"] == "contract")
+        checked = server.run_checks(new["id"], [contract_check["id"]])
+        self.assertEqual(checked["repair_verification"]["status"], "checked_within_bounds")
 
     def test_invalid_repairs_are_rejected(self):
         review = make()

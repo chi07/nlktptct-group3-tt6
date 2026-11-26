@@ -18,7 +18,8 @@ class ApiKbTests(unittest.TestCase):
         self.assertTrue(kb["doc_version"])
         for entry in kb["entries"]:
             self.assertTrue(entry["source_url"].startswith("https://docs.python.org/3/"), entry["id"])
-            self.assertIn("min_args", entry)
+            if entry["kind"] in ("function", "class"):
+                self.assertIn("min_args", entry)
 
     def test_documented_violations_are_found(self):
         cases = {

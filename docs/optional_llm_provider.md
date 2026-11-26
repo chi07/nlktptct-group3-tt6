@@ -38,12 +38,13 @@ Chỉ cần `OPENROUTER_API_KEY` + `LLM_MODEL` là chọn OpenRouter. Không đ�
 - Các lượt chạy trước khi tách module (pipeline chưa commit, gửi kèm ngữ cảnh mã cho bước mismatch) không được đưa vào repo vì không tái lập được. Lượt Qwen3.8-27B trên pipeline đó cho P=0,69, R=0,64; chênh lệch so với nhánh này nằm ở 3 ca (case_02, case_11, case_19) và có thể do main đã bỏ ngữ cảnh mã khỏi dữ liệu bước mismatch (commit `ffc20a2`), chưa kiểm chứng.
 - Mỗi nhóm mismatch chỉ có 1–2 ca dương và prompt đã được chỉnh sau khi xem kết quả trên chính corpus, nên số liệu chỉ mang tính thăm dò.
 - `benchmark/run.py` gốc tính ca lỗi nhà cung cấp thành "không phát hiện gì" (làm recall tụt giả); `run_resumable.py` loại ca lỗi khỏi điểm. Nên báo người phụ trách `run.py`.
+- Đường OpenAI gốc báo hết quota bằng `VLPError` thường; `run_resumable.is_quota` nhận diện qua chữ "quota" trong thông báo cố định của `vlp._post_json`. Nếu upstream đổi câu thông báo, test `test_upstream_openai_quota_also_stops_the_run` sẽ báo.
 - Chưa thử thật đường OpenAI `/responses` (hết quota); phần đó không bị add-on thay đổi.
 
 ## Kết quả hiện có
 
-- `reports/s03_groq_qwen3.8-27b_addons.json`: Qwen3.8-27B qua Groq, 4 add-on, embedding lexical, đủ 21/21 ca (18/11/2026, case_07 chạy lại bằng `--resume`). P=0,54, R=0,50. Chạy trên main `ba3a9c8`. Main `73ad4c2` chỉ đổi phần nhập PR GitHub và nhánh `analyze` dành cho snapshot nhập vào, không chạm đường chấm điểm của benchmark (các ca không dùng snapshot), nên kết quả vẫn áp dụng. `code_sha256` trong tệp tính theo công thức cũ (chỉ `vlp.py` và tệp add-on); từ `73ad4c2` hàm băm gồm cả `server.py`, `apikb.py`, `benchmark/run.py`, corpus và oracle, nên tệp này không `--resume` được nữa (đã đủ ca nên không cần).
+- `reports/s03_groq_qwen3.8-27b_addons.json`: Qwen3.8-27B qua Groq, 4 add-on, embedding lexical, đủ 21/21 ca (18/11/2026, case_07 chạy lại bằng `--resume`). P=0,54, R=0,50. Chạy trên main `ba3a9c8`. Main `73ad4c2` chỉ đổi phần nhập PR GitHub và nhánh `analyze` dành cho snapshot nhập vào, không chạm đường chấm điểm của benchmark (các ca không dùng snapshot), nên kết quả vẫn áp dụng. `code_sha256` trong tệp tính theo công thức cũ (chỉ `vlp.py` và tệp add-on); từ `73ad4c2` hàm băm gồm cả `server.py`, `apikb.py`, `benchmark/run.py`, corpus và oracle, nên tệp này không `--resume` được nữa (đã đủ ca nên không cần). Sau merge main 26/11, `server.py` (dựng statement cho detector) và `apikb.py` đổi nhiều, còn prompt trong `vlp.py` giữ nguyên; kết quả cần chạy lại để xác nhận trên mã hiện tại.
 
 ## Kiểm thử
 
-`make test` (38 test mới: `test_llm_provider_optional.py`, `test_vlp_extras.py`, `test_run_resumable.py`). Test nền của upstream có 4 lỗi sẵn ở `test_snapshot.GitTests` khi git cũ không hỗ trợ `git init -b`; không liên quan phần này.
+`make test` (44 test của phần này: `test_llm_provider_optional.py`, `test_vlp_extras.py`, `test_run_resumable.py`, `test_vlp_retrieval_judge.py` cho `retrieve_candidates`/`judge_links` chung). Sau merge main 26/11: 160 test đạt, 18 skip (Python 3.14, Git 2.25).

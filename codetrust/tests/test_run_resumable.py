@@ -3,15 +3,22 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
 import llm_provider
+import vlp
 import vlp_extras
 import vlp_patch
 from benchmark import run_resumable as rr
 from benchmark.cases import CASES
 from benchmark.oracle import ORACLE
+
+
+def quota_429():
+    body = json.dumps({"error": {"code": "insufficient_quota", "message": "You exceeded your current quota"}}).encode()
+    return urllib.error.HTTPError("https://api.openai.com/v1/responses", 429, "429", {}, io.BytesIO(body))
 
 
 class ResumeLogicTests(unittest.TestCase):
@@ -28,6 +35,25 @@ class ResumeLogicTests(unittest.TestCase):
         self.assertEqual(len(calls), 4)
         self.assertEqual((result["completed"], result["not_run"], result["errors"]), (3, len(CASES) - 3, 0))
         self.assertFalse(result["complete"])
+
+    def test_upstream_openai_quota_also_stops_the_run(self):
+        calls = []
+
+        def detector(payload):
+            calls.append(payload["id"])
+            if len(calls) == 2:  # the real upstream message, raised by vlp._post_json on insufficient_quota
+                env = {"OPENAI_API_KEY": "k", "OPENAI_BASE_URL": "https://api.openai.com/v1"}
+                with patch("urllib.request.urlopen", side_effect=quota_429()), patch.dict("os.environ", env), \
+                        patch.object(vlp, "load_local_env"):
+                    vlp._post_json("responses", {})
+            if len(calls) == 3:
+                raise vlp.VLPError("Dịch vụ mô hình trả lỗi HTTP 500.")
+            return []
+
+        result = rr.evaluate(detector)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual((result["completed"], result["errors"], result["not_run"]), (1, 0, len(CASES) - 1))
+        self.assertFalse(rr.is_quota(vlp.VLPError("Dịch vụ mô hình trả lỗi HTTP 500.")))
 
     def test_resume_runs_only_missing_and_errored_cases(self):
         first_calls = []

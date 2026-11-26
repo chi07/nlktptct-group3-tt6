@@ -61,6 +61,8 @@ class LocalServer:
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
+        with urllib.request.urlopen(self.base + "/api/sample") as response:
+            self.sample = json.load(response)
         return self
 
     def __exit__(self, *exc):
@@ -68,11 +70,15 @@ class LocalServer:
         self.httpd.server_close()
 
     def post(self, headers):
-        body = json.dumps({"files": [{"path": "a.py", "content": "x = 1\n"}], "ai_generated_files": ["a.py"]}).encode()
+        body = json.dumps({
+            "snapshot_id": self.sample["id"], "ai_generated_files": self.sample["changed_files"],
+        }).encode()
         request = urllib.request.Request(self.base + "/api/reviews/analyze", data=body, method="POST", headers=headers)
         try:
-            return urllib.request.urlopen(request).status
+            with urllib.request.urlopen(request) as response:
+                return response.status
         except urllib.error.HTTPError as exc:
+            exc.close()
             return exc.code
 
 

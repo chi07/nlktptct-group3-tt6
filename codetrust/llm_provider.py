@@ -41,7 +41,7 @@ class VLPFormatError(vlp.VLPError):
 
 
 def _env(name: str) -> str:
-    vlp._load_local_env()
+    vlp.load_local_env()
     return os.environ.get(name, "").strip()
 
 
@@ -103,8 +103,9 @@ def post_json(url: str, payload: dict[str, Any], key: str) -> dict[str, Any]:
         except urllib.error.HTTPError as exc:
             detail = ""
             try:
-                detail = exc.read().decode("utf-8", "replace")
-            except OSError:
+                with exc:
+                    detail = exc.read().decode("utf-8", "replace")
+            except (OSError, ValueError):  # ValueError: body already closed
                 pass
             if exc.code == 429:
                 try:

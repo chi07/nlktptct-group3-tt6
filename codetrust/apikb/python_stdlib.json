@@ -1,53 +1,8944 @@
 {
-  "name": "codetrust-python-stdlib-kb",
-  "doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
-  "curation_note": "Entries transcribed by the project team from the cited pages; each rule is a documented constraint. Re-verify against the target Python version before relying on it.",
-  "entries": [
-    {"id": "builtins.open", "qualname": "open", "signature": "open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)",
-     "description": "open a file and return a file object; mode must contain exactly one of r w x a",
-     "min_args": 1, "max_args": 8, "keywords": ["file", "mode", "buffering", "encoding", "errors", "newline", "closefd", "opener"],
-     "rules": [{"kind": "open_mode", "arg": "mode", "index": 1, "message": "open(): mode phải gồm đúng một trong r/w/x/a, tùy chọn b hoặc t (không cả hai) và +"}],
-     "source_url": "https://docs.python.org/3/library/functions.html#open"},
-    {"id": "builtins.int", "qualname": "int", "signature": "int(x=0) | int(x, base=10)",
-     "description": "convert a number or string to an integer; base is 0 or 2 to 36",
-     "min_args": 0, "max_args": 2, "keywords": ["x", "base"],
-     "rules": [{"kind": "int_range", "arg": "base", "index": 1, "min": 2, "max": 36, "also_allowed": [0], "message": "int(): base phải là 0 hoặc từ 2 đến 36"}],
-     "source_url": "https://docs.python.org/3/library/functions.html#int"},
-    {"id": "builtins.range", "qualname": "range", "signature": "range(stop) | range(start, stop[, step])",
-     "description": "immutable sequence of integers; step must not be zero",
-     "min_args": 1, "max_args": 3, "keywords": [],
-     "rules": [{"kind": "nonzero", "arg": "step", "index": 2, "message": "range(): step không được bằng 0"}],
-     "source_url": "https://docs.python.org/3/library/stdtypes.html#range"},
-    {"id": "os.remove", "qualname": "os.remove", "signature": "os.remove(path, *, dir_fd=None)",
-     "description": "remove (delete) the file path; raises FileNotFoundError if missing and cannot remove directories",
-     "min_args": 1, "max_args": 1, "keywords": ["path", "dir_fd"], "rules": [],
-     "source_url": "https://docs.python.org/3/library/os.html#os.remove"},
-    {"id": "random.randint", "qualname": "random.randint", "signature": "random.randint(a, b)",
-     "description": "return a random integer N such that a <= N <= b",
-     "min_args": 2, "max_args": 2, "keywords": ["a", "b"],
-     "rules": [{"kind": "ordered_args", "indexes": [0, 1], "message": "random.randint(a, b): cần a <= b"}],
-     "source_url": "https://docs.python.org/3/library/random.html#random.randint"},
-    {"id": "random.choice", "qualname": "random.choice", "signature": "random.choice(seq)",
-     "description": "return a random element from a non-empty sequence",
-     "min_args": 1, "max_args": 1, "keywords": ["seq"], "rules": [],
-     "source_url": "https://docs.python.org/3/library/random.html#random.choice"},
-    {"id": "time.sleep", "qualname": "time.sleep", "signature": "time.sleep(secs)",
-     "description": "suspend execution for the given number of seconds; value must be non-negative",
-     "min_args": 1, "max_args": 1, "keywords": ["secs"],
-     "rules": [{"kind": "non_negative", "arg": "secs", "index": 0, "message": "time.sleep(): secs không được âm"}],
-     "source_url": "https://docs.python.org/3/library/time.html#time.sleep"},
-    {"id": "math.sqrt", "qualname": "math.sqrt", "signature": "math.sqrt(x)",
-     "description": "return the square root of x; raises ValueError for negative x",
-     "min_args": 1, "max_args": 1, "keywords": [],
-     "rules": [{"kind": "non_negative", "arg": "x", "index": 0, "message": "math.sqrt(): x âm gây ValueError"}],
-     "source_url": "https://docs.python.org/3/library/math.html#math.sqrt"},
-    {"id": "json.loads", "qualname": "json.loads", "signature": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
-     "description": "deserialize a JSON string, bytes or bytearray to a Python object; raises JSONDecodeError on invalid JSON",
-     "min_args": 1, "max_args": 1, "keywords": null,
-     "rules": [], "source_url": "https://docs.python.org/3/library/json.html#json.loads"},
-    {"id": "shutil.copyfile", "qualname": "shutil.copyfile", "signature": "shutil.copyfile(src, dst, *, follow_symlinks=True)",
-     "description": "copy the contents of src to dst, replacing dst if it already exists; raises SameFileError when src and dst are the same file",
-     "min_args": 2, "max_args": 2, "keywords": ["src", "dst", "follow_symlinks"], "rules": [],
-     "source_url": "https://docs.python.org/3/library/shutil.html#shutil.copyfile"}
-  ]
+ "name": "codetrust-python-stdlib-kb",
+ "doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+ "schema_version": 2,
+ "target_pythons": [
+  "3.10",
+  "3.11",
+  "3.12",
+  "3.13"
+ ],
+ "curation_note": "Facts (added/deprecated/removed versions, rules, raises, pitfalls) are transcribed by the project team from the cited pages. params, signature, min/max_args, keywords and verified are derived by apikb_versions.py from the probed interpreters listed in verified_with; re-run it after editing.",
+ "entries": [
+  {
+   "id": "builtins.open",
+   "qualname": "open",
+   "kind": "function",
+   "description": "open a file and return a file object; mode must contain exactly one of r w x a",
+   "source_url": "https://docs.python.org/3/library/functions.html#open",
+   "rules": [
+    {
+     "kind": "open_mode",
+     "arg": "mode",
+     "index": 1,
+     "message": "open(): mode phải gồm đúng một trong r/w/x/a, tùy chọn b hoặc t (không cả hai) và +"
+    },
+    {
+     "kind": "codec",
+     "arg": "encoding",
+     "index": 3,
+     "message": "open(): encoding không phải bộ mã hợp lệ"
+    },
+    {
+     "kind": "choices",
+     "arg": "newline",
+     "index": 5,
+     "values": [
+      "",
+      "\n",
+      "\r",
+      "\r\n"
+     ],
+     "message": "open(): newline chỉ nhận None, '', '\\n', '\\r' hoặc '\\r\\n'"
+    }
+   ],
+   "raises": [
+    "FileNotFoundError",
+    "PermissionError",
+    "IsADirectoryError"
+   ],
+   "cleanup": "close",
+   "pitfalls": [
+    "text mode uses the locale encoding unless encoding= is given"
+   ],
+   "alternatives": [
+    "pathlib.Path.read_text",
+    "io.open"
+   ],
+   "params": [
+    {
+     "name": "file",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "mode",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "buffering",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "encoding",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "errors",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "newline",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "closefd",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "opener",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)",
+   "min_args": 1,
+   "max_args": 8,
+   "keywords": [
+    "file",
+    "mode",
+    "buffering",
+    "encoding",
+    "errors",
+    "newline",
+    "closefd",
+    "opener"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.int",
+   "qualname": "int",
+   "kind": "function",
+   "description": "convert a number or string to an integer; base is 0 or 2 to 36",
+   "source_url": "https://docs.python.org/3/library/functions.html#int",
+   "signature_source": "manual",
+   "signature": "int(x=0) | int(x, base=10)",
+   "min_args": 0,
+   "max_args": 2,
+   "keywords": [
+    "x",
+    "base"
+   ],
+   "rules": [
+    {
+     "kind": "int_range",
+     "arg": "base",
+     "index": 1,
+     "min": 2,
+     "max": 36,
+     "also_allowed": [
+      0
+     ],
+     "message": "int(): base phải là 0 hoặc từ 2 đến 36"
+    }
+   ],
+   "raises": [
+    "ValueError",
+    "TypeError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "float",
+    "decimal.Decimal"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.range",
+   "qualname": "range",
+   "kind": "function",
+   "description": "immutable sequence of integers; step must not be zero",
+   "source_url": "https://docs.python.org/3/library/stdtypes.html#range",
+   "signature_source": "manual",
+   "signature": "range(stop) | range(start, stop[, step])",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [],
+   "rules": [
+    {
+     "kind": "nonzero",
+     "arg": "step",
+     "index": 2,
+     "message": "range(): step không được bằng 0"
+    }
+   ],
+   "raises": [
+    "ValueError"
+   ],
+   "alternatives": [
+    "enumerate",
+    "itertools.count"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "os.remove",
+   "qualname": "os.remove",
+   "kind": "function",
+   "description": "remove (delete) the file path; raises FileNotFoundError if missing and cannot remove directories",
+   "source_url": "https://docs.python.org/3/library/os.html#os.remove",
+   "raises": [
+    "FileNotFoundError",
+    "IsADirectoryError"
+   ],
+   "alternatives": [
+    "os.unlink",
+    "pathlib.Path.unlink",
+    "shutil.rmtree"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "path",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "dir_fd",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "os.remove(path, *, dir_fd=None)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "path",
+    "dir_fd"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.randint",
+   "qualname": "random.randint",
+   "kind": "function",
+   "description": "return a random integer N such that a <= N <= b",
+   "source_url": "https://docs.python.org/3/library/random.html#random.randint",
+   "rules": [
+    {
+     "kind": "ordered_args",
+     "indexes": [
+      0,
+      1
+     ],
+     "message": "random.randint(a, b): cần a <= b"
+    }
+   ],
+   "raises": [
+    "ValueError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "random.randrange",
+    "random.uniform"
+   ],
+   "params": [
+    {
+     "name": "a",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "b",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "random.randint(a, b)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "a",
+    "b"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.choice",
+   "qualname": "random.choice",
+   "kind": "function",
+   "description": "return a random element from a non-empty sequence",
+   "source_url": "https://docs.python.org/3/library/random.html#random.choice",
+   "rules": [
+    {
+     "kind": "min_len",
+     "arg": "seq",
+     "index": 0,
+     "min": 1,
+     "message": "random.choice(): dãy rỗng gây IndexError"
+    }
+   ],
+   "raises": [
+    "IndexError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "random.choices",
+    "random.sample"
+   ],
+   "params": [
+    {
+     "name": "seq",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "random.choice(seq)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "seq"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "time.sleep",
+   "qualname": "time.sleep",
+   "kind": "function",
+   "description": "suspend execution for the given number of seconds; value must be non-negative",
+   "source_url": "https://docs.python.org/3/library/time.html#time.sleep",
+   "rules": [
+    {
+     "kind": "non_negative",
+     "arg": "secs",
+     "index": 0,
+     "message": "time.sleep(): secs không được âm"
+    }
+   ],
+   "raises": [
+    "ValueError"
+   ],
+   "alternatives": [
+    "asyncio.sleep",
+    "threading.Event.wait"
+   ],
+   "params": [
+    {
+     "name": "object",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "time.sleep(object, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "math.sqrt",
+   "qualname": "math.sqrt",
+   "kind": "function",
+   "description": "return the square root of x; raises ValueError for negative x",
+   "source_url": "https://docs.python.org/3/library/math.html#math.sqrt",
+   "rules": [
+    {
+     "kind": "non_negative",
+     "arg": "x",
+     "index": 0,
+     "message": "math.sqrt(): x âm gây ValueError"
+    }
+   ],
+   "raises": [
+    "ValueError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "math.isqrt",
+    "cmath.sqrt",
+    "math.pow"
+   ],
+   "params": [
+    {
+     "name": "x",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "math.sqrt(x, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "json.loads",
+   "qualname": "json.loads",
+   "kind": "function",
+   "description": "deserialize a JSON string, bytes or bytearray to a Python object; raises JSONDecodeError on invalid JSON",
+   "source_url": "https://docs.python.org/3/library/json.html#json.loads",
+   "removed_params": {
+    "encoding": "3.9"
+   },
+   "raises": [
+    "json.JSONDecodeError"
+   ],
+   "return_used": true,
+   "probes": [
+    {
+     "code": "import json\njson.loads('{}', encoding='utf-8')",
+     "expect": "TypeError",
+     "from": "3.9"
+    }
+   ],
+   "alternatives": [
+    "json.load",
+    "ast.literal_eval"
+   ],
+   "var_kw_names": [],
+   "var_kw_unless": [
+    "cls"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "s",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "cls",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "object_hook",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "parse_float",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "parse_int",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "parse_constant",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "object_pairs_hook",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "kw",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "shutil.copyfile",
+   "qualname": "shutil.copyfile",
+   "kind": "function",
+   "description": "copy the contents of src to dst, replacing dst if it already exists; raises SameFileError when src and dst are the same file",
+   "source_url": "https://docs.python.org/3/library/shutil.html#shutil.copyfile",
+   "raises": [
+    "shutil.SameFileError",
+    "IsADirectoryError"
+   ],
+   "pitfalls": [
+    "silently overwrites dst"
+   ],
+   "alternatives": [
+    "shutil.copy",
+    "shutil.copy2",
+    "shutil.move"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "src",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "follow_symlinks",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "shutil.copyfile(src, dst, *, follow_symlinks=True)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "src",
+    "dst",
+    "follow_symlinks"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.sorted",
+   "qualname": "sorted",
+   "kind": "function",
+   "description": "return a new sorted list from the items in iterable",
+   "source_url": "https://docs.python.org/3/library/functions.html#sorted",
+   "return_used": true,
+   "pitfalls": [
+    "returns a new list; the argument is not sorted in place"
+   ],
+   "alternatives": [
+    "list.sort",
+    "heapq.nsmallest",
+    "reversed"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "key",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "reverse",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "sorted(iterable, /, *, key=None, reverse=False)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "key",
+    "reverse"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.len",
+   "qualname": "len",
+   "kind": "function",
+   "description": "return the number of items in a container",
+   "source_url": "https://docs.python.org/3/library/functions.html#len",
+   "raises": [
+    "TypeError"
+   ],
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "len(obj, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.isinstance",
+   "qualname": "isinstance",
+   "kind": "function",
+   "description": "return whether an object is an instance of a class or of a subclass thereof",
+   "source_url": "https://docs.python.org/3/library/functions.html#isinstance",
+   "return_used": true,
+   "alternatives": [
+    "type",
+    "issubclass"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "class_or_tuple",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "isinstance(obj, class_or_tuple, /)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.sum",
+   "qualname": "sum",
+   "kind": "function",
+   "description": "sum the items of an iterable from left to right, starting from start",
+   "source_url": "https://docs.python.org/3/library/functions.html#sum",
+   "return_used": true,
+   "alternatives": [
+    "math.fsum",
+    "functools.reduce",
+    "statistics.fmean"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "start",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "sum(iterable, /, start=0)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "start"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.round",
+   "qualname": "round",
+   "kind": "function",
+   "description": "round a number to a given precision in decimal digits (banker's rounding for halves)",
+   "source_url": "https://docs.python.org/3/library/functions.html#round",
+   "return_used": true,
+   "pitfalls": [
+    "round(2.5) == 2: ties go to the even digit"
+   ],
+   "alternatives": [
+    "math.floor",
+    "math.ceil",
+    "decimal.Decimal.quantize"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "number",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "ndigits",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "round(number, ndigits=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "number",
+    "ndigits"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.divmod",
+   "qualname": "divmod",
+   "kind": "function",
+   "description": "return the pair (a // b, a % b); b must not be zero",
+   "source_url": "https://docs.python.org/3/library/functions.html#divmod",
+   "rules": [
+    {
+     "kind": "nonzero",
+     "arg": "b",
+     "index": 1,
+     "message": "divmod(): b bằng 0 gây ZeroDivisionError"
+    }
+   ],
+   "raises": [
+    "ZeroDivisionError"
+   ],
+   "return_used": true,
+   "params": [
+    {
+     "name": "x",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "y",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "divmod(x, y, /)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.chr",
+   "qualname": "chr",
+   "kind": "function",
+   "description": "return the string for a Unicode code point in range 0..0x10FFFF",
+   "source_url": "https://docs.python.org/3/library/functions.html#chr",
+   "rules": [
+    {
+     "kind": "int_range",
+     "arg": "i",
+     "index": 0,
+     "min": 0,
+     "max": 1114111,
+     "message": "chr(): mã ký tự phải trong khoảng 0..0x10FFFF"
+    }
+   ],
+   "raises": [
+    "ValueError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "ord",
+    "str.encode"
+   ],
+   "params": [
+    {
+     "name": "i",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "chr(i, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.zip",
+   "qualname": "zip",
+   "kind": "function",
+   "description": "iterate over several iterables in parallel; strict=True raises if lengths differ",
+   "source_url": "https://docs.python.org/3/library/functions.html#zip",
+   "signature_source": "manual",
+   "signature": "zip(*iterables, strict=False)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": [
+    "strict"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "itertools.zip_longest",
+    "enumerate"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.enumerate",
+   "qualname": "enumerate",
+   "kind": "function",
+   "description": "return an iterator of (index, item) pairs, counting from start",
+   "source_url": "https://docs.python.org/3/library/functions.html#enumerate",
+   "return_used": true,
+   "alternatives": [
+    "zip",
+    "range"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "start",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "enumerate(iterable, start=0)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "iterable",
+    "start"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.str",
+   "qualname": "str",
+   "kind": "class",
+   "description": "return a str version of object, or decode bytes with encoding",
+   "source_url": "https://docs.python.org/3/library/stdtypes.html#str",
+   "signature_source": "manual",
+   "signature": "str(object='') | str(object=b'', encoding='utf-8', errors='strict')",
+   "min_args": 0,
+   "max_args": 3,
+   "keywords": [
+    "object",
+    "encoding",
+    "errors"
+   ],
+   "return_used": true,
+   "raises": [
+    "UnicodeDecodeError"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.next",
+   "qualname": "next",
+   "kind": "function",
+   "description": "retrieve the next item from an iterator, or default if exhausted",
+   "source_url": "https://docs.python.org/3/library/functions.html#next",
+   "signature_source": "manual",
+   "signature": "next(iterator[, default], /)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [],
+   "raises": [
+    "StopIteration"
+   ],
+   "pitfalls": [
+    "raises StopIteration without a default"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.any",
+   "qualname": "any",
+   "kind": "function",
+   "description": "return True if any element of the iterable is true",
+   "source_url": "https://docs.python.org/3/library/functions.html#any",
+   "return_used": true,
+   "alternatives": [
+    "all"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "any(iterable, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.all",
+   "qualname": "all",
+   "kind": "function",
+   "description": "return True if all elements of the iterable are true (or it is empty)",
+   "source_url": "https://docs.python.org/3/library/functions.html#all",
+   "return_used": true,
+   "alternatives": [
+    "any"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "all(iterable, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.getattr",
+   "qualname": "getattr",
+   "kind": "function",
+   "description": "return the value of the named attribute of object, or default",
+   "source_url": "https://docs.python.org/3/library/functions.html#getattr",
+   "signature_source": "manual",
+   "signature": "getattr(object, name[, default], /)",
+   "min_args": 2,
+   "max_args": 3,
+   "keywords": [],
+   "return_used": true,
+   "raises": [
+    "AttributeError"
+   ],
+   "alternatives": [
+    "hasattr",
+    "operator.attrgetter"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.hasattr",
+   "qualname": "hasattr",
+   "kind": "function",
+   "description": "return whether the object has an attribute with the given name",
+   "source_url": "https://docs.python.org/3/library/functions.html#hasattr",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "name",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "hasattr(obj, name, /)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.setattr",
+   "qualname": "setattr",
+   "kind": "function",
+   "description": "assign a value to the named attribute of an object",
+   "source_url": "https://docs.python.org/3/library/functions.html#setattr",
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "name",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "value",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "setattr(obj, name, value, /)",
+   "min_args": 3,
+   "max_args": 3,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.print",
+   "qualname": "print",
+   "kind": "function",
+   "description": "print objects to the text stream file, separated by sep and followed by end",
+   "source_url": "https://docs.python.org/3/library/functions.html#print",
+   "signature_source": "manual",
+   "signature": "print(*objects, sep=' ', end='\\n', file=None, flush=False)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": [
+    "sep",
+    "end",
+    "file",
+    "flush"
+   ],
+   "alternatives": [
+    "logging.info",
+    "sys.stdout.write"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.type",
+   "qualname": "type",
+   "kind": "class",
+   "description": "return the type of an object, or create a new type",
+   "source_url": "https://docs.python.org/3/library/functions.html#type",
+   "signature_source": "manual",
+   "signature": "type(object) | type(name, bases, dict, **kwds)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": null,
+   "return_used": true,
+   "alternatives": [
+    "isinstance"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.list",
+   "qualname": "list",
+   "kind": "class",
+   "description": "build a list from an iterable",
+   "source_url": "https://docs.python.org/3/library/stdtypes.html#list",
+   "signature_source": "manual",
+   "signature": "list(iterable=(), /)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [],
+   "return_used": true,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.tuple",
+   "qualname": "tuple",
+   "kind": "class",
+   "description": "build a tuple from an iterable",
+   "source_url": "https://docs.python.org/3/library/stdtypes.html#tuple",
+   "signature_source": "manual",
+   "signature": "tuple(iterable=(), /)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [],
+   "return_used": true,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.set",
+   "qualname": "set",
+   "kind": "class",
+   "description": "build a set from an iterable",
+   "source_url": "https://docs.python.org/3/library/stdtypes.html#set",
+   "signature_source": "manual",
+   "signature": "set(iterable=(), /)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [],
+   "return_used": true,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.dict",
+   "qualname": "dict",
+   "kind": "class",
+   "description": "create a dictionary from a mapping, an iterable of pairs and/or keyword arguments",
+   "source_url": "https://docs.python.org/3/library/stdtypes.html#dict",
+   "signature_source": "manual",
+   "signature": "dict(mapping_or_iterable=(), /, **kwargs)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": null,
+   "return_used": true,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.float",
+   "qualname": "float",
+   "kind": "class",
+   "description": "return a floating-point number from a number or string",
+   "source_url": "https://docs.python.org/3/library/functions.html#float",
+   "signature_source": "manual",
+   "signature": "float(x=0.0, /)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [],
+   "return_used": true,
+   "raises": [
+    "ValueError"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.bool",
+   "qualname": "bool",
+   "kind": "class",
+   "description": "return a Boolean value",
+   "source_url": "https://docs.python.org/3/library/functions.html#bool",
+   "signature_source": "manual",
+   "signature": "bool(x=False, /)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [],
+   "return_used": true,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.min",
+   "qualname": "min",
+   "kind": "function",
+   "description": "return the smallest item of an iterable or of two or more arguments",
+   "source_url": "https://docs.python.org/3/library/functions.html#min",
+   "signature_source": "manual",
+   "signature": "min(iterable, *, key=None[, default]) | min(arg1, arg2, *args, key=None)",
+   "min_args": 1,
+   "max_args": 99,
+   "keywords": [
+    "key",
+    "default"
+   ],
+   "return_used": true,
+   "raises": [
+    "ValueError"
+   ],
+   "pitfalls": [
+    "empty iterable without default raises ValueError"
+   ],
+   "alternatives": [
+    "max",
+    "sorted",
+    "heapq.nsmallest"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.max",
+   "qualname": "max",
+   "kind": "function",
+   "description": "return the largest item of an iterable or of two or more arguments",
+   "source_url": "https://docs.python.org/3/library/functions.html#max",
+   "signature_source": "manual",
+   "signature": "max(iterable, *, key=None[, default]) | max(arg1, arg2, *args, key=None)",
+   "min_args": 1,
+   "max_args": 99,
+   "keywords": [
+    "key",
+    "default"
+   ],
+   "return_used": true,
+   "raises": [
+    "ValueError"
+   ],
+   "pitfalls": [
+    "empty iterable without default raises ValueError"
+   ],
+   "alternatives": [
+    "min",
+    "sorted",
+    "heapq.nlargest"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.iter",
+   "qualname": "iter",
+   "kind": "function",
+   "description": "return an iterator object",
+   "source_url": "https://docs.python.org/3/library/functions.html#iter",
+   "signature_source": "manual",
+   "signature": "iter(object[, sentinel], /)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [],
+   "return_used": true,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.map",
+   "qualname": "map",
+   "kind": "function",
+   "description": "apply function to every item of the iterables, yielding the results",
+   "source_url": "https://docs.python.org/3/library/functions.html#map",
+   "signature_source": "manual",
+   "signature": "map(function, iterable, *iterables)",
+   "min_args": 2,
+   "max_args": 99,
+   "keywords": [],
+   "return_used": true,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.abs",
+   "qualname": "abs",
+   "kind": "function",
+   "description": "return the absolute value of a number",
+   "source_url": "https://docs.python.org/3/library/functions.html#abs",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "x",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "abs(x, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.repr",
+   "qualname": "repr",
+   "kind": "function",
+   "description": "return a string containing a printable representation of an object",
+   "source_url": "https://docs.python.org/3/library/functions.html#repr",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "repr(obj, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.ord",
+   "qualname": "ord",
+   "kind": "function",
+   "description": "return the Unicode code point of a one-character string",
+   "source_url": "https://docs.python.org/3/library/functions.html#ord",
+   "return_used": true,
+   "raises": [
+    "TypeError"
+   ],
+   "rules": [
+    {
+     "kind": "min_len",
+     "arg": "c",
+     "index": 0,
+     "min": 1,
+     "message": "ord(): cần đúng một ký tự"
+    }
+   ],
+   "params": [
+    {
+     "name": "c",
+     "kind": "pos_only",
+     "required": true,
+     "removed_in": "3.13"
+    },
+    {
+     "name": "character",
+     "kind": "pos_only",
+     "required": true,
+     "added_in": "3.13"
+    }
+   ],
+   "signature": "ord(character, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.callable",
+   "qualname": "callable",
+   "kind": "function",
+   "description": "return True if the object appears callable",
+   "source_url": "https://docs.python.org/3/library/functions.html#callable",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "callable(obj, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "builtins.reversed",
+   "qualname": "reversed",
+   "kind": "class",
+   "description": "return a reverse iterator over a sequence",
+   "source_url": "https://docs.python.org/3/library/functions.html#reversed",
+   "return_used": true,
+   "signature_source": "manual",
+   "signature": "reversed(sequence, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "builtins.hash",
+   "qualname": "hash",
+   "kind": "function",
+   "description": "return the hash value of the object",
+   "source_url": "https://docs.python.org/3/library/functions.html#hash",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "hash(obj, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "ast.parse",
+   "qualname": "ast.parse",
+   "kind": "function",
+   "description": "parse source into an AST node",
+   "source_url": "https://docs.python.org/3/library/ast.html#ast.parse",
+   "return_used": true,
+   "raises": [
+    "SyntaxError"
+   ],
+   "added_params": {
+    "optimize": "3.13"
+   },
+   "alternatives": [
+    "compile",
+    "ast.literal_eval"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "source",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "filename",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "mode",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "type_comments",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "feature_version",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "optimize",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.13"
+    }
+   ],
+   "signature": "ast.parse(source, filename='<unknown>', mode='exec', *, type_comments=False, feature_version=None, optimize=-1)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "source",
+    "filename",
+    "mode",
+    "type_comments",
+    "feature_version",
+    "optimize"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "ast.walk",
+   "qualname": "ast.walk",
+   "kind": "function",
+   "description": "recursively yield all descendant nodes in the tree",
+   "source_url": "https://docs.python.org/3/library/ast.html#ast.walk",
+   "return_used": true,
+   "alternatives": [
+    "ast.iter_child_nodes",
+    "ast.NodeVisitor"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "node",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "ast.walk(node)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "node"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "ast.unparse",
+   "qualname": "ast.unparse",
+   "kind": "function",
+   "description": "unparse an ast.AST object and generate a code string",
+   "source_url": "https://docs.python.org/3/library/ast.html#ast.unparse",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "ast_obj",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "ast.unparse(ast_obj)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "ast_obj"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "ast.dump",
+   "qualname": "ast.dump",
+   "kind": "function",
+   "description": "return a formatted dump of the tree",
+   "source_url": "https://docs.python.org/3/library/ast.html#ast.dump",
+   "return_used": true,
+   "added_params": {
+    "show_empty": "3.13"
+   },
+   "rules": [],
+   "params": [
+    {
+     "name": "node",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "annotate_fields",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "include_attributes",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "indent",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "show_empty",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.13"
+    }
+   ],
+   "signature": "ast.dump(node, annotate_fields=True, include_attributes=False, *, indent=None, show_empty=False)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "node",
+    "annotate_fields",
+    "include_attributes",
+    "indent",
+    "show_empty"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "ast.literal_eval",
+   "qualname": "ast.literal_eval",
+   "kind": "function",
+   "description": "evaluate an expression node or string containing only a Python literal",
+   "source_url": "https://docs.python.org/3/library/ast.html#ast.literal_eval",
+   "return_used": true,
+   "raises": [
+    "ValueError",
+    "SyntaxError"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "node_or_string",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "ast.literal_eval(node_or_string)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "node_or_string"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "ast.get_source_segment",
+   "qualname": "ast.get_source_segment",
+   "kind": "function",
+   "description": "get the source code segment of the source that generated node",
+   "source_url": "https://docs.python.org/3/library/ast.html#ast.get_source_segment",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "source",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "node",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "padded",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "ast.get_source_segment(source, node, *, padded=False)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "source",
+    "node",
+    "padded"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "ast.iter_child_nodes",
+   "qualname": "ast.iter_child_nodes",
+   "kind": "function",
+   "description": "yield all direct child nodes of node",
+   "source_url": "https://docs.python.org/3/library/ast.html#ast.iter_child_nodes",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "node",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "ast.iter_child_nodes(node)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "node"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.environ.get",
+   "qualname": "os.environ.get",
+   "kind": "function",
+   "description": "return the value of an environment variable, or default",
+   "source_url": "https://docs.python.org/3/library/os.html#os.environ",
+   "return_used": true,
+   "alternatives": [
+    "os.getenv"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "key",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "default",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "os.environ.get(key, default=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "key",
+    "default"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.getenv",
+   "qualname": "os.getenv",
+   "kind": "function",
+   "description": "return the value of the environment variable key, or default",
+   "source_url": "https://docs.python.org/3/library/os.html#os.getenv",
+   "return_used": true,
+   "alternatives": [
+    "os.environ.get"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "key",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "default",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "os.getenv(key, default=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "key",
+    "default"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.getcwd",
+   "qualname": "os.getcwd",
+   "kind": "function",
+   "description": "return a string representing the current working directory",
+   "source_url": "https://docs.python.org/3/library/os.html#os.getcwd",
+   "return_used": true,
+   "rules": [],
+   "params": [],
+   "signature": "os.getcwd()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "time.monotonic",
+   "qualname": "time.monotonic",
+   "kind": "function",
+   "description": "return the value of a monotonic clock in fractional seconds",
+   "source_url": "https://docs.python.org/3/library/time.html#time.monotonic",
+   "return_used": true,
+   "alternatives": [
+    "time.perf_counter",
+    "time.time"
+   ],
+   "rules": [],
+   "params": [],
+   "signature": "time.monotonic()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "time.perf_counter",
+   "qualname": "time.perf_counter",
+   "kind": "function",
+   "description": "return the value of a performance counter in fractional seconds",
+   "source_url": "https://docs.python.org/3/library/time.html#time.perf_counter",
+   "return_used": true,
+   "rules": [],
+   "params": [],
+   "signature": "time.perf_counter()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "difflib.unified_diff",
+   "qualname": "difflib.unified_diff",
+   "kind": "function",
+   "description": "compare two sequences of lines and generate the delta in unified diff format",
+   "source_url": "https://docs.python.org/3/library/difflib.html#difflib.unified_diff",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "a",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "b",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "fromfile",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "tofile",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "fromfiledate",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "tofiledate",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "n",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "lineterm",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "difflib.unified_diff(a, b, fromfile='', tofile='', fromfiledate='', tofiledate='', n=3, lineterm='\\n')",
+   "min_args": 2,
+   "max_args": 8,
+   "keywords": [
+    "a",
+    "b",
+    "fromfile",
+    "tofile",
+    "fromfiledate",
+    "tofiledate",
+    "n",
+    "lineterm"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "threading.Lock",
+   "qualname": "threading.Lock",
+   "kind": "function",
+   "description": "factory returning a new primitive lock object",
+   "source_url": "https://docs.python.org/3/library/threading.html#threading.Lock",
+   "rules": [],
+   "params": [],
+   "signature": "threading.Lock()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "functools.lru_cache",
+   "qualname": "functools.lru_cache",
+   "kind": "function",
+   "description": "decorator wrapping a function with a memoizing callable",
+   "source_url": "https://docs.python.org/3/library/functools.html#functools.lru_cache",
+   "rules": [],
+   "params": [
+    {
+     "name": "maxsize",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "typed",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "functools.lru_cache(maxsize=128, typed=False)",
+   "min_args": 0,
+   "max_args": 2,
+   "keywords": [
+    "maxsize",
+    "typed"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "functools.partial",
+   "qualname": "functools.partial",
+   "kind": "class",
+   "description": "return a new partial object which when called behaves like func with args",
+   "source_url": "https://docs.python.org/3/library/functools.html#functools.partial",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "func",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "args",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "keywords",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "functools.partial(func, /, *args, **keywords)",
+   "min_args": 1,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "sys.exit",
+   "qualname": "sys.exit",
+   "kind": "function",
+   "description": "raise SystemExit, signalling an intention to exit the interpreter",
+   "source_url": "https://docs.python.org/3/library/sys.html#sys.exit",
+   "rules": [],
+   "params": [
+    {
+     "name": "status",
+     "kind": "pos_only",
+     "required": false
+    }
+   ],
+   "signature": "sys.exit(status=None, /)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "urllib.request.Request",
+   "qualname": "urllib.request.Request",
+   "kind": "class",
+   "description": "abstraction of a URL request",
+   "source_url": "https://docs.python.org/3/library/urllib.request.html#urllib.request.Request",
+   "rules": [],
+   "params": [
+    {
+     "name": "url",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "headers",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "origin_req_host",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "unverifiable",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "method",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "urllib.request.Request(url, data=None, headers={}, origin_req_host=None, unverifiable=False, method=None)",
+   "min_args": 1,
+   "max_args": 6,
+   "keywords": [
+    "url",
+    "data",
+    "headers",
+    "origin_req_host",
+    "unverifiable",
+    "method"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "urllib.parse.urlencode",
+   "qualname": "urllib.parse.urlencode",
+   "kind": "function",
+   "description": "convert a mapping or sequence of pairs to a percent-encoded query string",
+   "source_url": "https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlencode",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "query",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "doseq",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "safe",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "encoding",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "errors",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "quote_via",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "urllib.parse.urlencode(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7fa7a1f0e700>)",
+   "min_args": 1,
+   "max_args": 6,
+   "keywords": [
+    "query",
+    "doseq",
+    "safe",
+    "encoding",
+    "errors",
+    "quote_via"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.makedirs",
+   "qualname": "os.makedirs",
+   "kind": "function",
+   "description": "create a directory recursively; raises FileExistsError unless exist_ok=True",
+   "source_url": "https://docs.python.org/3/library/os.html#os.makedirs",
+   "raises": [
+    "FileExistsError"
+   ],
+   "pitfalls": [
+    "fails if the directory exists and exist_ok is not set"
+   ],
+   "alternatives": [
+    "os.mkdir",
+    "pathlib.Path.mkdir"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "name",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "mode",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "exist_ok",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "os.makedirs(name, mode=511, exist_ok=False)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "name",
+    "mode",
+    "exist_ok"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.listdir",
+   "qualname": "os.listdir",
+   "kind": "function",
+   "description": "return a list with the names of the entries in a directory, in arbitrary order",
+   "source_url": "https://docs.python.org/3/library/os.html#os.listdir",
+   "raises": [
+    "FileNotFoundError",
+    "NotADirectoryError"
+   ],
+   "return_used": true,
+   "pitfalls": [
+    "order is arbitrary; names only, not paths"
+   ],
+   "alternatives": [
+    "os.scandir",
+    "glob.glob",
+    "pathlib.Path.iterdir"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "path",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "os.listdir(path=None)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [
+    "path"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.walk",
+   "qualname": "os.walk",
+   "kind": "function",
+   "description": "generate the file names in a directory tree",
+   "source_url": "https://docs.python.org/3/library/os.html#os.walk",
+   "return_used": true,
+   "alternatives": [
+    "os.scandir",
+    "glob.glob",
+    "pathlib.Path.rglob"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "top",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "topdown",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "onerror",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "followlinks",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "os.walk(top, topdown=True, onerror=None, followlinks=False)",
+   "min_args": 1,
+   "max_args": 4,
+   "keywords": [
+    "top",
+    "topdown",
+    "onerror",
+    "followlinks"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.rename",
+   "qualname": "os.rename",
+   "kind": "function",
+   "description": "rename a file or directory; on Windows fails if dst exists",
+   "source_url": "https://docs.python.org/3/library/os.html#os.rename",
+   "raises": [
+    "FileExistsError",
+    "FileNotFoundError"
+   ],
+   "alternatives": [
+    "os.replace",
+    "shutil.move"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "src",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "src_dir_fd",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "dst_dir_fd",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "os.rename(src, dst, *, src_dir_fd=None, dst_dir_fd=None)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "src",
+    "dst",
+    "src_dir_fd",
+    "dst_dir_fd"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.path.join",
+   "qualname": "os.path.join",
+   "kind": "function",
+   "description": "join path components intelligently",
+   "source_url": "https://docs.python.org/3/library/os.path.html#os.path.join",
+   "return_used": true,
+   "raises": [
+    "TypeError"
+   ],
+   "pitfalls": [
+    "an absolute component discards everything before it"
+   ],
+   "alternatives": [
+    "pathlib.PurePath.joinpath",
+    "os.path.normpath"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "a",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "p",
+     "kind": "var_pos",
+     "required": false
+    }
+   ],
+   "signature": "os.path.join(a, *p)",
+   "min_args": 1,
+   "max_args": 99,
+   "keywords": [
+    "a"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.path.exists",
+   "qualname": "os.path.exists",
+   "kind": "function",
+   "description": "return True if path refers to an existing path",
+   "source_url": "https://docs.python.org/3/library/os.path.html#os.path.exists",
+   "return_used": true,
+   "alternatives": [
+    "os.path.isfile",
+    "os.path.isdir",
+    "pathlib.Path.exists"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "path",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "os.path.exists(path)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "path"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.path.isfile",
+   "qualname": "os.path.isfile",
+   "kind": "function",
+   "description": "return True if path is an existing regular file",
+   "source_url": "https://docs.python.org/3/library/os.path.html#os.path.isfile",
+   "return_used": true,
+   "alternatives": [
+    "os.path.exists",
+    "os.path.isdir"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "path",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "os.path.isfile(path)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "path"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.path.splitext",
+   "qualname": "os.path.splitext",
+   "kind": "function",
+   "description": "split the pathname into a pair (root, ext)",
+   "source_url": "https://docs.python.org/3/library/os.path.html#os.path.splitext",
+   "return_used": true,
+   "alternatives": [
+    "pathlib.PurePath.suffix",
+    "os.path.basename"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "p",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "os.path.splitext(p)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "p"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.path.basename",
+   "qualname": "os.path.basename",
+   "kind": "function",
+   "description": "return the final component of a pathname",
+   "source_url": "https://docs.python.org/3/library/os.path.html#os.path.basename",
+   "return_used": true,
+   "alternatives": [
+    "os.path.dirname",
+    "os.path.split"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "p",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "os.path.basename(p)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "p"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.path.dirname",
+   "qualname": "os.path.dirname",
+   "kind": "function",
+   "description": "return the directory name of a pathname",
+   "source_url": "https://docs.python.org/3/library/os.path.html#os.path.dirname",
+   "return_used": true,
+   "alternatives": [
+    "os.path.basename",
+    "os.path.split"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "p",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "os.path.dirname(p)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "p"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "os.path.splitroot",
+   "qualname": "os.path.splitroot",
+   "kind": "function",
+   "description": "split a pathname into drive, root and tail",
+   "source_url": "https://docs.python.org/3/library/os.path.html#os.path.splitroot",
+   "added_in": "3.12",
+   "return_used": true,
+   "alternatives": [
+    "os.path.splitdrive",
+    "os.path.split"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "p",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "os.path.splitroot(p)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "p"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "shutil.copy",
+   "qualname": "shutil.copy",
+   "kind": "function",
+   "description": "copy file data and permission bits; dst may be a directory",
+   "source_url": "https://docs.python.org/3/library/shutil.html#shutil.copy",
+   "pitfalls": [
+    "silently overwrites dst"
+   ],
+   "alternatives": [
+    "shutil.copy2",
+    "shutil.copyfile"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "src",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "follow_symlinks",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "shutil.copy(src, dst, *, follow_symlinks=True)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "src",
+    "dst",
+    "follow_symlinks"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "shutil.copy2",
+   "qualname": "shutil.copy2",
+   "kind": "function",
+   "description": "copy file data and metadata; dst may be a directory",
+   "source_url": "https://docs.python.org/3/library/shutil.html#shutil.copy2",
+   "pitfalls": [
+    "silently overwrites dst"
+   ],
+   "alternatives": [
+    "shutil.copy",
+    "shutil.copyfile"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "src",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "follow_symlinks",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "shutil.copy2(src, dst, *, follow_symlinks=True)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "src",
+    "dst",
+    "follow_symlinks"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "shutil.move",
+   "qualname": "shutil.move",
+   "kind": "function",
+   "description": "recursively move a file or directory to another location",
+   "source_url": "https://docs.python.org/3/library/shutil.html#shutil.move",
+   "alternatives": [
+    "os.rename",
+    "os.replace"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "src",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "copy_function",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "shutil.move(src, dst, copy_function=<function copy2 at 0x7fa7a2271260>)",
+   "min_args": 2,
+   "max_args": 3,
+   "keywords": [
+    "src",
+    "dst",
+    "copy_function"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "shutil.rmtree",
+   "qualname": "shutil.rmtree",
+   "kind": "function",
+   "description": "delete an entire directory tree",
+   "source_url": "https://docs.python.org/3/library/shutil.html#shutil.rmtree",
+   "added_params": {
+    "onexc": "3.12"
+   },
+   "deprecated_params": {
+    "onerror": "3.12"
+   },
+   "alternatives": [
+    "os.rmdir",
+    "os.removedirs"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "path",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "ignore_errors",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "onerror",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "dir_fd",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.11"
+    },
+    {
+     "name": "onexc",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.12"
+    }
+   ],
+   "signature": "shutil.rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None, _onexc_kwargs=False)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "path",
+    "ignore_errors",
+    "onerror",
+    "dir_fd",
+    "onexc"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "deprecated_params"
+    ]
+   },
+   "shapes": {
+    "3.9": [
+     [
+      "path",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "ignore_errors",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "onerror",
+      "pos_or_kw",
+      false
+     ]
+    ],
+    "3.10": [
+     [
+      "path",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "ignore_errors",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "onerror",
+      "pos_or_kw",
+      false
+     ]
+    ],
+    "3.11": [
+     [
+      "path",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "ignore_errors",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "onerror",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "dir_fd",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.12": [
+     [
+      "path",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "ignore_errors",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "onerror",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "onexc",
+      "kw_only",
+      false
+     ],
+     [
+      "dir_fd",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.13": [
+     [
+      "path",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "ignore_errors",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "onerror",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "onexc",
+      "kw_only",
+      false
+     ],
+     [
+      "dir_fd",
+      "kw_only",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "id": "shutil.which",
+   "qualname": "shutil.which",
+   "kind": "function",
+   "description": "return the path to an executable which would be run if cmd were called",
+   "source_url": "https://docs.python.org/3/library/shutil.html#shutil.which",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "cmd",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "mode",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "path",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "shutil.which(cmd, mode=1, path=None)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "cmd",
+    "mode",
+    "path"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "glob.glob",
+   "qualname": "glob.glob",
+   "kind": "function",
+   "description": "return a possibly empty list of path names that match a pattern",
+   "source_url": "https://docs.python.org/3/library/glob.html#glob.glob",
+   "added_params": {
+    "root_dir": "3.10",
+    "dir_fd": "3.10",
+    "include_hidden": "3.11"
+   },
+   "return_used": true,
+   "pitfalls": [
+    "order is arbitrary; recursive '**' needs recursive=True"
+   ],
+   "alternatives": [
+    "glob.iglob",
+    "os.walk",
+    "pathlib.Path.glob"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "pathname",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "recursive",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "root_dir",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.10"
+    },
+    {
+     "name": "dir_fd",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.10"
+    },
+    {
+     "name": "include_hidden",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.11"
+    }
+   ],
+   "signature": "glob.glob(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "pathname",
+    "recursive",
+    "root_dir",
+    "dir_fd",
+    "include_hidden"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   },
+   "shapes": {
+    "3.9": [
+     [
+      "pathname",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "recursive",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.10": [
+     [
+      "pathname",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "root_dir",
+      "kw_only",
+      false
+     ],
+     [
+      "dir_fd",
+      "kw_only",
+      false
+     ],
+     [
+      "recursive",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.11": [
+     [
+      "pathname",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "root_dir",
+      "kw_only",
+      false
+     ],
+     [
+      "dir_fd",
+      "kw_only",
+      false
+     ],
+     [
+      "recursive",
+      "kw_only",
+      false
+     ],
+     [
+      "include_hidden",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.12": [
+     [
+      "pathname",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "root_dir",
+      "kw_only",
+      false
+     ],
+     [
+      "dir_fd",
+      "kw_only",
+      false
+     ],
+     [
+      "recursive",
+      "kw_only",
+      false
+     ],
+     [
+      "include_hidden",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.13": [
+     [
+      "pathname",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "root_dir",
+      "kw_only",
+      false
+     ],
+     [
+      "dir_fd",
+      "kw_only",
+      false
+     ],
+     [
+      "recursive",
+      "kw_only",
+      false
+     ],
+     [
+      "include_hidden",
+      "kw_only",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pathlib.Path",
+   "qualname": "pathlib.Path",
+   "kind": "class",
+   "description": "concrete path object for the platform",
+   "source_url": "https://docs.python.org/3/library/pathlib.html#pathlib.Path",
+   "alternatives": [
+    "os.path.join",
+    "pathlib.PurePath"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "args",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "kwargs",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "pathlib.Path(*args, **kwargs)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "json.dumps",
+   "qualname": "json.dumps",
+   "kind": "function",
+   "description": "serialize obj to a JSON formatted str",
+   "source_url": "https://docs.python.org/3/library/json.html#json.dumps",
+   "return_used": true,
+   "raises": [
+    "TypeError"
+   ],
+   "alternatives": [
+    "json.dump",
+    "repr"
+   ],
+   "var_kw_names": [],
+   "var_kw_unless": [
+    "cls"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "skipkeys",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "ensure_ascii",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "check_circular",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "allow_nan",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "cls",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "indent",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "separators",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "default",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "sort_keys",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "kw",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "json.dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "json.load",
+   "qualname": "json.load",
+   "kind": "function",
+   "description": "deserialize a JSON document from a file object",
+   "source_url": "https://docs.python.org/3/library/json.html#json.load",
+   "removed_params": {
+    "encoding": "3.9"
+   },
+   "raises": [
+    "json.JSONDecodeError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "json.loads"
+   ],
+   "var_kw_names": [],
+   "var_kw_unless": [
+    "cls"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "fp",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "cls",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "object_hook",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "parse_float",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "parse_int",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "parse_constant",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "object_pairs_hook",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "kw",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "json.dump",
+   "qualname": "json.dump",
+   "kind": "function",
+   "description": "serialize obj as a JSON formatted stream to a file object",
+   "source_url": "https://docs.python.org/3/library/json.html#json.dump",
+   "raises": [
+    "TypeError"
+   ],
+   "alternatives": [
+    "json.dumps"
+   ],
+   "var_kw_names": [],
+   "var_kw_unless": [
+    "cls"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "fp",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "skipkeys",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "ensure_ascii",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "check_circular",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "allow_nan",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "cls",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "indent",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "separators",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "default",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "sort_keys",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "kw",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "json.dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "csv.reader",
+   "qualname": "csv.reader",
+   "kind": "function",
+   "description": "return a reader object that iterates over lines of a CSV file",
+   "source_url": "https://docs.python.org/3/library/csv.html#csv.reader",
+   "return_used": true,
+   "pitfalls": [
+    "open the file with newline=''"
+   ],
+   "alternatives": [
+    "csv.DictReader"
+   ],
+   "var_kw_names": [
+    "delimiter",
+    "doublequote",
+    "escapechar",
+    "lineterminator",
+    "quotechar",
+    "quoting",
+    "skipinitialspace",
+    "strict"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "dialect",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "fmtparams",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "csv.reader(iterable, /, dialect='excel', **fmtparams)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "csv.writer",
+   "qualname": "csv.writer",
+   "kind": "function",
+   "description": "return a writer object that converts data to delimited strings",
+   "source_url": "https://docs.python.org/3/library/csv.html#csv.writer",
+   "return_used": true,
+   "pitfalls": [
+    "open the file with newline=''"
+   ],
+   "alternatives": [
+    "csv.DictWriter"
+   ],
+   "var_kw_names": [
+    "delimiter",
+    "doublequote",
+    "escapechar",
+    "lineterminator",
+    "quotechar",
+    "quoting",
+    "skipinitialspace",
+    "strict"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "fileobj",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "dialect",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "fmtparams",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "csv.writer(fileobj, /, dialect='excel', **fmtparams)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "csv.DictReader",
+   "qualname": "csv.DictReader",
+   "kind": "class",
+   "description": "read CSV rows as dicts keyed by the header row",
+   "source_url": "https://docs.python.org/3/library/csv.html#csv.DictReader",
+   "alternatives": [
+    "csv.reader"
+   ],
+   "var_kw_names": [
+    "delimiter",
+    "doublequote",
+    "escapechar",
+    "lineterminator",
+    "quotechar",
+    "quoting",
+    "skipinitialspace",
+    "strict"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "f",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "fieldnames",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "restkey",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "restval",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "dialect",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "args",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "kwds",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "csv.DictReader(f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)",
+   "min_args": 1,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "csv.DictWriter",
+   "qualname": "csv.DictWriter",
+   "kind": "class",
+   "description": "write dicts as CSV rows; fieldnames is required",
+   "source_url": "https://docs.python.org/3/library/csv.html#csv.DictWriter",
+   "alternatives": [
+    "csv.writer"
+   ],
+   "var_kw_names": [
+    "delimiter",
+    "doublequote",
+    "escapechar",
+    "lineterminator",
+    "quotechar",
+    "quoting",
+    "skipinitialspace",
+    "strict"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "f",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "fieldnames",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "restval",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "extrasaction",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "dialect",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "args",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "kwds",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "csv.DictWriter(f, fieldnames, restval='', extrasaction='raise', dialect='excel', *args, **kwds)",
+   "min_args": 2,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.compile",
+   "qualname": "re.compile",
+   "kind": "function",
+   "description": "compile a regular expression pattern into a pattern object",
+   "source_url": "https://docs.python.org/3/library/re.html#re.compile",
+   "rules": [
+    {
+     "kind": "regex",
+     "arg": "pattern",
+     "index": 0,
+     "message": "re.compile(): pattern không phải biểu thức chính quy hợp lệ"
+    }
+   ],
+   "raises": [
+    "re.error"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "re.match",
+    "re.search"
+   ],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "flags",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "re.compile(pattern, flags=0)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "pattern",
+    "flags"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.match",
+   "qualname": "re.match",
+   "kind": "function",
+   "description": "match a pattern at the beginning of the string only",
+   "source_url": "https://docs.python.org/3/library/re.html#re.match",
+   "rules": [
+    {
+     "kind": "regex",
+     "arg": "pattern",
+     "index": 0,
+     "message": "re.match(): pattern không phải biểu thức chính quy hợp lệ"
+    }
+   ],
+   "raises": [
+    "re.error"
+   ],
+   "return_used": true,
+   "pitfalls": [
+    "anchors at the start only; use re.fullmatch for the whole string"
+   ],
+   "alternatives": [
+    "re.search",
+    "re.fullmatch"
+   ],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "string",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "flags",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "re.match(pattern, string, flags=0)",
+   "min_args": 2,
+   "max_args": 3,
+   "keywords": [
+    "pattern",
+    "string",
+    "flags"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.search",
+   "qualname": "re.search",
+   "kind": "function",
+   "description": "scan through string looking for the first match of the pattern",
+   "source_url": "https://docs.python.org/3/library/re.html#re.search",
+   "rules": [
+    {
+     "kind": "regex",
+     "arg": "pattern",
+     "index": 0,
+     "message": "re.search(): pattern không phải biểu thức chính quy hợp lệ"
+    }
+   ],
+   "raises": [
+    "re.error"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "re.match",
+    "re.findall"
+   ],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "string",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "flags",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "re.search(pattern, string, flags=0)",
+   "min_args": 2,
+   "max_args": 3,
+   "keywords": [
+    "pattern",
+    "string",
+    "flags"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.fullmatch",
+   "qualname": "re.fullmatch",
+   "kind": "function",
+   "description": "match the pattern against the whole string",
+   "source_url": "https://docs.python.org/3/library/re.html#re.fullmatch",
+   "rules": [
+    {
+     "kind": "regex",
+     "arg": "pattern",
+     "index": 0,
+     "message": "re.fullmatch(): pattern không phải biểu thức chính quy hợp lệ"
+    }
+   ],
+   "raises": [
+    "re.error"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "re.match",
+    "re.search"
+   ],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "string",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "flags",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "re.fullmatch(pattern, string, flags=0)",
+   "min_args": 2,
+   "max_args": 3,
+   "keywords": [
+    "pattern",
+    "string",
+    "flags"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.findall",
+   "qualname": "re.findall",
+   "kind": "function",
+   "description": "return all non-overlapping matches as a list of strings or tuples",
+   "source_url": "https://docs.python.org/3/library/re.html#re.findall",
+   "rules": [
+    {
+     "kind": "regex",
+     "arg": "pattern",
+     "index": 0,
+     "message": "re.findall(): pattern không phải biểu thức chính quy hợp lệ"
+    }
+   ],
+   "raises": [
+    "re.error"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "re.finditer",
+    "re.search"
+   ],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "string",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "flags",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "re.findall(pattern, string, flags=0)",
+   "min_args": 2,
+   "max_args": 3,
+   "keywords": [
+    "pattern",
+    "string",
+    "flags"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.sub",
+   "qualname": "re.sub",
+   "kind": "function",
+   "description": "replace occurrences of pattern in string; returns the new string",
+   "source_url": "https://docs.python.org/3/library/re.html#re.sub",
+   "rules": [
+    {
+     "kind": "regex",
+     "arg": "pattern",
+     "index": 0,
+     "message": "re.sub(): pattern không phải biểu thức chính quy hợp lệ"
+    },
+    {
+     "kind": "positional_deprecated",
+     "index": 3,
+     "arg": "count",
+     "since": "3.13",
+     "message": "re.sub(): truyền count theo vị trí bị deprecated từ Python 3.13, hãy dùng count="
+    }
+   ],
+   "probes": [
+    {
+     "code": "import re\nre.sub('a', 'b', 'aaa', 1)",
+     "expect": "warn:DeprecationWarning",
+     "from": "3.13"
+    }
+   ],
+   "raises": [
+    "re.error"
+   ],
+   "return_used": true,
+   "pitfalls": [
+    "strings are immutable: the result must be used"
+   ],
+   "alternatives": [
+    "re.subn",
+    "str.replace"
+   ],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "repl",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "string",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "count",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "flags",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "re.sub(pattern, repl, string, count=0, flags=0)",
+   "min_args": 3,
+   "max_args": 5,
+   "keywords": [
+    "pattern",
+    "repl",
+    "string",
+    "count",
+    "flags"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.split",
+   "qualname": "re.split",
+   "kind": "function",
+   "description": "split string by the occurrences of pattern",
+   "source_url": "https://docs.python.org/3/library/re.html#re.split",
+   "rules": [
+    {
+     "kind": "regex",
+     "arg": "pattern",
+     "index": 0,
+     "message": "re.split(): pattern không phải biểu thức chính quy hợp lệ"
+    },
+    {
+     "kind": "positional_deprecated",
+     "index": 2,
+     "arg": "maxsplit",
+     "since": "3.13",
+     "message": "re.split(): truyền maxsplit theo vị trí bị deprecated từ Python 3.13, hãy dùng maxsplit="
+    }
+   ],
+   "probes": [
+    {
+     "code": "import re\nre.split(',', 'a,b,c', 1)",
+     "expect": "warn:DeprecationWarning",
+     "from": "3.13"
+    }
+   ],
+   "raises": [
+    "re.error"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "str.split"
+   ],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "string",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "maxsplit",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "flags",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "re.split(pattern, string, maxsplit=0, flags=0)",
+   "min_args": 2,
+   "max_args": 4,
+   "keywords": [
+    "pattern",
+    "string",
+    "maxsplit",
+    "flags"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "re.escape",
+   "qualname": "re.escape",
+   "kind": "function",
+   "description": "escape special characters in pattern",
+   "source_url": "https://docs.python.org/3/library/re.html#re.escape",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "pattern",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "re.escape(pattern)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "pattern"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.seed",
+   "qualname": "random.seed",
+   "kind": "function",
+   "description": "initialize the random number generator",
+   "source_url": "https://docs.python.org/3/library/random.html#random.seed",
+   "alternatives": [
+    "random.Random"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "a",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "version",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "random.seed(a=None, version=2)",
+   "min_args": 0,
+   "max_args": 2,
+   "keywords": [
+    "a",
+    "version"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.shuffle",
+   "qualname": "random.shuffle",
+   "kind": "function",
+   "description": "shuffle a mutable sequence in place; returns None",
+   "source_url": "https://docs.python.org/3/library/random.html#random.shuffle",
+   "removed_params": {
+    "random": "3.11"
+   },
+   "deprecated_params": {
+    "random": "3.9"
+   },
+   "probes": [
+    {
+     "code": "import random\nrandom.shuffle([1, 2], random.random)",
+     "expect": "warn:DeprecationWarning",
+     "from": "3.9",
+     "until": "3.11"
+    }
+   ],
+   "pitfalls": [
+    "returns None; the list is shuffled in place"
+   ],
+   "alternatives": [
+    "random.sample"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "x",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "random",
+     "kind": "pos_or_kw",
+     "required": false,
+     "removed_in": "3.11"
+    }
+   ],
+   "signature": "random.shuffle(x)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "x"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.sample",
+   "qualname": "random.sample",
+   "kind": "function",
+   "description": "return k unique elements chosen from the population sequence",
+   "source_url": "https://docs.python.org/3/library/random.html#random.sample",
+   "raises": [
+    "ValueError",
+    "TypeError"
+   ],
+   "return_used": true,
+   "probes": [
+    {
+     "code": "import random\nrandom.sample({1, 2, 3}, 2)",
+     "expect": "TypeError",
+     "from": "3.11"
+    }
+   ],
+   "pitfalls": [
+    "a set population raises TypeError from 3.11"
+   ],
+   "alternatives": [
+    "random.choices",
+    "random.shuffle"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "population",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "k",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "counts",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "random.sample(population, k, *, counts=None)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "population",
+    "k",
+    "counts"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.uniform",
+   "qualname": "random.uniform",
+   "kind": "function",
+   "description": "return a random float N such that a <= N <= b",
+   "source_url": "https://docs.python.org/3/library/random.html#random.uniform",
+   "return_used": true,
+   "alternatives": [
+    "random.random",
+    "random.randint"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "a",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "b",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "random.uniform(a, b)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "a",
+    "b"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.choices",
+   "qualname": "random.choices",
+   "kind": "function",
+   "description": "return a list of k elements chosen with replacement",
+   "source_url": "https://docs.python.org/3/library/random.html#random.choices",
+   "return_used": true,
+   "alternatives": [
+    "random.choice",
+    "random.sample"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "population",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "weights",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "cum_weights",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "k",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "random.choices(population, weights=None, *, cum_weights=None, k=1)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "population",
+    "weights",
+    "cum_weights",
+    "k"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "random.binomialvariate",
+   "qualname": "random.binomialvariate",
+   "kind": "function",
+   "description": "binomial distribution: number of successes in n trials",
+   "source_url": "https://docs.python.org/3/library/random.html#random.binomialvariate",
+   "added_in": "3.12",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "n",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "p",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "random.binomialvariate(n=1, p=0.5)",
+   "min_args": 0,
+   "max_args": 2,
+   "keywords": [
+    "n",
+    "p"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "math.log",
+   "qualname": "math.log",
+   "kind": "function",
+   "description": "return the logarithm of x to the given base; x must be positive",
+   "source_url": "https://docs.python.org/3/library/math.html#math.log",
+   "signature_source": "manual",
+   "signature": "math.log(x[, base])",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [],
+   "rules": [
+    {
+     "kind": "positive",
+     "arg": "x",
+     "index": 0,
+     "message": "math.log(): x phải dương, nếu không gây ValueError"
+    },
+    {
+     "kind": "log_base",
+     "arg": "base",
+     "index": 1,
+     "message": "math.log(): base phải dương và khác 1"
+    }
+   ],
+   "raises": [
+    "ValueError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "math.log10",
+    "math.log2",
+    "math.log1p"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "math.factorial",
+   "qualname": "math.factorial",
+   "kind": "function",
+   "description": "return n factorial as an integer; n must be a non-negative int",
+   "source_url": "https://docs.python.org/3/library/math.html#math.factorial",
+   "rules": [
+    {
+     "kind": "non_negative",
+     "arg": "n",
+     "index": 0,
+     "message": "math.factorial(): n âm gây ValueError"
+    },
+    {
+     "kind": "int_type",
+     "arg": "n",
+     "index": 0,
+     "since": "3.10",
+     "message": "math.factorial(): từ Python 3.10 chỉ nhận int, số thực gây TypeError"
+    }
+   ],
+   "probes": [
+    {
+     "code": "import math\nmath.factorial(5.0)",
+     "expect": "TypeError",
+     "from": "3.10"
+    }
+   ],
+   "raises": [
+    "ValueError",
+    "TypeError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "math.prod",
+    "math.comb",
+    "math.perm"
+   ],
+   "params": [
+    {
+     "name": "x",
+     "kind": "pos_only",
+     "required": true,
+     "removed_in": "3.11"
+    },
+    {
+     "name": "n",
+     "kind": "pos_only",
+     "required": true,
+     "added_in": "3.11"
+    }
+   ],
+   "signature": "math.factorial(n, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "math.gcd",
+   "qualname": "math.gcd",
+   "kind": "function",
+   "description": "return the greatest common divisor of the integer arguments",
+   "source_url": "https://docs.python.org/3/library/math.html#math.gcd",
+   "return_used": true,
+   "alternatives": [
+    "math.lcm"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "integers",
+     "kind": "var_pos",
+     "required": false
+    }
+   ],
+   "signature": "math.gcd(*integers)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "math.isclose",
+   "qualname": "math.isclose",
+   "kind": "function",
+   "description": "return True if a and b are close to each other",
+   "source_url": "https://docs.python.org/3/library/math.html#math.isclose",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "a",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "b",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "rel_tol",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "abs_tol",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "a",
+    "b",
+    "rel_tol",
+    "abs_tol"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "math.comb",
+   "qualname": "math.comb",
+   "kind": "function",
+   "description": "number of ways to choose k items from n without repetition",
+   "source_url": "https://docs.python.org/3/library/math.html#math.comb",
+   "rules": [
+    {
+     "kind": "non_negative",
+     "arg": "n",
+     "index": 0,
+     "message": "math.comb(): n âm gây ValueError"
+    }
+   ],
+   "raises": [
+    "ValueError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "math.perm",
+    "itertools.combinations"
+   ],
+   "params": [
+    {
+     "name": "n",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "k",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "math.comb(n, k, /)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "math.cbrt",
+   "qualname": "math.cbrt",
+   "kind": "function",
+   "description": "return the cube root of x",
+   "source_url": "https://docs.python.org/3/library/math.html#math.cbrt",
+   "added_in": "3.11",
+   "return_used": true,
+   "alternatives": [
+    "math.pow"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "x",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "math.cbrt(x, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "statistics.mean",
+   "qualname": "statistics.mean",
+   "kind": "function",
+   "description": "arithmetic mean of data; raises StatisticsError if empty",
+   "source_url": "https://docs.python.org/3/library/statistics.html#statistics.mean",
+   "rules": [
+    {
+     "kind": "min_len",
+     "arg": "data",
+     "index": 0,
+     "min": 1,
+     "message": "statistics.mean(): dữ liệu rỗng gây StatisticsError"
+    }
+   ],
+   "raises": [
+    "statistics.StatisticsError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "statistics.fmean",
+    "statistics.median"
+   ],
+   "params": [
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "statistics.mean(data)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "data"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "statistics.median",
+   "qualname": "statistics.median",
+   "kind": "function",
+   "description": "median of data; raises StatisticsError if empty",
+   "source_url": "https://docs.python.org/3/library/statistics.html#statistics.median",
+   "rules": [
+    {
+     "kind": "min_len",
+     "arg": "data",
+     "index": 0,
+     "min": 1,
+     "message": "statistics.median(): dữ liệu rỗng gây StatisticsError"
+    }
+   ],
+   "raises": [
+    "statistics.StatisticsError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "statistics.mean",
+    "statistics.median_low"
+   ],
+   "params": [
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "statistics.median(data)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "data"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "statistics.stdev",
+   "qualname": "statistics.stdev",
+   "kind": "function",
+   "description": "sample standard deviation; needs at least two data points",
+   "source_url": "https://docs.python.org/3/library/statistics.html#statistics.stdev",
+   "rules": [
+    {
+     "kind": "min_len",
+     "arg": "data",
+     "index": 0,
+     "min": 2,
+     "message": "statistics.stdev(): cần ít nhất 2 điểm dữ liệu"
+    }
+   ],
+   "raises": [
+    "statistics.StatisticsError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "statistics.pstdev",
+    "statistics.variance"
+   ],
+   "params": [
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "xbar",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "statistics.stdev(data, xbar=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "data",
+    "xbar"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "statistics.fmean",
+   "qualname": "statistics.fmean",
+   "kind": "function",
+   "description": "fast floating-point arithmetic mean, optionally weighted",
+   "source_url": "https://docs.python.org/3/library/statistics.html#statistics.fmean",
+   "added_params": {
+    "weights": "3.11"
+   },
+   "return_used": true,
+   "alternatives": [
+    "statistics.mean"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "weights",
+     "kind": "pos_or_kw",
+     "required": false,
+     "added_in": "3.11"
+    }
+   ],
+   "signature": "statistics.fmean(data, weights=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "data",
+    "weights"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "time.time",
+   "qualname": "time.time",
+   "kind": "function",
+   "description": "return the time in seconds since the epoch as a float",
+   "source_url": "https://docs.python.org/3/library/time.html#time.time",
+   "return_used": true,
+   "alternatives": [
+    "time.monotonic",
+    "time.perf_counter"
+   ],
+   "rules": [],
+   "params": [],
+   "signature": "time.time()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "time.strftime",
+   "qualname": "time.strftime",
+   "kind": "function",
+   "description": "convert a time tuple to a string according to a format",
+   "source_url": "https://docs.python.org/3/library/time.html#time.strftime",
+   "return_used": true,
+   "signature_source": "manual",
+   "signature": "time.strftime(format[, t], /)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "datetime.datetime.now",
+   "qualname": "datetime.datetime.now",
+   "kind": "function",
+   "description": "return the current local date and time, or in tz if given",
+   "source_url": "https://docs.python.org/3/library/datetime.html#datetime.datetime.now",
+   "return_used": true,
+   "alternatives": [
+    "datetime.datetime.utcnow",
+    "time.time"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "tz",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "datetime.datetime.now(tz=None)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [
+    "tz"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "datetime.datetime.utcnow",
+   "qualname": "datetime.datetime.utcnow",
+   "kind": "function",
+   "description": "return the current UTC time as a naive datetime",
+   "source_url": "https://docs.python.org/3/library/datetime.html#datetime.datetime.utcnow",
+   "deprecated_in": "3.12",
+   "probes": [
+    {
+     "code": "import datetime\ndatetime.datetime.utcnow()",
+     "expect": "warn:DeprecationWarning",
+     "from": "3.12"
+    }
+   ],
+   "return_used": true,
+   "pitfalls": [
+    "result is naive; prefer datetime.now(timezone.utc)"
+   ],
+   "alternatives": [
+    "datetime.datetime.now"
+   ],
+   "rules": [],
+   "params": [],
+   "signature": "datetime.datetime.utcnow()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "datetime.datetime.utcfromtimestamp",
+   "qualname": "datetime.datetime.utcfromtimestamp",
+   "kind": "function",
+   "description": "return the UTC datetime for a POSIX timestamp as a naive datetime",
+   "source_url": "https://docs.python.org/3/library/datetime.html#datetime.datetime.utcfromtimestamp",
+   "deprecated_in": "3.12",
+   "probes": [
+    {
+     "code": "import datetime\ndatetime.datetime.utcfromtimestamp(0)",
+     "expect": "warn:DeprecationWarning",
+     "from": "3.12"
+    }
+   ],
+   "return_used": true,
+   "alternatives": [
+    "datetime.datetime.fromtimestamp"
+   ],
+   "signature_source": "manual",
+   "signature": "datetime.datetime.utcfromtimestamp(timestamp, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "datetime.datetime.strptime",
+   "qualname": "datetime.datetime.strptime",
+   "kind": "function",
+   "description": "parse a string into a datetime according to a format",
+   "source_url": "https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime",
+   "raises": [
+    "ValueError"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "datetime.datetime.fromisoformat"
+   ],
+   "signature_source": "manual",
+   "signature": "datetime.datetime.strptime(date_string, format, /)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "datetime.datetime.fromisoformat",
+   "qualname": "datetime.datetime.fromisoformat",
+   "kind": "function",
+   "description": "return a datetime from an ISO 8601 string",
+   "source_url": "https://docs.python.org/3/library/datetime.html#datetime.datetime.fromisoformat",
+   "raises": [
+    "ValueError"
+   ],
+   "return_used": true,
+   "pitfalls": [
+    "before 3.11 only the format emitted by isoformat() is accepted"
+   ],
+   "alternatives": [
+    "datetime.datetime.strptime"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "object",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "datetime.datetime.fromisoformat(object, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "datetime.timedelta",
+   "qualname": "datetime.timedelta",
+   "kind": "class",
+   "description": "a duration expressing the difference between two dates or times",
+   "source_url": "https://docs.python.org/3/library/datetime.html#datetime.timedelta",
+   "signature_source": "manual",
+   "signature": "datetime.timedelta(days=0, seconds=0, microseconds=0, milliseconds=0, minutes=0, hours=0, weeks=0)",
+   "min_args": 0,
+   "max_args": 7,
+   "keywords": [
+    "days",
+    "seconds",
+    "microseconds",
+    "milliseconds",
+    "minutes",
+    "hours",
+    "weeks"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "datetime.UTC",
+   "qualname": "datetime.UTC",
+   "kind": "attribute",
+   "description": "alias for datetime.timezone.utc",
+   "source_url": "https://docs.python.org/3/library/datetime.html#datetime.UTC",
+   "added_in": "3.11",
+   "alternatives": [
+    "datetime.timezone.utc"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "collections.Counter",
+   "qualname": "collections.Counter",
+   "kind": "class",
+   "description": "dict subclass for counting hashable objects",
+   "source_url": "https://docs.python.org/3/library/collections.html#collections.Counter",
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_only",
+     "required": false
+    },
+    {
+     "name": "kwds",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "collections.Counter(iterable=None, /, **kwds)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "collections.defaultdict",
+   "qualname": "collections.defaultdict",
+   "kind": "class",
+   "description": "dict subclass that calls a factory to supply missing values",
+   "source_url": "https://docs.python.org/3/library/collections.html#collections.defaultdict",
+   "signature_source": "manual",
+   "signature": "collections.defaultdict(default_factory=None, /, ...)",
+   "min_args": 0,
+   "max_args": 2,
+   "keywords": null,
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "collections.deque",
+   "qualname": "collections.deque",
+   "kind": "class",
+   "description": "list-like container with fast appends and pops on either end",
+   "source_url": "https://docs.python.org/3/library/collections.html#collections.deque",
+   "signature_source": "manual",
+   "signature": "collections.deque([iterable[, maxlen]])",
+   "min_args": 0,
+   "max_args": 2,
+   "keywords": [
+    "iterable",
+    "maxlen"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "collections.namedtuple",
+   "qualname": "collections.namedtuple",
+   "kind": "function",
+   "description": "factory for tuple subclasses with named fields",
+   "source_url": "https://docs.python.org/3/library/collections.html#collections.namedtuple",
+   "rules": [],
+   "params": [
+    {
+     "name": "typename",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "field_names",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "rename",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "defaults",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "module",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "collections.namedtuple(typename, field_names, *, rename=False, defaults=None, module=None)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "typename",
+    "field_names",
+    "rename",
+    "defaults",
+    "module"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "collections.Mapping",
+   "qualname": "collections.Mapping",
+   "kind": "class",
+   "description": "removed alias of collections.abc.Mapping",
+   "source_url": "https://docs.python.org/3/whatsnew/3.10.html#removed",
+   "removed_in": "3.10",
+   "alternatives": [
+    "collections.abc.Mapping"
+   ],
+   "rules": [],
+   "params": [],
+   "signature": "collections.Mapping()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "collections.Iterable",
+   "qualname": "collections.Iterable",
+   "kind": "class",
+   "description": "removed alias of collections.abc.Iterable",
+   "source_url": "https://docs.python.org/3/whatsnew/3.10.html#removed",
+   "removed_in": "3.10",
+   "alternatives": [
+    "collections.abc.Iterable"
+   ],
+   "rules": [],
+   "params": [],
+   "signature": "collections.Iterable()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "itertools.combinations",
+   "qualname": "itertools.combinations",
+   "kind": "function",
+   "description": "r-length subsequences of elements from the input iterable",
+   "source_url": "https://docs.python.org/3/library/itertools.html#itertools.combinations",
+   "rules": [
+    {
+     "kind": "non_negative",
+     "arg": "r",
+     "index": 1,
+     "message": "itertools.combinations(): r âm gây ValueError"
+    }
+   ],
+   "return_used": true,
+   "alternatives": [
+    "itertools.permutations",
+    "itertools.combinations_with_replacement",
+    "math.comb"
+   ],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "r",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "itertools.combinations(iterable, r)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "iterable",
+    "r"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "itertools.permutations",
+   "qualname": "itertools.permutations",
+   "kind": "function",
+   "description": "successive r-length permutations of elements in the iterable",
+   "source_url": "https://docs.python.org/3/library/itertools.html#itertools.permutations",
+   "return_used": true,
+   "alternatives": [
+    "itertools.combinations",
+    "itertools.product"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "r",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "itertools.permutations(iterable, r=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "iterable",
+    "r"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "itertools.product",
+   "qualname": "itertools.product",
+   "kind": "function",
+   "description": "cartesian product of input iterables",
+   "source_url": "https://docs.python.org/3/library/itertools.html#itertools.product",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "iterables",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "repeat",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "itertools.product(*iterables, repeat=1)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": [
+    "repeat"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "itertools.chain",
+   "qualname": "itertools.chain",
+   "kind": "function",
+   "description": "chain several iterables into one",
+   "source_url": "https://docs.python.org/3/library/itertools.html#itertools.chain",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "iterables",
+     "kind": "var_pos",
+     "required": false
+    }
+   ],
+   "signature": "itertools.chain(*iterables)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "itertools.groupby",
+   "qualname": "itertools.groupby",
+   "kind": "function",
+   "description": "make an iterator that returns consecutive keys and groups",
+   "source_url": "https://docs.python.org/3/library/itertools.html#itertools.groupby",
+   "return_used": true,
+   "pitfalls": [
+    "groups only consecutive items: sort by the same key first"
+   ],
+   "alternatives": [
+    "collections.defaultdict"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "key",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "itertools.groupby(iterable, key=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "iterable",
+    "key"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "itertools.pairwise",
+   "qualname": "itertools.pairwise",
+   "kind": "function",
+   "description": "return successive overlapping pairs taken from the input iterable",
+   "source_url": "https://docs.python.org/3/library/itertools.html#itertools.pairwise",
+   "added_in": "3.10",
+   "return_used": true,
+   "alternatives": [
+    "zip"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "itertools.pairwise(iterable, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "itertools.batched",
+   "qualname": "itertools.batched",
+   "kind": "function",
+   "description": "batch data from the iterable into tuples of length n",
+   "source_url": "https://docs.python.org/3/library/itertools.html#itertools.batched",
+   "added_in": "3.12",
+   "added_params": {
+    "strict": "3.13"
+   },
+   "return_used": true,
+   "alternatives": [
+    "itertools.islice"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "iterable",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "n",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "strict",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.13"
+    }
+   ],
+   "signature": "itertools.batched(iterable, n, *, strict=False)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "iterable",
+    "n",
+    "strict"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "functools.reduce",
+   "qualname": "functools.reduce",
+   "kind": "function",
+   "description": "apply a function of two arguments cumulatively to the items of an iterable",
+   "source_url": "https://docs.python.org/3/library/functools.html#functools.reduce",
+   "return_used": true,
+   "alternatives": [
+    "sum",
+    "math.prod"
+   ],
+   "signature_source": "manual",
+   "signature": "functools.reduce(function, iterable[, initial], /)",
+   "min_args": 2,
+   "max_args": 3,
+   "keywords": [],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "copy.deepcopy",
+   "qualname": "copy.deepcopy",
+   "kind": "function",
+   "description": "return a deep copy of x",
+   "source_url": "https://docs.python.org/3/library/copy.html#copy.deepcopy",
+   "return_used": true,
+   "alternatives": [
+    "copy.copy"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "x",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "memo",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "copy.deepcopy(x, memo=None, _nil=[])",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "x",
+    "memo"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "subprocess.run",
+   "qualname": "subprocess.run",
+   "kind": "function",
+   "description": "run a command, wait for it to complete and return a CompletedProcess",
+   "source_url": "https://docs.python.org/3/library/subprocess.html#subprocess.run",
+   "raises": [
+    "subprocess.CalledProcessError",
+    "subprocess.TimeoutExpired",
+    "FileNotFoundError"
+   ],
+   "pitfalls": [
+    "does not raise on a non-zero exit code unless check=True"
+   ],
+   "alternatives": [
+    "subprocess.check_output",
+    "subprocess.Popen"
+   ],
+   "var_kw_from": "subprocess.Popen",
+   "requires_args": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "popenargs",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "input",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "capture_output",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "timeout",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "check",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "kwargs",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "subprocess.run(*popenargs, input=None, capture_output=False, timeout=None, check=False, **kwargs)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "subprocess.check_output",
+   "qualname": "subprocess.check_output",
+   "kind": "function",
+   "description": "run a command and return its output; raises CalledProcessError on failure",
+   "source_url": "https://docs.python.org/3/library/subprocess.html#subprocess.check_output",
+   "return_used": true,
+   "alternatives": [
+    "subprocess.run"
+   ],
+   "var_kw_from": "subprocess.Popen",
+   "requires_args": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "popenargs",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "timeout",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "kwargs",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "subprocess.check_output(*popenargs, timeout=None, **kwargs)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "subprocess.Popen",
+   "qualname": "subprocess.Popen",
+   "kind": "class",
+   "description": "execute a child program in a new process",
+   "source_url": "https://docs.python.org/3/library/subprocess.html#subprocess.Popen",
+   "cleanup": "wait",
+   "alternatives": [
+    "subprocess.run"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "args",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "bufsize",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "executable",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "stdin",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "stdout",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "stderr",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "preexec_fn",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "close_fds",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "shell",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "cwd",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "env",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "universal_newlines",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "startupinfo",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "creationflags",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "restore_signals",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "start_new_session",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "pass_fds",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "user",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "group",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "extra_groups",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "encoding",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "errors",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "text",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "umask",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "pipesize",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.10"
+    },
+    {
+     "name": "process_group",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.11"
+    }
+   ],
+   "signature": "subprocess.Popen(args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, user=None, group=None, extra_groups=None, encoding=None, errors=None, text=None, umask=-1, pipesize=-1, process_group=None)",
+   "min_args": 1,
+   "max_args": 17,
+   "keywords": [
+    "args",
+    "bufsize",
+    "executable",
+    "stdin",
+    "stdout",
+    "stderr",
+    "preexec_fn",
+    "close_fds",
+    "shell",
+    "cwd",
+    "env",
+    "universal_newlines",
+    "startupinfo",
+    "creationflags",
+    "restore_signals",
+    "start_new_session",
+    "pass_fds",
+    "user",
+    "group",
+    "extra_groups",
+    "encoding",
+    "errors",
+    "text",
+    "umask",
+    "pipesize",
+    "process_group"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "hashlib.sha256",
+   "qualname": "hashlib.sha256",
+   "kind": "function",
+   "description": "return a SHA-256 hash object",
+   "source_url": "https://docs.python.org/3/library/hashlib.html#hashlib.sha256",
+   "return_used": true,
+   "alternatives": [
+    "hashlib.new",
+    "hashlib.md5"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "string",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "usedforsecurity",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": false,
+     "added_in": "3.13"
+    }
+   ],
+   "signature": "hashlib.sha256(data=b'', *, usedforsecurity=True, string=None)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [
+    "string",
+    "usedforsecurity",
+    "data"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [],
+    "signature_changed": [
+     "string"
+    ]
+   },
+   "shapes": {
+    "3.9": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.10": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.11": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.12": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.13": [
+     [
+      "data",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ],
+     [
+      "string",
+      "kw_only",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hashlib.md5",
+   "qualname": "hashlib.md5",
+   "kind": "function",
+   "description": "return an MD5 hash object (not for security)",
+   "source_url": "https://docs.python.org/3/library/hashlib.html#hashlib.md5",
+   "return_used": true,
+   "alternatives": [
+    "hashlib.sha256"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "string",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "usedforsecurity",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": false,
+     "added_in": "3.13"
+    }
+   ],
+   "signature": "hashlib.md5(data=b'', *, usedforsecurity=True, string=None)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [
+    "string",
+    "usedforsecurity",
+    "data"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [],
+    "signature_changed": [
+     "string"
+    ]
+   },
+   "shapes": {
+    "3.9": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.10": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.11": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.12": [
+     [
+      "string",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.13": [
+     [
+      "data",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "usedforsecurity",
+      "kw_only",
+      false
+     ],
+     [
+      "string",
+      "kw_only",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hashlib.file_digest",
+   "qualname": "hashlib.file_digest",
+   "kind": "function",
+   "description": "return a digest object updated with the contents of a file object",
+   "source_url": "https://docs.python.org/3/library/hashlib.html#hashlib.file_digest",
+   "added_in": "3.11",
+   "return_used": true,
+   "alternatives": [
+    "hashlib.sha256"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "fileobj",
+     "kind": "pos_only",
+     "required": true
+    },
+    {
+     "name": "digest",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "hashlib.file_digest(fileobj, digest, /, *, _bufsize=262144)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "tempfile.TemporaryDirectory",
+   "qualname": "tempfile.TemporaryDirectory",
+   "kind": "class",
+   "description": "create a temporary directory removed on cleanup",
+   "source_url": "https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory",
+   "cleanup": "close",
+   "alternatives": [
+    "tempfile.mkdtemp"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "suffix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "prefix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "dir",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "ignore_cleanup_errors",
+     "kind": "pos_or_kw",
+     "required": false,
+     "added_in": "3.10"
+    },
+    {
+     "name": "delete",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.12"
+    }
+   ],
+   "signature": "tempfile.TemporaryDirectory(suffix=None, prefix=None, dir=None, ignore_cleanup_errors=False, *, delete=True)",
+   "min_args": 0,
+   "max_args": 4,
+   "keywords": [
+    "suffix",
+    "prefix",
+    "dir",
+    "ignore_cleanup_errors",
+    "delete"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "tempfile.NamedTemporaryFile",
+   "qualname": "tempfile.NamedTemporaryFile",
+   "kind": "function",
+   "description": "create a named temporary file",
+   "source_url": "https://docs.python.org/3/library/tempfile.html#tempfile.NamedTemporaryFile",
+   "cleanup": "close",
+   "alternatives": [
+    "tempfile.TemporaryFile",
+    "tempfile.mkstemp"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "mode",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "buffering",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "encoding",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "newline",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "suffix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "prefix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "dir",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "delete",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "errors",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "delete_on_close",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.12"
+    }
+   ],
+   "signature": "tempfile.NamedTemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True, *, errors=None, delete_on_close=True)",
+   "min_args": 0,
+   "max_args": 8,
+   "keywords": [
+    "mode",
+    "buffering",
+    "encoding",
+    "newline",
+    "suffix",
+    "prefix",
+    "dir",
+    "delete",
+    "errors",
+    "delete_on_close"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "tempfile.mkdtemp",
+   "qualname": "tempfile.mkdtemp",
+   "kind": "function",
+   "description": "create a temporary directory; the caller must delete it",
+   "source_url": "https://docs.python.org/3/library/tempfile.html#tempfile.mkdtemp",
+   "return_used": true,
+   "alternatives": [
+    "tempfile.TemporaryDirectory"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "suffix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "prefix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "dir",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "tempfile.mkdtemp(suffix=None, prefix=None, dir=None)",
+   "min_args": 0,
+   "max_args": 3,
+   "keywords": [
+    "suffix",
+    "prefix",
+    "dir"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "sqlite3.connect",
+   "qualname": "sqlite3.connect",
+   "kind": "function",
+   "description": "open a connection to an SQLite database",
+   "source_url": "https://docs.python.org/3/library/sqlite3.html#sqlite3.connect",
+   "cleanup": "close",
+   "pitfalls": [
+    "'with conn:' commits or rolls back but does not close the connection"
+   ],
+   "signature_source": "manual",
+   "signature": "sqlite3.connect(database, timeout=5.0, detect_types=0, isolation_level='DEFERRED', check_same_thread=True, factory=Connection, cached_statements=128, uri=False, *, autocommit=...)",
+   "min_args": 1,
+   "max_args": 8,
+   "keywords": [
+    "database",
+    "timeout",
+    "detect_types",
+    "isolation_level",
+    "check_same_thread",
+    "factory",
+    "cached_statements",
+    "uri",
+    "autocommit"
+   ],
+   "added_params": {
+    "autocommit": "3.12"
+   },
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "params",
+     "signature"
+    ]
+   }
+  },
+  {
+   "id": "zipfile.ZipFile",
+   "qualname": "zipfile.ZipFile",
+   "kind": "class",
+   "description": "open a ZIP file for reading or writing",
+   "source_url": "https://docs.python.org/3/library/zipfile.html#zipfile.ZipFile",
+   "cleanup": "close",
+   "raises": [
+    "zipfile.BadZipFile"
+   ],
+   "alternatives": [
+    "shutil.make_archive",
+    "tarfile.open"
+   ],
+   "rules": [
+    {
+     "kind": "choices",
+     "arg": "mode",
+     "index": 1,
+     "values": [
+      "r",
+      "w",
+      "x",
+      "a"
+     ],
+     "message": "zipfile.ZipFile(): mode phải là 'r', 'w', 'x' hoặc 'a'"
+    }
+   ],
+   "params": [
+    {
+     "name": "file",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "mode",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "compression",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "allowZip64",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "compresslevel",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "strict_timestamps",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "metadata_encoding",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.11"
+    }
+   ],
+   "signature": "zipfile.ZipFile(file, mode='r', compression=0, allowZip64=True, compresslevel=None, *, strict_timestamps=True, metadata_encoding=None)",
+   "min_args": 1,
+   "max_args": 5,
+   "keywords": [
+    "file",
+    "mode",
+    "compression",
+    "allowZip64",
+    "compresslevel",
+    "strict_timestamps",
+    "metadata_encoding"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "tarfile.open",
+   "qualname": "tarfile.open",
+   "kind": "function",
+   "description": "return a TarFile object for the path name",
+   "source_url": "https://docs.python.org/3/library/tarfile.html#tarfile.open",
+   "cleanup": "close",
+   "alternatives": [
+    "zipfile.ZipFile"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "name",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "mode",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "fileobj",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "bufsize",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "kwargs",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "tarfile.open(name=None, mode='r', fileobj=None, bufsize=10240, **kwargs)",
+   "min_args": 0,
+   "max_args": 4,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "urllib.request.urlopen",
+   "qualname": "urllib.request.urlopen",
+   "kind": "function",
+   "description": "open a URL and return a response object",
+   "source_url": "https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen",
+   "cleanup": "close",
+   "raises": [
+    "urllib.error.URLError",
+    "urllib.error.HTTPError"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "url",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "data",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "timeout",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "cafile",
+     "kind": "kw_only",
+     "required": false,
+     "removed_in": "3.13"
+    },
+    {
+     "name": "capath",
+     "kind": "kw_only",
+     "required": false,
+     "removed_in": "3.13"
+    },
+    {
+     "name": "cadefault",
+     "kind": "kw_only",
+     "required": false,
+     "removed_in": "3.13"
+    },
+    {
+     "name": "context",
+     "kind": "kw_only",
+     "required": false
+    }
+   ],
+   "signature": "urllib.request.urlopen(url, data=None, timeout=<object object at 0x7fa7a2580a80>, *, context=None)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "url",
+    "data",
+    "timeout",
+    "context"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "urllib.parse.urlparse",
+   "qualname": "urllib.parse.urlparse",
+   "kind": "function",
+   "description": "parse a URL into six components",
+   "source_url": "https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlparse",
+   "return_used": true,
+   "alternatives": [
+    "urllib.parse.urlsplit"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "url",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "scheme",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "allow_fragments",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "urllib.parse.urlparse(url, scheme='', allow_fragments=True)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "url",
+    "scheme",
+    "allow_fragments"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "uuid.uuid4",
+   "qualname": "uuid.uuid4",
+   "kind": "function",
+   "description": "generate a random UUID",
+   "source_url": "https://docs.python.org/3/library/uuid.html#uuid.uuid4",
+   "return_used": true,
+   "rules": [],
+   "params": [],
+   "signature": "uuid.uuid4()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "base64.b64encode",
+   "qualname": "base64.b64encode",
+   "kind": "function",
+   "description": "encode a bytes-like object using Base64 and return bytes",
+   "source_url": "https://docs.python.org/3/library/base64.html#base64.b64encode",
+   "return_used": true,
+   "alternatives": [
+    "base64.urlsafe_b64encode"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "s",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "altchars",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "base64.b64encode(s, altchars=None)",
+   "min_args": 1,
+   "max_args": 2,
+   "keywords": [
+    "s",
+    "altchars"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "base64.b64decode",
+   "qualname": "base64.b64decode",
+   "kind": "function",
+   "description": "decode a Base64 encoded bytes-like object or ASCII string",
+   "source_url": "https://docs.python.org/3/library/base64.html#base64.b64decode",
+   "return_used": true,
+   "raises": [
+    "binascii.Error"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "s",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "altchars",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "validate",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "base64.b64decode(s, altchars=None, validate=False)",
+   "min_args": 1,
+   "max_args": 3,
+   "keywords": [
+    "s",
+    "altchars",
+    "validate"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "logging.basicConfig",
+   "qualname": "logging.basicConfig",
+   "kind": "function",
+   "description": "basic configuration for the logging system",
+   "source_url": "https://docs.python.org/3/library/logging.html#logging.basicConfig",
+   "pitfalls": [
+    "does nothing if the root logger already has handlers unless force=True"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "kwargs",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "logging.basicConfig(**kwargs)",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "logging.getLogger",
+   "qualname": "logging.getLogger",
+   "kind": "function",
+   "description": "return a logger with the specified name",
+   "source_url": "https://docs.python.org/3/library/logging.html#logging.getLogger",
+   "return_used": true,
+   "rules": [],
+   "params": [
+    {
+     "name": "name",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "logging.getLogger(name=None)",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [
+    "name"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "logging.warn",
+   "qualname": "logging.warn",
+   "kind": "function",
+   "description": "deprecated alias of logging.warning; emits DeprecationWarning when called",
+   "source_url": "https://docs.python.org/3/library/logging.html#logging.warning",
+   "deprecated_in": "3.3",
+   "probes": [
+    {
+     "code": "import logging\nlogging.disable(logging.CRITICAL)\nlogging.warn('x')",
+     "expect": "warn:DeprecationWarning"
+    }
+   ],
+   "alternatives": [
+    "logging.warning"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "msg",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "args",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "kwargs",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "logging.warn(msg, *args, **kwargs)",
+   "min_args": 1,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "locale.getdefaultlocale",
+   "qualname": "locale.getdefaultlocale",
+   "kind": "function",
+   "description": "determine the default locale settings",
+   "source_url": "https://docs.python.org/3/library/locale.html#locale.getdefaultlocale",
+   "deprecated_in": "3.11",
+   "probes": [
+    {
+     "code": "import locale\nlocale.getdefaultlocale()",
+     "expect": "warn:DeprecationWarning",
+     "from": "3.11",
+     "until": "3.13"
+    }
+   ],
+   "pitfalls": [
+    "Python 3.13 stopped emitting the runtime warning although the docs still mark it deprecated"
+   ],
+   "return_used": true,
+   "alternatives": [
+    "locale.getlocale",
+    "locale.getencoding"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "envvars",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "locale.getdefaultlocale(envvars=('LC_ALL', 'LC_CTYPE', 'LANG', 'LANGUAGE'))",
+   "min_args": 0,
+   "max_args": 1,
+   "keywords": [
+    "envvars"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "inspect.getargspec",
+   "qualname": "inspect.getargspec",
+   "kind": "function",
+   "description": "removed; use inspect.signature or getfullargspec",
+   "source_url": "https://docs.python.org/3/whatsnew/3.11.html#removed",
+   "removed_in": "3.11",
+   "deprecated_in": "3.0",
+   "probes": [
+    {
+     "code": "import inspect\ninspect.getargspec(lambda a: a)",
+     "expect": "warn:DeprecationWarning"
+    }
+   ],
+   "alternatives": [
+    "inspect.signature",
+    "inspect.getfullargspec"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "func",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "inspect.getargspec(func)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "func"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "inspect.signature",
+   "qualname": "inspect.signature",
+   "kind": "function",
+   "description": "return a Signature object for a callable",
+   "source_url": "https://docs.python.org/3/library/inspect.html#inspect.signature",
+   "return_used": true,
+   "raises": [
+    "ValueError",
+    "TypeError"
+   ],
+   "alternatives": [
+    "inspect.getfullargspec"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "obj",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "follow_wrapped",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "globals",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.10"
+    },
+    {
+     "name": "locals",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.10"
+    },
+    {
+     "name": "eval_str",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.10"
+    }
+   ],
+   "signature": "inspect.signature(obj, *, follow_wrapped=True, globals=None, locals=None, eval_str=False)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "obj",
+    "follow_wrapped",
+    "globals",
+    "locals",
+    "eval_str"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "asyncio.coroutine",
+   "qualname": "asyncio.coroutine",
+   "kind": "function",
+   "description": "removed generator-based coroutine decorator",
+   "source_url": "https://docs.python.org/3/whatsnew/3.11.html#removed",
+   "removed_in": "3.11",
+   "alternatives": [
+    "async def"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "func",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "asyncio.coroutine(func)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "func"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "asyncio.TaskGroup",
+   "qualname": "asyncio.TaskGroup",
+   "kind": "class",
+   "description": "asynchronous context manager holding a group of tasks",
+   "source_url": "https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup",
+   "added_in": "3.11",
+   "alternatives": [
+    "asyncio.gather"
+   ],
+   "rules": [],
+   "params": [],
+   "signature": "asyncio.TaskGroup()",
+   "min_args": 0,
+   "max_args": 0,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "asyncio.timeout",
+   "qualname": "asyncio.timeout",
+   "kind": "function",
+   "description": "asynchronous context manager limiting time spent on something",
+   "source_url": "https://docs.python.org/3/library/asyncio-task.html#asyncio.timeout",
+   "added_in": "3.11",
+   "alternatives": [
+    "asyncio.wait_for"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "delay",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "asyncio.timeout(delay: Optional[float]) -> asyncio.timeouts.Timeout",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "delay"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "asyncio.run",
+   "qualname": "asyncio.run",
+   "kind": "function",
+   "description": "execute a coroutine and return the result",
+   "source_url": "https://docs.python.org/3/library/asyncio-runner.html#asyncio.run",
+   "rules": [],
+   "params": [
+    {
+     "name": "main",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "debug",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "loop_factory",
+     "kind": "kw_only",
+     "required": false,
+     "added_in": "3.12"
+    }
+   ],
+   "signature": "asyncio.run(main, *, debug=None, loop_factory=None)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "main",
+    "debug",
+    "loop_factory"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "unittest.makeSuite",
+   "qualname": "unittest.makeSuite",
+   "kind": "function",
+   "description": "removed helper; use TestLoader.loadTestsFromTestCase",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#unittest",
+   "deprecated_in": "3.11",
+   "removed_in": "3.13",
+   "alternatives": [
+    "unittest.TestLoader"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "testCaseClass",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "prefix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "sortUsing",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "suiteClass",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "unittest.makeSuite(testCaseClass, prefix='test', sortUsing=<function three_way_cmp at 0x7f2323a43ba0>, suiteClass=<class 'unittest.suite.TestSuite'>)",
+   "min_args": 1,
+   "max_args": 4,
+   "keywords": [
+    "testCaseClass",
+    "prefix",
+    "sortUsing",
+    "suiteClass"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "deprecated_in"
+    ]
+   }
+  },
+  {
+   "id": "unittest.findTestCases",
+   "qualname": "unittest.findTestCases",
+   "kind": "function",
+   "description": "removed helper; use TestLoader.loadTestsFromModule",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#unittest",
+   "deprecated_in": "3.11",
+   "removed_in": "3.13",
+   "alternatives": [
+    "unittest.TestLoader"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "module",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "prefix",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "sortUsing",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "suiteClass",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "unittest.findTestCases(module, prefix='test', sortUsing=<function three_way_cmp at 0x7f2323a43ba0>, suiteClass=<class 'unittest.suite.TestSuite'>)",
+   "min_args": 1,
+   "max_args": 4,
+   "keywords": [
+    "module",
+    "prefix",
+    "sortUsing",
+    "suiteClass"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [
+     "deprecated_in"
+    ]
+   }
+  },
+  {
+   "id": "ssl.wrap_socket",
+   "qualname": "ssl.wrap_socket",
+   "kind": "function",
+   "description": "removed; use SSLContext.wrap_socket",
+   "source_url": "https://docs.python.org/3/whatsnew/3.12.html#ssl",
+   "removed_in": "3.12",
+   "alternatives": [
+    "ssl.SSLContext"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "sock",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "keyfile",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "certfile",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "server_side",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "cert_reqs",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "ssl_version",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "ca_certs",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "do_handshake_on_connect",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "suppress_ragged_eofs",
+     "kind": "pos_or_kw",
+     "required": false
+    },
+    {
+     "name": "ciphers",
+     "kind": "pos_or_kw",
+     "required": false
+    }
+   ],
+   "signature": "ssl.wrap_socket(sock, keyfile=None, certfile=None, server_side=False, cert_reqs=<VerifyMode.CERT_NONE: 0>, ssl_version=<_SSLMethod.PROTOCOL_TLS: 2>, ca_certs=None, do_handshake_on_connect=True, suppress_ragged_eofs=True, ciphers=None)",
+   "min_args": 1,
+   "max_args": 10,
+   "keywords": [
+    "sock",
+    "keyfile",
+    "certfile",
+    "server_side",
+    "cert_reqs",
+    "ssl_version",
+    "ca_certs",
+    "do_handshake_on_connect",
+    "suppress_ragged_eofs",
+    "ciphers"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "configparser.SafeConfigParser",
+   "qualname": "configparser.SafeConfigParser",
+   "kind": "class",
+   "description": "removed alias of ConfigParser",
+   "source_url": "https://docs.python.org/3/whatsnew/3.12.html#configparser",
+   "removed_in": "3.12",
+   "alternatives": [
+    "configparser.ConfigParser"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "args",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "kwargs",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "configparser.SafeConfigParser(*args, **kwargs)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "pkgutil.find_loader",
+   "qualname": "pkgutil.find_loader",
+   "kind": "function",
+   "description": "deprecated; use importlib.util.find_spec",
+   "source_url": "https://docs.python.org/3/library/pkgutil.html#pkgutil.find_loader",
+   "deprecated_in": "3.12",
+   "probes": [
+    {
+     "code": "import pkgutil\npkgutil.find_loader('json')",
+     "expect": "warn:DeprecationWarning",
+     "from": "3.12"
+    }
+   ],
+   "return_used": true,
+   "alternatives": [
+    "importlib.util.find_spec"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "fullname",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "pkgutil.find_loader(fullname)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "fullname"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "binascii.b2a_hqx",
+   "qualname": "binascii.b2a_hqx",
+   "kind": "function",
+   "description": "removed binhex helper",
+   "source_url": "https://docs.python.org/3/whatsnew/3.11.html#removed",
+   "removed_in": "3.11",
+   "alternatives": [
+    "base64.b64encode"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "data",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "binascii.b2a_hqx(data, /)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "contextlib.chdir",
+   "qualname": "contextlib.chdir",
+   "kind": "class",
+   "description": "context manager that changes the working directory",
+   "source_url": "https://docs.python.org/3/library/contextlib.html#contextlib.chdir",
+   "added_in": "3.11",
+   "alternatives": [
+    "os.chdir"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "path",
+     "kind": "pos_or_kw",
+     "required": true
+    }
+   ],
+   "signature": "contextlib.chdir(path)",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [
+    "path"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "enum.StrEnum",
+   "qualname": "enum.StrEnum",
+   "kind": "class",
+   "description": "enum whose members are also strings",
+   "source_url": "https://docs.python.org/3/library/enum.html#enum.StrEnum",
+   "added_in": "3.11",
+   "alternatives": [
+    "enum.Enum"
+   ],
+   "rules": [],
+   "params": [
+    {
+     "name": "value",
+     "kind": "pos_or_kw",
+     "required": true,
+     "removed_in": "3.12"
+    },
+    {
+     "name": "names",
+     "kind": "pos_or_kw",
+     "required": true
+    },
+    {
+     "name": "module",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "qualname",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "type",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "start",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "boundary",
+     "kind": "kw_only",
+     "required": false
+    },
+    {
+     "name": "new_class_name",
+     "kind": "pos_only",
+     "required": true,
+     "added_in": "3.12"
+    }
+   ],
+   "signature": "enum.StrEnum(new_class_name, /, names, *, module=None, qualname=None, type=None, start=1, boundary=None)",
+   "min_args": 2,
+   "max_args": 2,
+   "keywords": [
+    "names",
+    "module",
+    "qualname",
+    "type",
+    "start",
+    "boundary"
+   ],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": [],
+    "signature_changed": [
+     "names"
+    ]
+   },
+   "shapes": {
+    "3.11": [
+     [
+      "value",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "names",
+      "pos_or_kw",
+      false
+     ],
+     [
+      "module",
+      "kw_only",
+      false
+     ],
+     [
+      "qualname",
+      "kw_only",
+      false
+     ],
+     [
+      "type",
+      "kw_only",
+      false
+     ],
+     [
+      "start",
+      "kw_only",
+      false
+     ],
+     [
+      "boundary",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.12": [
+     [
+      "new_class_name",
+      "pos_only",
+      true
+     ],
+     [
+      "names",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "module",
+      "kw_only",
+      false
+     ],
+     [
+      "qualname",
+      "kw_only",
+      false
+     ],
+     [
+      "type",
+      "kw_only",
+      false
+     ],
+     [
+      "start",
+      "kw_only",
+      false
+     ],
+     [
+      "boundary",
+      "kw_only",
+      false
+     ]
+    ],
+    "3.13": [
+     [
+      "new_class_name",
+      "pos_only",
+      true
+     ],
+     [
+      "names",
+      "pos_or_kw",
+      true
+     ],
+     [
+      "module",
+      "kw_only",
+      false
+     ],
+     [
+      "qualname",
+      "kw_only",
+      false
+     ],
+     [
+      "type",
+      "kw_only",
+      false
+     ],
+     [
+      "start",
+      "kw_only",
+      false
+     ],
+     [
+      "boundary",
+      "kw_only",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "id": "typing.Self",
+   "qualname": "typing.Self",
+   "kind": "attribute",
+   "description": "special form for the enclosing class",
+   "source_url": "https://docs.python.org/3/library/typing.html#typing.Self",
+   "added_in": "3.11",
+   "rules": [],
+   "params": [
+    {
+     "name": "args",
+     "kind": "var_pos",
+     "required": false
+    },
+    {
+     "name": "kwds",
+     "kind": "var_kw",
+     "required": false
+    }
+   ],
+   "signature": "typing.Self(*args, **kwds)",
+   "min_args": 0,
+   "max_args": 99,
+   "keywords": null,
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "typing.override",
+   "qualname": "typing.override",
+   "kind": "function",
+   "description": "decorator marking a method as overriding a base method",
+   "source_url": "https://docs.python.org/3/library/typing.html#typing.override",
+   "added_in": "3.12",
+   "rules": [],
+   "params": [
+    {
+     "name": "method",
+     "kind": "pos_only",
+     "required": true
+    }
+   ],
+   "signature": "typing.override(method: F, /) -> F",
+   "min_args": 1,
+   "max_args": 1,
+   "keywords": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "tomllib",
+   "qualname": "tomllib",
+   "kind": "module",
+   "description": "parse TOML documents",
+   "source_url": "https://docs.python.org/3/library/tomllib.html",
+   "added_in": "3.11",
+   "alternatives": [
+    "json",
+    "configparser"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "distutils",
+   "qualname": "distutils",
+   "kind": "module",
+   "description": "removed build/packaging framework (PEP 632)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.12.html#distutils",
+   "removed_in": "3.12",
+   "deprecated_in": "3.10",
+   "alternatives": [
+    "setuptools",
+    "sysconfig",
+    "shutil"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "imp",
+   "qualname": "imp",
+   "kind": "module",
+   "description": "removed import machinery helpers",
+   "source_url": "https://docs.python.org/3/whatsnew/3.12.html#imp",
+   "removed_in": "3.12",
+   "deprecated_in": "3.4",
+   "alternatives": [
+    "importlib"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "asyncore",
+   "qualname": "asyncore",
+   "kind": "module",
+   "description": "removed asynchronous socket handler",
+   "source_url": "https://docs.python.org/3/whatsnew/3.12.html#removed",
+   "removed_in": "3.12",
+   "deprecated_in": "3.6",
+   "alternatives": [
+    "asyncio"
+   ],
+   "rules": [],
+   "import_warning_from": "3.10",
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "asynchat",
+   "qualname": "asynchat",
+   "kind": "module",
+   "description": "removed asynchronous socket command/response handler",
+   "source_url": "https://docs.python.org/3/whatsnew/3.12.html#removed",
+   "removed_in": "3.12",
+   "deprecated_in": "3.6",
+   "alternatives": [
+    "asyncio"
+   ],
+   "rules": [],
+   "import_warning_from": "3.10",
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "smtpd",
+   "qualname": "smtpd",
+   "kind": "module",
+   "description": "removed SMTP server",
+   "source_url": "https://docs.python.org/3/whatsnew/3.12.html#removed",
+   "removed_in": "3.12",
+   "deprecated_in": "3.6",
+   "alternatives": [
+    "aiosmtpd"
+   ],
+   "rules": [],
+   "import_warning_from": "3.10",
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "cgi",
+   "qualname": "cgi",
+   "kind": "module",
+   "description": "removed CGI support (PEP 594)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#pep-594-remove-dead-batteries-from-the-standard-library",
+   "removed_in": "3.13",
+   "deprecated_in": "3.11",
+   "alternatives": [
+    "email.message",
+    "urllib.parse"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "cgitb",
+   "qualname": "cgitb",
+   "kind": "module",
+   "description": "removed CGI traceback manager (PEP 594)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#pep-594-remove-dead-batteries-from-the-standard-library",
+   "removed_in": "3.13",
+   "deprecated_in": "3.11",
+   "alternatives": [
+    "traceback"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "imghdr",
+   "qualname": "imghdr",
+   "kind": "module",
+   "description": "removed image type detection (PEP 594)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#pep-594-remove-dead-batteries-from-the-standard-library",
+   "removed_in": "3.13",
+   "deprecated_in": "3.11",
+   "alternatives": [
+    "mimetypes"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "telnetlib",
+   "qualname": "telnetlib",
+   "kind": "module",
+   "description": "removed Telnet client (PEP 594)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#pep-594-remove-dead-batteries-from-the-standard-library",
+   "removed_in": "3.13",
+   "deprecated_in": "3.11",
+   "alternatives": [
+    "socket"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "pipes",
+   "qualname": "pipes",
+   "kind": "module",
+   "description": "removed shell pipeline interface (PEP 594)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#pep-594-remove-dead-batteries-from-the-standard-library",
+   "removed_in": "3.13",
+   "deprecated_in": "3.11",
+   "alternatives": [
+    "subprocess",
+    "shlex"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "crypt",
+   "qualname": "crypt",
+   "kind": "module",
+   "description": "removed Unix password hashing (PEP 594)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#pep-594-remove-dead-batteries-from-the-standard-library",
+   "removed_in": "3.13",
+   "deprecated_in": "3.11",
+   "alternatives": [
+    "hashlib"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  },
+  {
+   "id": "uu",
+   "qualname": "uu",
+   "kind": "module",
+   "description": "removed uuencode support (PEP 594)",
+   "source_url": "https://docs.python.org/3/whatsnew/3.13.html#pep-594-remove-dead-batteries-from-the-standard-library",
+   "removed_in": "3.13",
+   "deprecated_in": "3.11",
+   "alternatives": [
+    "base64"
+   ],
+   "rules": [],
+   "verified": {
+    "status": "probed",
+    "pythons": [
+     "3.9",
+     "3.10",
+     "3.11",
+     "3.12",
+     "3.13"
+    ],
+    "unprobed_facts": []
+   }
+  }
+ ],
+ "verified_with": {
+  "3.9": "CPython 3.9",
+  "3.10": "CPython 3.10",
+  "3.11": "CPython 3.11",
+  "3.12": "CPython 3.12",
+  "3.13": "CPython 3.13"
+ }
 }
