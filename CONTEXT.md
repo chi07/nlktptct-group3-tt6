@@ -1,5 +1,15 @@
 # Bàn giao CodeTrust
 
+## S05 — truy vết lưu ứng viên bị bác bỏ, unit chưa liên kết, provider chat-completions tùy chọn (nhánh `feat/s05`, 2026-11-26)
+
+- Thiết kế add-on, không sửa `vlp.py`, `server.py`, `benchmark/run.py`: `vlp_patch.py` (vá hàm có hoàn tác), `llm_provider.py` (OpenRouter/Groq/Qwen/DeepSeek/Ollama qua `/chat/completions`), `vlp_extras.py` (add-on `judge`, `decomposition`, `dedupe`, `trace`), `benchmark/run_resumable.py`. Không gọi `install()` thì luồng chung giữ nguyên. Hướng dẫn và giới hạn: `docs/optional_llm_provider.md`.
+- Add-on `trace` ghi mọi ứng viên top-3 với trạng thái `rejected` (kèm lý do) hoặc `no_judgment` vào `review.rejected_candidates`, tính unit prompt/tài liệu chưa liên kết bằng mã vào `review.unlinked` (bỏ `kind=context`, cờ `had_candidates`) và đưa cho bước mismatch.
+- Phát hiện lỗi thiết kế ở judge chung: prompt hỏi mã có *triển khai đúng* yêu cầu không, nên mã sai bị loại khỏi liên kết và bước mismatch không thấy (`price * 0.15` cho "giảm 15%" không ra finding). Add-on `judge` chỉ xét tương ứng. Nên cân nhắc đưa vào `vlp.py` chung.
+- `run_resumable.py`: lưu sau từng ca, dừng khi hết quota (cả provider add-on lẫn đường OpenAI gốc), `--resume` từ chối trộn cấu hình (provider, model, embedding, add-on, hash mã đường chấm điểm), ca lỗi nhà cung cấp bị loại khỏi điểm thay vì tính là "không phát hiện".
+- S03 bằng LLM: `reports/s03_groq_qwen3.8-27b_addons.json` (Qwen3.8-27B/Groq, 4 add-on, embedding lexical, 21/21 ca, 18/11/2026): tp=7 fp=6 fn=7, P=0,54, R=0,50. Chạy trên mã trước khi merge main ngày 26/11; sau merge `server.py` (dựng statement) đã đổi nên cần chạy lại để xác nhận. Mỗi nhóm chỉ 1–2 ca dương và prompt đã chỉnh trên chính corpus, nên số liệu chỉ mang tính thăm dò.
+- Kiểm thử: 44 test của phần này (`test_llm_provider_optional.py`, `test_vlp_extras.py`, `test_run_resumable.py`, `test_vlp_retrieval_judge.py` cho `retrieve_candidates`/`judge_links` chung). `make test` sau merge main: 160 test đạt, 18 skip (Python 3.14, Git 2.25).
+- Chưa làm: nhãn trace chuẩn để đo precision/recall của truy hồi và judge; embedding thần kinh thay lexical; hiển thị `rejected_candidates`/`unlinked` trên giao diện; chạy lại S03 sau merge và với model thứ hai.
+
 ## S06 — API knowledge base và verifier theo phiên bản (nhánh `feat/s06`, 2026-11-21)
 
 - KB `codetrust/apikb/python_stdlib.json` tăng từ 10 lên 186 mục. Mỗi mục có tham số theo từng phiên bản, dữ kiện added/deprecated/removed, raises, pitfalls, alternatives. `apikb_versions.py` khảo sát từng mục trên CPython 3.9–3.13 (`-I -S`), đã bác bỏ và sửa 6 dữ kiện soạn tay; hiện 186/186 khớp. Chạy lại sau mỗi lần sửa KB.

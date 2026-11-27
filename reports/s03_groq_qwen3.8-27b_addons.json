@@ -1,0 +1,326 @@
+{
+  "per_kind": {
+    "lacking_domain_knowledge": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 2,
+      "localized": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "missing_steps": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "localized": 1,
+      "precision": 0.5,
+      "recall": 0.5
+    },
+    "redundant_steps": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "localized": 1,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "underspecification": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "localized": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "wrong_action_operation": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 1,
+      "localized": 1,
+      "precision": 0.3333333333333333,
+      "recall": 0.5
+    },
+    "wrong_execution_flow": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 1,
+      "localized": 1,
+      "precision": 0.3333333333333333,
+      "recall": 0.5
+    },
+    "wrong_operand_value": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "localized": 2,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "case_01",
+      "label": "positive",
+      "kind": "missing_steps",
+      "found": [
+        "missing_steps"
+      ],
+      "findings": [
+        {
+          "kind": "missing_steps",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "case_02",
+      "label": "positive",
+      "kind": "missing_steps",
+      "found": [
+        "redundant_steps"
+      ],
+      "findings": [
+        {
+          "kind": "redundant_steps",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "case_03",
+      "label": "negative",
+      "kind": "missing_steps",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_04",
+      "label": "positive",
+      "kind": "redundant_steps",
+      "found": [
+        "redundant_steps"
+      ],
+      "findings": [
+        {
+          "kind": "redundant_steps",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "case_05",
+      "label": "positive",
+      "kind": "redundant_steps",
+      "found": [
+        "redundant_steps"
+      ],
+      "findings": [
+        {
+          "kind": "redundant_steps",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "case_06",
+      "label": "negative",
+      "kind": "redundant_steps",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_07",
+      "label": "positive",
+      "kind": "underspecification",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_08",
+      "label": "positive",
+      "kind": "underspecification",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_09",
+      "label": "negative",
+      "kind": "underspecification",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_10",
+      "label": "positive",
+      "kind": "lacking_domain_knowledge",
+      "found": [
+        "wrong_operand_value"
+      ],
+      "findings": [
+        {
+          "kind": "wrong_operand_value",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "case_11",
+      "label": "positive",
+      "kind": "lacking_domain_knowledge",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_12",
+      "label": "negative",
+      "kind": "lacking_domain_knowledge",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_13",
+      "label": "positive",
+      "kind": "wrong_action_operation",
+      "found": [
+        "wrong_operand_value",
+        "wrong_action_operation"
+      ],
+      "findings": [
+        {
+          "kind": "wrong_operand_value",
+          "line": 2
+        },
+        {
+          "kind": "wrong_action_operation",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "case_14",
+      "label": "positive",
+      "kind": "wrong_action_operation",
+      "found": [
+        "wrong_operand_value"
+      ],
+      "findings": [
+        {
+          "kind": "wrong_operand_value",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "case_15",
+      "label": "negative",
+      "kind": "wrong_action_operation",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_16",
+      "label": "positive",
+      "kind": "wrong_operand_value",
+      "found": [
+        "wrong_operand_value",
+        "wrong_operand_value"
+      ],
+      "findings": [
+        {
+          "kind": "wrong_operand_value",
+          "line": 2
+        },
+        {
+          "kind": "wrong_operand_value",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "case_17",
+      "label": "positive",
+      "kind": "wrong_operand_value",
+      "found": [
+        "wrong_operand_value"
+      ],
+      "findings": [
+        {
+          "kind": "wrong_operand_value",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "case_18",
+      "label": "negative",
+      "kind": "wrong_operand_value",
+      "found": [],
+      "findings": []
+    },
+    {
+      "id": "case_19",
+      "label": "positive",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "wrong_execution_flow",
+        "underspecification"
+      ],
+      "findings": [
+        {
+          "kind": "wrong_execution_flow",
+          "line": 2
+        },
+        {
+          "kind": "underspecification",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "case_20",
+      "label": "positive",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "missing_steps"
+      ],
+      "findings": [
+        {
+          "kind": "missing_steps",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "case_21",
+      "label": "negative",
+      "kind": "wrong_execution_flow",
+      "found": [],
+      "findings": []
+    }
+  ],
+  "errors": 0,
+  "not_run": 0,
+  "completed": 21,
+  "total": 21,
+  "complete": true,
+  "detector": "llm",
+  "run": {
+    "date": "2026-11-18 09:21:57",
+    "provider": {
+      "api": "chat_completions",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model": "qwen/qwen3.8-27b",
+      "embedding": "lexical-hash-v1"
+    },
+    "extras": [
+      "judge",
+      "decomposition",
+      "dedupe",
+      "trace"
+    ],
+    "code_sha256": "e31736a16f240d27",
+    "resumed_at": [
+      "2026-11-18 09:35:57"
+    ]
+  }
+}
