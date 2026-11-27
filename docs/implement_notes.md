@@ -338,3 +338,22 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Kết quả: `reports/s03_groq_qwen3.8-27b_addons.json` (Qwen3.8-27B/Groq, 4 add-on, embedding lexical, 21/21 ca, 18/11/2026): tp=7 fp=6 fn=7, P=0,54, R=0,50. Các lượt chạy trên bản nháp sửa trực tiếp `vlp.py` (P=0,69, R=0,64) không đưa vào repo vì không tái lập được. Sau merge main 26/11 `server.py` đã đổi, cần chạy lại.
 - Merge main 26/11: main đổi `vlp._load_local_env` thành `vlp.load_local_env`; đã cập nhật `llm_provider.py` và test. `codetrust/.env.example` gộp cấu hình của main với khối provider tùy chọn.
 - Kiểm thử: 44 test mô hình giả lập, không gọi mạng (`test_llm_provider_optional.py`, `test_vlp_extras.py`, `test_run_resumable.py`, `test_vlp_retrieval_judge.py`). Test dừng khi hết quota trên đường OpenAI đã kiểm bằng đột biến (bỏ nhận diện thì test thất bại). `make test`: 160 test đạt, 18 skip.
+
+## Báo cáo tiểu luận ngày 2026-11-19
+
+Đã đối chiếu báo cáo với hướng dẫn tiểu luận mục III.1 và bài báo VLP §IV, §V-A–V-B, §V-F, Bảng II/IV và Hình 4. Dẫn lại bằng chứng cục bộ trong nhật ký cho vòng sửa Python và TypeScript. Trong lần rà soát này, node --check codetrust/static/app.js đạt. make run bị từ chối bind socket trong sandbox. make test mặc định chạy 95 ca, ghi nhận 11 thất bại và 7 lỗi, gồm lỗi bind socket và lỗi từ các lượt gọi verifier. Số liệu mô phỏng trong báo cáo không thay thế kết quả benchmark hay hồ sơ triển khai.
+
+- Bản mở rộng đã lưu trên Drive. Bộ đếm Google Docs xác nhận 41 trang. Bổ sung kiến trúc, vận hành BKplusSoft theo kịch bản, ca Python/TypeScript và giao thức đối chứng. Số liệu mô phỏng vẫn ghi nhãn.
+
+- Đã chỉnh định dạng báo cáo trên Google Docs theo mục III.1.2 của hướng dẫn: thân bài chữ thường, đề mục phân cấp, giảm ngắt trang và khoảng trắng. Kiểm tra trực tiếp khổ A4 với lề 3,5/3/2,5/2,5 cm. Bộ đếm xác nhận 38 trang và 8.980 từ, trạng thái đã lưu vào Drive.
+
+- Thu gọn các đề mục báo cáo theo yêu cầu: tiêu đề chương 16 pt, đề mục 14 pt, viết hoa theo câu. Google Docs xác nhận đã lưu 37 trang và 8.980 từ.
+
+- Đã lưu năm hình minh họa trong báo cáo Google Docs và thêm danh mục hình. Sơ đồ VLP dựa trên §IV, biểu đồ tham chiếu Hình 4 của bài báo, ca Python dựa trên nhật ký CrossHair cục bộ. Biểu đồ ghi rõ các mốc CodeTrust là mô phỏng.
+
+
+## Đối chiếu CodeTrust ngày 2026-11-25
+
+Đã lưu mục 4.6.1–4.6.2 của báo cáo và slide đối chiếu trước kết luận trên Drive. So sánh Default Code, ClarifyGPT, TiCoder, PInG, VLP và CodeTrust trên một ví dụ điều kiện biên. Căn cứ VLP §IV, §V-A–V-B, Bảng IV và Hình 4. Trình bày riêng giao thức pass@1 và phép đo rà soát PR, giữ nhãn mô phỏng cho chênh lệch CodeTrust.
+
+- Đã chỉnh cách giới thiệu CodeTrust và quy trình áp dụng tại BKplusSoft trong báo cáo. Yêu cầu vận hành được mô tả theo phạm vi áp dụng, các mốc Pass@1 vẫn có nhãn mô phỏng. Google Docs xác nhận đã lưu.

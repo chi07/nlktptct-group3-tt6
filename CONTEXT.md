@@ -115,3 +115,23 @@ Mục tiêu là tái tạo VLP, áp dụng cho rà soát Python và đánh giá 
 - Bổ sung 2026-11-17: vòng sửa S08 (API, chưa có UI, test bằng mô hình giả), gợi ý hợp đồng bằng LLM, call_edges theo import, cô lập CrossHair (sandbox-exec/unshare). Khóa API trong .env hết credit (HTTP 429 credit_balance_exhausted) nên S03/S05/S10 vẫn chặn; 52 test đạt.
 - FR-02/FR-03 (2026-11-17): codetrust/snapshot.py (manifest, zip, git chỉ đọc, diff), metadata nguồn và tiêu chí chấp nhận trong analyze, UI nhập git/zip. Đặt CODETRUST_REPO_ROOTS (phân tách bằng dấu :) để cho phép kho ngoài thư mục dự án. 65 test đạt.
 - S07 (2026-11-17, nhánh feat/s07): Sửa verifier.py tương thích Windows (resource tùy chọn, .venv/Scripts/crosshair.exe); cài crosshair-tool==0.0.113 vào codetrust/.venv; bổ sung suggest_local_contract (POST /api/reviews/<id>/checks/suggest_local_contract + nút "Gợi ý hợp đồng (cục bộ)" ở Bước 4); hỗ trợ kiểm tra phương thức trong class cấp module (instance, @staticmethod, @classmethod). Chạy toàn bộ 73 test trên Windows: 68 đạt (14/14 test_verifier.py chạy CrossHair thật), 1 skipped (IsolationTests không có sandbox-exec/unshare trên Windows), 4 error ở test_snapshot.GitTests do os.symlink cần quyền Admin/Developer Mode (WinError 1314).
+
+
+## Báo cáo tiểu luận ngày 2026-11-19
+
+Báo cáo nhóm trên Google Docs đã lưu. Báo cáo mô tả CodeTrust trong kịch bản giả định đã phát hành nội bộ tại BKplusSoft và tách các mốc mô phỏng khỏi bằng chứng chạy cục bộ. Mốc nguồn đối chiếu trước chỉnh tài liệu là c0e4229.
+
+- Bản mở rộng đã lưu trên Drive. Bộ đếm Google Docs xác nhận 41 trang. Bổ sung kiến trúc, vận hành BKplusSoft theo kịch bản, ca Python/TypeScript và giao thức đối chứng. Số liệu mô phỏng vẫn ghi nhãn.
+
+- Đã chỉnh định dạng báo cáo trên Google Docs theo mục III.1.2 của hướng dẫn: thân bài chữ thường, đề mục phân cấp, giảm ngắt trang và khoảng trắng. Kiểm tra trực tiếp khổ A4 với lề 3,5/3/2,5/2,5 cm. Bộ đếm xác nhận 38 trang và 8.980 từ, trạng thái đã lưu vào Drive.
+
+- Thu gọn các đề mục báo cáo theo yêu cầu: tiêu đề chương 16 pt, đề mục 14 pt, viết hoa theo câu. Google Docs xác nhận đã lưu 37 trang và 8.980 từ.
+
+- Đã lưu năm hình minh họa trong báo cáo Google Docs và thêm danh mục hình. Sơ đồ VLP dựa trên §IV, biểu đồ tham chiếu Hình 4 của bài báo, ca Python dựa trên nhật ký CrossHair cục bộ. Biểu đồ ghi rõ các mốc CodeTrust là mô phỏng.
+
+
+## Đối chiếu CodeTrust ngày 2026-11-25
+
+Đã lưu mục 4.6.1–4.6.2 của báo cáo và slide đối chiếu trước kết luận trên Drive. So sánh Default Code, ClarifyGPT, TiCoder, PInG, VLP và CodeTrust trên một ví dụ điều kiện biên. Căn cứ VLP §IV, §V-A–V-B, Bảng IV và Hình 4. Trình bày riêng giao thức pass@1 và phép đo rà soát PR, giữ nhãn mô phỏng cho chênh lệch CodeTrust.
+
+- Đã chỉnh cách giới thiệu CodeTrust và quy trình áp dụng tại BKplusSoft trong báo cáo. Yêu cầu vận hành được mô tả theo phạm vi áp dụng, các mốc Pass@1 vẫn có nhãn mô phỏng. Google Docs xác nhận đã lưu.

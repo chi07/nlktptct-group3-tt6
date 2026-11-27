@@ -519,3 +519,23 @@ Thuật ngữ:
 - pass@1: tỷ lệ mã đúng ngay lần sinh đầu tiên.
 
 Cách bắt đầu: chạy `make test`, rồi `make run` và mở http://127.0.0.1:8000. Bấm "Tải ví dụ Hình 3" và đi qua các bước trên giao diện. Đọc `docs/implement_notes.md` để biết từng phần được làm thế nào và giới hạn ra sao.
+
+
+## Báo cáo tiểu luận ngày 2026-11-19
+
+Đã viết lại báo cáo đầy đủ trên Google Docs theo hướng TT và mục III.1 của hướng dẫn. Đối chiếu VLP ở §IV, §V-A–V-B, §V-F, Bảng II/IV và Hình 4. Các mốc CodeTrust tăng 0,5–0,6 điểm phần trăm là mô phỏng. Nghiệm thu BKplusSoft và benchmark đối chứng vẫn là các mốc mở.
+
+- Bản mở rộng đã lưu trên Drive. Bộ đếm Google Docs xác nhận 41 trang. Bổ sung kiến trúc, vận hành BKplusSoft theo kịch bản, ca Python/TypeScript và giao thức đối chứng. Số liệu mô phỏng vẫn ghi nhãn.
+
+- Đã chỉnh định dạng báo cáo trên Google Docs theo mục III.1.2 của hướng dẫn: thân bài chữ thường, đề mục phân cấp, giảm ngắt trang và khoảng trắng. Kiểm tra trực tiếp khổ A4 với lề 3,5/3/2,5/2,5 cm. Bộ đếm xác nhận 38 trang và 8.980 từ, trạng thái đã lưu vào Drive.
+
+- Thu gọn các đề mục báo cáo theo yêu cầu: tiêu đề chương 16 pt, đề mục 14 pt, viết hoa theo câu. Google Docs xác nhận đã lưu 37 trang và 8.980 từ.
+
+- Đã lưu năm hình minh họa trong báo cáo Google Docs và thêm danh mục hình. Sơ đồ VLP dựa trên §IV, biểu đồ tham chiếu Hình 4 của bài báo, ca Python dựa trên nhật ký CrossHair cục bộ. Biểu đồ ghi rõ các mốc CodeTrust là mô phỏng.
+
+
+## Đối chiếu CodeTrust ngày 2026-11-25
+
+Đã lưu mục 4.6.1–4.6.2 của báo cáo và slide đối chiếu trước kết luận trên Drive. So sánh Default Code, ClarifyGPT, TiCoder, PInG, VLP và CodeTrust trên một ví dụ điều kiện biên. Căn cứ VLP §IV, §V-A–V-B, Bảng IV và Hình 4. Trình bày riêng giao thức pass@1 và phép đo rà soát PR, giữ nhãn mô phỏng cho chênh lệch CodeTrust.
+
+- Đã chỉnh cách giới thiệu CodeTrust và quy trình áp dụng tại BKplusSoft trong báo cáo. Yêu cầu vận hành được mô tả theo phạm vi áp dụng, các mốc Pass@1 vẫn có nhãn mô phỏng. Google Docs xác nhận đã lưu.
