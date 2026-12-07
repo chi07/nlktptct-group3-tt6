@@ -539,3 +539,19 @@ Cách bắt đầu: chạy `make test`, rồi `make run` và mở http://127.0.0
 Đã lưu mục 4.6.1–4.6.2 của báo cáo và slide đối chiếu trước kết luận trên Drive. So sánh Default Code, ClarifyGPT, TiCoder, PInG, VLP và CodeTrust trên một ví dụ điều kiện biên. Căn cứ VLP §IV, §V-A–V-B, Bảng IV và Hình 4. Trình bày riêng giao thức pass@1 và phép đo rà soát PR, giữ nhãn mô phỏng cho chênh lệch CodeTrust.
 
 - Đã chỉnh cách giới thiệu CodeTrust và quy trình áp dụng tại BKplusSoft trong báo cáo. Yêu cầu vận hành được mô tả theo phạm vi áp dụng, các mốc Pass@1 vẫn có nhãn mô phỏng. Google Docs xác nhận đã lưu.
+
+## Nghiệm thu sau phiếu đánh giá ngày 07/12/2026
+
+Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. Số mô phỏng đã được gỡ khỏi slide trong repo. Số liệu của VLP, nếu trích, dùng đúng §V-A/Hình 4, tr. 7–8 và tên GPT-5.4 hoặc DeepSeek V4 Flash.
+
+- [x] Chốt RQ đo được, giả thuyết, triết lý DSR, đóng góp C1–C5 trong [codetrust.md](codetrust.md).
+- [x] Tổng hợp 12 nguồn, từ khóa và nhật ký lựa chọn trong [related_work.md](docs/related_work.md).
+- [x] Tạo 100 cặp base/head Git và đo CodeTrust cục bộ. Mỗi loại Bảng II, tr. 7 có 10 ca, cộng 30 ca sạch. RQ1 đạt P 36,4%, R 50,0%. RQ2 có 0 TP, 20 FP và 70 FN ở phép ánh xạ heuristic.
+- [x] Chạy CrossHair với 20 PR có hợp đồng ngưỡng. Kết quả 10 phản ví dụ và 10 `confirmed_all_paths`. Căn cứ VLP §IV-D, tr. 7. Bằng chứng ở [PR100](reports/pr100/README.md).
+- [x] Soạn mẫu đo và chấm BKplusSoft, cập nhật slide theo RQ, biên dịch bản thảo IEEE LaTeX.
+- [x] Kiểm tra `make run`, HTTP trang chính và PR mẫu, `make test` (160 lượt, 1 skip), `node --check codetrust/static/app.js`.
+- [ ] Đăng PR lên GitHub khi xác thực và có kho đích. Hiện bộ Git ở dạng bundle.
+- [ ] Nhận dữ liệu được duyệt, khảo sát AS-IS, gán nhãn độc lập, chạy pilot A/B/C thực và kiểm tra lại hai mô hình trên corpus sau khi khóa cấu hình.
+- [ ] Đối chiếu trực tiếp bản hướng dẫn IT5440 và cập nhật bản Google Docs khi có bản nguồn xác nhận.
+
+- Thống nhất cách gọi **thực nghiệm cục bộ do nhóm thực hiện** trên 100 ca PR do nhóm xây dựng. Số liệu lấy từ lượt chạy thực tế và lưu theo SHA trong `reports/pr100/`.

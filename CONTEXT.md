@@ -135,3 +135,11 @@ Báo cáo nhóm trên Google Docs đã lưu. Báo cáo mô tả CodeTrust trong 
 Đã lưu mục 4.6.1–4.6.2 của báo cáo và slide đối chiếu trước kết luận trên Drive. So sánh Default Code, ClarifyGPT, TiCoder, PInG, VLP và CodeTrust trên một ví dụ điều kiện biên. Căn cứ VLP §IV, §V-A–V-B, Bảng IV và Hình 4. Trình bày riêng giao thức pass@1 và phép đo rà soát PR, giữ nhãn mô phỏng cho chênh lệch CodeTrust.
 
 - Đã chỉnh cách giới thiệu CodeTrust và quy trình áp dụng tại BKplusSoft trong báo cáo. Yêu cầu vận hành được mô tả theo phạm vi áp dụng, các mốc Pass@1 vẫn có nhãn mô phỏng. Google Docs xác nhận đã lưu.
+
+## Sửa theo đánh giá TT6 ngày 07/12/2026
+
+- Nguồn trực tiếp là phiếu đánh giá trong `docs/DanhGia_Nhom3_TT6_CodeTrust.docx` và bản VLP §IV-B–D, Bảng II, §V-A/Hình 4. Repo hiện chưa có PDF hướng dẫn tiểu luận. Chỉ đối chiếu các tiêu chí hướng TT được ghi trong plan và phiếu đánh giá.
+- Slide repo gỡ kết quả Pass@1 mô phỏng và chuyển sang bằng chứng RQ. Bản thảo `paper/main.pdf`, đóng góp, từ khóa và mẫu chấm BKplusSoft đã có. Nội dung lưu Google Docs trong nhật ký lịch sử cần chỉnh riêng.
+- `reports/pr100/` chứa bundle, manifest, oracle và đầu ra. Thực nghiệm của nhóm chạy trên 100 ca PR do nhóm xây dựng, mỗi ca có cặp base/head trong Git, gồm 70 ca dương và 30 đối chứng. RQ1 đạt P 36,4%, R 50,0%. Proxy RQ2 có 0 TP, 20 FP và 70 FN. CrossHair trả 10 phản ví dụ và 10 `confirmed_all_paths` trên 20 ca ngưỡng đã hình thức hóa thủ công.
+- Chưa mở PR trên GitHub. `gh auth status` báo token không hợp lệ. Chưa có phiên review BKplusSoft hay phép so A/B/C trên 100 PR. Dùng mẫu chấm sau khi có dữ liệu được cấp quyền.
+- `make test` chạy 160 lượt, 1 skip. `make run` trả HTTP cho trang chính và PR mẫu trên localhost. `node --check` đạt. Hai lệnh cần bind localhost hoặc sandbox con đã được chạy với quyền môi trường tương ứng.

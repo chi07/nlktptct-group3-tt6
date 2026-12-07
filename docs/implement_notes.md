@@ -357,3 +357,12 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 Đã lưu mục 4.6.1–4.6.2 của báo cáo và slide đối chiếu trước kết luận trên Drive. So sánh Default Code, ClarifyGPT, TiCoder, PInG, VLP và CodeTrust trên một ví dụ điều kiện biên. Căn cứ VLP §IV, §V-A–V-B, Bảng IV và Hình 4. Trình bày riêng giao thức pass@1 và phép đo rà soát PR, giữ nhãn mô phỏng cho chênh lệch CodeTrust.
 
 - Đã chỉnh cách giới thiệu CodeTrust và quy trình áp dụng tại BKplusSoft trong báo cáo. Yêu cầu vận hành được mô tả theo phạm vi áp dụng, các mốc Pass@1 vẫn có nhãn mô phỏng. Google Docs xác nhận đã lưu.
+
+## PR100 và bằng chứng sau đánh giá 07/12/2026
+
+- VLP §IV-B (tr. 4–6) mô tả dịch mã sang mệnh đề. §IV-C, Bảng II (tr. 7) là nguồn nhãn cho 7 loại sai lệch. §IV-D (tr. 7) dùng CrossHair trên thuộc tính. §V-A và Hình 4 (tr. 7–8) dùng Pass@1 cho sinh mã. Phép đo review PR trong repo dùng chỉ số riêng.
+- `benchmark.pr_run` dựng commit Git, kiểm tra cha của từng head, nạp blob và line ranges, dùng `server.analyze_pr` và ghi đầu ra. `pr_oracle.py` cung cấp nhãn sau phân tích. Bộ này giả định mã do nhóm viết và biến thể có tương quan. Ba nhóm đối chứng kiểm tra chuẩn hóa, ngưỡng và thứ tự. Giới hạn và lệnh tái lập ở `reports/pr100/README.md`.
+- `benchmark.pr_contracts` dùng hậu điều kiện từ tiêu chí số nguyên. 10 ca dương có phản ví dụ, 10 ca sạch xác nhận các đường đi, trung vị 0,14045 giây. Log tại `reports/pr100/crosshair.json`. Kết quả hỗ trợ khả năng checker với hợp đồng có sẵn.
+- Kiểm thử nghiệm thu: `make test` chạy 160 lượt, 1 skip. Kiểm tra bằng `make run` và request HTTP cục bộ cho `/`, `/api/sample`. `node --check codetrust/static/app.js` đạt. Lượt test trong sandbox mặc định bị chặn socket và sandbox con, lượt cấp quyền chạy qua.
+
+- Thống nhất cách gọi **thực nghiệm cục bộ do nhóm thực hiện** trên 100 ca PR do nhóm xây dựng. Số liệu lấy từ lượt chạy thực tế và lưu theo SHA trong `reports/pr100/`.

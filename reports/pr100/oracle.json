@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "pr-001",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-002",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        5
+      ],
+      [
+        0,
+        "orders/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-003",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-004",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-005",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-006",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-007",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        5
+      ],
+      [
+        0,
+        "orders/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-008",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        5
+      ],
+      [
+        0,
+        "orders/service.py",
+        6
+      ],
+      [
+        0,
+        "orders/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-009",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-010",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "orders/service.py",
+        5
+      ],
+      [
+        0,
+        "orders/service.py",
+        6
+      ],
+      [
+        0,
+        "orders/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-011",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-012",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        5
+      ],
+      [
+        0,
+        "payroll/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-013",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-014",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-015",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-016",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-017",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        5
+      ],
+      [
+        0,
+        "payroll/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-018",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        5
+      ],
+      [
+        0,
+        "payroll/service.py",
+        6
+      ],
+      [
+        0,
+        "payroll/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-019",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-020",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "payroll/service.py",
+        5
+      ],
+      [
+        0,
+        "payroll/service.py",
+        6
+      ],
+      [
+        0,
+        "payroll/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-021",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-022",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        5
+      ],
+      [
+        0,
+        "shipping/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-023",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-024",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-025",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-026",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-027",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        5
+      ],
+      [
+        0,
+        "shipping/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-028",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        5
+      ],
+      [
+        0,
+        "shipping/service.py",
+        6
+      ],
+      [
+        0,
+        "shipping/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-029",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-030",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shipping/service.py",
+        5
+      ],
+      [
+        0,
+        "shipping/service.py",
+        6
+      ],
+      [
+        0,
+        "shipping/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-031",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-032",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        5
+      ],
+      [
+        0,
+        "billing/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-033",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-034",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-035",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-036",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-037",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        5
+      ],
+      [
+        0,
+        "billing/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-038",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        5
+      ],
+      [
+        0,
+        "billing/service.py",
+        6
+      ],
+      [
+        0,
+        "billing/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-039",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-040",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "billing/service.py",
+        5
+      ],
+      [
+        0,
+        "billing/service.py",
+        6
+      ],
+      [
+        0,
+        "billing/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-041",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-042",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        5
+      ],
+      [
+        0,
+        "inventory/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-043",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-044",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-045",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-046",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-047",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        5
+      ],
+      [
+        0,
+        "inventory/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-048",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        5
+      ],
+      [
+        0,
+        "inventory/service.py",
+        6
+      ],
+      [
+        0,
+        "inventory/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-049",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-050",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "inventory/service.py",
+        5
+      ],
+      [
+        0,
+        "inventory/service.py",
+        6
+      ],
+      [
+        0,
+        "inventory/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-051",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-052",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        5
+      ],
+      [
+        0,
+        "support/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-053",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-054",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-055",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-056",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-057",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        5
+      ],
+      [
+        0,
+        "support/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-058",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        5
+      ],
+      [
+        0,
+        "support/service.py",
+        6
+      ],
+      [
+        0,
+        "support/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-059",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-060",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "support/service.py",
+        5
+      ],
+      [
+        0,
+        "support/service.py",
+        6
+      ],
+      [
+        0,
+        "support/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-061",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-062",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        5
+      ],
+      [
+        0,
+        "bookings/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-063",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-064",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-065",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-066",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-067",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        5
+      ],
+      [
+        0,
+        "bookings/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-068",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        5
+      ],
+      [
+        0,
+        "bookings/service.py",
+        6
+      ],
+      [
+        0,
+        "bookings/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-069",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-070",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "bookings/service.py",
+        5
+      ],
+      [
+        0,
+        "bookings/service.py",
+        6
+      ],
+      [
+        0,
+        "bookings/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-071",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-072",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        5
+      ],
+      [
+        0,
+        "loyalty/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-073",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-074",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-075",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-076",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-077",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        5
+      ],
+      [
+        0,
+        "loyalty/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-078",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        5
+      ],
+      [
+        0,
+        "loyalty/service.py",
+        6
+      ],
+      [
+        0,
+        "loyalty/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-079",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-080",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "loyalty/service.py",
+        5
+      ],
+      [
+        0,
+        "loyalty/service.py",
+        6
+      ],
+      [
+        0,
+        "loyalty/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-081",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-082",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        5
+      ],
+      [
+        0,
+        "returns/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-083",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-084",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-085",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-086",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-087",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        5
+      ],
+      [
+        0,
+        "returns/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-088",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        5
+      ],
+      [
+        0,
+        "returns/service.py",
+        6
+      ],
+      [
+        0,
+        "returns/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-089",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-090",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "returns/service.py",
+        5
+      ],
+      [
+        0,
+        "returns/service.py",
+        6
+      ],
+      [
+        0,
+        "returns/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-091",
+    "kind": "missing_steps",
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "pr-092",
+    "kind": "redundant_steps",
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        5
+      ],
+      [
+        0,
+        "procurement/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-093",
+    "kind": "underspecification",
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-094",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-095",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-096",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-097",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        5
+      ],
+      [
+        0,
+        "procurement/service.py",
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pr-098",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        5
+      ],
+      [
+        0,
+        "procurement/service.py",
+        6
+      ],
+      [
+        0,
+        "procurement/service.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "pr-099",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pr-100",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "procurement/service.py",
+        5
+      ],
+      [
+        0,
+        "procurement/service.py",
+        6
+      ],
+      [
+        0,
+        "procurement/service.py",
+        7
+      ]
+    ]
+  }
+]

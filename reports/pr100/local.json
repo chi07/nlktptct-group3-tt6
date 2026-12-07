@@ -1,0 +1,5976 @@
+{
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "n": 100,
+  "detector": "local_heuristic",
+  "trace": {
+    "tp": 80,
+    "fp": 140,
+    "fn": 80,
+    "precision": 0.36363636363636365,
+    "recall": 0.5,
+    "f1": 0.42105263157894735
+  },
+  "mismatch": {
+    "tp": 0,
+    "fp": 20,
+    "fn": 70,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "per_kind": {
+    "missing_steps": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "redundant_steps": {
+      "tp": 0,
+      "fp": 20,
+      "fn": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "underspecification": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "lacking_domain_knowledge": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "wrong_action_operation": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "wrong_operand_value": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "wrong_execution_flow": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "median_analysis_ms": 0.988,
+  "rows": [
+    {
+      "id": "pr-001",
+      "snapshot_sha256": "64eabcc6775a6701407a702119163308095f33170b0e9ed4cc600ef9c5e19ecd",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/registry.py",
+          1
+        ],
+        [
+          0,
+          "orders/service.py",
+          4
+        ],
+        [
+          0,
+          "orders/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 3.468,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "orders/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-002",
+      "snapshot_sha256": "0495928e284b3523bf43431362f1c9d9b2e03da59a4f2a4de676626ed4971090",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/registry.py",
+          1
+        ],
+        [
+          0,
+          "orders/service.py",
+          1
+        ],
+        [
+          0,
+          "orders/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.385,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "orders/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-003",
+      "snapshot_sha256": "32bbfe30003156d82969286c51cab454033879d44d0c2c0b6d3c86ee5aa91d8d",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          2
+        ],
+        [
+          0,
+          "orders/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.54,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-004",
+      "snapshot_sha256": "fb397866bb4fb1944c8bdd535abd6916c4052a691407dc37c759cc4081c0dab3",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          2
+        ],
+        [
+          0,
+          "orders/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.581,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-005",
+      "snapshot_sha256": "3bf16243c72601aa63294619149801975273a1a79c5bb845f976dab45741eff1",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          2
+        ],
+        [
+          0,
+          "orders/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.59,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-006",
+      "snapshot_sha256": "e9e2a676e9586b2c13e28c0627fe9960f50afdd8feb1b5ded5960189330d4a52",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          2
+        ],
+        [
+          0,
+          "orders/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.544,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-007",
+      "snapshot_sha256": "7d2b4d8d2257fadbaebb85967600d894d6b47112dc38970ba4c9e2c1ab825738",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          7
+        ],
+        [
+          0,
+          "orders/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.453,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "orders/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-008",
+      "snapshot_sha256": "1821ed8bd62fb1a808a50f3ede7cabd6ed2d859e70db333188f826ac1175ceb4",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          5
+        ],
+        [
+          0,
+          "orders/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.993,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "orders/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-009",
+      "snapshot_sha256": "967d9c70a6f871cb58b853e0a0754085888a37e7cb097ac57abadf7e5b99df9e",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          2
+        ],
+        [
+          0,
+          "orders/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.63,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-010",
+      "snapshot_sha256": "29f3e01bfe3c262e8a523a39fd7b782348290c5f58e5329dadf193a959f63f55",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "orders/service.py",
+          6
+        ],
+        [
+          0,
+          "orders/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.546,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "orders/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-011",
+      "snapshot_sha256": "dca8bd280b8e2dce7ebdc9a5291f0e1209aa1119759f7c1bd124f6ff349b8096",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/registry.py",
+          1
+        ],
+        [
+          0,
+          "payroll/service.py",
+          1
+        ],
+        [
+          0,
+          "payroll/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.309,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "payroll/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-012",
+      "snapshot_sha256": "4af0009d83fa07f9728eb3d158bc2b86b2653a229163ba768a570a60c85d990a",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/registry.py",
+          1
+        ],
+        [
+          0,
+          "payroll/service.py",
+          1
+        ],
+        [
+          0,
+          "payroll/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.563,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "payroll/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-013",
+      "snapshot_sha256": "f21bc149bf9340d012eafa825fe51b8b0e3019ead446bf838c02a7f552583f7b",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          2
+        ],
+        [
+          0,
+          "payroll/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.65,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-014",
+      "snapshot_sha256": "71c25257593769a8384165b0ca1ee2df830a1d612ce3bd8bef368642256b08c8",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          2
+        ],
+        [
+          0,
+          "payroll/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.583,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-015",
+      "snapshot_sha256": "a772c528350ad0a06b0328c586475d303cd4c7f255346ad14aeffa902f7191e1",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          2
+        ],
+        [
+          0,
+          "payroll/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.602,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-016",
+      "snapshot_sha256": "fbeaa258ba1aca8f241960e5f0c8b9f97f55e8759e2b2336050441755fc26625",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          2
+        ],
+        [
+          0,
+          "payroll/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.558,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-017",
+      "snapshot_sha256": "b992150434704abe43f6780230aed9533685627556e539af1649b4c47a532a5f",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          7
+        ],
+        [
+          0,
+          "payroll/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.452,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "payroll/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-018",
+      "snapshot_sha256": "8bbf85056185b7fc4e2742fe1e4139cbaee93733df1a89a3a81a02a10b630dcf",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          5
+        ],
+        [
+          0,
+          "payroll/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.836,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "payroll/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-019",
+      "snapshot_sha256": "55373af9cba822cad244b2ea47b113ca22766dd0cf98957e264bcdf64fe49b0c",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          2
+        ],
+        [
+          0,
+          "payroll/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.551,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-020",
+      "snapshot_sha256": "799a5c643cb7887a8d2c165c0a4da74c7f2985c56c9bfa7ab6da30c632470a04",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "payroll/service.py",
+          6
+        ],
+        [
+          0,
+          "payroll/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.44,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "payroll/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-021",
+      "snapshot_sha256": "768d8ae6c35045d8d226a3f36f6a3964620992d13840107ceeaaa13d87cc4ed0",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/registry.py",
+          1
+        ],
+        [
+          0,
+          "shipping/service.py",
+          4
+        ],
+        [
+          0,
+          "shipping/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.294,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "shipping/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-022",
+      "snapshot_sha256": "559b0dff3162142c6783e1796ec14cdb87168e023cc573a5ee7bd98f217ef81a",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/registry.py",
+          1
+        ],
+        [
+          0,
+          "shipping/service.py",
+          1
+        ],
+        [
+          0,
+          "shipping/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.346,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "shipping/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-023",
+      "snapshot_sha256": "c6b0188182321ecb70669a6bcda807184b8ef4d71db99387e0b4c12515808c88",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          2
+        ],
+        [
+          0,
+          "shipping/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.546,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-024",
+      "snapshot_sha256": "9c7161a2a1cf7b09e9b0e839b774d891113f6bd53bee01d58d346c0b200a09c9",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          2
+        ],
+        [
+          0,
+          "shipping/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.561,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-025",
+      "snapshot_sha256": "861040df7b1b44a093b2c9cdbe0e3e92626e8cd5f7fcdfe2996be82929b2b8b7",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          2
+        ],
+        [
+          0,
+          "shipping/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.587,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-026",
+      "snapshot_sha256": "04c5cd082bcc9d06006378f0090488afcebebf67df586e6f3149f9988a910d01",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          2
+        ],
+        [
+          0,
+          "shipping/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.541,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-027",
+      "snapshot_sha256": "e82218d653f348a15d6bcd59e2eaf733e91a441b984fe3aeed1308eff93c070d",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          7
+        ],
+        [
+          0,
+          "shipping/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.651,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "shipping/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-028",
+      "snapshot_sha256": "c4b503116abe6e9a95ed07159fc2d9bb9a28b612833f3547793de2140ddd02a8",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          5
+        ],
+        [
+          0,
+          "shipping/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.839,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "shipping/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-029",
+      "snapshot_sha256": "c22bbc8bb03f9716db89388c7af76f6297a5d17fdf802232d0df573ff0c0c2de",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          2
+        ],
+        [
+          0,
+          "shipping/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.569,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-030",
+      "snapshot_sha256": "8b795de0c526d72ebcd5a1c4cff659b3fdacf6d7835ecfe5547fa71e6fe8ce31",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "shipping/service.py",
+          6
+        ],
+        [
+          0,
+          "shipping/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.459,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "shipping/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-031",
+      "snapshot_sha256": "94ede384e0bed730dd75e8835b2ad49d59ffb76a7d4cfd67377148dac7eb08e8",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/registry.py",
+          1
+        ],
+        [
+          0,
+          "billing/service.py",
+          4
+        ],
+        [
+          0,
+          "billing/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.29,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "billing/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-032",
+      "snapshot_sha256": "ed9ad647407d87610134ec2404223570a2f34de5d0cd4fb4f1ea6c8d4143ee3b",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/registry.py",
+          1
+        ],
+        [
+          0,
+          "billing/service.py",
+          1
+        ],
+        [
+          0,
+          "billing/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.499,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "billing/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-033",
+      "snapshot_sha256": "2f9a8e239369f847c0f3a86582b20576ce91740001de2829aca6950c2c740d57",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          2
+        ],
+        [
+          0,
+          "billing/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.562,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-034",
+      "snapshot_sha256": "6eedcb2c01a972a7fefaf180491d80d7866ac5ee8d3371d572ee0e4c607d5a1d",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          2
+        ],
+        [
+          0,
+          "billing/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.566,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-035",
+      "snapshot_sha256": "504e72a0384d1c100a5b3bf50bd6080d1e1ae92e84989e8161044c1eca11d25d",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          2
+        ],
+        [
+          0,
+          "billing/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.589,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-036",
+      "snapshot_sha256": "d8a376ab31aa8db3273c75ba55599344d0a2fa102f9b9ec0a586d03b1ffd5780",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          2
+        ],
+        [
+          0,
+          "billing/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.612,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-037",
+      "snapshot_sha256": "7eb30582ff18424af4bdaf2c298d093d6c0d6c4198abec09a61f29b9d1f87f4a",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          7
+        ],
+        [
+          0,
+          "billing/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.455,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "billing/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-038",
+      "snapshot_sha256": "1968b07f26ec594a8eb9709e28cac17301c00287a26ba4e9e8bf4aca1f8c8f1e",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          5
+        ],
+        [
+          0,
+          "billing/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.883,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "billing/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-039",
+      "snapshot_sha256": "2864c1de8a2cb95243f889483bb089942c042a8d2e04b200c7efcf11ecd066e2",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          2
+        ],
+        [
+          0,
+          "billing/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.563,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-040",
+      "snapshot_sha256": "9ac9a3bba0a3506863cf5b7f57e7b212934e418f22bac8198c5ccc74227a7818",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "billing/service.py",
+          6
+        ],
+        [
+          0,
+          "billing/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.445,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "billing/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-041",
+      "snapshot_sha256": "2a502b29f6185e9335600b8e43f52173e49233a42fa5840c065b5e653b76b128",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/registry.py",
+          1
+        ],
+        [
+          0,
+          "inventory/service.py",
+          4
+        ],
+        [
+          0,
+          "inventory/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.331,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "inventory/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-042",
+      "snapshot_sha256": "1435110dbfacd996f68561feac0228d8f4b494621223a69beae7b861f6fbd846",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/registry.py",
+          1
+        ],
+        [
+          0,
+          "inventory/service.py",
+          1
+        ],
+        [
+          0,
+          "inventory/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.352,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "inventory/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-043",
+      "snapshot_sha256": "53eea90107bb3c25b27bfc0f2e7aea6f1f78f08412205de3225ef6ffe5e50ee1",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          2
+        ],
+        [
+          0,
+          "inventory/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.6,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-044",
+      "snapshot_sha256": "6bc02220affe67bdb9730e099864c08043a0b79de4eb4935b2b11188be756402",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          2
+        ],
+        [
+          0,
+          "inventory/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.599,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-045",
+      "snapshot_sha256": "8a9598c2972cc2370eadefa365bfe6fabadc4bb4420baf517cf12e383d759fff",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          2
+        ],
+        [
+          0,
+          "inventory/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.595,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-046",
+      "snapshot_sha256": "3282774c0cfeb5f05cfc90d48ad4c14318a93b560f4636b61b6ed879eb0c0c1a",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          2
+        ],
+        [
+          0,
+          "inventory/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.568,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-047",
+      "snapshot_sha256": "3dda332e24c04c8fb162c4a4813cc2ffcc1690cbdea802eab1c4723952614310",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          7
+        ],
+        [
+          0,
+          "inventory/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.471,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "inventory/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-048",
+      "snapshot_sha256": "8a76024856d94a836be6f9a40ebfab7cdf58bd9005fda561f2025b6961e069a9",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          5
+        ],
+        [
+          0,
+          "inventory/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.826,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "inventory/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-049",
+      "snapshot_sha256": "35a5f2dda595ca43ced91ce1e84fba23f5efff9e5708d2d3bd6cbe5fcbafbdd9",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          2
+        ],
+        [
+          0,
+          "inventory/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.549,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-050",
+      "snapshot_sha256": "3e274bfd8bc537021878a1bc52fa6a19c6b054530b77377eefc991021a38eab7",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "inventory/service.py",
+          6
+        ],
+        [
+          0,
+          "inventory/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.479,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "inventory/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-051",
+      "snapshot_sha256": "23302419f16ca90370f8709df6821fe6b773c5e9705c373d0f059b0e89de0878",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/registry.py",
+          1
+        ],
+        [
+          0,
+          "support/service.py",
+          4
+        ],
+        [
+          0,
+          "support/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.282,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "support/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-052",
+      "snapshot_sha256": "c13efdcd72cc693263e32d99e05ff5ed52c0772e015649d8c2c3d805334684de",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/registry.py",
+          1
+        ],
+        [
+          0,
+          "support/service.py",
+          1
+        ],
+        [
+          0,
+          "support/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.343,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "support/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-053",
+      "snapshot_sha256": "43a1bc0948782b362851529c4395c7e40b0dc712bcc139cb6c8ef049ad2bca56",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          2
+        ],
+        [
+          0,
+          "support/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.543,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-054",
+      "snapshot_sha256": "b39b88dbe9a38a094fdc4d3c2dad7cdec1131722dc692eb3cb989440e1ee9d1a",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          2
+        ],
+        [
+          0,
+          "support/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.589,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-055",
+      "snapshot_sha256": "1505cb3f4c646b9ed64d808ef7bc984cad78b904242c7eba0cc24b06fd51d0ce",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          2
+        ],
+        [
+          0,
+          "support/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.628,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-056",
+      "snapshot_sha256": "d1bc757d2e2418d8c909d1b19c5510cd5ffd6f002d24a065ee508ff5e685c5c3",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          2
+        ],
+        [
+          0,
+          "support/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.538,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-057",
+      "snapshot_sha256": "7e2d8ff90744f42401b6b940b129c0aa0585c0dc71ddd99769aa6eac7de3c3bf",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          7
+        ],
+        [
+          0,
+          "support/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.423,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "support/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-058",
+      "snapshot_sha256": "c5ab34a8d3facfc576cebb45cf0baaf4cd0cbac99eca39473e33e881b435f695",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          5
+        ],
+        [
+          0,
+          "support/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.871,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "support/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-059",
+      "snapshot_sha256": "46948d63571dad94855dc1d730ffe54304ee3559c37fce3a3b9f76d235da5a35",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          2
+        ],
+        [
+          0,
+          "support/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.562,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-060",
+      "snapshot_sha256": "4341e039d5d06ee3f74db0edc3ac71e93941cea429dfc3d47d40ab9dead302f9",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "support/service.py",
+          6
+        ],
+        [
+          0,
+          "support/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.446,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "support/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-061",
+      "snapshot_sha256": "9a9e5d0bf7f72bcaae90c890dd59cd0aca8af3b787848f37b8dbc9b03a1a542b",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/registry.py",
+          1
+        ],
+        [
+          0,
+          "bookings/service.py",
+          4
+        ],
+        [
+          0,
+          "bookings/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.342,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "bookings/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-062",
+      "snapshot_sha256": "680aecf43a38998c265ca9881b740399e405693542d6854d9be9fe96f4341528",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/registry.py",
+          1
+        ],
+        [
+          0,
+          "bookings/service.py",
+          1
+        ],
+        [
+          0,
+          "bookings/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.342,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "bookings/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-063",
+      "snapshot_sha256": "4423a5a64edc47b1237f30467f086fe481de4c6a504e99e2bd5808813a59e8ef",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          2
+        ],
+        [
+          0,
+          "bookings/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.551,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-064",
+      "snapshot_sha256": "236d8dfb62efa62b45bdbd207c6ad04c91eccd15d6dca39a018f067d9f0ada38",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          2
+        ],
+        [
+          0,
+          "bookings/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.568,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-065",
+      "snapshot_sha256": "d948f2ea936e52b26009031de588c2e2890d77754b8e2da27697382348500073",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          2
+        ],
+        [
+          0,
+          "bookings/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.574,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-066",
+      "snapshot_sha256": "d480edf8c3a9d988d757e2d77d872301973938823b5290a07f3eda3225911511",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          2
+        ],
+        [
+          0,
+          "bookings/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.584,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-067",
+      "snapshot_sha256": "b0e6a0850643857b500e802a472170582225c117249c1a2ad30f094466edba9c",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          7
+        ],
+        [
+          0,
+          "bookings/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.453,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "bookings/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-068",
+      "snapshot_sha256": "6ba9a8d657011b21181875bf0423e1633939f6e54a44041f9f024396f1bb4e5c",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          5
+        ],
+        [
+          0,
+          "bookings/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.811,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "bookings/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-069",
+      "snapshot_sha256": "e6a776262f27988903e1d86d236d2d400403e65006d9c2e56d314a614d7de076",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          2
+        ],
+        [
+          0,
+          "bookings/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.549,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-070",
+      "snapshot_sha256": "d11ff5158eb0394b7c3f382c60a5cfd32cbb82b384f32f8ced27c18ff94b7424",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "bookings/service.py",
+          6
+        ],
+        [
+          0,
+          "bookings/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.637,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "bookings/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-071",
+      "snapshot_sha256": "359ddba42b173720967c91dfc17eec8e0a131954c56b8b9478e8f308b6d045c4",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/registry.py",
+          1
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          4
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.314,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "loyalty/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-072",
+      "snapshot_sha256": "b14e21f70ab21ae7436c5e6084278e9c2f0c4d4b2f7e600fef9cbdc3c692a201",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/registry.py",
+          1
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          1
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.375,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "loyalty/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-073",
+      "snapshot_sha256": "e2b2777558e0feef8f48431da463ce0dc9e92f4656f2b94ca896062e435ba2a8",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          2
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.522,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-074",
+      "snapshot_sha256": "d47f3375323fef26a84400fb1a3e26ec97b7ff0ae0132f08395b60a488e5d3d6",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          2
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.565,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-075",
+      "snapshot_sha256": "47546a4469415e9eead00405fbb37ee95959c038639096887d065253f7cf65c5",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          2
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.546,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-076",
+      "snapshot_sha256": "2e3b86975a02fc32fa7f573ff739c67697847e9ad49f165e78ba38ef6375270f",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          2
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.552,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-077",
+      "snapshot_sha256": "6cb2d1513a4d1de5232cb9dff5736b2508967c746948f1413e3fb902835a0116",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          7
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.426,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "loyalty/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-078",
+      "snapshot_sha256": "e18fd024f696b2e9f4af10c2e5032862ea9a2590fb41d4e4e467ffe816caa77b",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          5
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.843,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "loyalty/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-079",
+      "snapshot_sha256": "36b4e10a255ed67bb003c9d43e0f9043f89def347fbc85c84c269f8eb3395796",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          2
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.562,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-080",
+      "snapshot_sha256": "e755309221d69c356d77aaf7b07156fe6068b591f1a7fb7fbdee4178ed3d62e1",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "loyalty/service.py",
+          6
+        ],
+        [
+          0,
+          "loyalty/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.41,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "loyalty/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-081",
+      "snapshot_sha256": "7a3248cacfec83626c282c297873278a4ab5a42d68ac3e2c04329e018ae312f2",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/registry.py",
+          1
+        ],
+        [
+          0,
+          "returns/service.py",
+          4
+        ],
+        [
+          0,
+          "returns/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.33,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "returns/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-082",
+      "snapshot_sha256": "94554131dc33e6e7b388bd566a96f4399d63e604de4f1ffaf156d7f817dcaae1",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/registry.py",
+          1
+        ],
+        [
+          0,
+          "returns/service.py",
+          1
+        ],
+        [
+          0,
+          "returns/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.869,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "returns/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-083",
+      "snapshot_sha256": "e049da611568a6d0a7e14764afc4bb8b852ed6e363d84b443d4176062158ab7f",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          2
+        ],
+        [
+          0,
+          "returns/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.645,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-084",
+      "snapshot_sha256": "b56fa2f7f856a552973a8364e58947ac3ba302bfcf562168a89f86000e7a8eae",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          2
+        ],
+        [
+          0,
+          "returns/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.694,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-085",
+      "snapshot_sha256": "8c48f96a022c3cc2c41d5a5e13cd2bb92f1a85a46aaef2adda3ee27baa344693",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          2
+        ],
+        [
+          0,
+          "returns/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.669,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-086",
+      "snapshot_sha256": "63a0e417d973eeaa1e688253e354a854e032b1f475f251b4edfdbee3537ec0ed",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          2
+        ],
+        [
+          0,
+          "returns/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.575,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-087",
+      "snapshot_sha256": "b0e81da75a6786ed3ca9c471b34fc3fcc00dc7188d1858913f45e0cd5c96571f",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          7
+        ],
+        [
+          0,
+          "returns/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.508,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "returns/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-088",
+      "snapshot_sha256": "48a634f67029816318889a3dd6cfe3a78cec74d77f4f5a793c6857efd30ae4bd",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          5
+        ],
+        [
+          0,
+          "returns/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.917,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "returns/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-089",
+      "snapshot_sha256": "397f44a23dba08ba648c0ff1cdff49d11fedf0fea4881ff2da56e273f6b84e25",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          2
+        ],
+        [
+          0,
+          "returns/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.566,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-090",
+      "snapshot_sha256": "2edd23985287494b8544a0b406b1c3b6ce50b47c3a4c5f5551cd02f35f42af17",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "returns/service.py",
+          6
+        ],
+        [
+          0,
+          "returns/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.455,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "returns/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-091",
+      "snapshot_sha256": "5790d7a3e728ef99a011db90f6a7db39ec363d01c3fcc01450b5aef6a13cb689",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/registry.py",
+          1
+        ],
+        [
+          0,
+          "procurement/service.py",
+          4
+        ],
+        [
+          0,
+          "procurement/service.py",
+          6
+        ]
+      ],
+      "elapsed_ms": 1.298,
+      "files": 2,
+      "in_diff": 6,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "procurement/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-092",
+      "snapshot_sha256": "db5f8a791cb6f0049db55a2e8d487d04faa75805b9c8a16e56da479fd767e906",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/registry.py",
+          1
+        ],
+        [
+          0,
+          "procurement/service.py",
+          1
+        ],
+        [
+          0,
+          "procurement/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.513,
+      "files": 2,
+      "in_diff": 7,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "procurement/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-093",
+      "snapshot_sha256": "f05192770a149590e309a6d203089a6f697d641d9495aa6d0d0934b6552a758c",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          2
+        ],
+        [
+          0,
+          "procurement/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.575,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-094",
+      "snapshot_sha256": "a2d992562085a7f760374961239c48731efa03c9d9191a04d2377daf7f979e5f",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          2
+        ],
+        [
+          0,
+          "procurement/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.553,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-095",
+      "snapshot_sha256": "c491edd6e359039a82f7e4841373db3ddd262bc047c296bbe6b4a490e4bacc88",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          2
+        ],
+        [
+          0,
+          "procurement/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.567,
+      "files": 1,
+      "in_diff": 3,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 1,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 1,
+          "in_kb": 1,
+          "ratio": 1.0
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-096",
+      "snapshot_sha256": "8708d3453308c366d79b0c08733955ebc7a996e8e0b13476ebb00a90c488d69a",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          2
+        ],
+        [
+          0,
+          "procurement/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.54,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-097",
+      "snapshot_sha256": "167b319887c3fca3ef92018f056746fd1a0efc55b00e284fab41fdd02dc78b2c",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          7
+        ],
+        [
+          0,
+          "procurement/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.452,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "procurement/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-098",
+      "snapshot_sha256": "b433649b95a4ffb8fda9b5c411851646e9ef735d135a17955ac2ce1747ad04dd",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          5
+        ],
+        [
+          0,
+          "procurement/service.py",
+          7
+        ]
+      ],
+      "elapsed_ms": 1.851,
+      "files": 2,
+      "in_diff": 8,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "procurement/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-099",
+      "snapshot_sha256": "3fcdc502f17ab4ecccf2c01b33c97191225ea208bffbea1db8d090bd8b6f0d3a",
+      "predicted": [],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          2
+        ],
+        [
+          0,
+          "procurement/service.py",
+          3
+        ]
+      ],
+      "elapsed_ms": 0.546,
+      "files": 1,
+      "in_diff": 2,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    },
+    {
+      "id": "pr-100",
+      "snapshot_sha256": "a3d722385a2e991dcfb25c8b327d34a7622cb5b742a1bac3bf575f944ac6de6f",
+      "predicted": [
+        "redundant_steps"
+      ],
+      "trace_links": [
+        [
+          0,
+          "procurement/service.py",
+          6
+        ],
+        [
+          0,
+          "procurement/service.py",
+          8
+        ]
+      ],
+      "elapsed_ms": 1.441,
+      "files": 2,
+      "in_diff": 9,
+      "api_checks": {
+        "kb": "codetrust-python-stdlib-kb",
+        "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+        "entries": 186,
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "violations": [],
+        "warnings": [],
+        "checked_calls": 0,
+        "unresolved": [
+          {
+            "path": "procurement/registry.py",
+            "line": 2,
+            "call": "log.append(reference)",
+            "candidates": [
+              {
+                "kb_id": "math.log",
+                "qualname": "math.log",
+                "score": 0.0769,
+                "source_url": "https://docs.python.org/3/library/math.html#math.log"
+              }
+            ],
+            "status": "candidate_unselected"
+          }
+        ],
+        "kb_misses": [],
+        "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+        "coverage": {
+          "stdlib_calls": 0,
+          "in_kb": 0,
+          "ratio": null
+        }
+      },
+      "crosshair": "not_run"
+    }
+  ]
+}

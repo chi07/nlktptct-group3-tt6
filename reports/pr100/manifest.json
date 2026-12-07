@@ -1,0 +1,902 @@
+[
+  {
+    "id": "pr-001",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "61496f3b188f234c288364c47917a39b48509993",
+    "branch": "pr-001",
+    "prompt": "Normalize the order reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-002",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "7b369d58d40b82b53b9e5764a2914b64241a4b14",
+    "branch": "pr-002",
+    "prompt": "Record the order reference exactly once and return it."
+  },
+  {
+    "id": "pr-003",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "fe45da6bf5fadfd7c7419d23cdcc3f3347ad58a7",
+    "branch": "pr-003",
+    "prompt": "Shorten the order reference for display."
+  },
+  {
+    "id": "pr-004",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "56cc41d63cf9bc319077555f9ad03606852d6da4",
+    "branch": "pr-004",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the order schedule."
+  },
+  {
+    "id": "pr-005",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "61e966cc98b4c7c451f12d7f7329f7a04f3358a5",
+    "branch": "pr-005",
+    "prompt": "Return the highest order value from the non-empty values list."
+  },
+  {
+    "id": "pr-006",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "7dc8d1715a7df7abc7a243e0313b6dc7e4dc5a8f",
+    "branch": "pr-006",
+    "prompt": "Return whether quantity is at least 1 for the order."
+  },
+  {
+    "id": "pr-007",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "068656d920ca1daf9bce0fe7f0893e94fa47dd53",
+    "branch": "pr-007",
+    "prompt": "Reject an empty order reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-008",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "eda5857fc074603a6aebd2fc7f3ad3c80de9ef07",
+    "branch": "pr-008",
+    "prompt": "Strip spaces from the order reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-009",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "7e3bca10a29fdf16905781232f76947547c431db",
+    "branch": "pr-009",
+    "prompt": "Return whether quantity is at least 1 for the order."
+  },
+  {
+    "id": "pr-010",
+    "title": "Implement order change",
+    "family": "orders",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "c4b2ecb07f839ed960b193dec6425f0f799dfabd",
+    "branch": "pr-010",
+    "prompt": "Reject an empty order reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-011",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "a2ea4c5334140d55b6359cf72951155f60fd09e5",
+    "branch": "pr-011",
+    "prompt": "Normalize the payroll reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-012",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "fbbf914dcd8e2a76974e4439da94be1c78b6fcbc",
+    "branch": "pr-012",
+    "prompt": "Record the payroll reference exactly once and return it."
+  },
+  {
+    "id": "pr-013",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "acf659e485fcfc2677c5f3a42f053a72dae92583",
+    "branch": "pr-013",
+    "prompt": "Shorten the payroll reference for display."
+  },
+  {
+    "id": "pr-014",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "627f8df63c1006ee4494e4fdc929f68f57d67865",
+    "branch": "pr-014",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the payroll schedule."
+  },
+  {
+    "id": "pr-015",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "1276dbd30332100caf9779777d81152640bd051c",
+    "branch": "pr-015",
+    "prompt": "Return the highest payroll value from the non-empty values list."
+  },
+  {
+    "id": "pr-016",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "3d63eab426aa731ccfd646acfc51897b85a04587",
+    "branch": "pr-016",
+    "prompt": "Return whether quantity is at least 100 for the payroll."
+  },
+  {
+    "id": "pr-017",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "4c097c432645235ddc9323839e4fafe90de43706",
+    "branch": "pr-017",
+    "prompt": "Reject an empty payroll reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-018",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "2a29eeaae58ff0b917a75f891b2f68a019c7f61f",
+    "branch": "pr-018",
+    "prompt": "Strip spaces from the payroll reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-019",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "f76a92b217b1a29027ca6125c5bb3a7f01808fb7",
+    "branch": "pr-019",
+    "prompt": "Return whether quantity is at least 100 for the payroll."
+  },
+  {
+    "id": "pr-020",
+    "title": "Implement payroll change",
+    "family": "payroll",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "1d2092546c5dd251fa12740c8bab5a07df7f13a7",
+    "branch": "pr-020",
+    "prompt": "Reject an empty payroll reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-021",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "6acf7c40eb3e520e64986b93533f854c4186c35d",
+    "branch": "pr-021",
+    "prompt": "Normalize the shipment reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-022",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "bf4be5a3fc5f3558eb0d1300e6a8d8bcf8236768",
+    "branch": "pr-022",
+    "prompt": "Record the shipment reference exactly once and return it."
+  },
+  {
+    "id": "pr-023",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "8f1a4fbc0457ec8a253fc0a3e14dc8d3586fa4a2",
+    "branch": "pr-023",
+    "prompt": "Shorten the shipment reference for display."
+  },
+  {
+    "id": "pr-024",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "eeeded8296fd066c129d2d268908a10374c8490e",
+    "branch": "pr-024",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the shipment schedule."
+  },
+  {
+    "id": "pr-025",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "de33df44a9f2b85bbf6f292a9e20f93d4cd2ae0f",
+    "branch": "pr-025",
+    "prompt": "Return the highest shipment value from the non-empty values list."
+  },
+  {
+    "id": "pr-026",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "e1f446a1884c81c9f34ffbdc87bd9066eea87def",
+    "branch": "pr-026",
+    "prompt": "Return whether quantity is at least 5 for the shipment."
+  },
+  {
+    "id": "pr-027",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "157d4550c2f4a1c3ea0bcbf7b88a2420184ec563",
+    "branch": "pr-027",
+    "prompt": "Reject an empty shipment reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-028",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "a71ba6e24809abab13951a4e2cfdad8c3e911df1",
+    "branch": "pr-028",
+    "prompt": "Strip spaces from the shipment reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-029",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "233f60c082dd74025d47748d6481583b016da658",
+    "branch": "pr-029",
+    "prompt": "Return whether quantity is at least 5 for the shipment."
+  },
+  {
+    "id": "pr-030",
+    "title": "Implement shipment change",
+    "family": "shipping",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "622dd252a51b1a9fe902b79ec81ad8cfae9c5e6b",
+    "branch": "pr-030",
+    "prompt": "Reject an empty shipment reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-031",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "859cd03c2638c85ad4a1500fcc4ca7855dd5f730",
+    "branch": "pr-031",
+    "prompt": "Normalize the invoice reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-032",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "926c3dd899b07c01fb773dd413de06de081622e4",
+    "branch": "pr-032",
+    "prompt": "Record the invoice reference exactly once and return it."
+  },
+  {
+    "id": "pr-033",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "ce9da7e0c8d7d1dd21f6fcc9ac1dead115dc363f",
+    "branch": "pr-033",
+    "prompt": "Shorten the invoice reference for display."
+  },
+  {
+    "id": "pr-034",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "0805fbd16092f1cc65b89aca56d36167ea9d35c0",
+    "branch": "pr-034",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the invoice schedule."
+  },
+  {
+    "id": "pr-035",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "4901bf2d1ce2bf20dff687d2b790fce8098f65a3",
+    "branch": "pr-035",
+    "prompt": "Return the highest invoice value from the non-empty values list."
+  },
+  {
+    "id": "pr-036",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "a9e27320cfa248e47be133db7824b2e64979c36b",
+    "branch": "pr-036",
+    "prompt": "Return whether quantity is at least 10 for the invoice."
+  },
+  {
+    "id": "pr-037",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "3d919b0fccc6198b6fda5c7571e4634606bde77d",
+    "branch": "pr-037",
+    "prompt": "Reject an empty invoice reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-038",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "23a72af70f4b9bf41383eba21315218bdb2c3218",
+    "branch": "pr-038",
+    "prompt": "Strip spaces from the invoice reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-039",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "4b06ee3092d74ed053a42c1611e44cb71f60fa03",
+    "branch": "pr-039",
+    "prompt": "Return whether quantity is at least 10 for the invoice."
+  },
+  {
+    "id": "pr-040",
+    "title": "Implement invoice change",
+    "family": "billing",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "04d99d0de77b7900fbf87dd74b3f78e3d86a1e97",
+    "branch": "pr-040",
+    "prompt": "Reject an empty invoice reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-041",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "958277a16cb5e8715df2eda28c52c11c1ce737e2",
+    "branch": "pr-041",
+    "prompt": "Normalize the restock reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-042",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "a9366c254a080a669c4b9c7ba70f3aeb3df96076",
+    "branch": "pr-042",
+    "prompt": "Record the restock reference exactly once and return it."
+  },
+  {
+    "id": "pr-043",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "7a89f2f84e906a81d0ec18b96d2050d2c4edb70f",
+    "branch": "pr-043",
+    "prompt": "Shorten the restock reference for display."
+  },
+  {
+    "id": "pr-044",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "959e21a5a50742a53e775eeb487fce1f08dad376",
+    "branch": "pr-044",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the restock schedule."
+  },
+  {
+    "id": "pr-045",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "ccf9d248d1035ae7230c4d84e30f49e99125dbd6",
+    "branch": "pr-045",
+    "prompt": "Return the highest restock value from the non-empty values list."
+  },
+  {
+    "id": "pr-046",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "049ba7d5d0279bfaac233dea09486fb20169dd06",
+    "branch": "pr-046",
+    "prompt": "Return whether quantity is at least 2 for the restock."
+  },
+  {
+    "id": "pr-047",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "fd63dbd1a38e17a47e3bfcfa0b46f93626140dcf",
+    "branch": "pr-047",
+    "prompt": "Reject an empty restock reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-048",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "d31770b9ff2f2863b9cba7f3630d30a5a5bf5925",
+    "branch": "pr-048",
+    "prompt": "Strip spaces from the restock reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-049",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "8e12a1cc44709a85fc497d2673bd703aaf0b5c11",
+    "branch": "pr-049",
+    "prompt": "Return whether quantity is at least 2 for the restock."
+  },
+  {
+    "id": "pr-050",
+    "title": "Implement restock change",
+    "family": "inventory",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "bb7ca53772099aed8fbf5ad9eb5df786603d8ee9",
+    "branch": "pr-050",
+    "prompt": "Reject an empty restock reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-051",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "7ddbd7c824dcef9310d29de109281430830c4be9",
+    "branch": "pr-051",
+    "prompt": "Normalize the ticket reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-052",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "8fab544268dd57b716eb26fa74a86bb9b4d7ee20",
+    "branch": "pr-052",
+    "prompt": "Record the ticket reference exactly once and return it."
+  },
+  {
+    "id": "pr-053",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "47b2bad0c2a2d07f08ab7a8820bd7e33196a3665",
+    "branch": "pr-053",
+    "prompt": "Shorten the ticket reference for display."
+  },
+  {
+    "id": "pr-054",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "24f83dfbdf104e036b9d92c6a79651586750cb87",
+    "branch": "pr-054",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the ticket schedule."
+  },
+  {
+    "id": "pr-055",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "f00288771dae9bfca9558d7858d54ef6492c919d",
+    "branch": "pr-055",
+    "prompt": "Return the highest ticket value from the non-empty values list."
+  },
+  {
+    "id": "pr-056",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "741cd56cd858a88dd46e71d83ccba88bc5884206",
+    "branch": "pr-056",
+    "prompt": "Return whether quantity is at least 3 for the ticket."
+  },
+  {
+    "id": "pr-057",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "46d36f1d9abff110f1f0d2a86dfd4e0c5d688a2b",
+    "branch": "pr-057",
+    "prompt": "Reject an empty ticket reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-058",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "ae3fcc9baa506b7984350cde323e425c85b83ced",
+    "branch": "pr-058",
+    "prompt": "Strip spaces from the ticket reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-059",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "e823280496ad81c19f50e4dde8e0fc96f70756dc",
+    "branch": "pr-059",
+    "prompt": "Return whether quantity is at least 3 for the ticket."
+  },
+  {
+    "id": "pr-060",
+    "title": "Implement ticket change",
+    "family": "support",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "2a5051d123740b463ad1804bdd800e037c5641ee",
+    "branch": "pr-060",
+    "prompt": "Reject an empty ticket reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-061",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "5c0df19243df4045906510edbb32e9377bd805db",
+    "branch": "pr-061",
+    "prompt": "Normalize the booking reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-062",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "b8b6778832bdcca1f65fd4eb89c55cf8f8fff8ff",
+    "branch": "pr-062",
+    "prompt": "Record the booking reference exactly once and return it."
+  },
+  {
+    "id": "pr-063",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "7b5b8f669961ee5b837f7f50b670e85e85de3069",
+    "branch": "pr-063",
+    "prompt": "Shorten the booking reference for display."
+  },
+  {
+    "id": "pr-064",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "dd4f2d761ff68bb2bbeb0a4d97ea3ed7a7e8767b",
+    "branch": "pr-064",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the booking schedule."
+  },
+  {
+    "id": "pr-065",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "842060ddb7cc669161b855a6b01b0bcede3e001a",
+    "branch": "pr-065",
+    "prompt": "Return the highest booking value from the non-empty values list."
+  },
+  {
+    "id": "pr-066",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "97d41415cb5ac551c71582d0262775fe2c5a25fb",
+    "branch": "pr-066",
+    "prompt": "Return whether quantity is at least 4 for the booking."
+  },
+  {
+    "id": "pr-067",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "5451383772d3fc2b39790f74ec90d147abaebe67",
+    "branch": "pr-067",
+    "prompt": "Reject an empty booking reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-068",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "f607b3b37f282a6ccf169c356f1f7df9b760866d",
+    "branch": "pr-068",
+    "prompt": "Strip spaces from the booking reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-069",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "bc4964bc99ec02cc5f8a38e59ba7d3fbf13e1ce9",
+    "branch": "pr-069",
+    "prompt": "Return whether quantity is at least 4 for the booking."
+  },
+  {
+    "id": "pr-070",
+    "title": "Implement booking change",
+    "family": "bookings",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "675ff379ae56edede5fe40d1ce56d348f04dec33",
+    "branch": "pr-070",
+    "prompt": "Reject an empty booking reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-071",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "993b6980c0c52cd9c09aa7a83e4d8c8abede28ca",
+    "branch": "pr-071",
+    "prompt": "Normalize the reward reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-072",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "87bfb567316a5b39f68183ca33866fa862ea323f",
+    "branch": "pr-072",
+    "prompt": "Record the reward reference exactly once and return it."
+  },
+  {
+    "id": "pr-073",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "762930ebef3da1a85cc09fdf7702adec03ec03f5",
+    "branch": "pr-073",
+    "prompt": "Shorten the reward reference for display."
+  },
+  {
+    "id": "pr-074",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "0f97d5ce18b3f621e3966afed233225421dcb881",
+    "branch": "pr-074",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the reward schedule."
+  },
+  {
+    "id": "pr-075",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "4d44641ff7bd0637112962a419bd63755570b62b",
+    "branch": "pr-075",
+    "prompt": "Return the highest reward value from the non-empty values list."
+  },
+  {
+    "id": "pr-076",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "b6fdda9e430f059684cde98f31478523b8d62893",
+    "branch": "pr-076",
+    "prompt": "Return whether quantity is at least 20 for the reward."
+  },
+  {
+    "id": "pr-077",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "a8069877b1fe2dd84f0e7300deb3fc24e5ab23ff",
+    "branch": "pr-077",
+    "prompt": "Reject an empty reward reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-078",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "371cdf536a12bb509cc6b1dacd5cca533561cf90",
+    "branch": "pr-078",
+    "prompt": "Strip spaces from the reward reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-079",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "042952d58dad79265378152824cdca40ccfb75f2",
+    "branch": "pr-079",
+    "prompt": "Return whether quantity is at least 20 for the reward."
+  },
+  {
+    "id": "pr-080",
+    "title": "Implement reward change",
+    "family": "loyalty",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "8218aabb1734bcd2bf981b23dfed2228a67c8455",
+    "branch": "pr-080",
+    "prompt": "Reject an empty reward reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-081",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "df08a2522b441a2387885c4457623ac4d7a4b291",
+    "branch": "pr-081",
+    "prompt": "Normalize the refund reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-082",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "1ea1cfd96674fa880e241e153866a109099d97ac",
+    "branch": "pr-082",
+    "prompt": "Record the refund reference exactly once and return it."
+  },
+  {
+    "id": "pr-083",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "7501b33fa381f88adb4c9f2d4d7e847c4c80eb45",
+    "branch": "pr-083",
+    "prompt": "Shorten the refund reference for display."
+  },
+  {
+    "id": "pr-084",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "507878ba129aeff822e1ffaa11f3c5a3332cb7ed",
+    "branch": "pr-084",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the refund schedule."
+  },
+  {
+    "id": "pr-085",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "d4a317be220a466653c5f7c1ffe2edaf7e6e07ad",
+    "branch": "pr-085",
+    "prompt": "Return the highest refund value from the non-empty values list."
+  },
+  {
+    "id": "pr-086",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "45805c6101f68e73613d61ffb63de7e131b06aa8",
+    "branch": "pr-086",
+    "prompt": "Return whether quantity is at least 6 for the refund."
+  },
+  {
+    "id": "pr-087",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "6ca9d231c86f670a56c4f323ce59260044b528e0",
+    "branch": "pr-087",
+    "prompt": "Reject an empty refund reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-088",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "da59e30e2f3fcd76984ea0bdca47ab14ec9033d7",
+    "branch": "pr-088",
+    "prompt": "Strip spaces from the refund reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-089",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "0c58ebbe1e1aa5a871b038495aa6afc82664fbed",
+    "branch": "pr-089",
+    "prompt": "Return whether quantity is at least 6 for the refund."
+  },
+  {
+    "id": "pr-090",
+    "title": "Implement refund change",
+    "family": "returns",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "600c40d4a6aa848f1f2aaa9f8693b562a30ea76d",
+    "branch": "pr-090",
+    "prompt": "Reject an empty refund reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-091",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "4f7005ae3248c47632643c1799257a8d44ddb381",
+    "branch": "pr-091",
+    "prompt": "Normalize the purchase reference by stripping spaces before recording it."
+  },
+  {
+    "id": "pr-092",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "1ed2c18b702270e488f158608863cf89d9c45205",
+    "branch": "pr-092",
+    "prompt": "Record the purchase reference exactly once and return it."
+  },
+  {
+    "id": "pr-093",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "13302e09a3bd97907f18a665d92a370bb712d7aa",
+    "branch": "pr-093",
+    "prompt": "Shorten the purchase reference for display."
+  },
+  {
+    "id": "pr-094",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "4968d073c7330ce7236f4bc44a1bae167813104d",
+    "branch": "pr-094",
+    "prompt": "Return whether year is a leap year in the Gregorian calendar for the purchase schedule."
+  },
+  {
+    "id": "pr-095",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "d754ac9e33840cf73e72709c15c76776965ad3a0",
+    "branch": "pr-095",
+    "prompt": "Return the highest purchase value from the non-empty values list."
+  },
+  {
+    "id": "pr-096",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "0f08af3a9e37d6eadaf2a14090522d50056f9615",
+    "branch": "pr-096",
+    "prompt": "Return whether quantity is at least 50 for the purchase."
+  },
+  {
+    "id": "pr-097",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "a372ab804d188941730188dada66c93619cfc417",
+    "branch": "pr-097",
+    "prompt": "Reject an empty purchase reference before recording it. Raise ValueError on rejection."
+  },
+  {
+    "id": "pr-098",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "0274e988ab10e6a821efbe5f9041d1b267fcc266",
+    "branch": "pr-098",
+    "prompt": "Strip spaces from the purchase reference before recording it and return the normalized reference."
+  },
+  {
+    "id": "pr-099",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "9a9ab5095770003eb955c2afaff6243a52d621c8",
+    "branch": "pr-099",
+    "prompt": "Return whether quantity is at least 50 for the purchase."
+  },
+  {
+    "id": "pr-100",
+    "title": "Implement purchase change",
+    "family": "procurement",
+    "base": "2ada2febd202fe61bd6a841e65d6db830f5e6261",
+    "head": "114b724fec30069def50fbf75306c4a93eadd54a",
+    "branch": "pr-100",
+    "prompt": "Reject an empty purchase reference before recording it. Raise ValueError on rejection."
+  }
+]

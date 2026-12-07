@@ -1,0 +1,539 @@
+{
+  "status_counts": {
+    "counterexample": 10,
+    "confirmed_all_paths": 10
+  },
+  "median_seconds": 0.14045,
+  "rows": [
+    {
+      "id": "pr-006",
+      "head": "7dc8d1715a7df7abc7a243e0313b6dc7e4dc5a8f",
+      "postcondition": "__return__ == (quantity >= 1)",
+      "elapsed_seconds": 0.1486,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "orders/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(1) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 1)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-009",
+      "head": "7e3bca10a29fdf16905781232f76947547c431db",
+      "postcondition": "__return__ == (quantity >= 1)",
+      "elapsed_seconds": 0.1465,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "orders/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 1)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-016",
+      "head": "3d63eab426aa731ccfd646acfc51897b85a04587",
+      "postcondition": "__return__ == (quantity >= 100)",
+      "elapsed_seconds": 0.1477,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "payroll/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(100) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 100)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-019",
+      "head": "f76a92b217b1a29027ca6125c5bb3a7f01808fb7",
+      "postcondition": "__return__ == (quantity >= 100)",
+      "elapsed_seconds": 0.1399,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "payroll/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 100)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-026",
+      "head": "e1f446a1884c81c9f34ffbdc87bd9066eea87def",
+      "postcondition": "__return__ == (quantity >= 5)",
+      "elapsed_seconds": 0.1384,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "shipping/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(5) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 5)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-029",
+      "head": "233f60c082dd74025d47748d6481583b016da658",
+      "postcondition": "__return__ == (quantity >= 5)",
+      "elapsed_seconds": 0.141,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "shipping/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 5)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-036",
+      "head": "a9e27320cfa248e47be133db7824b2e64979c36b",
+      "postcondition": "__return__ == (quantity >= 10)",
+      "elapsed_seconds": 0.1537,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "billing/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(10) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 10)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-039",
+      "head": "4b06ee3092d74ed053a42c1611e44cb71f60fa03",
+      "postcondition": "__return__ == (quantity >= 10)",
+      "elapsed_seconds": 0.144,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "billing/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 10)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-046",
+      "head": "049ba7d5d0279bfaac233dea09486fb20169dd06",
+      "postcondition": "__return__ == (quantity >= 2)",
+      "elapsed_seconds": 0.1426,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "inventory/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(2) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 2)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-049",
+      "head": "8e12a1cc44709a85fc497d2673bd703aaf0b5c11",
+      "postcondition": "__return__ == (quantity >= 2)",
+      "elapsed_seconds": 0.1328,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "inventory/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 2)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-056",
+      "head": "741cd56cd858a88dd46e71d83ccba88bc5884206",
+      "postcondition": "__return__ == (quantity >= 3)",
+      "elapsed_seconds": 0.1361,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "support/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(3) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 3)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-059",
+      "head": "e823280496ad81c19f50e4dde8e0fc96f70756dc",
+      "postcondition": "__return__ == (quantity >= 3)",
+      "elapsed_seconds": 0.1367,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "support/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 3)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-066",
+      "head": "97d41415cb5ac551c71582d0262775fe2c5a25fb",
+      "postcondition": "__return__ == (quantity >= 4)",
+      "elapsed_seconds": 0.1353,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "bookings/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(4) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 4)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-069",
+      "head": "bc4964bc99ec02cc5f8a38e59ba7d3fbf13e1ce9",
+      "postcondition": "__return__ == (quantity >= 4)",
+      "elapsed_seconds": 0.1312,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "bookings/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 4)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-076",
+      "head": "b6fdda9e430f059684cde98f31478523b8d62893",
+      "postcondition": "__return__ == (quantity >= 20)",
+      "elapsed_seconds": 0.1399,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "loyalty/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(20) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 20)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-079",
+      "head": "042952d58dad79265378152824cdca40ccfb75f2",
+      "postcondition": "__return__ == (quantity >= 20)",
+      "elapsed_seconds": 0.1413,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "loyalty/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 20)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-086",
+      "head": "45805c6101f68e73613d61ffb63de7e131b06aa8",
+      "postcondition": "__return__ == (quantity >= 6)",
+      "elapsed_seconds": 0.1454,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "returns/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(6) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 6)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-089",
+      "head": "0c58ebbe1e1aa5a871b038495aa6afc82664fbed",
+      "postcondition": "__return__ == (quantity >= 6)",
+      "elapsed_seconds": 0.1415,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "returns/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 6)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    },
+    {
+      "id": "pr-096",
+      "head": "0f08af3a9e37d6eadaf2a14090522d50056f9615",
+      "postcondition": "__return__ == (quantity >= 50)",
+      "elapsed_seconds": 0.1368,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "procurement/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "counterexample",
+        "call": "apply(50) (which returns False)",
+        "violation": null,
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 50)",
+          "raises": []
+        }
+      }
+    },
+    {
+      "id": "pr-099",
+      "head": "9a9ab5095770003eb955c2afaff6243a52d621c8",
+      "postcondition": "__return__ == (quantity >= 50)",
+      "elapsed_seconds": 0.1321,
+      "result": {
+        "tool": "crosshair",
+        "tool_version": "0.0.113",
+        "analysis_kind": "PEP316 harness over assertions",
+        "per_condition_timeout": 5,
+        "wall_timeout": 60,
+        "target": "procurement/service.py:apply",
+        "isolation": {
+          "network_blocked": true,
+          "fs_write_restricted": true,
+          "memory_limited": false
+        },
+        "status": "confirmed_all_paths",
+        "contract": {
+          "pre": "",
+          "post": "__return__ == (quantity >= 50)",
+          "raises": []
+        },
+        "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+      }
+    }
+  ]
+}

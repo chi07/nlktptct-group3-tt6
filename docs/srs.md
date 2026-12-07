@@ -297,3 +297,7 @@ Các API phiên dưới đây gồm cả tên định hướng.
 ## Mẫu tái tạo Hình 3
 
 GET /api/sample/figure3 trả payload chuẩn của form phân tích. Payload chứa một file Python với hàm lỗi và prompt diễn giải giữ chỗ chưa đặc tả quy tắc đặt tên. Oracle và bản sửa chỉ dùng trong bộ kiểm thử. Finding từ mô hình phải có ít nhất một ID bằng chứng hợp lệ và nhãn thuộc Bảng II.
+
+## Bằng chứng benchmark sau phản biện
+
+PR100 kiểm tra luồng phân tích snapshot với diff Git cục bộ và SHA xác thực từ bundle, qua cùng `analyze_pr` mà giao diện sử dụng sau khi nhập PR. Tập này bổ sung bằng chứng cho FR-03, FR-04, FR-06 và tạo baseline FR-07. Năm loại ngoài proxy heuristic chưa có số đo trên PR100 với mô hình. Phép thử riêng trên 20 ca ngưỡng đối chiếu FR-10 tại lớp verifier, với hợp đồng từ tiêu chí có sẵn. Kết quả hiện tại và lệnh tái lập nằm ở [PR100](../reports/pr100/README.md). Nghiệm thu triển khai doanh nghiệp vẫn cần [pilot BKplusSoft](bkplussoft_pilot_template.md) có dữ liệu và người tham gia thật.
