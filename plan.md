@@ -602,3 +602,8 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Thêm bảng điều kiện chấm lại và công cụ tạo ma trận 48 phiên cân bằng từ metadata đã duyệt.
 - [ ] Nhận xác nhận AS-IS, danh sách thành viên S09, phạm vi dữ liệu, reviewer và ticket từ các đầu mối.
 - [ ] Khóa giao thức và thực hiện pilot người. Dùng [điều kiện nghiệm thu](docs/submission_acceptance.md) để cập nhật điểm theo bằng chứng.
+
+## Bộ khảo sát hiện trạng BKplusSoft
+
+- [x] Chuẩn bị [bộ phiếu và mẫu tổng hợp](output/khao-sat-bkplussoft/README.md) cho ba câu hỏi nghiên cứu. Có phiếu Word cho từng người, mẫu Word cho đầu mối xác nhận quy trình, hướng dẫn phỏng vấn và workbook tổng hợp.
+- [ ] Phát phiếu, thu phản hồi và đối chiếu từng bước quy trình với đầu mối. Ghi số phản hồi hợp lệ, cửa sổ quan sát và trạng thái xác nhận trước khi cập nhật báo cáo.

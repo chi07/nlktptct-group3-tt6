@@ -458,3 +458,9 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
 - `run_panel.py --rescore` thêm `sensitivity` leave-one-out theo reviewer và PR: bỏ bất kỳ reviewer nào thì 12/12 lượt trên tiêu chí không đạt còn lại vẫn bị kết luận nhầm là đạt — điểm mù không do một reviewer cụ thể.
 - `docs/lit_search/screening_reconciliation.csv`: đối chiếu hai phiếu sàng lọc theo mục (lượt 1 vs lượt 2, đồng thuận 19/30, phân xử +8). `source_decision_matrix.md`: nguồn → quyết định triển khai → chỉ số doanh nghiệp.
 - Sửa slide: slide VLP ghi "người dùng mô phỏng" và nguồn §V-B/D–E; slide panel ghi mẫu số theo lượt (9/12 mỗi nhánh, 16/16 gộp trên 4 PR lỗi); slide tài liệu trỏ `screening_reconciliation.csv`. Sửa tên S09 trong `plan.md` (Lê Văn Lợi → Lê Xuân Lợi cho khớp báo cáo; cần đối chiếu danh sách lớp). `output/README.md` khai báo bộ nộp chính thức.
+
+## Bộ phiếu khảo sát hiện trạng BKplusSoft
+
+Chuẩn hóa mã S01–S12 giữa phiếu Word, hướng dẫn và mẫu Excel. Mẫu quy trình thu các bước hiện hành, điều kiện chuyển bước, ngoại lệ và xác nhận của đầu mối. Bảng RQ phân biệt dữ liệu tự báo cáo với phép đo công cụ, dựa trên báo cáo §1.3, §3.6–3.7 và VLP §IV-C–D, Bảng II.
+
+Đã dựng và kiểm tra trực quan hai phiếu Word và năm trang Excel. Kiểm tra công thức đếm phiếu với dữ liệu tạm gồm một mã và trường hợp trống. Bản bàn giao trống và chưa gửi cho doanh nghiệp. [Chỉ mục bộ khảo sát](../output/khao-sat-bkplussoft/README.md).

@@ -178,3 +178,8 @@ Bản PDF cập nhật có hai ma trận bằng chứng và thêm đối chiếu
 ## Chuẩn bị đợt đối chứng reviewer người
 
 Có công cụ phân công từ CSV metadata và bảng điều kiện chấm lại cho cả năm tiêu chí trong `docs/submission_acceptance.md`. Cần xác nhận của BKplusSoft để đi từ hồ sơ khả thi sang thu dữ liệu người.
+
+## Khảo sát hiện trạng BKplusSoft
+
+- [Bộ khảo sát](output/khao-sat-bkplussoft/README.md) sẵn sàng phát theo vai trò. Tệp 01 gửi người trả lời, tệp 02 gửi đầu mối quy trình. Thư mục có mẫu tin nhắn, câu hỏi phỏng vấn, bảng nối ba RQ với dữ liệu cần đo và mẫu Excel tổng hợp.
+- Việc kế tiếp là nhận phản hồi và xác nhận AS-IS. Các mẫu đang để trống, chưa phát hiện vật và chưa có dữ liệu khảo sát mới.
