@@ -203,5 +203,194 @@
    "n": 6,
    "agree": 5
   }
+ },
+ "sensitivity": {
+  "drop_reviewer": {
+   "R1": {
+    "confirm": {
+     "tp": 14,
+     "fp": 12,
+     "fn": 4
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 12
+    },
+    "n": 30
+   },
+   "R2": {
+    "confirm": {
+     "tp": 13,
+     "fp": 12,
+     "fn": 5
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 12
+    },
+    "n": 30
+   },
+   "R3": {
+    "confirm": {
+     "tp": 13,
+     "fp": 12,
+     "fn": 5
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 12
+    },
+    "n": 30
+   },
+   "R4": {
+    "confirm": {
+     "tp": 14,
+     "fp": 12,
+     "fn": 4
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 12
+    },
+    "n": 30
+   }
+  },
+  "drop_pr": {
+   "P03": {
+    "confirm": {
+     "tp": 15,
+     "fp": 16,
+     "fn": 5
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 16
+    },
+    "n": 36
+   },
+   "P04": {
+    "confirm": {
+     "tp": 14,
+     "fp": 16,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 16
+    },
+    "n": 36
+   },
+   "P07": {
+    "confirm": {
+     "tp": 14,
+     "fp": 16,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 16
+    },
+    "n": 36
+   },
+   "P11": {
+    "confirm": {
+     "tp": 18,
+     "fp": 12,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 12
+    },
+    "n": 36
+   },
+   "P12": {
+    "confirm": {
+     "tp": 18,
+     "fp": 12,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 12
+    },
+    "n": 36
+   },
+   "P13": {
+    "confirm": {
+     "tp": 15,
+     "fp": 16,
+     "fn": 5
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 16
+    },
+    "n": 36
+   },
+   "T03": {
+    "confirm": {
+     "tp": 18,
+     "fp": 16,
+     "fn": 2
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 16
+    },
+    "n": 36
+   },
+   "T05": {
+    "confirm": {
+     "tp": 14,
+     "fp": 16,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 16
+    },
+    "n": 36
+   },
+   "T11": {
+    "confirm": {
+     "tp": 18,
+     "fp": 12,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 12
+    },
+    "n": 36
+   },
+   "T12": {
+    "confirm": {
+     "tp": 18,
+     "fp": 12,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 12
+    },
+    "n": 36
+   }
+  },
+  "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer hoặc một PR khỏi mẫu; chênh lệch nhỏ nghĩa là kết luận không do một thành phần duy nhất gây ra."
  }
 }

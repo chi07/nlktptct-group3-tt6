@@ -450,3 +450,11 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
 - `reports/acceptance/run_acceptance.py` + hai log: luồng reviewer đầu-cuối qua API (nhập PR → phân tích → xác nhận mệnh đề → hợp đồng → đề xuất → duyệt → chạy CrossHair). Mẫu `clamp.py` cho phản ví dụ thật (230 ms); PR #11 BKplusSoft (64 mệnh đề) cho trạng thái lỗi môi trường (thiếu `core`, `endpoints.user_crud`) — đã tách khỏi kết quả kiểm chứng.
 - `run_panel.py --rescore`: chấm lại từ `sessions.jsonl`, thêm `per_pr` (7/12 PR đồng thuận 4 phiên) và `pair_agreement` (R1--R2 9/12, R3--R4 10/12).
 - Sửa `docs/lit_search/README.md`: ghi rõ người/agent ở từng lượt sàng lọc và mốc ngày; bỏ đoạn "phiếu chưa điền".
+
+## Đối soát review GitHub, vòng sửa phiên con và độ nhạy panel (10/12/2026 — phản biện lần 3)
+
+- `decision-log.csv` dựng lại từ API GitHub trực tiếp: 32 PR đều có review (tổng 33, P11 có 2 do thử lại), kèm `submitted_at` gốc, `pr_created_at` và login người nộp. Bản `review-submit.json` lần đầu thiếu ID của P04, P07, T07 (lỗi ghi log, không phải thiếu review); giờ đối soát đủ 32/32.
+- `run_acceptance.py` thêm vòng sửa đầy đủ: `repair/propose` (LLM cục bộ qwen3.6 qua `OPENAI_BASE_URL=http://localhost:11434/v1`) → `repair/apply` → phiên con → chạy lại kiểm tra. Trên clamp.py kiểm tra lại vẫn `counterexample` — phiên con bắt được bản sửa chưa đủ. Thêm kịch bản TS (T11): phân tích được nhưng gắn hợp đồng bị từ chối (CrossHair chỉ hỗ trợ Python). Mỗi log ghi `env` (Python, platform, crosshair).
+- `run_panel.py --rescore` thêm `sensitivity` leave-one-out theo reviewer và PR: bỏ bất kỳ reviewer nào thì 12/12 lượt trên tiêu chí không đạt còn lại vẫn bị kết luận nhầm là đạt — điểm mù không do một reviewer cụ thể.
+- `docs/lit_search/screening_reconciliation.csv`: đối chiếu hai phiếu sàng lọc theo mục (lượt 1 vs lượt 2, đồng thuận 19/30, phân xử +8). `source_decision_matrix.md`: nguồn → quyết định triển khai → chỉ số doanh nghiệp.
+- Sửa slide: slide VLP ghi "người dùng mô phỏng" và nguồn §V-B/D–E; slide panel ghi mẫu số theo lượt (9/12 mỗi nhánh, 16/16 gộp trên 4 PR lỗi); slide tài liệu trỏ `screening_reconciliation.csv`. Sửa tên S09 trong `plan.md` (Lê Văn Lợi → Lê Xuân Lợi cho khớp báo cáo; cần đối chiếu danh sách lớp). `output/README.md` khai báo bộ nộp chính thức.

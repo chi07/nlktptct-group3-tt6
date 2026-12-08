@@ -183,6 +183,18 @@ def main():
     summary["pair_agreement"] = {
         f"{a}-{b}-{m}": {"n": len(v), "agree": sum(v)}
         for (a, b, m), v in sorted(pairs.items())}
+
+    # Độ nhạy leave-one-out: bỏ từng reviewer và từng PR rồi tính lại TP/FP/FN
+    def loo(dim):
+        keys = sorted({s[dim] for s in sessions if scored(s)})
+        return {k: tpfpfn([s for s in sessions
+                           if scored(s) and s[dim] != k]) for k in keys}
+    summary["sensitivity"] = {
+        "drop_reviewer": loo("reviewer_id"),
+        "drop_pr": loo("pr_id"),
+        "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer hoặc một PR "
+                "khỏi mẫu; chênh lệch nhỏ nghĩa là kết luận không do một "
+                "thành phần duy nhất gây ra."}
     summary["verdict_dist"] = dict(Counter(s["verdict"] for s in sessions))
     (HERE / "score.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False, indent=1))

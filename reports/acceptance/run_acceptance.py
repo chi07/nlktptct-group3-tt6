@@ -30,7 +30,9 @@ CRITERION = os.environ.get(
     "ACCEPT_CRITERION",
     "Role endpoints must enforce permission checks for superuser scope"
     if MODE == "github" else "clamp must bound the value to [0, hi]")
-CONTRACT = ({"statement_id": "endpoints/roles_crud.py:8:5",
+TARGET = os.environ.get("ACCEPT_TARGET_PATH", "")  # đuôi path, vd "roles.ts"
+CONTRACT = ({"statement_id": "endpoints/roles_crud.py:8:5" if not TARGET
+             else None, "target_path": TARGET or None,
              "pre": "", "post": "isinstance(__return__, str)", "raises": []}
             if MODE == "github" else
             {"statement_id": None,  # chọn động: mệnh đề đầu trong hàm clamp
@@ -95,13 +97,25 @@ def main():
     token = (os.environ.get("CODETRUST_GITHUB_TOKEN")
              or os.environ.get("GITHUB_TOKEN", "")).strip()
     env = {**os.environ, "CODETRUST_GITHUB_TOKEN": token,
-           "CODETRUST_PORT": str(PORT)}
+           "CODETRUST_PORT": str(PORT),
+           # Trỏ LLM về Ollama cục bộ cho bước đề xuất sửa.
+           "OPENAI_BASE_URL": os.environ.get(
+               "VLP_LOCAL_BASE_URL", "http://localhost:11434/v1"),
+           "OPENAI_MODEL": os.environ.get("VLP_LOCAL_MODEL",
+                                          "qwen3.6:latest")}
     proc = subprocess.Popen(
         [sys.executable, "-u", "server.py"], cwd=ROOT / "codetrust",
         env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True)
+    import platform, shutil
+    env_info = {"python": platform.python_version(),
+                "platform": platform.platform(),
+                "crosshair": (subprocess.run(["crosshair", "--version"],
+                                           capture_output=True, text=True)
+                              .stdout.strip() if shutil.which("crosshair")
+                              else "not-on-PATH")}
     log = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-           "repo": REPO, "pr": PR, "criterion": CRITERION,
+           "repo": REPO, "pr": PR, "criterion": CRITERION, "env": env_info,
            "note": "Luồng nghiệm thu thật qua API cục bộ; không dùng AI ngoài.",
            "steps": []}
     try:
@@ -155,15 +169,23 @@ def main():
 
         # 4. Reviewer viết hợp đồng rồi đề xuất kiểm tra
         stmt = CONTRACT.get("statement_id")
+        ids = {st["id"] for st in review.get("statements", [])}
+        if stmt is None or stmt not in ids:
+            target = CONTRACT.get("target_path")
+            pool = [st for st in review.get("statements", [])
+                    if st["kind"] not in ("function", "import")
+                    and (not target or st["path"].endswith(target))]
+            stmt = pool[0]["id"] if pool else None
         if stmt is None:
-            stmt = [st for st in review.get("statements", [])
-                    if st["path"] == CONTRACT["target_path"]
-                    and st["kind"] != "function"][0]["id"]
-        s = call("POST", f"/api/reviews/{rid}/checks/contract", {
-            "statement_id": stmt, "pre": CONTRACT["pre"],
-            "post": CONTRACT["post"], "raises": CONTRACT["raises"]})
-        log["steps"].append({"step": "add_contract", **s,
-                             "response": brief(s)})
+            log["steps"].append({"step": "add_contract", "skipped":
+                                 "không có mệnh đề trong hàm nào"})
+        else:
+            s = call("POST", f"/api/reviews/{rid}/checks/contract", {
+                "statement_id": stmt, "pre": CONTRACT["pre"],
+                "post": CONTRACT["post"], "raises": CONTRACT["raises"]})
+            log["steps"].append({"step": "add_contract",
+                                 "statement_id": stmt, **s,
+                                 "response": brief(s)})
 
         s = call("POST", f"/api/reviews/{rid}/checks/propose", {})
         log["steps"].append({"step": "propose_checks", **s,
@@ -179,7 +201,52 @@ def main():
                              "approved": approved, **s,
                              "response": brief(s)})
 
-        # 6. Đọc lại phiên cuối
+        # 6. Vòng sửa: đề xuất -> áp dụng -> phiên con -> kiểm tra lại
+        ce = [c["id"] for c in (s["response"].get("checks") or [])
+              if (c.get("result") or {}).get("status") == "counterexample"]
+        if ce:
+            s = call("POST", f"/api/reviews/{rid}/repair/propose", {
+                "check_id": ce[0], "allow_external_ai": True,
+                "reviewer_note": "fix per counterexample"})
+            log["steps"].append({"step": "repair_propose", **s,
+                                 "response": brief(s)})
+            prop = s["response"]
+            rep_id = (prop.get("proposal") or prop).get("id")
+            base_sha = (prop.get("proposal") or prop).get(
+                "base_snapshot_sha256")
+            s = call("POST", f"/api/reviews/{rid}/repair/apply", {
+                "repair_id": rep_id, "approved": True,
+                "expected_snapshot_sha256": base_sha})
+            log["steps"].append({"step": "repair_apply", **s,
+                                 "response": brief(s)})
+            child = s["response"]
+            cid = child.get("id")
+            if cid:
+                for st in child.get("statements", []):
+                    s2 = call("POST", f"/api/reviews/{cid}/validation",
+                              {"item_id": st["id"], "status": "confirmed",
+                               "note": "acceptance-child"})
+                    log["steps"].append({
+                        "step": "validate_child", "statement_id": st["id"],
+                        **s2, "response": brief(s2)})
+                s = call("POST", f"/api/reviews/{cid}/checks/contract", {
+                    "statement_id": stmt, "pre": CONTRACT["pre"],
+                    "post": CONTRACT["post"],
+                    "raises": CONTRACT["raises"]})
+                log["steps"].append({"step": "add_contract_child", **s,
+                                     "response": brief(s)})
+                s = call("POST", f"/api/reviews/{cid}/checks/propose", {})
+                log["steps"].append({"step": "propose_child", **s,
+                                     "response": brief(s)})
+                ch = s["response"].get("checks", [])
+                ap2 = [c["id"] for c in ch
+                       if c["status"] == "awaiting_reviewer_approval"]
+                s = call("POST", f"/api/reviews/{cid}/checks/run",
+                         {"approved_check_ids": ap2})
+                log["steps"].append({"step": "run_child", **s,
+                                     "response": brief(s)})
+
+        # 7. Đọc lại phiên cuối
         s = call("GET", f"/api/reviews/{rid}")
         log["steps"].append({"step": "final_state", **s,
                              "response": brief(s)})

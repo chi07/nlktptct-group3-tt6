@@ -1,0 +1,1680 @@
+{
+ "at": "2026-12-08T17:38:47+0700",
+ "repo": "BKplusSoftInc/api-typescript-codebase",
+ "pr": "11",
+ "criterion": "Role endpoints must enforce permission checks for superuser scope",
+ "env": {
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "crosshair": "not-on-PATH"
+ },
+ "note": "Luồng nghiệm thu thật qua API cục bộ; không dùng AI ngoài.",
+ "steps": [
+  {
+   "step": "import_pr",
+   "method": "POST",
+   "path": "/api/snapshots/github-pr",
+   "http": 201,
+   "ms": 6025.2,
+   "response": {
+    "id": "19e59984-eea2-4e30-b41e-6abce4563a05",
+    "title": "PR #11 · Manage the roles catalog",
+    "kind": "github_pr",
+    "files": [
+     "src/app.ts",
+     "src/endpoints/roles-crud.ts"
+    ]
+   }
+  },
+  {
+   "step": "analyze",
+   "method": "POST",
+   "path": "/api/reviews/analyze",
+   "http": 201,
+   "ms": 471.1,
+   "response": {
+    "id": "d0c7046e-7fd5-4389-8be5-10a9075282a9",
+    "title": "PR #11 · Manage the roles catalog",
+    "snapshot_sha256": "7e48c83ce9d89fb576f0aef8f59e93c276801b0a5e564d9a3e1637edffb356eb",
+    "crosshair": {
+     "status": "not_run",
+     "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+    },
+    "files": [
+     "src/app.ts",
+     "src/endpoints/roles-crud.ts"
+    ],
+    "statements": [
+     {
+      "id": "src/app.ts:1:1",
+      "path": "src/app.ts",
+      "line": 1,
+      "kind": "import",
+      "text": "import { mount as roles_crud } from './endpoints/roles-crud.js';"
+     },
+     {
+      "id": "src/app.ts:2:2",
+      "path": "src/app.ts",
+      "line": 2,
+      "kind": "import",
+      "text": "import { mount as ban } from './endpoints/ban.js';"
+     },
+     {
+      "id": "src/app.ts:3:3",
+      "path": "src/app.ts",
+      "line": 3,
+      "kind": "import",
+      "text": "import { mount as activation } from './endpoints/activation.js';"
+     },
+     {
+      "id": "src/app.ts:4:4",
+      "path": "src/app.ts",
+      "line": 4,
+      "kind": "import",
+      "text": "import { mount as user_crud } from './endpoints/user-crud.js';"
+     },
+     {
+      "id": "src/app.ts:5:5",
+      "path": "src/app.ts",
+      "line": 5,
+      "kind": "import",
+      "text": "import { mount as change_password } from './endpoints/change-password.js';"
+     },
+     {
+      "id": "src/app.ts:6:6",
+      "path": "src/app.ts",
+      "line": 6,
+      "kind": "import",
+      "text": "import { mount as profile } from './endpoints/profile.js';"
+     },
+     {
+      "id": "src/app.ts:7:7",
+      "path": "src/app.ts",
+      "line": 7,
+      "kind": "import",
+      "text": "import { mount as logout } from './endpoints/logout.js';"
+     },
+     {
+      "id": "src/app.ts:8:8",
+      "path": "src/app.ts",
+      "line": 8,
+      "kind": "import",
+      "text": "import { mount as login } from './endpoints/login.js';"
+     },
+     {
+      "id": "src/app.ts:9:9",
+      "path": "src/app.ts",
+      "line": 9,
+      "kind": "import",
+      "text": "import { mount as registration } from './endpoints/registration.js';"
+     },
+     {
+      "id": "src/app.ts:10:10",
+      "path": "src/app.ts",
+      "line": 10,
+      "kind": "import",
+      "text": "import express from 'express';"
+     },
+     {
+      "id": "src/app.ts:12:11",
+      "path": "src/app.ts",
+      "line": 12,
+      "kind": "assignment",
+      "text": "const app = express();"
+     },
+     {
+      "id": "src/app.ts:12:12",
+      "path": "src/app.ts",
+      "line": 12,
+      "kind": "call",
+      "text": "express()"
+     },
+     {
+      "id": "src/app.ts:13:13",
+      "path": "src/app.ts",
+      "line": 13,
+      "kind": "call",
+      "text": "app.disable('x-powered-by')"
+     },
+     {
+      "id": "src/app.ts:14:14",
+      "path": "src/app.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "app.use(express.json({ limit: '32kb' }))"
+     },
+     {
+      "id": "src/app.ts:14:15",
+      "path": "src/app.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "express.json({ limit: '32kb' })"
+     },
+     {
+      "id": "src/app.ts:15:16",
+      "path": "src/app.ts",
+      "line": 15,
+      "kind": "call",
+      "text": "app.get('/health', (_req, res) => res.json({ status: 'ok' }))"
+     },
+     {
+      "id": "src/app.ts:15:17",
+      "path": "src/app.ts",
+      "line": 15,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số _req, res. Trả về `res.json({ status: 'ok' })`."
+     },
+     {
+      "id": "src/app.ts:15:18",
+      "path": "src/app.ts",
+      "line": 15,
+      "kind": "call",
+      "text": "res.json({ status: 'ok' })"
+     },
+     {
+      "id": "src/app.ts:16:19",
+      "path": "src/app.ts",
+      "line": 16,
+      "kind": "call",
+      "text": "registration(app)"
+     },
+     {
+      "id": "src/app.ts:17:20",
+      "path": "src/app.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "login(app)"
+     },
+     {
+      "id": "src/app.ts:18:21",
+      "path": "src/app.ts",
+      "line": 18,
+      "kind": "call",
+      "text": "logout(app)"
+     },
+     {
+      "id": "src/app.ts:19:22",
+      "path": "src/app.ts",
+      "line": 19,
+      "kind": "call",
+      "text": "profile(app)"
+     },
+     {
+      "id": "src/app.ts:20:23",
+      "path": "src/app.ts",
+      "line": 20,
+      "kind": "call",
+      "text": "change_password(app)"
+     },
+     {
+      "id": "src/app.ts:21:24",
+      "path": "src/app.ts",
+      "line": 21,
+      "kind": "call",
+      "text": "user_crud(app)"
+     },
+     {
+      "id": "src/app.ts:22:25",
+      "path": "src/app.ts",
+      "line": 22,
+      "kind": "call",
+      "text": "activation(app)"
+     },
+     {
+      "id": "src/app.ts:23:26",
+      "path": "src/app.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "ban(app)"
+     },
+     {
+      "id": "src/app.ts:24:27",
+      "path": "src/app.ts",
+      "line": 24,
+      "kind": "call",
+      "text": "roles_crud(app)"
+     },
+     {
+      "id": "src/app.ts:25:28",
+      "path": "src/app.ts",
+      "line": 25,
+      "kind": "call",
+      "text": "app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1')"
+     },
+     {
+      "id": "src/app.ts:25:29",
+      "path": "src/app.ts",
+      "line": 25,
+      "kind": "call",
+      "text": "Number(process.env.PORT ?? 8000)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:1:30",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 1,
+      "kind": "import",
+      "text": "import type { Express } from 'express';"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:2:31",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 2,
+      "kind": "import",
+      "text": "import { fail, field, identifier, one, query, required, route, type Body } from '../core.js';"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:3:32",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 3,
+      "kind": "import",
+      "text": "import { page } from './user-crud.js';"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:6:33",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 6,
+      "kind": "function",
+      "text": "Khai báo hàm name với tham số body: Body."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:7:34",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 7,
+      "kind": "assignment",
+      "text": "const value = field(body, 'name');"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:7:35",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 7,
+      "kind": "call",
+      "text": "field(body, 'name')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:8:36",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 8,
+      "kind": "condition",
+      "text": "Kiểm tra `!/^[a-z][a-z0-9_-]{0,63}$/.test(value)` để chọn nhánh if."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:8:37",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 8,
+      "kind": "call",
+      "text": "/^[a-z][a-z0-9_-]{0,63}$/.test(value)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:8:38",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 8,
+      "kind": "call",
+      "text": "fail(422, 'Invalid name')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:9:39",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 9,
+      "kind": "return",
+      "text": "Trả về `value`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:12:40",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 12,
+      "kind": "function",
+      "text": "Khai báo hàm mount với tham số app: Express."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:13:41",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 13,
+      "kind": "call",
+      "text": "route(app, 'get', '/v1/roles', async (db, req) =>\n    (await query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))).rows,\n    { scope: 'roles.read' })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:13:42",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 13,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req. Trả về `(await query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))).rows`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:14:43",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 14,
+      "kind": "await",
+      "text": "await query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:14:44",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:14:45",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "page(req)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:16:46",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 16,
+      "kind": "call",
+      "text": "route(app, 'get', '/v1/roles/:id', async (db, req) =>\n    required(await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id'))),\n    { scope: 'roles.read' })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:16:47",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 16,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req. Trả về `required(await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id')))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:48",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "required(await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id')))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:49",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "await",
+      "text": "await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:50",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:51",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "identifier(req, 'id')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:19:52",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 19,
+      "kind": "call",
+      "text": "route(app, 'post', '/v1/roles', async (db, _req, body) =>\n    one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body)),\n    { scope: 'superuser', status: 201 })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:19:53",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 19,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, _req, body. Trả về `one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:20:54",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 20,
+      "kind": "call",
+      "text": "one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:20:55",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 20,
+      "kind": "call",
+      "text": "name(body)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:22:56",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 22,
+      "kind": "call",
+      "text": "route(app, 'patch', '/v1/roles/:id', async (db, req, body) =>\n    required(await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id'))),\n    { scope: 'superuser' })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:22:57",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 22,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req, body. Trả về `required(await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id')))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:58",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "required(await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id')))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:59",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "await",
+      "text": "await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:60",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:61",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "name(body)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:62",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "identifier(req, 'id')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:25:63",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 25,
+      "kind": "call",
+      "text": "route(app, 'delete', '/v1/roles/:id', async (db, req) =>\n    required(await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id'))),\n    { scope: 'superuser', status: 204 })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:25:64",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 25,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req. Trả về `required(await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id')))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:65",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "call",
+      "text": "required(await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id')))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:66",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "await",
+      "text": "await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:67",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "call",
+      "text": "one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:68",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "call",
+      "text": "identifier(req, 'id')"
+     }
+    ]
+   }
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:1:1",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 1.1,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:2:2",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:3:3",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:4:4",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:5:5",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:6:6",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:7:7",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:8:8",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:9:9",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:10:10",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:12:11",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:12:12",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:13:13",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:14:14",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:14:15",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:15:16",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:15:17",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:15:18",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:16:19",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:17:20",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:18:21",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:19:22",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:20:23",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:21:24",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:22:25",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:23:26",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:24:27",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:25:28",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/app.ts:25:29",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:1:30",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:2:31",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:3:32",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:6:33",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:7:34",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:7:35",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:8:36",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:8:37",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:8:38",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:9:39",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:12:40",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:13:41",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:13:42",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:14:43",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:14:44",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:14:45",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:16:46",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:16:47",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:17:48",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:17:49",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:17:50",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:17:51",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:19:52",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:19:53",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:20:54",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:20:55",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:22:56",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:22:57",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:23:58",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:23:59",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:23:60",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:23:61",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:23:62",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:25:63",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:25:64",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:26:65",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:26:66",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:26:67",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "src/endpoints/roles-crud.ts:26:68",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "add_contract",
+   "statement_id": "src/app.ts:12:11",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/checks/contract",
+   "http": 400,
+   "ms": 2.6,
+   "response": {
+    "error": "Mệnh đề phải nằm trong hàm hoặc phương thức lớp cấp module."
+   }
+  },
+  {
+   "step": "propose_checks",
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/checks/propose",
+   "http": 200,
+   "ms": 0.4,
+   "response": {
+    "crosshair": {
+     "status": "not_run",
+     "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."
+    },
+    "checks": [],
+    "check_results": []
+   }
+  },
+  {
+   "step": "run_checks",
+   "approved": [],
+   "method": "POST",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9/checks/run",
+   "http": 400,
+   "ms": 0.4,
+   "response": {
+    "error": "Chưa có kiểm tra nào được phê duyệt và đủ điều kiện chạy."
+   }
+  },
+  {
+   "step": "final_state",
+   "method": "GET",
+   "path": "/api/reviews/d0c7046e-7fd5-4389-8be5-10a9075282a9",
+   "http": 200,
+   "ms": 6.6,
+   "response": {
+    "id": "d0c7046e-7fd5-4389-8be5-10a9075282a9",
+    "title": "PR #11 · Manage the roles catalog",
+    "snapshot_sha256": "7e48c83ce9d89fb576f0aef8f59e93c276801b0a5e564d9a3e1637edffb356eb",
+    "crosshair": {
+     "status": "not_run",
+     "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."
+    },
+    "files": [
+     "src/app.ts",
+     "src/endpoints/roles-crud.ts"
+    ],
+    "statements": [
+     {
+      "id": "src/app.ts:1:1",
+      "path": "src/app.ts",
+      "line": 1,
+      "kind": "import",
+      "text": "import { mount as roles_crud } from './endpoints/roles-crud.js';"
+     },
+     {
+      "id": "src/app.ts:2:2",
+      "path": "src/app.ts",
+      "line": 2,
+      "kind": "import",
+      "text": "import { mount as ban } from './endpoints/ban.js';"
+     },
+     {
+      "id": "src/app.ts:3:3",
+      "path": "src/app.ts",
+      "line": 3,
+      "kind": "import",
+      "text": "import { mount as activation } from './endpoints/activation.js';"
+     },
+     {
+      "id": "src/app.ts:4:4",
+      "path": "src/app.ts",
+      "line": 4,
+      "kind": "import",
+      "text": "import { mount as user_crud } from './endpoints/user-crud.js';"
+     },
+     {
+      "id": "src/app.ts:5:5",
+      "path": "src/app.ts",
+      "line": 5,
+      "kind": "import",
+      "text": "import { mount as change_password } from './endpoints/change-password.js';"
+     },
+     {
+      "id": "src/app.ts:6:6",
+      "path": "src/app.ts",
+      "line": 6,
+      "kind": "import",
+      "text": "import { mount as profile } from './endpoints/profile.js';"
+     },
+     {
+      "id": "src/app.ts:7:7",
+      "path": "src/app.ts",
+      "line": 7,
+      "kind": "import",
+      "text": "import { mount as logout } from './endpoints/logout.js';"
+     },
+     {
+      "id": "src/app.ts:8:8",
+      "path": "src/app.ts",
+      "line": 8,
+      "kind": "import",
+      "text": "import { mount as login } from './endpoints/login.js';"
+     },
+     {
+      "id": "src/app.ts:9:9",
+      "path": "src/app.ts",
+      "line": 9,
+      "kind": "import",
+      "text": "import { mount as registration } from './endpoints/registration.js';"
+     },
+     {
+      "id": "src/app.ts:10:10",
+      "path": "src/app.ts",
+      "line": 10,
+      "kind": "import",
+      "text": "import express from 'express';"
+     },
+     {
+      "id": "src/app.ts:12:11",
+      "path": "src/app.ts",
+      "line": 12,
+      "kind": "assignment",
+      "text": "const app = express();"
+     },
+     {
+      "id": "src/app.ts:12:12",
+      "path": "src/app.ts",
+      "line": 12,
+      "kind": "call",
+      "text": "express()"
+     },
+     {
+      "id": "src/app.ts:13:13",
+      "path": "src/app.ts",
+      "line": 13,
+      "kind": "call",
+      "text": "app.disable('x-powered-by')"
+     },
+     {
+      "id": "src/app.ts:14:14",
+      "path": "src/app.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "app.use(express.json({ limit: '32kb' }))"
+     },
+     {
+      "id": "src/app.ts:14:15",
+      "path": "src/app.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "express.json({ limit: '32kb' })"
+     },
+     {
+      "id": "src/app.ts:15:16",
+      "path": "src/app.ts",
+      "line": 15,
+      "kind": "call",
+      "text": "app.get('/health', (_req, res) => res.json({ status: 'ok' }))"
+     },
+     {
+      "id": "src/app.ts:15:17",
+      "path": "src/app.ts",
+      "line": 15,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số _req, res. Trả về `res.json({ status: 'ok' })`."
+     },
+     {
+      "id": "src/app.ts:15:18",
+      "path": "src/app.ts",
+      "line": 15,
+      "kind": "call",
+      "text": "res.json({ status: 'ok' })"
+     },
+     {
+      "id": "src/app.ts:16:19",
+      "path": "src/app.ts",
+      "line": 16,
+      "kind": "call",
+      "text": "registration(app)"
+     },
+     {
+      "id": "src/app.ts:17:20",
+      "path": "src/app.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "login(app)"
+     },
+     {
+      "id": "src/app.ts:18:21",
+      "path": "src/app.ts",
+      "line": 18,
+      "kind": "call",
+      "text": "logout(app)"
+     },
+     {
+      "id": "src/app.ts:19:22",
+      "path": "src/app.ts",
+      "line": 19,
+      "kind": "call",
+      "text": "profile(app)"
+     },
+     {
+      "id": "src/app.ts:20:23",
+      "path": "src/app.ts",
+      "line": 20,
+      "kind": "call",
+      "text": "change_password(app)"
+     },
+     {
+      "id": "src/app.ts:21:24",
+      "path": "src/app.ts",
+      "line": 21,
+      "kind": "call",
+      "text": "user_crud(app)"
+     },
+     {
+      "id": "src/app.ts:22:25",
+      "path": "src/app.ts",
+      "line": 22,
+      "kind": "call",
+      "text": "activation(app)"
+     },
+     {
+      "id": "src/app.ts:23:26",
+      "path": "src/app.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "ban(app)"
+     },
+     {
+      "id": "src/app.ts:24:27",
+      "path": "src/app.ts",
+      "line": 24,
+      "kind": "call",
+      "text": "roles_crud(app)"
+     },
+     {
+      "id": "src/app.ts:25:28",
+      "path": "src/app.ts",
+      "line": 25,
+      "kind": "call",
+      "text": "app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1')"
+     },
+     {
+      "id": "src/app.ts:25:29",
+      "path": "src/app.ts",
+      "line": 25,
+      "kind": "call",
+      "text": "Number(process.env.PORT ?? 8000)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:1:30",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 1,
+      "kind": "import",
+      "text": "import type { Express } from 'express';"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:2:31",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 2,
+      "kind": "import",
+      "text": "import { fail, field, identifier, one, query, required, route, type Body } from '../core.js';"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:3:32",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 3,
+      "kind": "import",
+      "text": "import { page } from './user-crud.js';"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:6:33",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 6,
+      "kind": "function",
+      "text": "Khai báo hàm name với tham số body: Body."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:7:34",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 7,
+      "kind": "assignment",
+      "text": "const value = field(body, 'name');"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:7:35",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 7,
+      "kind": "call",
+      "text": "field(body, 'name')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:8:36",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 8,
+      "kind": "condition",
+      "text": "Kiểm tra `!/^[a-z][a-z0-9_-]{0,63}$/.test(value)` để chọn nhánh if."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:8:37",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 8,
+      "kind": "call",
+      "text": "/^[a-z][a-z0-9_-]{0,63}$/.test(value)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:8:38",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 8,
+      "kind": "call",
+      "text": "fail(422, 'Invalid name')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:9:39",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 9,
+      "kind": "return",
+      "text": "Trả về `value`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:12:40",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 12,
+      "kind": "function",
+      "text": "Khai báo hàm mount với tham số app: Express."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:13:41",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 13,
+      "kind": "call",
+      "text": "route(app, 'get', '/v1/roles', async (db, req) =>\n    (await query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))).rows,\n    { scope: 'roles.read' })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:13:42",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 13,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req. Trả về `(await query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))).rows`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:14:43",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 14,
+      "kind": "await",
+      "text": "await query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:14:44",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:14:45",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 14,
+      "kind": "call",
+      "text": "page(req)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:16:46",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 16,
+      "kind": "call",
+      "text": "route(app, 'get', '/v1/roles/:id', async (db, req) =>\n    required(await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id'))),\n    { scope: 'roles.read' })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:16:47",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 16,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req. Trả về `required(await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id')))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:48",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "required(await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id')))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:49",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "await",
+      "text": "await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:50",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:17:51",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 17,
+      "kind": "call",
+      "text": "identifier(req, 'id')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:19:52",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 19,
+      "kind": "call",
+      "text": "route(app, 'post', '/v1/roles', async (db, _req, body) =>\n    one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body)),\n    { scope: 'superuser', status: 201 })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:19:53",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 19,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, _req, body. Trả về `one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:20:54",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 20,
+      "kind": "call",
+      "text": "one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:20:55",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 20,
+      "kind": "call",
+      "text": "name(body)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:22:56",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 22,
+      "kind": "call",
+      "text": "route(app, 'patch', '/v1/roles/:id', async (db, req, body) =>\n    required(await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id'))),\n    { scope: 'superuser' })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:22:57",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 22,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req, body. Trả về `required(await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id')))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:58",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "required(await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id')))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:59",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "await",
+      "text": "await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:60",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:61",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "name(body)"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:23:62",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 23,
+      "kind": "call",
+      "text": "identifier(req, 'id')"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:25:63",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 25,
+      "kind": "call",
+      "text": "route(app, 'delete', '/v1/roles/:id', async (db, req) =>\n    required(await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id'))),\n    { scope: 'superuser', status: 204 })"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:25:64",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 25,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, req. Trả về `required(await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id')))`."
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:65",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "call",
+      "text": "required(await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id')))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:66",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "await",
+      "text": "await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:67",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "call",
+      "text": "one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id'))"
+     },
+     {
+      "id": "src/endpoints/roles-crud.ts:26:68",
+      "path": "src/endpoints/roles-crud.ts",
+      "line": 26,
+      "kind": "call",
+      "text": "identifier(req, 'id')"
+     }
+    ]
+   }
+  }
+ ],
+ "review_id": "d0c7046e-7fd5-4389-8be5-10a9075282a9",
+ "crosshair_final": {
+  "status": "not_run",
+  "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."
+ }
+}

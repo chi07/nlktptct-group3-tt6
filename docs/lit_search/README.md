@@ -42,7 +42,7 @@ Lý do loại chính: ngoài miền phần mềm (y tế, sinh thái, phần c�
 
 ## Phiếu sàng lọc độc lập
 
-`second_screening_sample.csv` gồm 30 tiêu đề từ các lượt truy vấn lưu sẵn. Mẫu được chọn bằng cách chuẩn hóa NFKC, chuyển về chữ thường, bỏ ký tự ngoài nhóm chữ/số và gạch dưới, sắp theo SHA-256 của `TT6-20261208:<tiêu đề chuẩn hóa>` rồi lấy 30 mục đầu. Lượt một do một thành viên nhóm sàng lọc tiêu đề ngày 08/12/2026. Lượt hai do agent Devin sàng lọc độc lập ngày 10/12/2026 (đã điền `decision` và `reason`), khóa phiếu trước khi mở danh mục đã giữ. Kết quả đối soát và phân xử ở mục dưới.
+`second_screening_sample.csv` gồm 30 tiêu đề từ các lượt truy vấn lưu sẵn. Mẫu được chọn bằng cách chuẩn hóa NFKC, chuyển về chữ thường, bỏ ký tự ngoài nhóm chữ/số và gạch dưới, sắp theo SHA-256 của `TT6-20261208:<tiêu đề chuẩn hóa>` rồi lấy 30 mục đầu. Lượt một do một thành viên nhóm sàng lọc tiêu đề ngày 08/12/2026. Lượt hai do agent Devin sàng lọc độc lập ngày 10/12/2026 (đã điền `decision` và `reason`), khóa phiếu trước khi mở danh mục đã giữ. `screening_reconciliation.csv` đối chiếu trực tiếp hai phiếu theo từng mục: quyết định lượt 1, quyết định lượt 2, đồng thuận (19/30), kết quả phân xử và trạng thái trong tổng hợp. Ma trận nguồn→quyết định→chỉ số doanh nghiệp trong `source_decision_matrix.md`.
 
 ## Kết quả sàng lọc độc lập lần hai (10/12/2026)
 

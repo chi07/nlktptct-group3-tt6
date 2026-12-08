@@ -482,10 +482,10 @@ Phân công dựa trên việc còn mở theo checklist; chưa dựa trên năng
 | Nguyễn Nhật Minh | 20252093M | API knowledge base: mở rộng mục, đối chiếu từng mục theo phiên bản Python đích, đo precision/recall verifier API | S06 | KB có nguồn/phiên bản đã kiểm chứng, test mở rộng | Không |
 | Lê Tuấn Đạt | 20252796M | CrossHair: sinh pre/post từ mệnh đề đã xác nhận, hỗ trợ phương thức trong lớp, sandbox (container) và giới hạn tài nguyên | S07 | Worker cô lập, test counterexample/timeout/unknown | Không |
 | Bùi Tú Hoàng | 20252581M | Vòng đề xuất sửa, diff, snapshot mới, xác nhận lại và kiểm tra lại | S08 | Endpoint và giao diện vòng sửa, test end-to-end | S07 (kết quả CrossHair), S05 |
-| Lê Văn Lợi | 20252781M | Giao diện: lịch sử, báo cáo, điều hướng từ finding tới mã, kiểm thử trình duyệt tự động | S09 | Kiểm thử giao diện trong trình duyệt, báo cáo xuất được | Không |
+| Lê Xuân Lợi | 20252781M | Giao diện: lịch sử, báo cáo, điều hướng từ finding tới mã, kiểm thử trình duyệt tự động | S09 | Kiểm thử giao diện trong trình duyệt, báo cáo xuất được | Không |
 
 Việc chung:
-- S04 còn lại (decorator, f-string, đánh giá bản dịch với người dùng): Nguyễn Minh Phương và Lê Văn Lợi.
+- S04 còn lại (decorator, f-string, đánh giá bản dịch với người dùng): Nguyễn Minh Phương và Lê Xuân Lợi.
 - S10 (thực nghiệm baseline, ablation, pass@1, token, thời gian): Trần Duy Mẫn và Nguyễn Minh Phương chạy; Phạm Văn Chí tổng hợp. Cần S03, S05 xong và API khả dụng.
 - Nghiên cứu người dùng và báo cáo tiểu luận (RQ, khảo sát, Likert): cả nhóm; Phạm Văn Chí tổng hợp báo cáo. Cần người tham gia và chấp thuận dữ liệu.
 

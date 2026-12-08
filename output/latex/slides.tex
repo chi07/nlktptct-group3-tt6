@@ -79,7 +79,7 @@ SGCR (neo đặc tả) & chung & có & không & có\\
 
 SGCR neo nhận xét vào đặc tả do người viết. Pilot kế tiếp sẽ đối chiếu tiêu chí có nguồn ticket và head SHA.
 \end{columns}
-\src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); 23 mục từ cơ sở dữ liệu đã đối soát; sàng lọc độc lập lần hai trên mẫu 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8}
+\src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); 23 mục từ cơ sở dữ liệu đã đối soát; sàng lọc độc lập lần hai trên mẫu 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; đối chiếu hai phiếu trong \texttt{screening\_reconciliation.csv}; 36 = danh mục tổng hợp}
 \end{frame}
 
 \begin{frame}{VLP: diễn giải, truy vết, kiểm chứng}
@@ -118,13 +118,13 @@ Sai luồng điều khiển & Cập nhật tồn kho trước khi kiểm tra quy
 \column{0.47\textwidth}
 \footnotesize
 \begin{itemize}
-\item Pass@1 tăng từ 28,7--73,2\% lên 65,4--93,5\%. Với GPT-5.4: 93,5\% BCB-All, 91,9\% BCB-Hard (PInG 47,3\%), 92,1\% QCE-Full.
+\item Pass@1 tăng từ 28,7--73,2\% lên 65,4--93,5\% (vòng phản hồi từ \textbf{người dùng mô phỏng}, Hình 4). Với GPT-5.4: 93,5\% BCB-All, 91,9\% BCB-Hard (PInG 47,3\%), 92,1\% QCE-Full.
 \item DeepSeek V4 Flash, BCB-Hard: 66,2\% so với 30,4\% của Default Code.
 \item 8 người dùng thật: VLP 4,6/5 về hỗ trợ tìm lỗi (cao nhất), 4,1/5 về hiểu mã (PInG 4,2), 2,4/5 về ít tốn công (PInG 1,7).
 \item DeepSeek + VLP dùng nhiều hơn 7,66 lần token để tiến gần GPT-5.4 trên QCE, nhưng hiệu quả chi phí cao hơn 2,33 đến 6,99 lần.
 \end{itemize}
 \end{columns}
-\src{VLP, tóm tắt, §V-E, §V-F, Hình 4–6. Số 47,3\% và 30,4\% đọc từ Hình 4.}
+\src{VLP, tóm tắt, §V-B, §V-D--E, Hình 4--6. Pass@1 dùng người dùng mô phỏng; nghiên cứu người thật (Hình 5, 8 người) ở dòng ba.}
 \end{frame}
 
 \begin{frame}{VLP làm ở bước sinh mã. PR thì khác}
@@ -374,7 +374,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \begin{itemize}
 \item 4 bí danh R1--R4 (persona trong prompt), mỗi PR 2 lượt A + 2 lượt B; mô hình cục bộ qwen3.6 qua Ollama; \textbf{panel agent, không phải reviewer người}.
 \item 48/48 phiên đạt, trung vị 43,9 giây; 36 đạt, 10 thiếu bằng chứng, 2 không đạt (cả 2 là báo nhầm trên ca đạt).
-\item Xác nhận đúng 9/12 tiêu chí oracle đạt; \textbf{8/8 phiên trên ca oracle-không-đạt đều kết luận đạt} --- tái hiện điểm mù \texttt{scope="superuser"}.
+\item Mỗi nhánh xác nhận đúng 9/12 lượt oracle đạt (đơn vị: lượt); \textbf{8/8 lượt trên ca oracle-không-đạt đều kết luận đạt} --- gộp hai nhánh 16/16 lượt trên 4 PR lỗi, tái hiện điểm mù \texttt{scope="superuser"}.
 \item B $\approx$ A ở mức bộ đếm trong mẫu này; panel thiên về xác nhận vượt mức (8 dương giả), khác với agent thận trọng của đợt chính $\Rightarrow$ cần đối chiếu bằng chứng/kiểm chứng, không nên chỉ một mô hình quyết.
 \item Theo PR: 7/12 PR đồng thuận tuyệt đối 4 phiên; đồng thuận cặp R1--R2 9/12, R3--R4 10/12.
 \end{itemize}
@@ -385,8 +385,9 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \small
 \begin{itemize}
 \item \texttt{run\_acceptance.py} khởi động server rồi chạy đúng luồng giao diện: nhập PR $\to$ phân tích $\to$ xác nhận mệnh đề $\to$ hợp đồng $\to$ đề xuất $\to$ duyệt $\to$ chạy CrossHair.
-\item PR mẫu \texttt{clamp.py}, hợp đồng \texttt{\_\_return\_\_ <= hi}: \textbf{phản ví dụ} sau 230 ms --- vòng đời đầy đủ chạy được.
-\item PR \#11 BKplusSoft (64 mệnh đề): luồng hoàn tất, kiểm tra báo \textbf{lỗi môi trường} vì thiếu module phụ thuộc --- tách rõ khỏi phản ví dụ/đã duyệt/timeout.
+\item PR mẫu \texttt{clamp.py}, hợp đồng \texttt{\_\_return\_\_ <= hi}: \textbf{phản ví dụ} sau 230 ms; đi tiếp \textbf{vòng sửa đầy đủ} --- đề xuất sửa (LLM cục bộ) $\to$ áp dụng $\to$ \textbf{phiên con} $\to$ chạy lại kiểm tra, vẫn phản ví dụ: phiên con bắt được bản sửa chưa đủ.
+\item PR \#11 Python BKplusSoft (64 mệnh đề): luồng hoàn tất, kiểm tra báo \textbf{lỗi môi trường} vì thiếu module phụ thuộc --- tách rõ khỏi phản ví dụ/đã duyệt/timeout.
+\item PR \#11 TypeScript (T11): nhập + phân tích được, gắn hợp đồng bị từ chối --- kiểm chứng CrossHair chỉ hỗ trợ Python.
 \end{itemize}
 \src{\texttt{reports/acceptance/acceptance-log-*.json} và \texttt{*.md}}
 \end{frame}
