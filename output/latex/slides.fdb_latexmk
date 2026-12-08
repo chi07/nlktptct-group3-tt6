@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1796723578.18592 "slides.xdv" "slides.pdf" "slides" 1796723578.78246 0
-  "slides.xdv" 1796723578.10627 228324 abcc11e218cd97d69878436f1463d3b1 "xelatex"
+["xdvipdfmx"] 1796724794.34659 "slides.xdv" "slides.pdf" "slides" 1796724794.95322 0
+  "slides.xdv" 1796724794.26966 237408 fda836a55d287a419e14b12e4642a9a0 "xelatex"
   (generated)
   "slides.pdf"
   (rewritten before read)
-["xelatex"] 1796723576.8568 "slides.tex" "slides.xdv" "slides" 1796723578.78048 0
+["xelatex"] 1796724793.03238 "slides.tex" "slides.xdv" "slides" 1796724794.95107 0
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -254,10 +254,10 @@
   "fig/hust.png" 1796704715.19151 27486 a7ef8d1c32ea5ab04c6362b60217aa02 ""
   "fig/vlp_overview.png" 1796704715.19369 591525 aaefe554eb848da1f9441ba087b613a1 ""
   "fig/vlp_pass1.png" 1796704715.19598 130928 5debf5af53351582ac5092cbc7bdf6f3 ""
-  "slides.aux" 1796723578.10517 3911 80e244116dd18d2b52c815a25c8f0d5e "xelatex"
-  "slides.nav" 1796723578.10605 2132 9ecbcfc9f7de68c052dc9846a033acac "xelatex"
-  "slides.out" 1796723577.64667 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
-  "slides.tex" 1796723571.84632 21992 9749f03468e200f341edca042f97fa43 ""
+  "slides.aux" 1796724794.2684 4082 f74dd00ce395e29a15e3320b50624e7e "xelatex"
+  "slides.nav" 1796724794.26926 2225 c1c5afbecb67aec0ba53ac1043f451e4 "xelatex"
+  "slides.out" 1796724793.7917 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "slides.tex" 1796724786.54146 22994 70c4254e6ffa0a7d5e147fa90aa13695 ""
   (generated)
   "slides.aux"
   "slides.log"

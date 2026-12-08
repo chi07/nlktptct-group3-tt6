@@ -1,0 +1,256 @@
+{
+ "at": "2026-12-08T17:11:35+0700",
+ "repo": "BKplusSoftInc/api-python-codebase",
+ "pr": "11",
+ "criterion": "clamp must bound the value to [0, hi]",
+ "note": "Luồng nghiệm thu thật qua API cục bộ; không dùng AI ngoài.",
+ "steps": [
+  {
+   "step": "import_pr",
+   "method": "GET",
+   "path": "/api/sample/repair",
+   "http": 200,
+   "ms": 1.2,
+   "response": {
+    "id": "c8572e86-cb1e-410e-8da6-69ea0b3dc2e4",
+    "title": "Vòng sửa · Chặn giá trị trong khoảng",
+    "kind": "sample_pr",
+    "files": [
+     "clamp.py"
+    ]
+   }
+  },
+  {
+   "step": "analyze",
+   "method": "POST",
+   "path": "/api/reviews/analyze",
+   "http": 201,
+   "ms": 2.8,
+   "response": {
+    "id": "af7ea8b1-adbe-4c8e-a4a2-832707f012ac",
+    "title": "Vòng sửa · Chặn giá trị trong khoảng",
+    "snapshot_sha256": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+    "crosshair": {
+     "status": "not_run",
+     "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+    },
+    "files": [
+     "clamp.py"
+    ],
+    "statements": [
+     {
+      "id": "clamp.py:1:1",
+      "path": "clamp.py",
+      "line": 1,
+      "kind": "function",
+      "text": "Khai báo hàm `clamp(x: int, hi: int) → int`."
+     },
+     {
+      "id": "clamp.py:2:2",
+      "path": "clamp.py",
+      "line": 2,
+      "kind": "condition",
+      "text": "Nếu `x < 0` thì thực hiện nhánh điều kiện."
+     },
+     {
+      "id": "clamp.py:3:3",
+      "path": "clamp.py",
+      "line": 3,
+      "kind": "return",
+      "text": "Trả về `0`."
+     },
+     {
+      "id": "clamp.py:4:4",
+      "path": "clamp.py",
+      "line": 4,
+      "kind": "return",
+      "text": "Trả về `x`."
+     }
+    ]
+   }
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "clamp.py:1:1",
+   "method": "POST",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac/validation",
+   "http": 200,
+   "ms": 0.7,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "clamp.py:2:2",
+   "method": "POST",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "clamp.py:3:3",
+   "method": "POST",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "clamp.py:4:4",
+   "method": "POST",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "add_contract",
+   "method": "POST",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac/checks/contract",
+   "http": 201,
+   "ms": 0.6,
+   "response": {
+    "contract": {
+     "id": "contract-clamp.py:2:2",
+     "kind": "contract",
+     "path": "clamp.py",
+     "line": 2,
+     "function": "clamp",
+     "property": "pre: True; post: __return__ <= hi",
+     "contract": {
+      "pre": "",
+      "post": "__return__ <= hi",
+      "raises": []
+     },
+     "source_statement": "clamp.py:2:2",
+     "goal_id": null
+    }
+   }
+  },
+  {
+   "step": "propose_checks",
+   "method": "POST",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac/checks/propose",
+   "http": 200,
+   "ms": 0.5,
+   "response": {
+    "crosshair": {
+     "status": "not_run",
+     "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."
+    },
+    "checks": [
+     {
+      "id": "contract-clamp.py:2:2",
+      "kind": "contract",
+      "status": "awaiting_reviewer_approval",
+      "function": "clamp"
+     }
+    ],
+    "check_results": [
+     {
+      "id": "contract-clamp.py:2:2",
+      "result": null
+     }
+    ]
+   }
+  },
+  {
+   "step": "run_checks",
+   "approved": [
+    "contract-clamp.py:2:2"
+   ],
+   "method": "POST",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac/checks/run",
+   "http": 200,
+   "ms": 230.4,
+   "response": {
+    "crosshair": {
+     "status": "ran",
+     "outcomes": [
+      "counterexample"
+     ],
+     "snapshot_sha256": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+     "validation_sequence": 4
+    },
+    "checks": [
+     {
+      "id": "contract-clamp.py:2:2",
+      "kind": "contract",
+      "status": "approved",
+      "function": "clamp"
+     }
+    ],
+    "check_results": [
+     {
+      "id": "contract-clamp.py:2:2",
+      "result": "counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "step": "final_state",
+   "method": "GET",
+   "path": "/api/reviews/af7ea8b1-adbe-4c8e-a4a2-832707f012ac",
+   "http": 200,
+   "ms": 1.0,
+   "response": {
+    "id": "af7ea8b1-adbe-4c8e-a4a2-832707f012ac",
+    "title": "Vòng sửa · Chặn giá trị trong khoảng",
+    "snapshot_sha256": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+    "crosshair": {
+     "status": "ran",
+     "outcomes": [
+      "counterexample"
+     ],
+     "snapshot_sha256": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+     "validation_sequence": 4
+    },
+    "files": [
+     "clamp.py"
+    ],
+    "statements": [
+     {
+      "id": "clamp.py:1:1",
+      "path": "clamp.py",
+      "line": 1,
+      "kind": "function",
+      "text": "Khai báo hàm `clamp(x: int, hi: int) → int`."
+     },
+     {
+      "id": "clamp.py:2:2",
+      "path": "clamp.py",
+      "line": 2,
+      "kind": "condition",
+      "text": "Nếu `x < 0` thì thực hiện nhánh điều kiện."
+     },
+     {
+      "id": "clamp.py:3:3",
+      "path": "clamp.py",
+      "line": 3,
+      "kind": "return",
+      "text": "Trả về `0`."
+     },
+     {
+      "id": "clamp.py:4:4",
+      "path": "clamp.py",
+      "line": 4,
+      "kind": "return",
+      "text": "Trả về `x`."
+     }
+    ]
+   }
+  }
+ ],
+ "review_id": "af7ea8b1-adbe-4c8e-a4a2-832707f012ac",
+ "crosshair_final": {
+  "status": "ran",
+  "outcomes": [
+   "counterexample"
+  ],
+  "snapshot_sha256": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+  "validation_sequence": 4
+ }
+}

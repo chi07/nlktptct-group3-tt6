@@ -364,7 +364,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item Sàng lọc từ đầu ra lưu sẵn: 3/32 tiêu chí có bằng chứng, 29/32 cần xem tiếp.
 \item Đối chiếu oracle tại head SHA: 25/29 có thể kết luận, gồm 21 đạt và 4 không đạt. Còn 4 ca chờ.
 \item Trung vị xác minh vị trí bằng chứng là 50,8 ms (25 ca). Thời gian xử lý từ yêu cầu đến quyết định chưa đo.
-\item Snapshot bàn giao: 32 PR mở, 0 review, 0 merge. Sau đợt nộp 10/12: 33 review COMMENT trên 32 PR, chưa có merge.
+\item Snapshot bàn giao: 32 PR mở, 0 review, 0 merge. Sau đợt nộp 10/12: 33 review COMMENT trên 32 PR, chưa có merge. Chuỗi quyết định theo SHA và mã review trong \texttt{decision-log.csv}.
 \end{itemize}
 \src{Gói bàn giao BKplusSoft, \texttt{operation-evidence/followup-replay.json} và hai snapshot GitHub}
 \end{frame}
@@ -376,8 +376,19 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item 48/48 phiên đạt, trung vị 43,9 giây; 36 đạt, 10 thiếu bằng chứng, 2 không đạt (cả 2 là báo nhầm trên ca đạt).
 \item Xác nhận đúng 9/12 tiêu chí oracle đạt; \textbf{8/8 phiên trên ca oracle-không-đạt đều kết luận đạt} --- tái hiện điểm mù \texttt{scope="superuser"}.
 \item B $\approx$ A ở mức bộ đếm trong mẫu này; panel thiên về xác nhận vượt mức (8 dương giả), khác với agent thận trọng của đợt chính $\Rightarrow$ cần đối chiếu bằng chứng/kiểm chứng, không nên chỉ một mô hình quyết.
+\item Theo PR: 7/12 PR đồng thuận tuyệt đối 4 phiên; đồng thuận cặp R1--R2 9/12, R3--R4 10/12.
 \end{itemize}
-\src{\texttt{reports/agent\_panel/} (thiết kế, \texttt{sessions.jsonl}, \texttt{score.json})}
+\src{\texttt{reports/agent\_panel/} (thiết kế, \texttt{sessions.jsonl}, \texttt{score.json}; \texttt{--rescore} tính lại)}
+\end{frame}
+
+\begin{frame}{Log nghiệm thu đầu-cuối qua API}
+\small
+\begin{itemize}
+\item \texttt{run\_acceptance.py} khởi động server rồi chạy đúng luồng giao diện: nhập PR $\to$ phân tích $\to$ xác nhận mệnh đề $\to$ hợp đồng $\to$ đề xuất $\to$ duyệt $\to$ chạy CrossHair.
+\item PR mẫu \texttt{clamp.py}, hợp đồng \texttt{\_\_return\_\_ <= hi}: \textbf{phản ví dụ} sau 230 ms --- vòng đời đầy đủ chạy được.
+\item PR \#11 BKplusSoft (64 mệnh đề): luồng hoàn tất, kiểm tra báo \textbf{lỗi môi trường} vì thiếu module phụ thuộc --- tách rõ khỏi phản ví dụ/đã duyệt/timeout.
+\end{itemize}
+\src{\texttt{reports/acceptance/acceptance-log-*.json} và \texttt{*.md}}
 \end{frame}
 
 \begin{frame}{Kết luận và bước tiếp theo}

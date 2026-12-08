@@ -35,7 +35,19 @@ Cần Ollama đang chạy với `qwen3.6:latest`. Đổi mô hình bằng `--mod
 
 - `sessions.jsonl`: một dòng JSON mỗi phiên (verdict, evidence, seconds).
 - `score.json`: TP/FP/FN xác nhận "met" và phát hiện "unmet" theo mode và
-  reviewer, phân bố verdict, trung vị giây.
+  reviewer, phân bố verdict, trung vị giây, phân tích `per_pr` (đồng thuận
+  tuyệt đối 4 phiên hay không) và `pair_agreement` (tỷ lệ đồng thuận giữa
+  cặp reviewer cùng PR, cùng chế độ).
+
+`--rescore` chấm lại từ `sessions.jsonl` đã lưu mà không gọi Ollama —
+dùng khi sửa công thức tổng hợp.
+
+## Kết quả phiên 10/12/2026
+
+48/48 phiên đạt, 0 lỗi, trung vị 43,9 giây; 36 đạt / 10 thiếu bằng chứng /
+2 không đạt. Confirm recall 9/12 (75%), precision ~52,9%; detect-unmet 0/8
+mỗi chế độ. Đồng thuận tuyệt đối theo PR: 7/12 (P04, P07, P11, P12, T05,
+T11, T12). Đồng thuận cặp: R1--R2 9/12 cặp phiên, R3--R4 10/12.
 
 ## Giới hạn
 

@@ -443,3 +443,10 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
 - Chạy `docs/asis_metrics.py` trên hai kho pilot thật (`BKplusSoftInc/api-python-codebase`, `api-typescript-codebase`): `docs/asis_data/metrics_api-*.json`. Cả hai kho: 16 PR, 0 merge, trung vị 6,2–6,3 giờ tới review đầu, 1,0 review/PR, 0 approve. Lưu ý phạm vi: chỉ số phản ánh đợt sàng lọc nộp review bằng API, không phải quy trình thường kỳ.
 - `docs/asis_data/README.md` mô tả hai tệp còn chờ (`survey.csv`, `interviews.csv`). `asis_ingest.py` sinh `output/latex/asis_results.tex` đã \input vào §Hiện trạng; ô khảo sát/phỏng vấn ghi NA cho tới khi có dữ liệu thật.
 - Khảo sát và biên bản phỏng vấn không tự tạo: cần người BKplusSoft trả lời.
+
+## Chuỗi quyết định, log nghiệm thu API và phân tích panel (10/12/2026 — sau phản biện)
+
+- `operation-evidence/decision-log.csv` (32 dòng): mỗi PR gồm repo, số PR, head SHA, nhãn oracle khóa, quyết định sàng lọc, ms xác minh và review_id GitHub; bốn ca unmet (P11, P12, T11, T12) đều truy về được đúng SHA và review COMMENT.
+- `reports/acceptance/run_acceptance.py` + hai log: luồng reviewer đầu-cuối qua API (nhập PR → phân tích → xác nhận mệnh đề → hợp đồng → đề xuất → duyệt → chạy CrossHair). Mẫu `clamp.py` cho phản ví dụ thật (230 ms); PR #11 BKplusSoft (64 mệnh đề) cho trạng thái lỗi môi trường (thiếu `core`, `endpoints.user_crud`) — đã tách khỏi kết quả kiểm chứng.
+- `run_panel.py --rescore`: chấm lại từ `sessions.jsonl`, thêm `per_pr` (7/12 PR đồng thuận 4 phiên) và `pair_agreement` (R1--R2 9/12, R3--R4 10/12).
+- Sửa `docs/lit_search/README.md`: ghi rõ người/agent ở từng lượt sàng lọc và mốc ngày; bỏ đoạn "phiếu chưa điền".

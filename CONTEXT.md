@@ -161,6 +161,8 @@ Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkpussof
 
 Đợt 10/12/2026: sàng lọc độc lập lần hai trên mẫu 30 tiêu đề (đồng thuận 19/30, phân xử +8 → tổng 36 công trình); nộp 33 review COMMENT lên 32 PR của hai kho pilot qua API (script `submit_reviews.py`, kết quả `review-submit.json`); chạy panel agent 48 phiên (4 persona, qwen3.6 qua Ollama) trên 12 PR trong `reports/agent_panel/` — tái hiện điểm mù superuser 0/8 phát hiện mỗi chế độ. Đã xóa tham chiếu `docs/course/` và `HuongDanTieuLuan` theo yêu cầu. Còn chờ dữ liệu AS-IS và đợt đối chứng reviewer người từ BKplusSoft.
 
+Bổ sung cuối 10/12 (sau phản biện 8,5/6,5/8,0/8,0/6,5): `operation-evidence/decision-log.csv` (chuỗi quyết định theo SHA và review_id cho 32 PR); `reports/acceptance/` (log nghiệm thu đầu-cuối qua API — mẫu clamp.py cho phản ví dụ, PR #11 cho lỗi môi trường); `run_panel.py --rescore` thêm phân tích per_pr và pair_agreement (7/12 PR đồng thuận 4 phiên; R1–R2 9/12, R3–R4 10/12).
+
 ## Củng cố tiêu chí 1–4
 
 Bản PDF cập nhật có hai ma trận bằng chứng và thêm đối chiếu theo cặp A/B/C* tại BKplusSoft. Script `reports/verify_submission_evidence.py` chạy cục bộ trên JSON/CSV lưu. Không có phản hồi khảo sát hay biên bản AS-IS trong `docs/asis_data/`. Xem kế hoạch phân tích để áp dụng giao thức cho đợt độc lập.

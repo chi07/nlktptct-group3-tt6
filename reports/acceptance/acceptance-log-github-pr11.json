@@ -1,0 +1,1640 @@
+{
+ "at": "2026-12-08T17:11:40+0700",
+ "repo": "BKplusSoftInc/api-python-codebase",
+ "pr": "11",
+ "criterion": "Role endpoints must enforce permission checks for superuser scope",
+ "note": "Luồng nghiệm thu thật qua API cục bộ; không dùng AI ngoài.",
+ "steps": [
+  {
+   "step": "import_pr",
+   "method": "POST",
+   "path": "/api/snapshots/github-pr",
+   "http": 201,
+   "ms": 4920.3,
+   "response": {
+    "id": "01b133ec-1673-4a2a-84e9-cc466d21d368",
+    "title": "PR #11 · Manage the roles catalog",
+    "kind": "github_pr",
+    "files": [
+     "app.py",
+     "endpoints/roles_crud.py"
+    ]
+   }
+  },
+  {
+   "step": "analyze",
+   "method": "POST",
+   "path": "/api/reviews/analyze",
+   "http": 201,
+   "ms": 13.4,
+   "response": {
+    "id": "352454f5-cc9c-40f2-8324-7c57f00e16b3",
+    "title": "PR #11 · Manage the roles catalog",
+    "snapshot_sha256": "a6dd87398789e40329a017374f56b4f394995f678544cc917ac282e4dc6d422e",
+    "crosshair": {
+     "status": "not_run",
+     "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+    },
+    "files": [
+     "app.py",
+     "endpoints/roles_crud.py"
+    ],
+    "statements": [
+     {
+      "id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "kind": "import",
+      "text": "Nhập `roles_crud` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:2:2",
+      "path": "app.py",
+      "line": 2,
+      "kind": "import",
+      "text": "Nhập `ban` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:3:3",
+      "path": "app.py",
+      "line": 3,
+      "kind": "import",
+      "text": "Nhập `activation` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:4:4",
+      "path": "app.py",
+      "line": 4,
+      "kind": "import",
+      "text": "Nhập `user_crud` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:5:5",
+      "path": "app.py",
+      "line": 5,
+      "kind": "import",
+      "text": "Nhập `change_password` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:6:6",
+      "path": "app.py",
+      "line": 6,
+      "kind": "import",
+      "text": "Nhập `profile` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:7:7",
+      "path": "app.py",
+      "line": 7,
+      "kind": "import",
+      "text": "Nhập `logout` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:8:8",
+      "path": "app.py",
+      "line": 8,
+      "kind": "import",
+      "text": "Nhập `login` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:9:9",
+      "path": "app.py",
+      "line": 9,
+      "kind": "import",
+      "text": "Nhập `registration` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:10:10",
+      "path": "app.py",
+      "line": 10,
+      "kind": "import",
+      "text": "Nhập `FastAPI` từ module `fastapi`."
+     },
+     {
+      "id": "app.py:12:11",
+      "path": "app.py",
+      "line": 12,
+      "kind": "assignment",
+      "text": "Gán giá trị `FastAPI(title='Base API')` cho `app`."
+     },
+     {
+      "id": "app.py:12:12",
+      "path": "app.py",
+      "line": 12,
+      "kind": "call",
+      "text": "Gọi `FastAPI(title='Base API')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:16:13",
+      "path": "app.py",
+      "line": 16,
+      "kind": "function",
+      "text": "Khai báo hàm `health()`. Được trang trí bởi `@app.get('/health')`."
+     },
+     {
+      "id": "app.py:17:14",
+      "path": "app.py",
+      "line": 17,
+      "kind": "return",
+      "text": "Trả về `{'status': 'ok'}`."
+     },
+     {
+      "id": "app.py:15:15",
+      "path": "app.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `app.get('/health')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:19:16",
+      "path": "app.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `registration.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:21:17",
+      "path": "app.py",
+      "line": 21,
+      "kind": "call",
+      "text": "Gọi `login.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:23:18",
+      "path": "app.py",
+      "line": 23,
+      "kind": "call",
+      "text": "Gọi `logout.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:25:19",
+      "path": "app.py",
+      "line": 25,
+      "kind": "call",
+      "text": "Gọi `profile.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:27:20",
+      "path": "app.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `change_password.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:29:21",
+      "path": "app.py",
+      "line": 29,
+      "kind": "call",
+      "text": "Gọi `user_crud.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:31:22",
+      "path": "app.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `activation.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:33:23",
+      "path": "app.py",
+      "line": 33,
+      "kind": "call",
+      "text": "Gọi `ban.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:35:24",
+      "path": "app.py",
+      "line": 35,
+      "kind": "call",
+      "text": "Gọi `roles_crud.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:1:1",
+      "path": "endpoints/roles_crud.py",
+      "line": 1,
+      "kind": "import",
+      "text": "Nhập module `re`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:3:2",
+      "path": "endpoints/roles_crud.py",
+      "line": 3,
+      "kind": "import",
+      "text": "Nhập `fail, field, identifier, one, query, required, route` từ module `core`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:4:3",
+      "path": "endpoints/roles_crud.py",
+      "line": 4,
+      "kind": "import",
+      "text": "Nhập `page` từ module `endpoints.user_crud`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:7:4",
+      "path": "endpoints/roles_crud.py",
+      "line": 7,
+      "kind": "function",
+      "text": "Khai báo hàm `name(body)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:8:5",
+      "path": "endpoints/roles_crud.py",
+      "line": 8,
+      "kind": "assignment",
+      "text": "Gán giá trị `field(body, 'name')` cho `value`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:8:6",
+      "path": "endpoints/roles_crud.py",
+      "line": 8,
+      "kind": "call",
+      "text": "Gọi `field(body, 'name')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:9:7",
+      "path": "endpoints/roles_crud.py",
+      "line": 9,
+      "kind": "condition",
+      "text": "Nếu `not re.fullmatch('[a-z][a-z0-9_-]{0,63}', value)` thì thực hiện nhánh điều kiện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:9:8",
+      "path": "endpoints/roles_crud.py",
+      "line": 9,
+      "kind": "call",
+      "text": "Gọi `re.fullmatch('[a-z][a-z0-9_-]{0,63}', value)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:10:9",
+      "path": "endpoints/roles_crud.py",
+      "line": 10,
+      "kind": "call",
+      "text": "Gọi `fail(422, 'Invalid name')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:11:10",
+      "path": "endpoints/roles_crud.py",
+      "line": 11,
+      "kind": "return",
+      "text": "Trả về `value`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:14:11",
+      "path": "endpoints/roles_crud.py",
+      "line": 14,
+      "kind": "function",
+      "text": "Khai báo hàm `list_items(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:12",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "return",
+      "text": "Trả về `query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(request)).fetchall()`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:13",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(request)).fetchall()`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:14",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(request))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:15",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `page(request)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:18:16",
+      "path": "endpoints/roles_crud.py",
+      "line": 18,
+      "kind": "function",
+      "text": "Khai báo hàm `find_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:17",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "return",
+      "text": "Trả về `required(one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(request, 'id')))`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:18",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `required(one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(request, 'id')))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:19",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(request, 'id'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:20",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:22:21",
+      "path": "endpoints/roles_crud.py",
+      "line": 22,
+      "kind": "function",
+      "text": "Khai báo hàm `create_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:23:22",
+      "path": "endpoints/roles_crud.py",
+      "line": 23,
+      "kind": "return",
+      "text": "Trả về `one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:23:23",
+      "path": "endpoints/roles_crud.py",
+      "line": 23,
+      "kind": "call",
+      "text": "Gọi `one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:23:24",
+      "path": "endpoints/roles_crud.py",
+      "line": 23,
+      "kind": "call",
+      "text": "Gọi `name(body)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:26:25",
+      "path": "endpoints/roles_crud.py",
+      "line": 26,
+      "kind": "function",
+      "text": "Khai báo hàm `update_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:26",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "return",
+      "text": "Trả về `required(one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(request, 'id')))`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:27",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `required(one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(request, 'id')))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:28",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(request, 'id'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:29",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `name(body)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:30",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:30:31",
+      "path": "endpoints/roles_crud.py",
+      "line": 30,
+      "kind": "function",
+      "text": "Khai báo hàm `delete_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:31:32",
+      "path": "endpoints/roles_crud.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `required(one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(request, 'id')))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:31:33",
+      "path": "endpoints/roles_crud.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(request, 'id'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:31:34",
+      "path": "endpoints/roles_crud.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:34:35",
+      "path": "endpoints/roles_crud.py",
+      "line": 34,
+      "kind": "function",
+      "text": "Khai báo hàm `mount(app)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:35:36",
+      "path": "endpoints/roles_crud.py",
+      "line": 35,
+      "kind": "call",
+      "text": "Gọi `route(app, 'GET', '/v1/roles', list_items, scope='roles.read')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:36:37",
+      "path": "endpoints/roles_crud.py",
+      "line": 36,
+      "kind": "call",
+      "text": "Gọi `route(app, 'GET', '/v1/roles/{id}', find_item, scope='roles.read')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:37:38",
+      "path": "endpoints/roles_crud.py",
+      "line": 37,
+      "kind": "call",
+      "text": "Gọi `route(app, 'POST', '/v1/roles', create_item, scope='superuser', status=201)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:38:39",
+      "path": "endpoints/roles_crud.py",
+      "line": 38,
+      "kind": "call",
+      "text": "Gọi `route(app, 'PATCH', '/v1/roles/{id}', update_item, scope='superuser')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:39:40",
+      "path": "endpoints/roles_crud.py",
+      "line": 39,
+      "kind": "call",
+      "text": "Gọi `route(app, 'DELETE', '/v1/roles/{id}', delete_item, scope='superuser', status=204)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     }
+    ]
+   }
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:1:1",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.8,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:2:2",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:3:3",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:4:4",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:5:5",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:6:6",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:7:7",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:8:8",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:9:9",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:10:10",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:12:11",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:12:12",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:16:13",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:17:14",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:15:15",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:19:16",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:21:17",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:23:18",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:25:19",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:27:20",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:29:21",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:31:22",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:33:23",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "app.py:35:24",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:1:1",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:3:2",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.8,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:4:3",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:7:4",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:8:5",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:8:6",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:9:7",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:9:8",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:10:9",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:11:10",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:14:11",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.7,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:15:12",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 1.0,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:15:13",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.7,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:15:14",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:15:15",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:18:16",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:19:17",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:19:18",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.9,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:19:19",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:19:20",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:22:21",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.6,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:23:22",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:23:23",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:23:24",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:26:25",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:27:26",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.5,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:27:27",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:27:28",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:27:29",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:27:30",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:30:31",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:31:32",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:31:33",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:31:34",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:34:35",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:35:36",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:36:37",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:37:38",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.3,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:38:39",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "validate_statement",
+   "statement_id": "endpoints/roles_crud.py:39:40",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/validation",
+   "http": 200,
+   "ms": 0.4,
+   "response": {}
+  },
+  {
+   "step": "add_contract",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/checks/contract",
+   "http": 201,
+   "ms": 0.4,
+   "response": {
+    "contract": {
+     "id": "contract-endpoints/roles_crud.py:8:5",
+     "kind": "contract",
+     "path": "endpoints/roles_crud.py",
+     "line": 8,
+     "function": "name",
+     "property": "pre: True; post: isinstance(__return__, str)",
+     "contract": {
+      "pre": "",
+      "post": "isinstance(__return__, str)",
+      "raises": []
+     },
+     "source_statement": "endpoints/roles_crud.py:8:5",
+     "goal_id": null
+    }
+   }
+  },
+  {
+   "step": "propose_checks",
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/checks/propose",
+   "http": 200,
+   "ms": 0.4,
+   "response": {
+    "crosshair": {
+     "status": "not_run",
+     "reason": "Các kiểm tra đang chờ reviewer phê duyệt trước khi chạy CrossHair."
+    },
+    "checks": [
+     {
+      "id": "contract-endpoints/roles_crud.py:8:5",
+      "kind": "contract",
+      "status": "awaiting_reviewer_approval",
+      "function": "name"
+     }
+    ],
+    "check_results": [
+     {
+      "id": "contract-endpoints/roles_crud.py:8:5",
+      "result": null
+     }
+    ]
+   }
+  },
+  {
+   "step": "run_checks",
+   "approved": [
+    "contract-endpoints/roles_crud.py:8:5"
+   ],
+   "method": "POST",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3/checks/run",
+   "http": 200,
+   "ms": 157.1,
+   "response": {
+    "crosshair": {
+     "status": "ran",
+     "outcomes": [
+      "error"
+     ],
+     "snapshot_sha256": "a6dd87398789e40329a017374f56b4f394995f678544cc917ac282e4dc6d422e",
+     "validation_sequence": 64
+    },
+    "checks": [
+     {
+      "id": "contract-endpoints/roles_crud.py:8:5",
+      "kind": "contract",
+      "status": "approved",
+      "function": "name"
+     }
+    ],
+    "check_results": [
+     {
+      "id": "contract-endpoints/roles_crud.py:8:5",
+      "result": "error",
+      "reason": "CrossHair kết thúc bất thường hoặc có cảnh báo."
+     }
+    ]
+   }
+  },
+  {
+   "step": "final_state",
+   "method": "GET",
+   "path": "/api/reviews/352454f5-cc9c-40f2-8324-7c57f00e16b3",
+   "http": 200,
+   "ms": 2.3,
+   "response": {
+    "id": "352454f5-cc9c-40f2-8324-7c57f00e16b3",
+    "title": "PR #11 · Manage the roles catalog",
+    "snapshot_sha256": "a6dd87398789e40329a017374f56b4f394995f678544cc917ac282e4dc6d422e",
+    "crosshair": {
+     "status": "ran",
+     "outcomes": [
+      "error"
+     ],
+     "snapshot_sha256": "a6dd87398789e40329a017374f56b4f394995f678544cc917ac282e4dc6d422e",
+     "validation_sequence": 64
+    },
+    "files": [
+     "app.py",
+     "endpoints/roles_crud.py"
+    ],
+    "statements": [
+     {
+      "id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "kind": "import",
+      "text": "Nhập `roles_crud` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:2:2",
+      "path": "app.py",
+      "line": 2,
+      "kind": "import",
+      "text": "Nhập `ban` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:3:3",
+      "path": "app.py",
+      "line": 3,
+      "kind": "import",
+      "text": "Nhập `activation` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:4:4",
+      "path": "app.py",
+      "line": 4,
+      "kind": "import",
+      "text": "Nhập `user_crud` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:5:5",
+      "path": "app.py",
+      "line": 5,
+      "kind": "import",
+      "text": "Nhập `change_password` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:6:6",
+      "path": "app.py",
+      "line": 6,
+      "kind": "import",
+      "text": "Nhập `profile` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:7:7",
+      "path": "app.py",
+      "line": 7,
+      "kind": "import",
+      "text": "Nhập `logout` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:8:8",
+      "path": "app.py",
+      "line": 8,
+      "kind": "import",
+      "text": "Nhập `login` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:9:9",
+      "path": "app.py",
+      "line": 9,
+      "kind": "import",
+      "text": "Nhập `registration` từ module `endpoints`."
+     },
+     {
+      "id": "app.py:10:10",
+      "path": "app.py",
+      "line": 10,
+      "kind": "import",
+      "text": "Nhập `FastAPI` từ module `fastapi`."
+     },
+     {
+      "id": "app.py:12:11",
+      "path": "app.py",
+      "line": 12,
+      "kind": "assignment",
+      "text": "Gán giá trị `FastAPI(title='Base API')` cho `app`."
+     },
+     {
+      "id": "app.py:12:12",
+      "path": "app.py",
+      "line": 12,
+      "kind": "call",
+      "text": "Gọi `FastAPI(title='Base API')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:16:13",
+      "path": "app.py",
+      "line": 16,
+      "kind": "function",
+      "text": "Khai báo hàm `health()`. Được trang trí bởi `@app.get('/health')`."
+     },
+     {
+      "id": "app.py:17:14",
+      "path": "app.py",
+      "line": 17,
+      "kind": "return",
+      "text": "Trả về `{'status': 'ok'}`."
+     },
+     {
+      "id": "app.py:15:15",
+      "path": "app.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `app.get('/health')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:19:16",
+      "path": "app.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `registration.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:21:17",
+      "path": "app.py",
+      "line": 21,
+      "kind": "call",
+      "text": "Gọi `login.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:23:18",
+      "path": "app.py",
+      "line": 23,
+      "kind": "call",
+      "text": "Gọi `logout.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:25:19",
+      "path": "app.py",
+      "line": 25,
+      "kind": "call",
+      "text": "Gọi `profile.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:27:20",
+      "path": "app.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `change_password.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:29:21",
+      "path": "app.py",
+      "line": 29,
+      "kind": "call",
+      "text": "Gọi `user_crud.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:31:22",
+      "path": "app.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `activation.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:33:23",
+      "path": "app.py",
+      "line": 33,
+      "kind": "call",
+      "text": "Gọi `ban.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "app.py:35:24",
+      "path": "app.py",
+      "line": 35,
+      "kind": "call",
+      "text": "Gọi `roles_crud.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:1:1",
+      "path": "endpoints/roles_crud.py",
+      "line": 1,
+      "kind": "import",
+      "text": "Nhập module `re`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:3:2",
+      "path": "endpoints/roles_crud.py",
+      "line": 3,
+      "kind": "import",
+      "text": "Nhập `fail, field, identifier, one, query, required, route` từ module `core`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:4:3",
+      "path": "endpoints/roles_crud.py",
+      "line": 4,
+      "kind": "import",
+      "text": "Nhập `page` từ module `endpoints.user_crud`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:7:4",
+      "path": "endpoints/roles_crud.py",
+      "line": 7,
+      "kind": "function",
+      "text": "Khai báo hàm `name(body)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:8:5",
+      "path": "endpoints/roles_crud.py",
+      "line": 8,
+      "kind": "assignment",
+      "text": "Gán giá trị `field(body, 'name')` cho `value`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:8:6",
+      "path": "endpoints/roles_crud.py",
+      "line": 8,
+      "kind": "call",
+      "text": "Gọi `field(body, 'name')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:9:7",
+      "path": "endpoints/roles_crud.py",
+      "line": 9,
+      "kind": "condition",
+      "text": "Nếu `not re.fullmatch('[a-z][a-z0-9_-]{0,63}', value)` thì thực hiện nhánh điều kiện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:9:8",
+      "path": "endpoints/roles_crud.py",
+      "line": 9,
+      "kind": "call",
+      "text": "Gọi `re.fullmatch('[a-z][a-z0-9_-]{0,63}', value)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:10:9",
+      "path": "endpoints/roles_crud.py",
+      "line": 10,
+      "kind": "call",
+      "text": "Gọi `fail(422, 'Invalid name')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:11:10",
+      "path": "endpoints/roles_crud.py",
+      "line": 11,
+      "kind": "return",
+      "text": "Trả về `value`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:14:11",
+      "path": "endpoints/roles_crud.py",
+      "line": 14,
+      "kind": "function",
+      "text": "Khai báo hàm `list_items(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:12",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "return",
+      "text": "Trả về `query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(request)).fetchall()`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:13",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(request)).fetchall()`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:14",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(request))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:15:15",
+      "path": "endpoints/roles_crud.py",
+      "line": 15,
+      "kind": "call",
+      "text": "Gọi `page(request)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:18:16",
+      "path": "endpoints/roles_crud.py",
+      "line": 18,
+      "kind": "function",
+      "text": "Khai báo hàm `find_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:17",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "return",
+      "text": "Trả về `required(one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(request, 'id')))`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:18",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `required(one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(request, 'id')))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:19",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(request, 'id'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:19:20",
+      "path": "endpoints/roles_crud.py",
+      "line": 19,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:22:21",
+      "path": "endpoints/roles_crud.py",
+      "line": 22,
+      "kind": "function",
+      "text": "Khai báo hàm `create_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:23:22",
+      "path": "endpoints/roles_crud.py",
+      "line": 23,
+      "kind": "return",
+      "text": "Trả về `one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:23:23",
+      "path": "endpoints/roles_crud.py",
+      "line": 23,
+      "kind": "call",
+      "text": "Gọi `one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:23:24",
+      "path": "endpoints/roles_crud.py",
+      "line": 23,
+      "kind": "call",
+      "text": "Gọi `name(body)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:26:25",
+      "path": "endpoints/roles_crud.py",
+      "line": 26,
+      "kind": "function",
+      "text": "Khai báo hàm `update_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:26",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "return",
+      "text": "Trả về `required(one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(request, 'id')))`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:27",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `required(one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(request, 'id')))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:28",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(request, 'id'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:29",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `name(body)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:27:30",
+      "path": "endpoints/roles_crud.py",
+      "line": 27,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:30:31",
+      "path": "endpoints/roles_crud.py",
+      "line": 30,
+      "kind": "function",
+      "text": "Khai báo hàm `delete_item(db, request, body, user, token)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:31:32",
+      "path": "endpoints/roles_crud.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `required(one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(request, 'id')))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:31:33",
+      "path": "endpoints/roles_crud.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(request, 'id'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:31:34",
+      "path": "endpoints/roles_crud.py",
+      "line": 31,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:34:35",
+      "path": "endpoints/roles_crud.py",
+      "line": 34,
+      "kind": "function",
+      "text": "Khai báo hàm `mount(app)`."
+     },
+     {
+      "id": "endpoints/roles_crud.py:35:36",
+      "path": "endpoints/roles_crud.py",
+      "line": 35,
+      "kind": "call",
+      "text": "Gọi `route(app, 'GET', '/v1/roles', list_items, scope='roles.read')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:36:37",
+      "path": "endpoints/roles_crud.py",
+      "line": 36,
+      "kind": "call",
+      "text": "Gọi `route(app, 'GET', '/v1/roles/{id}', find_item, scope='roles.read')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:37:38",
+      "path": "endpoints/roles_crud.py",
+      "line": 37,
+      "kind": "call",
+      "text": "Gọi `route(app, 'POST', '/v1/roles', create_item, scope='superuser', status=201)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:38:39",
+      "path": "endpoints/roles_crud.py",
+      "line": 38,
+      "kind": "call",
+      "text": "Gọi `route(app, 'PATCH', '/v1/roles/{id}', update_item, scope='superuser')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     },
+     {
+      "id": "endpoints/roles_crud.py:39:40",
+      "path": "endpoints/roles_crud.py",
+      "line": 39,
+      "kind": "call",
+      "text": "Gọi `route(app, 'DELETE', '/v1/roles/{id}', delete_item, scope='superuser', status=204)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện."
+     }
+    ]
+   }
+  }
+ ],
+ "review_id": "352454f5-cc9c-40f2-8324-7c57f00e16b3",
+ "crosshair_final": {
+  "status": "ran",
+  "outcomes": [
+   "error"
+  ],
+  "snapshot_sha256": "a6dd87398789e40329a017374f56b4f394995f678544cc917ac282e4dc6d422e",
+  "validation_sequence": 64
+ }
+}

@@ -14,6 +14,7 @@ import csv
 import json
 import sys
 import time
+from collections import Counter
 import urllib.request
 from pathlib import Path
 
@@ -86,6 +87,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="qwen3.6:latest")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--rescore", action="store_true",
+                    help="Chỉ chấm lại từ sessions.jsonl đã lưu, không gọi Ollama.")
     args = ap.parse_args()
 
     oracle = json.loads(
@@ -96,9 +99,13 @@ def main():
     if args.limit:
         rows = rows[:args.limit]
 
-    out = open(HERE / "sessions.jsonl", "w")
-    sessions = []
-    for i, row in enumerate(rows, 1):
+    if args.rescore:
+        sessions = [json.loads(l) for l in open(HERE / "sessions.jsonl")]
+        out = None
+    else:
+        sessions = []
+        out = open(HERE / "sessions.jsonl", "w")
+    for i, row in enumerate(rows if not args.rescore else [], 1):
         pr = row["pr_id"]
         snap = snapshot(pr)
         prompt = build_prompt(row, snap, criteria[pr])
@@ -119,7 +126,8 @@ def main():
         sessions.append(rec)
         print(f"[{i}/{len(rows)}] {rec['session_id']} {pr} {row['mode']} "
               f"-> {parsed['verdict']} ({sec}s)", flush=True)
-    out.close()
+    if out:
+        out.close()
 
     # Chấm theo oracle đã khóa; PR có oracle=None ghi pending và loại khỏi mẫu số
     def scored(s):
@@ -150,8 +158,31 @@ def main():
         "pending_oracle": sorted({s["pr_id"] for s in sessions
                                   if s["oracle"] is None}),
         "verdict_dist": {},
+        # Phân tích theo PR và đồng thuận cặp reviewer (cùng PR, cùng chế độ)
+        "per_pr": {},
+        "pair_agreement": {},
     }
-    from collections import Counter
+    for pr in sorted({s["pr_id"] for s in sessions}):
+        ss = [s for s in sessions if s["pr_id"] == pr]
+        dist = Counter(s["verdict"] for s in ss)
+        summary["per_pr"][pr] = {
+            "oracle": ss[0]["oracle"],
+            "verdicts": dict(dist),
+            "unanimous": len(set(s["verdict"] for s in ss)) == 1,
+        }
+    pairs: dict[tuple, list] = {}
+    for pr in {s["pr_id"] for s in sessions}:
+        for mode in ("A", "B"):
+            ss = [s for s in sessions
+                  if s["pr_id"] == pr and s["mode"] == mode]
+            for i in range(len(ss)):
+                for j in range(i + 1, len(ss)):
+                    key = (ss[i]["reviewer_id"], ss[j]["reviewer_id"], mode)
+                    pairs.setdefault(key, []).append(
+                        ss[i]["verdict"] == ss[j]["verdict"])
+    summary["pair_agreement"] = {
+        f"{a}-{b}-{m}": {"n": len(v), "agree": sum(v)}
+        for (a, b, m), v in sorted(pairs.items())}
     summary["verdict_dist"] = dict(Counter(s["verdict"] for s in sessions))
     (HERE / "score.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False, indent=1))

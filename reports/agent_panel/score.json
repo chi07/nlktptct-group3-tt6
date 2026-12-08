@@ -94,5 +94,114 @@
   "insufficient": 10,
   "met": 36,
   "unmet": 2
+ },
+ "per_pr": {
+  "P02": {
+   "oracle": null,
+   "verdicts": {
+    "insufficient": 3,
+    "met": 1
+   },
+   "unanimous": false
+  },
+  "P03": {
+   "oracle": "met",
+   "verdicts": {
+    "insufficient": 1,
+    "met": 3
+   },
+   "unanimous": false
+  },
+  "P04": {
+   "oracle": "met",
+   "verdicts": {
+    "met": 4
+   },
+   "unanimous": true
+  },
+  "P07": {
+   "oracle": "met",
+   "verdicts": {
+    "met": 4
+   },
+   "unanimous": true
+  },
+  "P11": {
+   "oracle": "unmet",
+   "verdicts": {
+    "met": 4
+   },
+   "unanimous": true
+  },
+  "P12": {
+   "oracle": "unmet",
+   "verdicts": {
+    "met": 4
+   },
+   "unanimous": true
+  },
+  "P13": {
+   "oracle": "met",
+   "verdicts": {
+    "met": 3,
+    "unmet": 1
+   },
+   "unanimous": false
+  },
+  "T02": {
+   "oracle": null,
+   "verdicts": {
+    "insufficient": 3,
+    "met": 1
+   },
+   "unanimous": false
+  },
+  "T03": {
+   "oracle": "met",
+   "verdicts": {
+    "insufficient": 3,
+    "unmet": 1
+   },
+   "unanimous": false
+  },
+  "T05": {
+   "oracle": "met",
+   "verdicts": {
+    "met": 4
+   },
+   "unanimous": true
+  },
+  "T11": {
+   "oracle": "unmet",
+   "verdicts": {
+    "met": 4
+   },
+   "unanimous": true
+  },
+  "T12": {
+   "oracle": "unmet",
+   "verdicts": {
+    "met": 4
+   },
+   "unanimous": true
+  }
+ },
+ "pair_agreement": {
+  "R1-R2-A": {
+   "n": 6,
+   "agree": 5
+  },
+  "R1-R2-B": {
+   "n": 6,
+   "agree": 4
+  },
+  "R3-R4-A": {
+   "n": 6,
+   "agree": 5
+  },
+  "R3-R4-B": {
+   "n": 6,
+   "agree": 5
+  }
  }
 }

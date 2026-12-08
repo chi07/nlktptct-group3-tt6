@@ -33,17 +33,18 @@
 \contentsline {section}{\numberline {4.4}Bộ phát hiện sai lệch dùng mô hình cục bộ}{13}{section.4.4}%
 \contentsline {section}{\numberline {4.5}Đánh giá khả thi trên 32 PR mẫu của BKplusSoft}{14}{section.4.5}%
 \contentsline {section}{\numberline {4.6}Sàng lọc và đối chiếu bằng chứng sau sàng lọc}{15}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Panel agent 48 phiên trên 12 PR pilot}{15}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Kiểm chứng hợp đồng trên mã PR của BKplusSoft}{16}{section.4.8}%
-\contentsline {section}{\numberline {4.9}Đối chiếu với kết quả công bố của VLP}{16}{section.4.9}%
-\contentsline {section}{\numberline {4.10}Trả lời các câu hỏi nghiên cứu}{17}{section.4.10}%
-\contentsline {paragraph}{RQ1 — Định vị.}{17}{section.4.10}%
-\contentsline {paragraph}{RQ2 — Phát hiện sai lệch.}{17}{section.4.10}%
-\contentsline {paragraph}{RQ3 — Kiểm chứng.}{17}{section.4.10}%
-\contentsline {section}{\numberline {4.11}Giả thuyết triển khai và phép đo tiếp theo}{17}{section.4.11}%
-\contentsline {section}{\numberline {4.12}Kế hoạch pilot với reviewer là người}{18}{section.4.12}%
-\contentsline {section}{\numberline {4.13}Các mối đe dọa đến tính hợp lệ}{18}{section.4.13}%
-\contentsline {chapter}{\numberline {5}Kết luận}{19}{chapter.5}%
-\contentsline {chapter}{\numberline {A}Hồ sơ tái lập}{20}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Tự rà soát theo năm tiêu chí}{21}{appendix.B}%
-\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{22}{appendix*.30}%
+\contentsline {section}{\numberline {4.7}Log nghiệm thu đầu-cuối qua API}{15}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Panel agent 48 phiên trên 12 PR pilot}{15}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Kiểm chứng hợp đồng trên mã PR của BKplusSoft}{16}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Đối chiếu với kết quả công bố của VLP}{17}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Trả lời các câu hỏi nghiên cứu}{17}{section.4.11}%
+\contentsline {paragraph}{RQ1 — Định vị.}{17}{section.4.11}%
+\contentsline {paragraph}{RQ2 — Phát hiện sai lệch.}{17}{section.4.11}%
+\contentsline {paragraph}{RQ3 — Kiểm chứng.}{18}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Giả thuyết triển khai và phép đo tiếp theo}{18}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Kế hoạch pilot với reviewer là người}{18}{section.4.13}%
+\contentsline {section}{\numberline {4.14}Các mối đe dọa đến tính hợp lệ}{18}{section.4.14}%
+\contentsline {chapter}{\numberline {5}Kết luận}{20}{chapter.5}%
+\contentsline {chapter}{\numberline {A}Hồ sơ tái lập}{21}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Tự rà soát theo năm tiêu chí}{22}{appendix.B}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{23}{appendix*.30}%
