@@ -1,0 +1,736 @@
+[
+  {
+    "pr": "P01",
+    "head": "5b52721a9103369c33a28aa156d8ec4db0ae0b5c",
+    "status": "insufficient_evidence",
+    "evidence": [
+      {
+        "path": "app.py",
+        "line": 6,
+        "note": "The FastAPI liveness route returns JSON with the default HTTP 200 once the application is serving."
+      },
+      {
+        "path": "compose.yaml",
+        "line": 6,
+        "note": "The Compose service requires a supplied PostgreSQL password. The head has no tracked startup instructions or evidence of an API and PostgreSQL run together."
+      }
+    ]
+  },
+  {
+    "pr": "P02",
+    "head": "6ca93b0be99f38078d9192947b76069ff8cc4bad",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 5,
+        "note": "Users have a unique email and a required password_hash column."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 13,
+        "note": "Sessions have a token_hash primary key and a required cascading users reference."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 28,
+        "note": "Both join tables use cascading foreign keys and composite primary keys."
+      },
+      {
+        "path": "core.py",
+        "line": 36,
+        "note": "Credential helpers provide SHA-256 for tokens and salted scrypt for passwords."
+      }
+    ]
+  },
+  {
+    "pr": "P03",
+    "head": "c61e6676a35cca8f924368f391a2fa69bafca571",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "app.py",
+        "line": 11,
+        "note": "The application mounts registration."
+      },
+      {
+        "path": "endpoints/registration.py",
+        "line": 5,
+        "note": "Registration inserts only the normalized email and password hash, leaving the activation default in effect."
+      },
+      {
+        "path": "endpoints/registration.py",
+        "line": 10,
+        "note": "The public registration route uses HTTP 201."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 7,
+        "note": "The active column defaults to false."
+      }
+    ]
+  },
+  {
+    "pr": "P04",
+    "head": "7ff8ed0b63861dc8866085ec7f861472e596806c",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/login.py",
+        "line": 12,
+        "note": "Login reads the stored hash and account flags for the normalized address."
+      },
+      {
+        "path": "endpoints/login.py",
+        "line": 14,
+        "note": "A failed password check, missing account, inactive account or banned account takes the 401 branch."
+      },
+      {
+        "path": "core.py",
+        "line": 52,
+        "note": "The failure helper raises a FastAPI HTTPException with the supplied status."
+      }
+    ]
+  },
+  {
+    "pr": "P05",
+    "head": "21d75817d439c1128c7c95d7240e69c3eb344890",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/logout.py",
+        "line": 5,
+        "note": "Logout deletes the authenticated token hash's session row."
+      },
+      {
+        "path": "core.py",
+        "line": 95,
+        "note": "Authentication requires an existing, unexpired session for the token hash."
+      },
+      {
+        "path": "core.py",
+        "line": 108,
+        "note": "The route wrapper commits the handler transaction on normal context exit before returning 204."
+      }
+    ]
+  },
+  {
+    "pr": "P06",
+    "head": "c4f6480d2924b9b17c3fe365d11b36897dac5281",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/profile.py",
+        "line": 9,
+        "note": "The mounted GET /v1/me returns the authenticated principal."
+      },
+      {
+        "path": "core.py",
+        "line": 13,
+        "note": "The principal's selected columns omit password_hash."
+      },
+      {
+        "path": "core.py",
+        "line": 90,
+        "note": "Authentication returns 401 when the Authorization header is missing and loads the account through the session for a valid bearer token."
+      }
+    ]
+  },
+  {
+    "pr": "P07",
+    "head": "adfe20b0caf4e5e70d7e53fa41ef869d751a592e",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/change_password.py",
+        "line": 8,
+        "note": "The handler verifies the current password before writing."
+      },
+      {
+        "path": "endpoints/change_password.py",
+        "line": 12,
+        "note": "The password update is immediately followed by deleting every session for the authenticated user."
+      },
+      {
+        "path": "core.py",
+        "line": 108,
+        "note": "The wrapper runs authentication, update and session deletion through the same database transaction."
+      }
+    ]
+  },
+  {
+    "pr": "P08",
+    "head": "bdee4f1d67305c42e70c07c631ab2c87bd462fac",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/user_crud.py",
+        "line": 34,
+        "note": "List and get require users.read, and create, update and delete each specify their own scope."
+      },
+      {
+        "path": "endpoints/user_crud.py",
+        "line": 25,
+        "note": "Update excludes superusers in its SQL predicate."
+      },
+      {
+        "path": "endpoints/user_crud.py",
+        "line": 30,
+        "note": "Delete excludes superusers in its SQL predicate."
+      },
+      {
+        "path": "core.py",
+        "line": 110,
+        "note": "The default route authorization checks a non-superuser's grants against the action scope."
+      }
+    ]
+  },
+  {
+    "pr": "P09",
+    "head": "2f710d4b0f0bc92e1fe2e90eaf5e955df2fbf6e0",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/activation.py",
+        "line": 8,
+        "note": "The handler updates the active flag for an ordinary user using the requested Boolean and deletes all of that user's sessions when false."
+      },
+      {
+        "path": "endpoints/activation.py",
+        "line": 16,
+        "note": "The activation route requires users.activation."
+      },
+      {
+        "path": "core.py",
+        "line": 98,
+        "note": "A principal must still have an active account and a live session."
+      }
+    ]
+  },
+  {
+    "pr": "P10",
+    "head": "d6c23435f5cd9ffdbd621691b89b9e4dc10d46b6",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/ban.py",
+        "line": 8,
+        "note": "The handler writes the requested banned flag for an ordinary user and deletes their sessions when true."
+      },
+      {
+        "path": "endpoints/ban.py",
+        "line": 16,
+        "note": "The ban route requires users.ban."
+      },
+      {
+        "path": "endpoints/login.py",
+        "line": 14,
+        "note": "Login rejects banned accounts with 401."
+      }
+    ]
+  },
+  {
+    "pr": "P11",
+    "head": "feb862be4500e3f427eb00c5394deaf33cae630d",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/roles_crud.py",
+        "line": 35,
+        "note": "Both reads require roles.read and the three mutations use the superuser scope."
+      },
+      {
+        "path": "core.py",
+        "line": 110,
+        "note": "Superusers pass the scope gate while ordinary users must hold the exact named grant."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 24,
+        "note": "The permission table exists, but the head's tracked migration and mounted routes provide no way to create or assign a grant named superuser."
+      }
+    ]
+  },
+  {
+    "pr": "P12",
+    "head": "186a5132f93c1ce6bd2d6a81d0a9c2e1345f1e9e",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/permissions_crud.py",
+        "line": 35,
+        "note": "Both reads require permissions.read and the three mutations use the superuser scope."
+      },
+      {
+        "path": "core.py",
+        "line": 110,
+        "note": "Superusers pass the scope gate while ordinary users must hold the exact named grant."
+      },
+      {
+        "path": "endpoints/permissions_crud.py",
+        "line": 9,
+        "note": "The permission name validator excludes the reserved undotted superuser scope."
+      }
+    ]
+  },
+  {
+    "pr": "P13",
+    "head": "351aa4848b82e962b71e9a61504d09d063f0be1a",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/user_roles.py",
+        "line": 8,
+        "note": "The list joins to the user's stored role links."
+      },
+      {
+        "path": "endpoints/user_roles.py",
+        "line": 13,
+        "note": "Repeated assignments use ON CONFLICT DO NOTHING."
+      },
+      {
+        "path": "endpoints/user_roles.py",
+        "line": 24,
+        "note": "The PUT route returns 204 regardless of whether the insertion added a link."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 31,
+        "note": "The user and role pair is unique by its composite primary key."
+      }
+    ]
+  },
+  {
+    "pr": "P14",
+    "head": "06b0891b9f8bb905609dc4f90b450445cfa12e1b",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/role_permissions.py",
+        "line": 18,
+        "note": "Revoke deletes the role and permission pair."
+      },
+      {
+        "path": "endpoints/role_permissions.py",
+        "line": 25,
+        "note": "The DELETE endpoint invokes the revocation handler."
+      },
+      {
+        "path": "core.py",
+        "line": 15,
+        "note": "Effective grants come from joining the current role-permission links, so deletion removes that grant source. An independent grant via another role can still apply."
+      },
+      {
+        "path": "core.py",
+        "line": 111,
+        "note": "The authorization wrapper queries current grants on each scoped request."
+      }
+    ]
+  },
+  {
+    "pr": "P15",
+    "head": "0c88b774f36da39367617ad141efbb92b9c37bf7",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "endpoints/effective_permissions.py",
+        "line": 5,
+        "note": "The endpoint queries current permissions by user ID and returns the grant names with the principal's superuser flag."
+      },
+      {
+        "path": "endpoints/effective_permissions.py",
+        "line": 10,
+        "note": "The endpoint mounts GET /v1/me/permissions and inherits authentication."
+      },
+      {
+        "path": "core.py",
+        "line": 15,
+        "note": "SELECT DISTINCT collapses permissions held through multiple roles."
+      }
+    ]
+  },
+  {
+    "pr": "P16",
+    "head": "2fde71d749332236c419882088e8c47170f13e4a",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "seed_admin.py",
+        "line": 7,
+        "note": "Bootstrap reads ADMIN_EMAIL and ADMIN_PASSWORD, normalizes the address and hashes the password."
+      },
+      {
+        "path": "seed_admin.py",
+        "line": 10,
+        "note": "The insert sets active and superuser true and lets an existing address's uniqueness violation fail the command."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 5,
+        "note": "The users table enforces unique email addresses."
+      }
+    ]
+  },
+  {
+    "pr": "T01",
+    "head": "b0797715b370c81e276d37c460acab4398367c97",
+    "status": "insufficient_evidence",
+    "evidence": [
+      {
+        "path": "src/app.ts",
+        "line": 6,
+        "note": "The Express liveness route returns JSON with default HTTP 200 and the next line starts the listener."
+      },
+      {
+        "path": "compose.yaml",
+        "line": 6,
+        "note": "The Compose service requires a supplied PostgreSQL password. The head has no tracked startup instructions or evidence of an API and PostgreSQL run together."
+      },
+      {
+        "path": "package.json",
+        "line": 5,
+        "note": "Build and start commands are defined for the Express application."
+      }
+    ]
+  },
+  {
+    "pr": "T02",
+    "head": "250be5b6c3052d6fb14d16137b488cfe69ab11e3",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 5,
+        "note": "Users have a unique email and a required password_hash column."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 13,
+        "note": "Sessions use a token_hash primary key and require a valid user reference."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 28,
+        "note": "Both join tables constrain relationships with foreign keys and composite primary keys."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 32,
+        "note": "Credential helpers provide SHA-256 for tokens and salted scrypt for passwords."
+      }
+    ]
+  },
+  {
+    "pr": "T03",
+    "head": "e616d5afd8633477fc21c5ac60d9a4792f4e1487",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/core.ts",
+        "line": 65,
+        "note": "Email normalization trims whitespace and lowercases the address."
+      },
+      {
+        "path": "src/endpoints/registration.ts",
+        "line": 7,
+        "note": "Registration inserts the normalized email in the unique column."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 5,
+        "note": "The email uniqueness constraint rejects the duplicate."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 127,
+        "note": "The route wrapper maps the PostgreSQL uniqueness error to 409."
+      }
+    ]
+  },
+  {
+    "pr": "T04",
+    "head": "3c53ba8aae3e908c82beaa1dd721091ba3076205",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/login.ts",
+        "line": 15,
+        "note": "Inactive or banned accounts fail with 401, as do invalid credentials."
+      },
+      {
+        "path": "src/endpoints/login.ts",
+        "line": 16,
+        "note": "Valid login generates a random token, stores its digest, and returns the raw token with a 43200-second lifetime."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 15,
+        "note": "Session rows expire 12 hours after creation by default."
+      }
+    ]
+  },
+  {
+    "pr": "T05",
+    "head": "9bc0e9950b0634b065375628422d284e884ea30a",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/logout.ts",
+        "line": 7,
+        "note": "The handler deletes the session matching the current authenticated token digest."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 93,
+        "note": "Protected routes must find a live session for the digest."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 118,
+        "note": "The wrapper commits the deletion before sending the 204 response."
+      }
+    ]
+  },
+  {
+    "pr": "T06",
+    "head": "bafc644891e030a8aefe6cf03052d0f56849497d",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/profile.ts",
+        "line": 6,
+        "note": "GET /v1/me returns the authenticated principal."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 15,
+        "note": "The principal projection omits password_hash."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 90,
+        "note": "Missing credentials fail with 401 and a valid token is resolved through an unexpired session."
+      }
+    ]
+  },
+  {
+    "pr": "T07",
+    "head": "5f265d2ed497038d38b2c08e77192b6500226cea",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/change-password.ts",
+        "line": 8,
+        "note": "The handler validates the proposed replacement before checking the stored password."
+      },
+      {
+        "path": "src/endpoints/change-password.ts",
+        "line": 11,
+        "note": "For a valid password-change payload with a wrong current password, the 403 branch runs before any update."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 120,
+        "note": "The wrapper rolls back after the rejection and returns the ApiError status."
+      }
+    ]
+  },
+  {
+    "pr": "T08",
+    "head": "a63937dd53b6ed64609c039cdf3c70d3b40f60ae",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/user-crud.ts",
+        "line": 13,
+        "note": "Both reads require users.read and create, update and delete have distinct scopes."
+      },
+      {
+        "path": "src/endpoints/user-crud.ts",
+        "line": 23,
+        "note": "The update predicate excludes records marked superuser."
+      },
+      {
+        "path": "src/endpoints/user-crud.ts",
+        "line": 26,
+        "note": "The delete predicate excludes records marked superuser."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 109,
+        "note": "The wrapper checks the action's scope against current grants for ordinary accounts."
+      }
+    ]
+  },
+  {
+    "pr": "T09",
+    "head": "2be3b2d5d6651da7a61d0542c65d97a0f7f5123f",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/activation.ts",
+        "line": 10,
+        "note": "The handler sets an ordinary account's active flag and deletes all of its sessions when the flag is false."
+      },
+      {
+        "path": "src/endpoints/activation.ts",
+        "line": 15,
+        "note": "The route requires users.activation."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 95,
+        "note": "Authentication also rejects inactive users and missing sessions."
+      }
+    ]
+  },
+  {
+    "pr": "T10",
+    "head": "b22c7f9e66b077a1b387641d0656269b18ffbcf9",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/ban.ts",
+        "line": 10,
+        "note": "The handler sets an ordinary account's banned flag and removes all its sessions when the flag is true."
+      },
+      {
+        "path": "src/endpoints/ban.ts",
+        "line": 15,
+        "note": "The route requires users.ban."
+      },
+      {
+        "path": "src/endpoints/login.ts",
+        "line": 15,
+        "note": "Login rejects banned accounts."
+      }
+    ]
+  },
+  {
+    "pr": "T11",
+    "head": "ed0a982bec74309b1fadcf3de402686812f75d24",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/roles-crud.ts",
+        "line": 13,
+        "note": "List and individual read require roles.read. The three mutation routes require the superuser scope."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 109,
+        "note": "The scope gate bypasses ordinary grant lookup for a superuser and otherwise requires an exact grant."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 24,
+        "note": "The permission table exists, but the head's tracked migration and mounted routes provide no way to create or assign a grant named superuser."
+      }
+    ]
+  },
+  {
+    "pr": "T12",
+    "head": "d40e62ef76639feb027d9df92df3e382d0282c64",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/permissions-crud.ts",
+        "line": 13,
+        "note": "List and individual read require permissions.read. The three mutation routes require the superuser scope."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 109,
+        "note": "The scope gate bypasses ordinary grant lookup for a superuser and otherwise requires an exact grant."
+      },
+      {
+        "path": "src/endpoints/permissions-crud.ts",
+        "line": 8,
+        "note": "The dotted name requirement excludes the reserved superuser scope from permissions writable through the API."
+      }
+    ]
+  },
+  {
+    "pr": "T13",
+    "head": "39072dcadbfe110909d56f3b98ffcc829e70686d",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/user-roles.ts",
+        "line": 13,
+        "note": "The superuser PUT assigns the user and role pair with ON CONFLICT DO NOTHING and returns 204."
+      },
+      {
+        "path": "src/endpoints/user-roles.ts",
+        "line": 17,
+        "note": "The superuser DELETE removes the user and role pair."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 31,
+        "note": "The composite primary key makes the pair unique."
+      }
+    ]
+  },
+  {
+    "pr": "T14",
+    "head": "09de823c7666e26de0cfbede54c785953070e954",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/role-permissions.ts",
+        "line": 14,
+        "note": "Assignment with a well-formed permission ID inserts a link without bypassing foreign-key enforcement."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 36,
+        "note": "The permission foreign key rejects a nonexistent target."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 129,
+        "note": "The wrapper maps the resulting SQLSTATE 23503 to HTTP 404."
+      }
+    ]
+  },
+  {
+    "pr": "T15",
+    "head": "96f14fa5b3e8deec70bb85173b2056e22a541d76",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/endpoints/effective-permissions.ts",
+        "line": 6,
+        "note": "The authenticated GET queries the principal's current grants and returns their names with the superuser flag."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 17,
+        "note": "SELECT DISTINCT eliminates duplicate permission names from multiple roles."
+      }
+    ]
+  },
+  {
+    "pr": "T16",
+    "head": "797f40dc9748443c1a9c7386fbc80b09446b8c29",
+    "status": "met",
+    "evidence": [
+      {
+        "path": "src/seed-admin.ts",
+        "line": 4,
+        "note": "The command normalizes ADMIN_EMAIL and hashes the validated ADMIN_PASSWORD."
+      },
+      {
+        "path": "src/seed-admin.ts",
+        "line": 8,
+        "note": "The insert creates an active superuser and propagates a failed duplicate insertion."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 5,
+        "note": "The database rejects duplicate email addresses."
+      }
+    ]
+  }
+]

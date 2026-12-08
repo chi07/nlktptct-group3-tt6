@@ -1,0 +1,34 @@
+{
+  "case": "Q04",
+  "criterion": "Deduplication preserves the first-occurrence order.",
+  "source": "def unique(values):\n    return sorted(set(values))\n",
+  "code_trust": {
+    "links": [],
+    "findings": [
+      {
+        "id": "finding-requirement-1",
+        "kind": "untraced_requirement",
+        "severity": "review",
+        "question": "Chưa thấy mệnh đề mã có liên kết từ yêu cầu: “Deduplication preserves the first-occurrence order.” — hành vi này nằm ở đâu trong thay đổi?",
+        "requirement_index": 0,
+        "statement_id": null,
+        "validation": {
+          "status": "pending",
+          "note": ""
+        }
+      },
+      {
+        "id": "finding-untraced-fixture.py:2:2",
+        "kind": "untraced_behavior",
+        "severity": "review",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `sorted(set(values))`. — đây có phải hành vi dự kiến không?",
+        "requirement_index": null,
+        "statement_id": "fixture.py:2:2",
+        "validation": {
+          "status": "pending",
+          "note": ""
+        }
+      }
+    ]
+  }
+}

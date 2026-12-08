@@ -1,0 +1,94 @@
+[
+  {
+    "pr": "P11",
+    "head": "feb862be4500e3f427eb00c5394deaf33cae630d",
+    "status": "unmet",
+    "evidence": [
+      {
+        "path": "endpoints/roles_crud.py",
+        "line": 35,
+        "note": "The list and detail routes require the catalog read permission. Create, edit and delete all declare superuser as a scope string."
+      },
+      {
+        "path": "core.py",
+        "line": 110,
+        "note": "For an account whose superuser flag is false, the generic checker accepts any matching permission name, including superuser."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 24,
+        "note": "Permission names in persisted data have no reserved-name constraint. A fixture with an ordinary user granted a permission named superuser is valid under this schema."
+      }
+    ],
+    "basis": "Static adjudication against the literal superuser-only criterion and the database invariant. Public permission creation validates names separately. No claim that this database state is reachable through the reviewed HTTP API."
+  },
+  {
+    "pr": "P12",
+    "head": "186a5132f93c1ce6bd2d6a81d0a9c2e1345f1e9e",
+    "status": "unmet",
+    "evidence": [
+      {
+        "path": "endpoints/permissions_crud.py",
+        "line": 35,
+        "note": "The list and detail routes require the catalog read permission. Create, edit and delete all declare superuser as a scope string."
+      },
+      {
+        "path": "core.py",
+        "line": 110,
+        "note": "For an account whose superuser flag is false, the generic checker accepts any matching permission name, including superuser."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 24,
+        "note": "Permission names in persisted data have no reserved-name constraint. A fixture with an ordinary user granted a permission named superuser is valid under this schema."
+      }
+    ],
+    "basis": "Static adjudication against the literal superuser-only criterion and the database invariant. Public permission creation validates names separately. No claim that this database state is reachable through the reviewed HTTP API."
+  },
+  {
+    "pr": "T11",
+    "head": "ed0a982bec74309b1fadcf3de402686812f75d24",
+    "status": "unmet",
+    "evidence": [
+      {
+        "path": "src/endpoints/roles-crud.ts",
+        "line": 13,
+        "note": "The list and detail routes require the catalog read permission. Create, edit and delete all declare superuser as a scope string."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 109,
+        "note": "For an account whose superuser flag is false, the generic checker accepts any matching permission name, including superuser."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 24,
+        "note": "Permission names in persisted data have no reserved-name constraint. A fixture with an ordinary user granted a permission named superuser is valid under this schema."
+      }
+    ],
+    "basis": "Static adjudication against the literal superuser-only criterion and the database invariant. Public permission creation validates names separately. No claim that this database state is reachable through the reviewed HTTP API."
+  },
+  {
+    "pr": "T12",
+    "head": "d40e62ef76639feb027d9df92df3e382d0282c64",
+    "status": "unmet",
+    "evidence": [
+      {
+        "path": "src/endpoints/permissions-crud.ts",
+        "line": 13,
+        "note": "The list and detail routes require the catalog read permission. Create, edit and delete all declare superuser as a scope string."
+      },
+      {
+        "path": "src/core.ts",
+        "line": 109,
+        "note": "For an account whose superuser flag is false, the generic checker accepts any matching permission name, including superuser."
+      },
+      {
+        "path": "migrations/001_identity.sql",
+        "line": 24,
+        "note": "Permission names in persisted data have no reserved-name constraint. A fixture with an ordinary user granted a permission named superuser is valid under this schema."
+      }
+    ],
+    "basis": "Static adjudication against the literal superuser-only criterion and the database invariant. Public permission creation validates names separately. No claim that this database state is reachable through the reviewed HTTP API."
+  }
+]

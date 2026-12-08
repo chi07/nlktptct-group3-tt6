@@ -76,7 +76,7 @@ Kết quả trước tinh chỉnh (vòng 1) lưu ở `reports/s06_api_benchmark_
 
 | Tập mã | KB gốc | KB mới |
 |---|---|---|
-| Mã nguồn CodeTrust (không gồm tests) | 4,0% | **93,9%** (768/818 lời gọi) |
+| Mã nguồn CodeTrust (không gồm tests) | 4,0% | **93,9%** (772/822 lời gọi trong JSON dev và held-out hiện lưu) |
 | Mẫu dev | 11,5% | 81,7% |
 | Mẫu held-out | 11,8% | 75,0% |
 

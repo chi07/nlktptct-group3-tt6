@@ -1,0 +1,163 @@
+{
+  "status": "completed",
+  "vlp": {
+    "model": "llama3:latest",
+    "embedding_model": "nomic-embed-text:latest",
+    "endpoint_host": "127.0.0.1",
+    "endpoint_local": true,
+    "prompt_decomposition": "llm_hierarchical_exact_quote",
+    "retrieval": "embedding_top3",
+    "link_judge": "llm_semantic_judge",
+    "mismatch_detection": "llm_taxonomy",
+    "note": "Đã tái tạo một phần TLR và mismatch-guided review; chưa có sinh/sửa code và bộ ngữ pháp VLP đầy đủ. API verifier và CrossHair chạy riêng sau khi reviewer xác nhận (apikb.py, verifier.py)."
+  },
+  "links": [
+    {
+      "id": "vlp-link-1",
+      "requirement_index": "prompt-unit-1",
+      "requirement_id": "prompt-unit-1",
+      "requirement": "GET",
+      "requirement_parent_id": null,
+      "statement_id": "app.py:10:10",
+      "path": "app.py",
+      "line": 10,
+      "score": 0.5792,
+      "semantic_judgment": "The link is valid because the prompt unit's text 'GET' matches the documentation unit's text 'Gọi `app.get('/health')`.' and they share the same parent context 'original_prompt'.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-2",
+      "requirement_index": "prompt-unit-1",
+      "requirement_id": "prompt-unit-1",
+      "requirement": "GET",
+      "requirement_parent_id": null,
+      "statement_id": "app.py:11:8",
+      "path": "app.py",
+      "line": 11,
+      "score": 0.5752,
+      "semantic_judgment": "The link is valid because the prompt unit's text 'GET' matches the documentation unit's text 'Khai báo hàm `health()`.' and they share the same parent context 'original_prompt'.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-3",
+      "requirement_index": "prompt-unit-1",
+      "requirement_id": "prompt-unit-1",
+      "requirement": "GET",
+      "requirement_parent_id": null,
+      "statement_id": "endpoints/profile.py:9:5",
+      "path": "endpoints/profile.py",
+      "line": 9,
+      "score": 0.5324,
+      "semantic_judgment": "The link is valid because the prompt unit's text '/v1/me' matches the documentation unit's text 'Gọi `route(app, 'GET', '/v1/me', profile)`.' and they share the same parent context 'original_prompt'.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-4",
+      "requirement_index": "prompt-unit-2",
+      "requirement_id": "prompt-unit-2",
+      "requirement": "/v1/me",
+      "requirement_parent_id": "prompt-unit-1",
+      "statement_id": "endpoints/profile.py:5:3",
+      "path": "endpoints/profile.py",
+      "line": 5,
+      "score": 0.5489,
+      "semantic_judgment": "The link is valid because the prompt unit's text '/v1/me' matches the documentation unit's text 'Trả về `{'status': 'ok'}`.' and they share the same parent context 'original_prompt'.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-5",
+      "requirement_index": "prompt-unit-5",
+      "requirement_id": "prompt-unit-5",
+      "requirement": "Thiếu token nhận 401",
+      "requirement_parent_id": null,
+      "statement_id": "app.py:11:8",
+      "path": "app.py",
+      "line": 11,
+      "score": 0.5269,
+      "semantic_judgment": "The link is valid because the prompt unit's text 'Thiếu token nhận 401' matches the documentation unit's text 'Khai báo hàm `health()`.' and they share the same parent context 'original_prompt'.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-6",
+      "requirement_index": "prompt-unit-5",
+      "requirement_id": "prompt-unit-5",
+      "requirement": "Thiếu token nhận 401",
+      "requirement_parent_id": null,
+      "statement_id": "endpoints/profile.py:4:2",
+      "path": "endpoints/profile.py",
+      "line": 4,
+      "score": 0.5181,
+      "semantic_judgment": "The link is valid because the prompt unit's text 'Thiếu token nhận 401' matches the documentation unit's text 'Khai báo hàm `profile(db, request, body, user, token)`.' and they share the same parent context 'original_prompt'.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-7",
+      "requirement_index": "prompt-unit-5",
+      "requirement_id": "prompt-unit-5",
+      "requirement": "Thiếu token nhận 401",
+      "requirement_parent_id": null,
+      "statement_id": "app.py:7:6",
+      "path": "app.py",
+      "line": 7,
+      "score": 0.4886,
+      "semantic_judgment": "The link is valid because the prompt unit's text 'Thiếu token nhận 401' matches the documentation unit's text 'Gán giá trị `FastAPI(title='Base API')` cho `app`.' and they share the same parent context 'original_prompt'.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "vlp-finding-1",
+      "kind": "lacking_domain_knowledge",
+      "severity": "review",
+      "question": "Lý do không có liên kết giữa GET và nhập module `endpoints`?",
+      "evidence": "Sức khoáng `endpoints` không được nhập trong doc_unit `app.py:1:1`",
+      "prompt_unit_id": "prompt-unit-1",
+      "statement_id": "app.py:1:1",
+      "confidence": 0.9,
+      "method": "llm_taxonomy_review"
+    },
+    {
+      "id": "vlp-finding-2",
+      "kind": "wrong_operand_value",
+      "severity": "review",
+      "question": "Lý do không có liên kết giữa trả hồ sơ của token hợp lệ và gán giá trị `FastAPI(title='Base API')` cho `app`?",
+      "evidence": "Sức khoáng `app` không được trả hồ sơ của token hợp lệ trong doc_unit `app.py:7:6`",
+      "prompt_unit_id": "prompt-unit-3",
+      "statement_id": "app.py:7:6",
+      "confidence": 0.8,
+      "method": "llm_taxonomy_review"
+    },
+    {
+      "id": "vlp-finding-3",
+      "kind": "lacking_domain_knowledge",
+      "severity": "review",
+      "question": "Lý do không có liên kết giữa không có password hash và nhập module `endpoints`?",
+      "evidence": "Sức khoáng `endpoints` không được nhập trong doc_unit `app.py:4:4`",
+      "prompt_unit_id": "prompt-unit-4",
+      "statement_id": "app.py:4:4",
+      "confidence": 0.8,
+      "method": "llm_taxonomy_review"
+    },
+    {
+      "id": "vlp-finding-4",
+      "kind": "lacking_domain_knowledge",
+      "severity": "review",
+      "question": "Lý do không có liên kết giữa Thiếu token nhận 401 và khai báo hàm `health()`?",
+      "evidence": "Sức khoáng `health()` không được nhận token trong doc_unit `app.py:11:8`",
+      "prompt_unit_id": "prompt-unit-5",
+      "statement_id": "app.py:11:8",
+      "confidence": 0.9,
+      "method": "llm_taxonomy_review"
+    }
+  ],
+  "pr": "P06",
+  "head": "c4f6480d2924b9b17c3fe365d11b36897dac5281",
+  "seconds": 92.431
+}

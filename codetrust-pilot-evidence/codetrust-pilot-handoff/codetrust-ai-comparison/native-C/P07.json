@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "reason": "Không kết nối hoặc không đọc được phản hồi từ dịch vụ mô hình.",
+  "pr": "P07",
+  "head": "adfe20b0caf4e5e70d7e53fa41ef869d751a592e",
+  "seconds": 85.169
+}

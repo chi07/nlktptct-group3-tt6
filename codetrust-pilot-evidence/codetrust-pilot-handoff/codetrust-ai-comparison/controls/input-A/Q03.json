@@ -1,0 +1,5 @@
+{
+  "case": "Q03",
+  "criterion": "Fallback uses default only for None; zero is kept.",
+  "source": "def fallback(value, default):\n    return default if value is None else value\n"
+}

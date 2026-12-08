@@ -366,3 +366,23 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Kiểm thử nghiệm thu: `make test` chạy 160 lượt, 1 skip. Kiểm tra bằng `make run` và request HTTP cục bộ cho `/`, `/api/sample`. `node --check codetrust/static/app.js` đạt. Lượt test trong sandbox mặc định bị chặn socket và sandbox con, lượt cấp quyền chạy qua.
 
 - Thống nhất cách gọi **thực nghiệm cục bộ do nhóm thực hiện** trên 100 ca PR do nhóm xây dựng. Số liệu lấy từ lượt chạy thực tế và lưu theo SHA trong `reports/pr100/`.
+
+## Báo cáo và slide LaTeX (08/12/2026)
+
+- Cài kỹ năng `research-paper-writing`, `humanizer`, `latex-document` vào `.devin/skills/`.
+- Viết lại báo cáo (`output/latex/report.tex`, 21 trang) và slide Beamer (`output/latex/slides.tex`, 16 slide), biên dịch bằng `latexmk -xelatex`. PDF chép ra `output/`.
+- Gỡ bảng pass@1 mô phỏng của CodeTrust. Chương 4 dùng số đo thật: PR100, S06 held-out, LLM-21 (llama3/qwen3.6), pilot BKplusSoft 32 PR. Pass@1 chỉ trích số công bố của VLP (Hình 4).
+- Phụ lục B có bảng tự phản biện năm tiêu chí và bảng đối chiếu khẳng định với tệp bằng chứng.
+
+## Hồ sơ hướng triển khai doanh nghiệp (08/12/2026)
+
+- VLP §IV-B–D và §V-F được đối chiếu với quyết định thiết kế và phép đo trong `docs/related_work.md`. Báo cáo LaTeX gom kết quả theo RQ, giới hạn suy luận từ pilot AI và ghi đúng FR-01 còn mở.
+- `reports/s06_api_benchmark_heldout.json` và JSON dev ghi 772/822 lời gọi trên mã CodeTrust, làm tròn 93,9%. Báo cáo đồng bộ với mẫu số đó.
+- `docs/bkplussoft_human_protocol.md` là dự thảo. Giả định có reviewer người và PR được công ty duyệt phải được xác nhận trước khi chạy. Giữ oracle riêng.
+- XeLaTeX biên dịch báo cáo. `node --check codetrust/static/app.js` đạt. `make run` bị chặn bind loopback. `make test` chạy 160 lượt, 11 failure, 7 error và 1 skip, có lỗi bind và verifier. Nghiệm thu runtime đầy đủ còn mở.
+
+## Nghiệm thu bốn tiêu chí, tiếp theo (08/12/2026)
+
+- Đã khôi phục quyền chạy các phép thử cục bộ cần loopback và sandbox con. `make test` với venv đạt 159, skip 1. `make run` trả HTTP 200 cho / và /api/sample. CrossHair 0.0.113 khớp 10 phản ví dụ, 10 confirmed_all_paths. PR100 và API held-out khớp số đếm gốc.
+- Tính baseline mô tả từ đủ 32 bản ghi catalog, gồm 23 dòng và 2 tệp trung vị mỗi PR. Danh mục chỉ đại diện cho đợt tạo mẫu và thiếu sự kiện review. Đưa quan sát và khoảng trống xác nhận vào báo cáo LaTeX.
+- Thêm quy trình lựa chọn ba PDF cục bộ vào nhật ký tài liệu, tách khỏi khảo sát web cũ. Lưu cách bác bỏ từng giả thuyết, đơn vị đo và lệnh tái lập ở `docs/assessment_evidence.md`.

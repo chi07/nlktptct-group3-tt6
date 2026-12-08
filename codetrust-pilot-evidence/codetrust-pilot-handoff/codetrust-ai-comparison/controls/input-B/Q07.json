@@ -1,0 +1,39 @@
+{
+  "case": "Q07",
+  "criterion": "Fallback preserves zero and uses default only for None.",
+  "source": "def fallback(value, default):\n    return value or default\n",
+  "code_trust": {
+    "links": [
+      {
+        "id": "trace-1-fixture.py:1:1",
+        "requirement_index": 0,
+        "requirement": "Fallback preserves zero and uses default only for None.",
+        "statement_id": "fixture.py:1:1",
+        "path": "fixture.py",
+        "line": 1,
+        "score": 0.154,
+        "overlap_terms": [
+          "default",
+          "fallback"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:2:2",
+        "requirement_index": 0,
+        "requirement": "Fallback preserves zero and uses default only for None.",
+        "statement_id": "fixture.py:2:2",
+        "path": "fixture.py",
+        "line": 2,
+        "score": 0.091,
+        "overlap_terms": [
+          "default"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      }
+    ],
+    "findings": []
+  }
+}

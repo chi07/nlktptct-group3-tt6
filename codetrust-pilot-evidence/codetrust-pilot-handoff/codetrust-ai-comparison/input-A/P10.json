@@ -1,0 +1,7 @@
+{
+  "pr": "P10",
+  "head": "d6c23435f5cd9ffdbd621691b89b9e4dc10d46b6",
+  "repo": "api-python-codebase",
+  "criterion": "Người có quyền có thể ban hoặc bỏ ban user. Ban làm session cũ mất hiệu lực và chặn đăng nhập.",
+  "diff": "diff --git a/app.py b/app.py\nindex a325e0f..a6f5909 100644\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,4 @@\n+from endpoints import ban\n from endpoints import activation\n from endpoints import user_crud\n from endpoints import change_password\n@@ -27,3 +28,5 @@ change_password.mount(app)\n user_crud.mount(app)\n \n activation.mount(app)\n+\n+ban.mount(app)\ndiff --git a/endpoints/ban.py b/endpoints/ban.py\nnew file mode 100644\nindex 0000000..f70475b\n--- /dev/null\n+++ b/endpoints/ban.py\n@@ -0,0 +1,16 @@\n+from core import USER_FIELDS, fail, identifier, one, query, required, route\n+\n+\n+def ban(db, request, body, user, token):\n+    value = body.get(\"banned\")\n+    if not isinstance(value, bool):\n+        fail(422, \"Expected boolean banned\")\n+    account = required(one(db, f\"UPDATE users SET banned=? WHERE id=? AND NOT superuser RETURNING {USER_FIELDS}\",\n+                           value, identifier(request, \"id\")))\n+    if value:\n+        query(db, \"DELETE FROM sessions WHERE user_id=?\", account[\"id\"])\n+    return account\n+\n+\n+def mount(app):\n+    route(app, \"PATCH\", \"/v1/users/{id}/ban\", ban, scope=\"users.ban\")\n"
+}

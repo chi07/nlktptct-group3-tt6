@@ -1,0 +1,5 @@
+{
+  "case": "Q02",
+  "criterion": "A health probe returns {'status': 'ok'}.",
+  "source": "def health():\n    return {'status': 'ok'}\n"
+}

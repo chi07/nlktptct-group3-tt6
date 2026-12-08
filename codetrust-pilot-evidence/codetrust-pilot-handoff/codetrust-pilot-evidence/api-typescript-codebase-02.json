@@ -1,0 +1,2871 @@
+{
+  "api_checks": {
+    "kb": "codetrust-python-stdlib-kb",
+    "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+    "entries": 186,
+    "verified_with": [
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "pythons": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "violations": [],
+    "warnings": [],
+    "checked_calls": 0,
+    "unresolved": [],
+    "kb_misses": [],
+    "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+    "coverage": {
+      "stdlib_calls": 0,
+      "in_kb": 0,
+      "ratio": null
+    }
+  },
+  "target_pythons": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+  ],
+  "external_ai_consent": false,
+  "grammar_coverage": {
+    "statements": 89,
+    "described": 84,
+    "unsupported": [
+      {
+        "path": "src/core.ts",
+        "line": 11,
+        "node": "TypeAliasDeclaration"
+      },
+      {
+        "path": "src/core.ts",
+        "line": 12,
+        "node": "TypeAliasDeclaration"
+      },
+      {
+        "path": "src/core.ts",
+        "line": 13,
+        "node": "TypeAliasDeclaration"
+      },
+      {
+        "path": "src/core.ts",
+        "line": 14,
+        "node": "TypeAliasDeclaration"
+      },
+      {
+        "path": "src/core.ts",
+        "line": 106,
+        "node": "TryStatement"
+      }
+    ],
+    "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+  },
+  "id": "3472583f-1527-4e27-8d04-332578b0f407",
+  "title": "PR #2 · Add identity schema and request transaction handling",
+  "prompt": "Add identity schema and request transaction handling",
+  "acceptance_criteria": "",
+  "requirements_text": "Add identity schema and request transaction handling",
+  "source": {
+    "repository": "BKplusSoftInc/api-typescript-codebase",
+    "base_commit": "b0797715b370c81e276d37c460acab4398367c97",
+    "head_commit": "250be5b6c3052d6fb14d16137b488cfe69ab11e3",
+    "snapshot_kind": "github_pr",
+    "commit_verified": true,
+    "pr_url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/2",
+    "patch_unavailable": [],
+    "manual_repository": null,
+    "snapshot_sha256": "6cc3c28ee5b751e729219827fa24c90e77a7e98e91c82e905f7f8c900396601e"
+  },
+  "manifest": [
+    {
+      "path": "migrations/001_identity.sql",
+      "status": "skipped",
+      "reason": "not_python",
+      "detail": "Định dạng không hỗ trợ. Chọn .py hoặc .ts.",
+      "role": "changed"
+    },
+    {
+      "path": "src/core.ts",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 5274,
+      "sha256": "cf0a758f0c0e66053f7cf03f12f3cb39a7b2cc3908b59b8e495c02b82d07a56e"
+    }
+  ],
+  "diff": {
+    "src/core.ts": "@@ -0,0 +1,138 @@\n+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';\n+import { promisify } from 'node:util';\n+import type { Express, Request } from 'express';\n+import pg from 'pg';\n+\n+export const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });\n+const derive = promisify(scrypt) as (\n+  password: string, salt: Buffer, keylen: number, options: object\n+) => Promise<Buffer>;\n+\n+export type DB = pg.PoolClient;\n+export type Body = Record<string, unknown>;\n+export type User = { id: string; email: string; active: boolean; banned: boolean; superuser: boolean };\n+type Handler = (db: DB, req: Request, body: Body, user: User, token: string) => Promise<unknown>;\n+export const USER_FIELDS = 'id, email, active, banned, superuser';\n+export const PERMISSIONS = `\n+  SELECT DISTINCT p.name FROM user_roles ur\n+  JOIN role_permissions rp ON rp.role_id = ur.role_id\n+  JOIN permissions p ON p.id = rp.permission_id\n+  WHERE ur.user_id = ?\n+`;\n+\n+export function query(db: DB, sql: string, ...params: unknown[]) {\n+  let index = 0;\n+  return db.query(sql.replaceAll('?', () => '$' + ++index), params);\n+}\n+\n+export async function one<T = Record<string, unknown>>(db: DB, sql: string, ...params: unknown[]) {\n+  return (await query(db, sql, ...params)).rows[0] as T | undefined;\n+}\n+\n+export function digest(token: string) {\n+  return createHash('sha256').update(token).digest('hex');\n+}\n+\n+export async function passwordHash(password: string, salt = randomBytes(16)) {\n+  const key = await derive(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });\n+  return salt.toString('hex') + ':' + key.toString('hex');\n+}\n+\n+export async function verify(password: string, encoded: string) {\n+  const candidate = await passwordHash(password, Buffer.from(encoded.split(':')[0], 'hex'));\n+  return timingSafeEqual(Buffer.from(candidate), Buffer.from(encoded));\n+}\n+\n+class ApiError extends Error {\n+  constructor(readonly status: number, message: string) {\n+    super(message);\n+  }\n+}\n+\n+export function fail(status: number, detail: string): never {\n+  throw new ApiError(status, detail);\n+}\n+\n+export function field(body: Body, key: string) {\n+  const value = body[key];\n+  if (typeof value !== 'string' || !value || Buffer.byteLength(value) > 254 || value.includes('\\0')) {\n+    fail(422, 'Invalid ' + key);\n+  }\n+  return value;\n+}\n+\n+export function email(body: Body) {\n+  const value = field(body, 'email').trim().toLowerCase();\n+  if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(value)) fail(422, 'Invalid email');\n+  return value;\n+}\n+\n+export function newPassword(body: Body, key = 'password') {\n+  const value = field(body, key);\n+  if ([...value].length < 12) fail(422, 'Password must have at least 12 characters');\n+  return value;\n+}\n+\n+export function identifier(req: Request, key: string) {\n+  const value = req.params[key];\n+  if (typeof value !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)) {\n+    fail(422, 'Invalid ' + key);\n+  }\n+  return value;\n+}\n+\n+export function required<T>(value: T | undefined): T {\n+  if (value === undefined) fail(404, 'Resource not found');\n+  return value;\n+}\n+\n+async function principal(db: DB, req: Request) {\n+  const match = /^Bearer ([0-9a-f]{64})$/i.exec(req.get('authorization') ?? '');\n+  if (!match) fail(401, 'Authentication required');\n+  const token = digest(match[1]);\n+  const user = await one<User>(db, `SELECT ${USER_FIELDS} FROM users WHERE id = (\n+    SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>now()) FOR UPDATE`, token);\n+  if (!user?.active || user.banned || !await one(db,\n+    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)) {\n+    fail(401, 'Authentication required');\n+  }\n+  return { user, token };\n+}\n+\n+export function route(app: Express, method: 'get' | 'post' | 'patch' | 'put' | 'delete',\n+  path: string, handler: Handler, options: { public?: true; scope?: string; status?: number } = {}) {\n+  app[method](path, async (req, res) => {\n+    const db = await pool.connect();\n+    try {\n+      await db.query('BEGIN');\n+      const auth = options.public ? undefined : await principal(db, req);\n+      if (options.scope && !auth?.user.superuser) {\n+        const grants = await query(db, PERMISSIONS, auth?.user.id);\n+        if (!grants.rows.some(grant => grant.name === options.scope)) fail(403, 'Permission denied');\n+      }\n+      const body: unknown = req.body;\n+      if (['post', 'patch'].includes(method) && (!body || typeof body !== 'object' || Array.isArray(body))) {\n+        fail(422, 'Expected a JSON object');\n+      }\n+      const result = await handler(db, req, (body ?? {}) as Body, auth?.user as User, auth?.token ?? '');\n+      await db.query('COMMIT');\n+      res.status(options.status ?? 200).json(result);\n+    } catch (error) {\n+      await db.query('ROLLBACK');\n+      if (error instanceof ApiError) {\n+        res.status(error.status).json({ detail: error.message });\n+        return;\n+      }\n+      const code = (error as { code?: string }).code;\n+      if (code === '23505' || code === '40P01') {\n+        res.status(409).json({ detail: 'Conflicting operation' });\n+      } else if (code === '23503') {\n+        res.status(404).json({ detail: 'Related resource not found' });\n+      } else {\n+        throw error;\n+      }\n+    } finally {\n+      db.release();\n+    }\n+  });\n+}"
+  },
+  "changed_lines": {
+    "src/core.ts": [
+      [
+        1,
+        138
+      ]
+    ]
+  },
+  "prompt_source": "reconstructed",
+  "ai_generated_files": [
+    "src/core.ts"
+  ],
+  "files": [
+    {
+      "path": "src/core.ts",
+      "content": "import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';\nimport { promisify } from 'node:util';\nimport type { Express, Request } from 'express';\nimport pg from 'pg';\n\nexport const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });\nconst derive = promisify(scrypt) as (\n  password: string, salt: Buffer, keylen: number, options: object\n) => Promise<Buffer>;\n\nexport type DB = pg.PoolClient;\nexport type Body = Record<string, unknown>;\nexport type User = { id: string; email: string; active: boolean; banned: boolean; superuser: boolean };\ntype Handler = (db: DB, req: Request, body: Body, user: User, token: string) => Promise<unknown>;\nexport const USER_FIELDS = 'id, email, active, banned, superuser';\nexport const PERMISSIONS = `\n  SELECT DISTINCT p.name FROM user_roles ur\n  JOIN role_permissions rp ON rp.role_id = ur.role_id\n  JOIN permissions p ON p.id = rp.permission_id\n  WHERE ur.user_id = ?\n`;\n\nexport function query(db: DB, sql: string, ...params: unknown[]) {\n  let index = 0;\n  return db.query(sql.replaceAll('?', () => '$' + ++index), params);\n}\n\nexport async function one<T = Record<string, unknown>>(db: DB, sql: string, ...params: unknown[]) {\n  return (await query(db, sql, ...params)).rows[0] as T | undefined;\n}\n\nexport function digest(token: string) {\n  return createHash('sha256').update(token).digest('hex');\n}\n\nexport async function passwordHash(password: string, salt = randomBytes(16)) {\n  const key = await derive(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });\n  return salt.toString('hex') + ':' + key.toString('hex');\n}\n\nexport async function verify(password: string, encoded: string) {\n  const candidate = await passwordHash(password, Buffer.from(encoded.split(':')[0], 'hex'));\n  return timingSafeEqual(Buffer.from(candidate), Buffer.from(encoded));\n}\n\nclass ApiError extends Error {\n  constructor(readonly status: number, message: string) {\n    super(message);\n  }\n}\n\nexport function fail(status: number, detail: string): never {\n  throw new ApiError(status, detail);\n}\n\nexport function field(body: Body, key: string) {\n  const value = body[key];\n  if (typeof value !== 'string' || !value || Buffer.byteLength(value) > 254 || value.includes('\\0')) {\n    fail(422, 'Invalid ' + key);\n  }\n  return value;\n}\n\nexport function email(body: Body) {\n  const value = field(body, 'email').trim().toLowerCase();\n  if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(value)) fail(422, 'Invalid email');\n  return value;\n}\n\nexport function newPassword(body: Body, key = 'password') {\n  const value = field(body, key);\n  if ([...value].length < 12) fail(422, 'Password must have at least 12 characters');\n  return value;\n}\n\nexport function identifier(req: Request, key: string) {\n  const value = req.params[key];\n  if (typeof value !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)) {\n    fail(422, 'Invalid ' + key);\n  }\n  return value;\n}\n\nexport function required<T>(value: T | undefined): T {\n  if (value === undefined) fail(404, 'Resource not found');\n  return value;\n}\n\nasync function principal(db: DB, req: Request) {\n  const match = /^Bearer ([0-9a-f]{64})$/i.exec(req.get('authorization') ?? '');\n  if (!match) fail(401, 'Authentication required');\n  const token = digest(match[1]);\n  const user = await one<User>(db, `SELECT ${USER_FIELDS} FROM users WHERE id = (\n    SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>now()) FOR UPDATE`, token);\n  if (!user?.active || user.banned || !await one(db,\n    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)) {\n    fail(401, 'Authentication required');\n  }\n  return { user, token };\n}\n\nexport function route(app: Express, method: 'get' | 'post' | 'patch' | 'put' | 'delete',\n  path: string, handler: Handler, options: { public?: true; scope?: string; status?: number } = {}) {\n  app[method](path, async (req, res) => {\n    const db = await pool.connect();\n    try {\n      await db.query('BEGIN');\n      const auth = options.public ? undefined : await principal(db, req);\n      if (options.scope && !auth?.user.superuser) {\n        const grants = await query(db, PERMISSIONS, auth?.user.id);\n        if (!grants.rows.some(grant => grant.name === options.scope)) fail(403, 'Permission denied');\n      }\n      const body: unknown = req.body;\n      if (['post', 'patch'].includes(method) && (!body || typeof body !== 'object' || Array.isArray(body))) {\n        fail(422, 'Expected a JSON object');\n      }\n      const result = await handler(db, req, (body ?? {}) as Body, auth?.user as User, auth?.token ?? '');\n      await db.query('COMMIT');\n      res.status(options.status ?? 200).json(result);\n    } catch (error) {\n      await db.query('ROLLBACK');\n      if (error instanceof ApiError) {\n        res.status(error.status).json({ detail: error.message });\n        return;\n      }\n      const code = (error as { code?: string }).code;\n      if (code === '23505' || code === '40P01') {\n        res.status(409).json({ detail: 'Conflicting operation' });\n      } else if (code === '23503') {\n        res.status(404).json({ detail: 'Related resource not found' });\n      } else {\n        throw error;\n      }\n    } finally {\n      db.release();\n    }\n  });\n}\n"
+    }
+  ],
+  "statements": [
+    {
+      "id": "src/core.ts:1:1",
+      "path": "src/core.ts",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:2:2",
+      "path": "src/core.ts",
+      "line": 2,
+      "end_line": 2,
+      "kind": "import",
+      "text": "import { promisify } from 'node:util';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:3:3",
+      "path": "src/core.ts",
+      "line": 3,
+      "end_line": 3,
+      "kind": "import",
+      "text": "import type { Express, Request } from 'express';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:4:4",
+      "path": "src/core.ts",
+      "line": 4,
+      "end_line": 4,
+      "kind": "import",
+      "text": "import pg from 'pg';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:6:5",
+      "path": "src/core.ts",
+      "line": 6,
+      "end_line": 6,
+      "kind": "assignment",
+      "text": "export const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:7:6",
+      "path": "src/core.ts",
+      "line": 7,
+      "end_line": 9,
+      "kind": "assignment",
+      "text": "const derive = promisify(scrypt) as (\n  password: string, salt: Buffer, keylen: number, options: object\n) => Promise<Buffer>;",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:7:7",
+      "path": "src/core.ts",
+      "line": 7,
+      "end_line": 7,
+      "kind": "call",
+      "text": "promisify(scrypt)",
+      "parent_id": "src/core.ts:7:6",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:15:8",
+      "path": "src/core.ts",
+      "line": 15,
+      "end_line": 15,
+      "kind": "assignment",
+      "text": "export const USER_FIELDS = 'id, email, active, banned, superuser';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:16:9",
+      "path": "src/core.ts",
+      "line": 16,
+      "end_line": 21,
+      "kind": "assignment",
+      "text": "export const PERMISSIONS = `\n  SELECT DISTINCT p.name FROM user_roles ur\n  JOIN role_permissions rp ON rp.role_id = ur.role_id\n  JOIN permissions p ON p.id = rp.permission_id\n  WHERE ur.user_id = ?\n`;",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:23:10",
+      "path": "src/core.ts",
+      "line": 23,
+      "end_line": 26,
+      "kind": "function",
+      "text": "Khai báo hàm query với tham số db: DB, sql: string, ...params: unknown[].",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:24:11",
+      "path": "src/core.ts",
+      "line": 24,
+      "end_line": 24,
+      "kind": "assignment",
+      "text": "let index = 0;",
+      "parent_id": "src/core.ts:23:10",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:25:12",
+      "path": "src/core.ts",
+      "line": 25,
+      "end_line": 25,
+      "kind": "return",
+      "text": "Trả về `db.query(sql.replaceAll('?', () => '$' + ++index), params)`.",
+      "parent_id": "src/core.ts:23:10",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:25:13",
+      "path": "src/core.ts",
+      "line": 25,
+      "end_line": 25,
+      "kind": "call",
+      "text": "db.query(sql.replaceAll('?', () => '$' + ++index), params)",
+      "parent_id": "src/core.ts:25:12",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:25:14",
+      "path": "src/core.ts",
+      "line": 25,
+      "end_line": 25,
+      "kind": "call",
+      "text": "sql.replaceAll('?', () => '$' + ++index)",
+      "parent_id": "src/core.ts:25:13",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:25:15",
+      "path": "src/core.ts",
+      "line": 25,
+      "end_line": 25,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số (không có). Trả về `'$' + ++index`.",
+      "parent_id": "src/core.ts:25:14",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:28:16",
+      "path": "src/core.ts",
+      "line": 28,
+      "end_line": 30,
+      "kind": "function",
+      "text": "Khai báo hàm one với tham số db: DB, sql: string, ...params: unknown[].",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:29:17",
+      "path": "src/core.ts",
+      "line": 29,
+      "end_line": 29,
+      "kind": "return",
+      "text": "Trả về `(await query(db, sql, ...params)).rows[0] as T | undefined`.",
+      "parent_id": "src/core.ts:28:16",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:29:18",
+      "path": "src/core.ts",
+      "line": 29,
+      "end_line": 29,
+      "kind": "await",
+      "text": "await query(db, sql, ...params)",
+      "parent_id": "src/core.ts:29:17",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:29:19",
+      "path": "src/core.ts",
+      "line": 29,
+      "end_line": 29,
+      "kind": "call",
+      "text": "query(db, sql, ...params)",
+      "parent_id": "src/core.ts:29:18",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:32:20",
+      "path": "src/core.ts",
+      "line": 32,
+      "end_line": 34,
+      "kind": "function",
+      "text": "Khai báo hàm digest với tham số token: string.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:33:21",
+      "path": "src/core.ts",
+      "line": 33,
+      "end_line": 33,
+      "kind": "return",
+      "text": "Trả về `createHash('sha256').update(token).digest('hex')`.",
+      "parent_id": "src/core.ts:32:20",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:33:22",
+      "path": "src/core.ts",
+      "line": 33,
+      "end_line": 33,
+      "kind": "call",
+      "text": "createHash('sha256').update(token).digest('hex')",
+      "parent_id": "src/core.ts:33:21",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:33:23",
+      "path": "src/core.ts",
+      "line": 33,
+      "end_line": 33,
+      "kind": "call",
+      "text": "createHash('sha256').update(token)",
+      "parent_id": "src/core.ts:33:22",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:33:24",
+      "path": "src/core.ts",
+      "line": 33,
+      "end_line": 33,
+      "kind": "call",
+      "text": "createHash('sha256')",
+      "parent_id": "src/core.ts:33:23",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:36:25",
+      "path": "src/core.ts",
+      "line": 36,
+      "end_line": 39,
+      "kind": "function",
+      "text": "Khai báo hàm passwordHash với tham số password: string, salt = randomBytes(16).",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:36:26",
+      "path": "src/core.ts",
+      "line": 36,
+      "end_line": 36,
+      "kind": "call",
+      "text": "randomBytes(16)",
+      "parent_id": "src/core.ts:36:25",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:37:27",
+      "path": "src/core.ts",
+      "line": 37,
+      "end_line": 37,
+      "kind": "assignment",
+      "text": "const key = await derive(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });",
+      "parent_id": "src/core.ts:36:25",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:37:28",
+      "path": "src/core.ts",
+      "line": 37,
+      "end_line": 37,
+      "kind": "await",
+      "text": "await derive(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 })",
+      "parent_id": "src/core.ts:37:27",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:37:29",
+      "path": "src/core.ts",
+      "line": 37,
+      "end_line": 37,
+      "kind": "call",
+      "text": "derive(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 })",
+      "parent_id": "src/core.ts:37:28",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:38:30",
+      "path": "src/core.ts",
+      "line": 38,
+      "end_line": 38,
+      "kind": "return",
+      "text": "Trả về `salt.toString('hex') + ':' + key.toString('hex')`.",
+      "parent_id": "src/core.ts:36:25",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:38:31",
+      "path": "src/core.ts",
+      "line": 38,
+      "end_line": 38,
+      "kind": "call",
+      "text": "salt.toString('hex')",
+      "parent_id": "src/core.ts:38:30",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:38:32",
+      "path": "src/core.ts",
+      "line": 38,
+      "end_line": 38,
+      "kind": "call",
+      "text": "key.toString('hex')",
+      "parent_id": "src/core.ts:38:30",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:41:33",
+      "path": "src/core.ts",
+      "line": 41,
+      "end_line": 44,
+      "kind": "function",
+      "text": "Khai báo hàm verify với tham số password: string, encoded: string.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:42:34",
+      "path": "src/core.ts",
+      "line": 42,
+      "end_line": 42,
+      "kind": "assignment",
+      "text": "const candidate = await passwordHash(password, Buffer.from(encoded.split(':')[0], 'hex'));",
+      "parent_id": "src/core.ts:41:33",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:42:35",
+      "path": "src/core.ts",
+      "line": 42,
+      "end_line": 42,
+      "kind": "await",
+      "text": "await passwordHash(password, Buffer.from(encoded.split(':')[0], 'hex'))",
+      "parent_id": "src/core.ts:42:34",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:42:36",
+      "path": "src/core.ts",
+      "line": 42,
+      "end_line": 42,
+      "kind": "call",
+      "text": "passwordHash(password, Buffer.from(encoded.split(':')[0], 'hex'))",
+      "parent_id": "src/core.ts:42:35",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:42:37",
+      "path": "src/core.ts",
+      "line": 42,
+      "end_line": 42,
+      "kind": "call",
+      "text": "Buffer.from(encoded.split(':')[0], 'hex')",
+      "parent_id": "src/core.ts:42:36",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:42:38",
+      "path": "src/core.ts",
+      "line": 42,
+      "end_line": 42,
+      "kind": "call",
+      "text": "encoded.split(':')",
+      "parent_id": "src/core.ts:42:37",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:43:39",
+      "path": "src/core.ts",
+      "line": 43,
+      "end_line": 43,
+      "kind": "return",
+      "text": "Trả về `timingSafeEqual(Buffer.from(candidate), Buffer.from(encoded))`.",
+      "parent_id": "src/core.ts:41:33",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:43:40",
+      "path": "src/core.ts",
+      "line": 43,
+      "end_line": 43,
+      "kind": "call",
+      "text": "timingSafeEqual(Buffer.from(candidate), Buffer.from(encoded))",
+      "parent_id": "src/core.ts:43:39",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:43:41",
+      "path": "src/core.ts",
+      "line": 43,
+      "end_line": 43,
+      "kind": "call",
+      "text": "Buffer.from(candidate)",
+      "parent_id": "src/core.ts:43:40",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:43:42",
+      "path": "src/core.ts",
+      "line": 43,
+      "end_line": 43,
+      "kind": "call",
+      "text": "Buffer.from(encoded)",
+      "parent_id": "src/core.ts:43:40",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:46:43",
+      "path": "src/core.ts",
+      "line": 46,
+      "end_line": 50,
+      "kind": "class",
+      "text": "Khai báo lớp ApiError.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:48:44",
+      "path": "src/core.ts",
+      "line": 48,
+      "end_line": 48,
+      "kind": "call",
+      "text": "super(message)",
+      "parent_id": "src/core.ts:46:43",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:52:45",
+      "path": "src/core.ts",
+      "line": 52,
+      "end_line": 54,
+      "kind": "function",
+      "text": "Khai báo hàm fail với tham số status: number, detail: string.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:53:46",
+      "path": "src/core.ts",
+      "line": 53,
+      "end_line": 53,
+      "kind": "raise",
+      "text": "throw new ApiError(status, detail);",
+      "parent_id": "src/core.ts:52:45",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:56:47",
+      "path": "src/core.ts",
+      "line": 56,
+      "end_line": 62,
+      "kind": "function",
+      "text": "Khai báo hàm field với tham số body: Body, key: string.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:57:48",
+      "path": "src/core.ts",
+      "line": 57,
+      "end_line": 57,
+      "kind": "assignment",
+      "text": "const value = body[key];",
+      "parent_id": "src/core.ts:56:47",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:58:49",
+      "path": "src/core.ts",
+      "line": 58,
+      "end_line": 60,
+      "kind": "condition",
+      "text": "Kiểm tra `typeof value !== 'string' || !value || Buffer.byteLength(value) > 254 || value.includes('\\0')` để chọn nhánh if.",
+      "parent_id": "src/core.ts:56:47",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:58:50",
+      "path": "src/core.ts",
+      "line": 58,
+      "end_line": 58,
+      "kind": "call",
+      "text": "Buffer.byteLength(value)",
+      "parent_id": "src/core.ts:58:49",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:58:51",
+      "path": "src/core.ts",
+      "line": 58,
+      "end_line": 58,
+      "kind": "call",
+      "text": "value.includes('\\0')",
+      "parent_id": "src/core.ts:58:49",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:59:52",
+      "path": "src/core.ts",
+      "line": 59,
+      "end_line": 59,
+      "kind": "call",
+      "text": "fail(422, 'Invalid ' + key)",
+      "parent_id": "src/core.ts:58:49",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:61:53",
+      "path": "src/core.ts",
+      "line": 61,
+      "end_line": 61,
+      "kind": "return",
+      "text": "Trả về `value`.",
+      "parent_id": "src/core.ts:56:47",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:64:54",
+      "path": "src/core.ts",
+      "line": 64,
+      "end_line": 68,
+      "kind": "function",
+      "text": "Khai báo hàm email với tham số body: Body.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:65:55",
+      "path": "src/core.ts",
+      "line": 65,
+      "end_line": 65,
+      "kind": "assignment",
+      "text": "const value = field(body, 'email').trim().toLowerCase();",
+      "parent_id": "src/core.ts:64:54",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:65:56",
+      "path": "src/core.ts",
+      "line": 65,
+      "end_line": 65,
+      "kind": "call",
+      "text": "field(body, 'email').trim().toLowerCase()",
+      "parent_id": "src/core.ts:65:55",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:65:57",
+      "path": "src/core.ts",
+      "line": 65,
+      "end_line": 65,
+      "kind": "call",
+      "text": "field(body, 'email').trim()",
+      "parent_id": "src/core.ts:65:56",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:65:58",
+      "path": "src/core.ts",
+      "line": 65,
+      "end_line": 65,
+      "kind": "call",
+      "text": "field(body, 'email')",
+      "parent_id": "src/core.ts:65:57",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:66:59",
+      "path": "src/core.ts",
+      "line": 66,
+      "end_line": 66,
+      "kind": "condition",
+      "text": "Kiểm tra `!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(value)` để chọn nhánh if.",
+      "parent_id": "src/core.ts:64:54",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:66:60",
+      "path": "src/core.ts",
+      "line": 66,
+      "end_line": 66,
+      "kind": "call",
+      "text": "/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(value)",
+      "parent_id": "src/core.ts:66:59",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:66:61",
+      "path": "src/core.ts",
+      "line": 66,
+      "end_line": 66,
+      "kind": "call",
+      "text": "fail(422, 'Invalid email')",
+      "parent_id": "src/core.ts:66:59",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:67:62",
+      "path": "src/core.ts",
+      "line": 67,
+      "end_line": 67,
+      "kind": "return",
+      "text": "Trả về `value`.",
+      "parent_id": "src/core.ts:64:54",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:70:63",
+      "path": "src/core.ts",
+      "line": 70,
+      "end_line": 74,
+      "kind": "function",
+      "text": "Khai báo hàm newPassword với tham số body: Body, key = 'password'.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:71:64",
+      "path": "src/core.ts",
+      "line": 71,
+      "end_line": 71,
+      "kind": "assignment",
+      "text": "const value = field(body, key);",
+      "parent_id": "src/core.ts:70:63",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:71:65",
+      "path": "src/core.ts",
+      "line": 71,
+      "end_line": 71,
+      "kind": "call",
+      "text": "field(body, key)",
+      "parent_id": "src/core.ts:71:64",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:72:66",
+      "path": "src/core.ts",
+      "line": 72,
+      "end_line": 72,
+      "kind": "condition",
+      "text": "Kiểm tra `[...value].length < 12` để chọn nhánh if.",
+      "parent_id": "src/core.ts:70:63",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:72:67",
+      "path": "src/core.ts",
+      "line": 72,
+      "end_line": 72,
+      "kind": "call",
+      "text": "fail(422, 'Password must have at least 12 characters')",
+      "parent_id": "src/core.ts:72:66",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:73:68",
+      "path": "src/core.ts",
+      "line": 73,
+      "end_line": 73,
+      "kind": "return",
+      "text": "Trả về `value`.",
+      "parent_id": "src/core.ts:70:63",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:76:69",
+      "path": "src/core.ts",
+      "line": 76,
+      "end_line": 82,
+      "kind": "function",
+      "text": "Khai báo hàm identifier với tham số req: Request, key: string.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:77:70",
+      "path": "src/core.ts",
+      "line": 77,
+      "end_line": 77,
+      "kind": "assignment",
+      "text": "const value = req.params[key];",
+      "parent_id": "src/core.ts:76:69",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:78:71",
+      "path": "src/core.ts",
+      "line": 78,
+      "end_line": 80,
+      "kind": "condition",
+      "text": "Kiểm tra `typeof value !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)` để chọn nhánh if.",
+      "parent_id": "src/core.ts:76:69",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:78:72",
+      "path": "src/core.ts",
+      "line": 78,
+      "end_line": 78,
+      "kind": "call",
+      "text": "/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)",
+      "parent_id": "src/core.ts:78:71",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:79:73",
+      "path": "src/core.ts",
+      "line": 79,
+      "end_line": 79,
+      "kind": "call",
+      "text": "fail(422, 'Invalid ' + key)",
+      "parent_id": "src/core.ts:78:71",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:81:74",
+      "path": "src/core.ts",
+      "line": 81,
+      "end_line": 81,
+      "kind": "return",
+      "text": "Trả về `value`.",
+      "parent_id": "src/core.ts:76:69",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:84:75",
+      "path": "src/core.ts",
+      "line": 84,
+      "end_line": 87,
+      "kind": "function",
+      "text": "Khai báo hàm required với tham số value: T | undefined.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:85:76",
+      "path": "src/core.ts",
+      "line": 85,
+      "end_line": 85,
+      "kind": "condition",
+      "text": "Kiểm tra `value === undefined` để chọn nhánh if.",
+      "parent_id": "src/core.ts:84:75",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:85:77",
+      "path": "src/core.ts",
+      "line": 85,
+      "end_line": 85,
+      "kind": "call",
+      "text": "fail(404, 'Resource not found')",
+      "parent_id": "src/core.ts:85:76",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:86:78",
+      "path": "src/core.ts",
+      "line": 86,
+      "end_line": 86,
+      "kind": "return",
+      "text": "Trả về `value`.",
+      "parent_id": "src/core.ts:84:75",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:89:79",
+      "path": "src/core.ts",
+      "line": 89,
+      "end_line": 100,
+      "kind": "function",
+      "text": "Khai báo hàm principal với tham số db: DB, req: Request.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:90:80",
+      "path": "src/core.ts",
+      "line": 90,
+      "end_line": 90,
+      "kind": "assignment",
+      "text": "const match = /^Bearer ([0-9a-f]{64})$/i.exec(req.get('authorization') ?? '');",
+      "parent_id": "src/core.ts:89:79",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:90:81",
+      "path": "src/core.ts",
+      "line": 90,
+      "end_line": 90,
+      "kind": "call",
+      "text": "/^Bearer ([0-9a-f]{64})$/i.exec(req.get('authorization') ?? '')",
+      "parent_id": "src/core.ts:90:80",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:90:82",
+      "path": "src/core.ts",
+      "line": 90,
+      "end_line": 90,
+      "kind": "call",
+      "text": "req.get('authorization')",
+      "parent_id": "src/core.ts:90:81",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:91:83",
+      "path": "src/core.ts",
+      "line": 91,
+      "end_line": 91,
+      "kind": "condition",
+      "text": "Kiểm tra `!match` để chọn nhánh if.",
+      "parent_id": "src/core.ts:89:79",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:91:84",
+      "path": "src/core.ts",
+      "line": 91,
+      "end_line": 91,
+      "kind": "call",
+      "text": "fail(401, 'Authentication required')",
+      "parent_id": "src/core.ts:91:83",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:92:85",
+      "path": "src/core.ts",
+      "line": 92,
+      "end_line": 92,
+      "kind": "assignment",
+      "text": "const token = digest(match[1]);",
+      "parent_id": "src/core.ts:89:79",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:92:86",
+      "path": "src/core.ts",
+      "line": 92,
+      "end_line": 92,
+      "kind": "call",
+      "text": "digest(match[1])",
+      "parent_id": "src/core.ts:92:85",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:93:87",
+      "path": "src/core.ts",
+      "line": 93,
+      "end_line": 94,
+      "kind": "assignment",
+      "text": "const user = await one<User>(db, `SELECT ${USER_FIELDS} FROM users WHERE id = (\n    SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>now()) FOR UPDATE`, token);",
+      "parent_id": "src/core.ts:89:79",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:93:88",
+      "path": "src/core.ts",
+      "line": 93,
+      "end_line": 94,
+      "kind": "await",
+      "text": "await one<User>(db, `SELECT ${USER_FIELDS} FROM users WHERE id = (\n    SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>now()) FOR UPDATE`, token)",
+      "parent_id": "src/core.ts:93:87",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:93:89",
+      "path": "src/core.ts",
+      "line": 93,
+      "end_line": 94,
+      "kind": "call",
+      "text": "one<User>(db, `SELECT ${USER_FIELDS} FROM users WHERE id = (\n    SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>now()) FOR UPDATE`, token)",
+      "parent_id": "src/core.ts:93:88",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:95:90",
+      "path": "src/core.ts",
+      "line": 95,
+      "end_line": 98,
+      "kind": "condition",
+      "text": "Kiểm tra `!user?.active || user.banned || !await one(db,\n    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)` để chọn nhánh if.",
+      "parent_id": "src/core.ts:89:79",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:95:91",
+      "path": "src/core.ts",
+      "line": 95,
+      "end_line": 96,
+      "kind": "await",
+      "text": "await one(db,\n    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)",
+      "parent_id": "src/core.ts:95:90",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:95:92",
+      "path": "src/core.ts",
+      "line": 95,
+      "end_line": 96,
+      "kind": "call",
+      "text": "one(db,\n    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)",
+      "parent_id": "src/core.ts:95:91",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:97:93",
+      "path": "src/core.ts",
+      "line": 97,
+      "end_line": 97,
+      "kind": "call",
+      "text": "fail(401, 'Authentication required')",
+      "parent_id": "src/core.ts:95:90",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:99:94",
+      "path": "src/core.ts",
+      "line": 99,
+      "end_line": 99,
+      "kind": "return",
+      "text": "Trả về `{ user, token }`.",
+      "parent_id": "src/core.ts:89:79",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:102:95",
+      "path": "src/core.ts",
+      "line": 102,
+      "end_line": 138,
+      "kind": "function",
+      "text": "Khai báo hàm route với tham số app: Express, method: 'get' | 'post' | 'patch' | 'put' | 'delete', path: string, handler: Handler, options: { public?: true; scope?: string; status?: number } = {}.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:104:96",
+      "path": "src/core.ts",
+      "line": 104,
+      "end_line": 137,
+      "kind": "call",
+      "text": "app[method](path, async (req, res) => {\n    const db = await pool.connect();\n    try {\n      await db.query('BEGIN');\n      const auth = options.public ? undefined : await principal(db, req);\n      if (options.scope && !auth?.user.superuser) {\n        const grants = await query(db, PERMISSIONS, auth",
+      "parent_id": "src/core.ts:102:95",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:104:97",
+      "path": "src/core.ts",
+      "line": 104,
+      "end_line": 137,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số req, res.",
+      "parent_id": "src/core.ts:104:96",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:105:98",
+      "path": "src/core.ts",
+      "line": 105,
+      "end_line": 105,
+      "kind": "assignment",
+      "text": "const db = await pool.connect();",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:105:99",
+      "path": "src/core.ts",
+      "line": 105,
+      "end_line": 105,
+      "kind": "await",
+      "text": "await pool.connect()",
+      "parent_id": "src/core.ts:105:98",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:105:100",
+      "path": "src/core.ts",
+      "line": 105,
+      "end_line": 105,
+      "kind": "call",
+      "text": "pool.connect()",
+      "parent_id": "src/core.ts:105:99",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:107:101",
+      "path": "src/core.ts",
+      "line": 107,
+      "end_line": 107,
+      "kind": "await",
+      "text": "await db.query('BEGIN')",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:107:102",
+      "path": "src/core.ts",
+      "line": 107,
+      "end_line": 107,
+      "kind": "call",
+      "text": "db.query('BEGIN')",
+      "parent_id": "src/core.ts:107:101",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:108:103",
+      "path": "src/core.ts",
+      "line": 108,
+      "end_line": 108,
+      "kind": "assignment",
+      "text": "const auth = options.public ? undefined : await principal(db, req);",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:108:104",
+      "path": "src/core.ts",
+      "line": 108,
+      "end_line": 108,
+      "kind": "await",
+      "text": "await principal(db, req)",
+      "parent_id": "src/core.ts:108:103",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:108:105",
+      "path": "src/core.ts",
+      "line": 108,
+      "end_line": 108,
+      "kind": "call",
+      "text": "principal(db, req)",
+      "parent_id": "src/core.ts:108:104",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:109:106",
+      "path": "src/core.ts",
+      "line": 109,
+      "end_line": 112,
+      "kind": "condition",
+      "text": "Kiểm tra `options.scope && !auth?.user.superuser` để chọn nhánh if.",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:110:107",
+      "path": "src/core.ts",
+      "line": 110,
+      "end_line": 110,
+      "kind": "assignment",
+      "text": "const grants = await query(db, PERMISSIONS, auth?.user.id);",
+      "parent_id": "src/core.ts:109:106",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:110:108",
+      "path": "src/core.ts",
+      "line": 110,
+      "end_line": 110,
+      "kind": "await",
+      "text": "await query(db, PERMISSIONS, auth?.user.id)",
+      "parent_id": "src/core.ts:110:107",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:110:109",
+      "path": "src/core.ts",
+      "line": 110,
+      "end_line": 110,
+      "kind": "call",
+      "text": "query(db, PERMISSIONS, auth?.user.id)",
+      "parent_id": "src/core.ts:110:108",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:111:110",
+      "path": "src/core.ts",
+      "line": 111,
+      "end_line": 111,
+      "kind": "condition",
+      "text": "Kiểm tra `!grants.rows.some(grant => grant.name === options.scope)` để chọn nhánh if.",
+      "parent_id": "src/core.ts:109:106",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:111:111",
+      "path": "src/core.ts",
+      "line": 111,
+      "end_line": 111,
+      "kind": "call",
+      "text": "grants.rows.some(grant => grant.name === options.scope)",
+      "parent_id": "src/core.ts:111:110",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:111:112",
+      "path": "src/core.ts",
+      "line": 111,
+      "end_line": 111,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số grant. Trả về `grant.name === options.scope`.",
+      "parent_id": "src/core.ts:111:111",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:111:113",
+      "path": "src/core.ts",
+      "line": 111,
+      "end_line": 111,
+      "kind": "call",
+      "text": "fail(403, 'Permission denied')",
+      "parent_id": "src/core.ts:111:110",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:113:114",
+      "path": "src/core.ts",
+      "line": 113,
+      "end_line": 113,
+      "kind": "assignment",
+      "text": "const body: unknown = req.body;",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:114:115",
+      "path": "src/core.ts",
+      "line": 114,
+      "end_line": 116,
+      "kind": "condition",
+      "text": "Kiểm tra `['post', 'patch'].includes(method) && (!body || typeof body !== 'object' || Array.isArray(body))` để chọn nhánh if.",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:114:116",
+      "path": "src/core.ts",
+      "line": 114,
+      "end_line": 114,
+      "kind": "call",
+      "text": "['post', 'patch'].includes(method)",
+      "parent_id": "src/core.ts:114:115",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:114:117",
+      "path": "src/core.ts",
+      "line": 114,
+      "end_line": 114,
+      "kind": "call",
+      "text": "Array.isArray(body)",
+      "parent_id": "src/core.ts:114:115",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:115:118",
+      "path": "src/core.ts",
+      "line": 115,
+      "end_line": 115,
+      "kind": "call",
+      "text": "fail(422, 'Expected a JSON object')",
+      "parent_id": "src/core.ts:114:115",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:117:119",
+      "path": "src/core.ts",
+      "line": 117,
+      "end_line": 117,
+      "kind": "assignment",
+      "text": "const result = await handler(db, req, (body ?? {}) as Body, auth?.user as User, auth?.token ?? '');",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:117:120",
+      "path": "src/core.ts",
+      "line": 117,
+      "end_line": 117,
+      "kind": "await",
+      "text": "await handler(db, req, (body ?? {}) as Body, auth?.user as User, auth?.token ?? '')",
+      "parent_id": "src/core.ts:117:119",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:117:121",
+      "path": "src/core.ts",
+      "line": 117,
+      "end_line": 117,
+      "kind": "call",
+      "text": "handler(db, req, (body ?? {}) as Body, auth?.user as User, auth?.token ?? '')",
+      "parent_id": "src/core.ts:117:120",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:118:122",
+      "path": "src/core.ts",
+      "line": 118,
+      "end_line": 118,
+      "kind": "await",
+      "text": "await db.query('COMMIT')",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:118:123",
+      "path": "src/core.ts",
+      "line": 118,
+      "end_line": 118,
+      "kind": "call",
+      "text": "db.query('COMMIT')",
+      "parent_id": "src/core.ts:118:122",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:119:124",
+      "path": "src/core.ts",
+      "line": 119,
+      "end_line": 119,
+      "kind": "call",
+      "text": "res.status(options.status ?? 200).json(result)",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:119:125",
+      "path": "src/core.ts",
+      "line": 119,
+      "end_line": 119,
+      "kind": "call",
+      "text": "res.status(options.status ?? 200)",
+      "parent_id": "src/core.ts:119:124",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:121:126",
+      "path": "src/core.ts",
+      "line": 121,
+      "end_line": 121,
+      "kind": "await",
+      "text": "await db.query('ROLLBACK')",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:121:127",
+      "path": "src/core.ts",
+      "line": 121,
+      "end_line": 121,
+      "kind": "call",
+      "text": "db.query('ROLLBACK')",
+      "parent_id": "src/core.ts:121:126",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:122:128",
+      "path": "src/core.ts",
+      "line": 122,
+      "end_line": 125,
+      "kind": "condition",
+      "text": "Kiểm tra `error instanceof ApiError` để chọn nhánh if.",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:123:129",
+      "path": "src/core.ts",
+      "line": 123,
+      "end_line": 123,
+      "kind": "call",
+      "text": "res.status(error.status).json({ detail: error.message })",
+      "parent_id": "src/core.ts:122:128",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:123:130",
+      "path": "src/core.ts",
+      "line": 123,
+      "end_line": 123,
+      "kind": "call",
+      "text": "res.status(error.status)",
+      "parent_id": "src/core.ts:123:129",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:124:131",
+      "path": "src/core.ts",
+      "line": 124,
+      "end_line": 124,
+      "kind": "return",
+      "text": "Trả về không có biểu thức.",
+      "parent_id": "src/core.ts:122:128",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:126:132",
+      "path": "src/core.ts",
+      "line": 126,
+      "end_line": 126,
+      "kind": "assignment",
+      "text": "const code = (error as { code?: string }).code;",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:127:133",
+      "path": "src/core.ts",
+      "line": 127,
+      "end_line": 133,
+      "kind": "condition",
+      "text": "Kiểm tra `code === '23505' || code === '40P01'` để chọn nhánh if hoặc else.",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:128:134",
+      "path": "src/core.ts",
+      "line": 128,
+      "end_line": 128,
+      "kind": "call",
+      "text": "res.status(409).json({ detail: 'Conflicting operation' })",
+      "parent_id": "src/core.ts:127:133",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:128:135",
+      "path": "src/core.ts",
+      "line": 128,
+      "end_line": 128,
+      "kind": "call",
+      "text": "res.status(409)",
+      "parent_id": "src/core.ts:128:134",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:129:136",
+      "path": "src/core.ts",
+      "line": 129,
+      "end_line": 133,
+      "kind": "condition",
+      "text": "Kiểm tra `code === '23503'` để chọn nhánh if hoặc else.",
+      "parent_id": "src/core.ts:127:133",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:130:137",
+      "path": "src/core.ts",
+      "line": 130,
+      "end_line": 130,
+      "kind": "call",
+      "text": "res.status(404).json({ detail: 'Related resource not found' })",
+      "parent_id": "src/core.ts:129:136",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:130:138",
+      "path": "src/core.ts",
+      "line": 130,
+      "end_line": 130,
+      "kind": "call",
+      "text": "res.status(404)",
+      "parent_id": "src/core.ts:130:137",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:132:139",
+      "path": "src/core.ts",
+      "line": 132,
+      "end_line": 132,
+      "kind": "raise",
+      "text": "throw error;",
+      "parent_id": "src/core.ts:129:136",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/core.ts:135:140",
+      "path": "src/core.ts",
+      "line": 135,
+      "end_line": 135,
+      "kind": "call",
+      "text": "db.release()",
+      "parent_id": "src/core.ts:104:97",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    }
+  ],
+  "trace_links": [
+    {
+      "id": "trace-1-src/core.ts:3:3",
+      "requirement_index": 0,
+      "requirement": "Add identity schema and request transaction handling",
+      "statement_id": "src/core.ts:3:3",
+      "path": "src/core.ts",
+      "line": 3,
+      "score": 0.091,
+      "overlap_terms": [
+        "request"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-src/core.ts:89:79",
+      "requirement_index": 0,
+      "requirement": "Add identity schema and request transaction handling",
+      "statement_id": "src/core.ts:89:79",
+      "path": "src/core.ts",
+      "line": 89,
+      "score": 0.071,
+      "overlap_terms": [
+        "request"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-src/core.ts:76:69",
+      "requirement_index": 0,
+      "requirement": "Add identity schema and request transaction handling",
+      "statement_id": "src/core.ts:76:69",
+      "path": "src/core.ts",
+      "line": 76,
+      "score": 0.062,
+      "overlap_terms": [
+        "request"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-untraced-src/core.ts:25:12",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `db.query(sql.replaceAll('?', () => '$' + ++index), params)`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:25:12",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:29:17",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `(await query(db, sql, ...params)).rows[0] as T | undefined`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:29:17",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:33:21",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `createHash('sha256').update(token).digest('hex')`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:33:21",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:38:30",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `salt.toString('hex') + ':' + key.toString('hex')`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:38:30",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:43:39",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `timingSafeEqual(Buffer.from(candidate), Buffer.from(encoded))`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:43:39",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:58:49",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `typeof value !== 'string' || !value || Buffer.byteLength(value) > 254 || value.includes('\\0')` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:58:49",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:61:53",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:61:53",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:66:59",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(value)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:66:59",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:67:62",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:67:62",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:72:66",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `[...value].length < 12` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:72:66",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:73:68",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:73:68",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:78:71",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `typeof value !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:78:71",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:81:74",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:81:74",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:85:76",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `value === undefined` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:85:76",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:86:78",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:86:78",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:91:83",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!match` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:91:83",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:95:90",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!user?.active || user.banned || !await one(db,\n    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:95:90",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:99:94",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{ user, token }`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:99:94",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:109:106",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `options.scope && !auth?.user.superuser` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:109:106",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:111:110",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!grants.rows.some(grant => grant.name === options.scope)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:111:110",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:114:115",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `['post', 'patch'].includes(method) && (!body || typeof body !== 'object' || Array.isArray(body))` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:114:115",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:122:128",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `error instanceof ApiError` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:122:128",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:124:131",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về không có biểu thức. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:124:131",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:127:133",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `code === '23505' || code === '40P01'` để chọn nhánh if hoặc else. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:127:133",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/core.ts:129:136",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `code === '23503'` để chọn nhánh if hoặc else. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/core.ts:129:136",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    }
+  ],
+  "call_edges": [],
+  "created_at": "2026-12-08T02:54:41.964344+00:00",
+  "crosshair": {
+    "status": "not_run",
+    "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+  },
+  "snapshot_sha256": "6cc3c28ee5b751e729219827fa24c90e77a7e98e91c82e905f7f8c900396601e",
+  "validation_history": [],
+  "requirements_sha256": "02123d65f59543d2f04b3fe96dec554b950dd42fecac2ca70f1d51842e5e5c80",
+  "root_review_id": "3472583f-1527-4e27-8d04-332578b0f407",
+  "repair_round": 0,
+  "max_repair_rounds": 3,
+  "children": [],
+  "analysis_mode": "local_heuristic",
+  "vlp": {
+    "model": "gpt-5.4-2026-03-05",
+    "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."
+  }
+}

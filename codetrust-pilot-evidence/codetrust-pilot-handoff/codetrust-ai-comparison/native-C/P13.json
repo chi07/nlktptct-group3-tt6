@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "reason": "Mô hình không trả về kết quả có cấu trúc hợp lệ.",
+  "pr": "P13",
+  "head": "351aa4848b82e962b71e9a61504d09d063f0be1a",
+  "seconds": 16.271
+}

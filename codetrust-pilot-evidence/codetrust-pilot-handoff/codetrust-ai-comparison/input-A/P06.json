@@ -1,0 +1,7 @@
+{
+  "pr": "P06",
+  "head": "c4f6480d2924b9b17c3fe365d11b36897dac5281",
+  "repo": "api-python-codebase",
+  "criterion": "GET /v1/me trả hồ sơ của token hợp lệ, không có password hash. Thiếu token nhận 401.",
+  "diff": "diff --git a/app.py b/app.py\nindex 85a936f..d782836 100644\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,4 @@\n+from endpoints import profile\n from endpoints import logout\n from endpoints import login\n from endpoints import registration\n@@ -15,3 +16,5 @@ registration.mount(app)\n login.mount(app)\n \n logout.mount(app)\n+\n+profile.mount(app)\ndiff --git a/endpoints/profile.py b/endpoints/profile.py\nnew file mode 100644\nindex 0000000..893c0ec\n--- /dev/null\n+++ b/endpoints/profile.py\n@@ -0,0 +1,9 @@\n+from core import route\n+\n+\n+def profile(db, request, body, user, token):\n+    return user\n+\n+\n+def mount(app):\n+    route(app, \"GET\", \"/v1/me\", profile)\n"
+}

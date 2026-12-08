@@ -1,0 +1,5 @@
+{
+  "case": "Q01",
+  "criterion": "parse_limit('0') raises ValueError; positive values return an integer.",
+  "source": "def parse_limit(raw):\n    value = int(raw)\n    if value < 0:\n        raise ValueError('invalid limit')\n    return value\n"
+}

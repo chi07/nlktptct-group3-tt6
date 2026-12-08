@@ -1,0 +1,41 @@
+{
+  "case": "Q05",
+  "criterion": "Offset zero returns the first page of the given size.",
+  "source": "def page(values, size, offset):\n    return values[offset + 1:offset + size + 1]\n",
+  "code_trust": {
+    "links": [
+      {
+        "id": "trace-1-fixture.py:1:1",
+        "requirement_index": 0,
+        "requirement": "Offset zero returns the first page of the given size.",
+        "statement_id": "fixture.py:1:1",
+        "path": "fixture.py",
+        "line": 1,
+        "score": 0.25,
+        "overlap_terms": [
+          "offset",
+          "page",
+          "size"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:2:2",
+        "requirement_index": 0,
+        "requirement": "Offset zero returns the first page of the given size.",
+        "statement_id": "fixture.py:2:2",
+        "path": "fixture.py",
+        "line": 2,
+        "score": 0.2,
+        "overlap_terms": [
+          "offset",
+          "size"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      }
+    ],
+    "findings": []
+  }
+}

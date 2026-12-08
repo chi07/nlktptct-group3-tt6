@@ -1,0 +1,54 @@
+{
+  "pr": "T10",
+  "head": "b22c7f9e66b077a1b387641d0656269b18ffbcf9",
+  "repo": "api-typescript-codebase",
+  "criterion": "Người có quyền có thể ban hoặc bỏ ban user. Ban làm session cũ mất hiệu lực và chặn đăng nhập.",
+  "diff": "diff --git a/src/app.ts b/src/app.ts\nindex b69a798..01a9b8b 100644\n--- a/src/app.ts\n+++ b/src/app.ts\n@@ -1,3 +1,4 @@\n+import { mount as ban } from './endpoints/ban.js';\n import { mount as activation } from './endpoints/activation.js';\n import { mount as user_crud } from './endpoints/user-crud.js';\n import { mount as change_password } from './endpoints/change-password.js';\n@@ -18,4 +19,5 @@ profile(app);\n change_password(app);\n user_crud(app);\n activation(app);\n+ban(app);\n app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\ndiff --git a/src/endpoints/ban.ts b/src/endpoints/ban.ts\nnew file mode 100644\nindex 0000000..fea283b\n--- /dev/null\n+++ b/src/endpoints/ban.ts\n@@ -0,0 +1,16 @@\n+import type { Express } from 'express';\n+import { USER_FIELDS, fail, identifier, one, query, required, route, type User } from '../core.js';\n+\n+\n+export function mount(app: Express) {\n+  route(app, 'patch', '/v1/users/:id/ban', async (db, req, body) => {\n+    const value = body.banned;\n+    if (typeof value !== 'boolean') fail(422, 'Expected boolean banned');\n+    const account = required(await one<User>(db,\n+      `UPDATE users SET banned=? WHERE id=? AND NOT superuser RETURNING ${USER_FIELDS}`, value, identifier(req, 'id')));\n+    if (value) {\n+      await query(db, 'DELETE FROM sessions WHERE user_id=?', account.id);\n+    }\n+    return account;\n+  }, { scope: 'users.ban' });\n+}\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "src/endpoints/ban.ts",
+        "line": 12,
+        "score": 0.167,
+        "statement_id": "src/endpoints/ban.ts:12:43"
+      },
+      {
+        "path": "src/endpoints/ban.ts",
+        "line": 12,
+        "score": 0.154,
+        "statement_id": "src/endpoints/ban.ts:12:42"
+      },
+      {
+        "path": "src/app.ts",
+        "line": 22,
+        "score": 0.125,
+        "statement_id": "src/app.ts:22:25"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-src/endpoints/ban.ts:8:34",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `typeof value !== 'boolean'` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/ban.ts",
+        "line": 8
+      },
+      {
+        "id": "finding-untraced-src/endpoints/ban.ts:11:41",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `value` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/ban.ts",
+        "line": 11
+      },
+      {
+        "id": "finding-untraced-src/endpoints/ban.ts:14:44",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `account`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/ban.ts",
+        "line": 14
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

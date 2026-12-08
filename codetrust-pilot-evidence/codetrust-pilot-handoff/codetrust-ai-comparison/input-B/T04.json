@@ -1,0 +1,47 @@
+{
+  "pr": "T04",
+  "head": "3c53ba8aae3e908c82beaa1dd721091ba3076205",
+  "repo": "api-typescript-codebase",
+  "criterion": "Đăng nhập bằng tài khoản hợp lệ tạo token có thời hạn. Tài khoản chưa kích hoạt hoặc bị ban nhận 401.",
+  "diff": "diff --git a/src/app.ts b/src/app.ts\nindex 28f08fe..3b3df14 100644\n--- a/src/app.ts\n+++ b/src/app.ts\n@@ -1,3 +1,4 @@\n+import { mount as login } from './endpoints/login.js';\n import { mount as registration } from './endpoints/registration.js';\n import express from 'express';\n \n@@ -6,4 +7,5 @@ app.disable('x-powered-by');\n app.use(express.json({ limit: '32kb' }));\n app.get('/health', (_req, res) => res.json({ status: 'ok' }));\n registration(app);\n+login(app);\n app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\ndiff --git a/src/endpoints/login.ts b/src/endpoints/login.ts\nnew file mode 100644\nindex 0000000..bbece84\n--- /dev/null\n+++ b/src/endpoints/login.ts\n@@ -0,0 +1,21 @@\n+import type { Express } from 'express';\n+import { randomBytes } from 'node:crypto';\n+import { digest, email, fail, field, one, passwordHash, query, route, verify } from '../core.js';\n+\n+\n+const dummyHash = await passwordHash('unused dummy password');\n+\n+export function mount(app: Express) {\n+  route(app, 'post', '/v1/auth/login', async (db, _req, body) => {\n+    const address = email(body);\n+    const password = field(body, 'password');\n+    const account = await one<{ id: string; password_hash: string; active: boolean; banned: boolean }>(\n+      db, 'SELECT id, password_hash, active, banned FROM users WHERE email=? FOR UPDATE', address);\n+    const valid = await verify(password, account?.password_hash ?? dummyHash);\n+    if (!valid || !account?.active || account.banned) fail(401, 'Invalid credentials or account unavailable');\n+    const token = randomBytes(32).toString('hex');\n+    await query(db, 'DELETE FROM sessions WHERE user_id=? AND expires_at<=now()', account.id);\n+    await query(db, 'INSERT INTO sessions (token_hash, user_id) VALUES (?, ?)', digest(token), account.id);\n+    return { access_token: token, token_type: 'bearer', expires_in: 43200 };\n+  }, { public: true });\n+}\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "src/endpoints/login.ts",
+        "line": 17,
+        "score": 0.133,
+        "statement_id": "src/endpoints/login.ts:17:41"
+      },
+      {
+        "path": "src/endpoints/login.ts",
+        "line": 17,
+        "score": 0.125,
+        "statement_id": "src/endpoints/login.ts:17:40"
+      },
+      {
+        "path": "src/endpoints/login.ts",
+        "line": 12,
+        "score": 0.1,
+        "statement_id": "src/endpoints/login.ts:12:31"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-src/endpoints/login.ts:15:35",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!valid || !account?.active || account.banned` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/login.ts",
+        "line": 15
+      },
+      {
+        "id": "finding-untraced-src/endpoints/login.ts:19:45",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{ access_token: token, token_type: 'bearer', expires_in: 43200 }`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/login.ts",
+        "line": 19
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

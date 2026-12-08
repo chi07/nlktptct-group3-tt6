@@ -1,0 +1,52 @@
+{
+  "case": "Q08",
+  "criterion": "Deduplication keeps values in first-occurrence order.",
+  "source": "def unique(values):\n    return list(dict.fromkeys(values))\n",
+  "code_trust": {
+    "links": [
+      {
+        "id": "trace-1-fixture.py:1:1",
+        "requirement_index": 0,
+        "requirement": "Deduplication keeps values in first-occurrence order.",
+        "statement_id": "fixture.py:1:1",
+        "path": "fixture.py",
+        "line": 1,
+        "score": 0.1,
+        "overlap_terms": [
+          "values"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:2:2",
+        "requirement_index": 0,
+        "requirement": "Deduplication keeps values in first-occurrence order.",
+        "statement_id": "fixture.py:2:2",
+        "path": "fixture.py",
+        "line": 2,
+        "score": 0.1,
+        "overlap_terms": [
+          "values"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:2:4",
+        "requirement_index": 0,
+        "requirement": "Deduplication keeps values in first-occurrence order.",
+        "statement_id": "fixture.py:2:4",
+        "path": "fixture.py",
+        "line": 2,
+        "score": 0.043,
+        "overlap_terms": [
+          "values"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      }
+    ],
+    "findings": []
+  }
+}

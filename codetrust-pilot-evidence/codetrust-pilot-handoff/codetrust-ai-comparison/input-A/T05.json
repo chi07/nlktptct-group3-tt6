@@ -1,0 +1,7 @@
+{
+  "pr": "T05",
+  "head": "9bc0e9950b0634b065375628422d284e884ea30a",
+  "repo": "api-typescript-codebase",
+  "criterion": "Token hiện tại bị thu hồi sau khi đăng xuất thành công.",
+  "diff": "diff --git a/src/app.ts b/src/app.ts\nindex 3b3df14..d5f1d65 100644\n--- a/src/app.ts\n+++ b/src/app.ts\n@@ -1,3 +1,4 @@\n+import { mount as logout } from './endpoints/logout.js';\n import { mount as login } from './endpoints/login.js';\n import { mount as registration } from './endpoints/registration.js';\n import express from 'express';\n@@ -8,4 +9,5 @@ app.use(express.json({ limit: '32kb' }));\n app.get('/health', (_req, res) => res.json({ status: 'ok' }));\n registration(app);\n login(app);\n+logout(app);\n app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\ndiff --git a/src/endpoints/logout.ts b/src/endpoints/logout.ts\nnew file mode 100644\nindex 0000000..45d96d9\n--- /dev/null\n+++ b/src/endpoints/logout.ts\n@@ -0,0 +1,9 @@\n+import type { Express } from 'express';\n+import { query, route } from '../core.js';\n+\n+\n+export function mount(app: Express) {\n+  route(app, 'delete', '/v1/auth/session', async (db, _req, _body, _user, token) => {\n+    await query(db, 'DELETE FROM sessions WHERE token_hash=?', token);\n+  }, { status: 204 });\n+}\n"
+}

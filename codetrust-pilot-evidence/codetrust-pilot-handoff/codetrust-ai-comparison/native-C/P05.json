@@ -1,0 +1,163 @@
+{
+  "status": "completed",
+  "vlp": {
+    "model": "llama3:latest",
+    "embedding_model": "nomic-embed-text:latest",
+    "endpoint_host": "127.0.0.1",
+    "endpoint_local": true,
+    "prompt_decomposition": "llm_hierarchical_exact_quote",
+    "retrieval": "embedding_top3",
+    "link_judge": "llm_semantic_judge",
+    "mismatch_detection": "llm_taxonomy",
+    "note": "Đã tái tạo một phần TLR và mismatch-guided review; chưa có sinh/sửa code và bộ ngữ pháp VLP đầy đủ. API verifier và CrossHair chạy riêng sau khi reviewer xác nhận (apikb.py, verifier.py)."
+  },
+  "links": [
+    {
+      "id": "vlp-link-1",
+      "requirement_index": "prompt-unit-2",
+      "requirement_id": "prompt-unit-2",
+      "requirement": "thu hồi session hiện tại",
+      "requirement_parent_id": "prompt-unit-1",
+      "statement_id": "app.py:10:7",
+      "path": "app.py",
+      "line": 10,
+      "score": 0.5945,
+      "semantic_judgment": "The code-derived behavior `return {\"status\": \"ok\"}` implements the prompt requirement `thu hồi session hiện tại`.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-2",
+      "requirement_index": "prompt-unit-2",
+      "requirement_id": "prompt-unit-2",
+      "requirement": "thu hồi session hiện tại",
+      "requirement_parent_id": "prompt-unit-1",
+      "statement_id": "endpoints/logout.py:4:2",
+      "path": "endpoints/logout.py",
+      "line": 4,
+      "score": 0.5386,
+      "semantic_judgment": "The code-derived behavior `query(db, \"DELETE FROM sessions WHERE token_hash=?\", token)` implements the prompt requirement `thu hồi session hiện tại`.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-3",
+      "requirement_index": "prompt-unit-2",
+      "requirement_id": "prompt-unit-2",
+      "requirement": "thu hồi session hiện tại",
+      "requirement_parent_id": "prompt-unit-1",
+      "statement_id": "endpoints/logout.py:9:5",
+      "path": "endpoints/logout.py",
+      "line": 9,
+      "score": 0.5189,
+      "semantic_judgment": "The code-derived behavior `route(app, \"DELETE\", \"/v1/auth/session\", logout, status=204)` implements the prompt requirement `thu hồi session hiện tại`.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-4",
+      "requirement_index": "prompt-unit-3",
+      "requirement_id": "prompt-unit-3",
+      "requirement": "token đó",
+      "requirement_parent_id": "prompt-unit-2",
+      "statement_id": "endpoints/logout.py:4:2",
+      "path": "endpoints/logout.py",
+      "line": 4,
+      "score": 0.6273,
+      "semantic_judgment": "The code-derived behavior `query(db, \"DELETE FROM sessions WHERE token_hash=?\", token)` implements the prompt requirement `token đó`.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-5",
+      "requirement_index": "prompt-unit-3",
+      "requirement_id": "prompt-unit-3",
+      "requirement": "token đó",
+      "requirement_parent_id": "prompt-unit-2",
+      "statement_id": "app.py:10:7",
+      "path": "app.py",
+      "line": 10,
+      "score": 0.6025,
+      "semantic_judgment": "The code-derived behavior `return {\"status\": \"ok\"}` implements the prompt requirement `token đó`.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-6",
+      "requirement_index": "prompt-unit-3",
+      "requirement_id": "prompt-unit-3",
+      "requirement": "token đó",
+      "requirement_parent_id": "prompt-unit-2",
+      "statement_id": "endpoints/logout.py:8:4",
+      "path": "endpoints/logout.py",
+      "line": 8,
+      "score": 0.5168,
+      "semantic_judgment": "The code-derived behavior `query(db, \"DELETE FROM sessions WHERE token_hash=?\", token)` implements the prompt requirement `token đó`.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    },
+    {
+      "id": "vlp-link-7",
+      "requirement_index": "prompt-unit-4",
+      "requirement_id": "prompt-unit-4",
+      "requirement": "không còn truy cập được API",
+      "requirement_parent_id": "prompt-unit-2",
+      "statement_id": "app.py:10:7",
+      "path": "app.py",
+      "line": 10,
+      "score": 0.6824,
+      "semantic_judgment": "The code-derived behavior `Gán giá trị `FastAPI(title='Base API')` cho `app`.",
+      "method": "embedding_top3_llm_judge",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "vlp-finding-1",
+      "kind": "wrong_execution_flow",
+      "severity": "review",
+      "question": "Nguyên nhân gì khiến 'Đăng xuất' không được thực hiện?",
+      "evidence": "app.py:1:1",
+      "prompt_unit_id": "prompt-unit-1",
+      "statement_id": "app.py:1:1",
+      "confidence": 0.7,
+      "method": "llm_taxonomy_review"
+    },
+    {
+      "id": "vlp-finding-2",
+      "kind": "missing_steps",
+      "severity": "review",
+      "question": "Tại sao 'thu hồi session hiện tại' không được thực hiện?",
+      "evidence": "app.py:10:7",
+      "prompt_unit_id": "prompt-unit-2",
+      "statement_id": "app.py:10:7",
+      "confidence": 0.8,
+      "method": "llm_taxonomy_review"
+    },
+    {
+      "id": "vlp-finding-3",
+      "kind": "wrong_operand_value",
+      "severity": "review",
+      "question": "Giá trị token nào được sử dụng?",
+      "evidence": "endpoints/logout.py:4:2",
+      "prompt_unit_id": "prompt-unit-3",
+      "statement_id": "endpoints/logout.py:4:2",
+      "confidence": 0.6,
+      "method": "llm_taxonomy_review"
+    },
+    {
+      "id": "vlp-finding-4",
+      "kind": "lacking_domain_knowledge",
+      "severity": "review",
+      "question": "Nguyên nhân gì khiến 'không còn truy cập được API'?",
+      "evidence": "app.py:4:4",
+      "prompt_unit_id": "prompt-unit-4",
+      "statement_id": "app.py:4:4",
+      "confidence": 0.5,
+      "method": "llm_taxonomy_review"
+    }
+  ],
+  "pr": "P05",
+  "head": "21d75817d439c1128c7c95d7240e69c3eb344890",
+  "seconds": 82.729
+}

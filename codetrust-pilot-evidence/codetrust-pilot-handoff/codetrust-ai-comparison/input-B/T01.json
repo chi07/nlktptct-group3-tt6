@@ -1,0 +1,21 @@
+{
+  "pr": "T01",
+  "head": "b0797715b370c81e276d37c460acab4398367c97",
+  "repo": "api-typescript-codebase",
+  "criterion": "GET /health trả 200 khi khởi động API và cấu hình PostgreSQL chạy theo hướng dẫn.",
+  "diff": "diff --git a/.gitignore b/.gitignore\nnew file mode 100644\nindex 0000000..e4fe0c5\n--- /dev/null\n+++ b/.gitignore\n@@ -0,0 +1,5 @@\n+.env\n+.venv/\n+__pycache__/\n+node_modules/\n+dist/\ndiff --git a/compose.yaml b/compose.yaml\nnew file mode 100644\nindex 0000000..5697190\n--- /dev/null\n+++ b/compose.yaml\n@@ -0,0 +1,13 @@\n+services:\n+  postgres:\n+    image: postgres:17\n+    environment:\n+      POSTGRES_USER: api\n+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}\n+      POSTGRES_DB: api\n+    ports:\n+      - \"127.0.0.1:5432:5432\"\n+    volumes:\n+      - postgres:/var/lib/postgresql/data\n+volumes:\n+  postgres:\ndiff --git a/package.json b/package.json\nnew file mode 100644\nindex 0000000..a91b5ff\n--- /dev/null\n+++ b/package.json\n@@ -0,0 +1,8 @@\n+{\n+  \"name\": \"api-typescript-codebase\",\n+  \"private\": true,\n+  \"type\": \"module\",\n+  \"scripts\": {\"build\": \"tsc\", \"start\": \"node dist/app.js\", \"seed-admin\": \"node dist/seed-admin.js\"},\n+  \"dependencies\": {\"express\": \"^5.1.0\", \"pg\": \"^8.16.0\"},\n+  \"devDependencies\": {\"@types/express\": \"^5.0.0\", \"@types/node\": \"^22.0.0\", \"@types/pg\": \"^8.15.0\", \"typescript\": \"^5.9.0\"}\n+}\ndiff --git a/src/app.ts b/src/app.ts\nnew file mode 100644\nindex 0000000..06aae47\n--- /dev/null\n+++ b/src/app.ts\n@@ -0,0 +1,7 @@\n+import express from 'express';\n+\n+const app = express();\n+app.disable('x-powered-by');\n+app.use(express.json({ limit: '32kb' }));\n+app.get('/health', (_req, res) => res.json({ status: 'ok' }));\n+app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\ndiff --git a/tsconfig.json b/tsconfig.json\nnew file mode 100644\nindex 0000000..7e6d4ca\n--- /dev/null\n+++ b/tsconfig.json\n@@ -0,0 +1,10 @@\n+{\n+  \"compilerOptions\": {\n+    \"strict\": true,\n+    \"target\": \"ES2022\",\n+    \"module\": \"NodeNext\",\n+    \"outDir\": \"dist\",\n+    \"rootDir\": \"src\"\n+  },\n+  \"include\": [\"src\"]\n+}\n",
+  "heuristic": {
+    "links": [],
+    "findings": [
+      {
+        "id": "finding-requirement-1",
+        "question": "Chưa thấy mệnh đề mã có liên kết từ yêu cầu: “Scaffold API service and PostgreSQL” — hành vi này nằm ở đâu trong thay đổi?",
+        "kind": "untraced_requirement",
+        "path": null,
+        "line": null
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

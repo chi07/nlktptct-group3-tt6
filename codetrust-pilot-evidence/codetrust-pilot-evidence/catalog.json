@@ -1,0 +1,1076 @@
+{
+  "tool_hashes": {
+    "apikb/python_stdlib.json": "5da72667e69955f73dc6de07de2d85e73ebfcc712e1996374a467d4d564bc8c3",
+    "apikb.py": "4cbb4aa0395d049e44a77eda0b362603e2b3c4c16ea4ba9299b03612726f0b63",
+    "apikb_versions.py": "396f25158a0badb2e4c8719305ab54303cb8a95f9c0846de581dcfa293c3c45d",
+    "github_pr.py": "8b6d6ae654a092c0e17450e50519efb021d7c7e190fe7369faa1d60439bfeb7b",
+    "llm_provider.py": "07d7846bf220a2369bc4818735ddb4ccf3db2c0533e3ed1c64047bb314d53efb",
+    "package-lock.json": "b34934d33804f96668537d1fa1eb81d73f135a96df7009346f5d7dca631ffdac",
+    "parse-typescript.cjs": "1d25c40568c7a3544ae592459199cf74557efdc55c51807161af178cd791a497",
+    "repair.py": "94706c8c9bc4ff00c3a0b3fe247637bcf5f60f9e8a87f1a7f5c0faeb5b51e1c5",
+    "run_bkplus_pilot.py": "bb295a56ad3b268ee66d395ae4051cbbd089c1661222a895c6b961ea2fabdffe",
+    "server.py": "d41669c8df89d6c2b84983036d90fd6ff2d89979a2f64f7548cfd64c3b1f37c1",
+    "snapshot.py": "0ca337b504cd740a47b4baa672164f7a0f8193edda9cfe196682f4f06f6ae471",
+    "verifier.py": "709c1ec2c2a942629c72828fd78cb0f93e1a39da0858714edadd149630ef10af",
+    "vlp.py": "7eee8bc92f6dd2a9b93ebb5d1931155e71c47ee8bb4694705bb2c7e06c88e35c",
+    "vlp_extras.py": "5bca54508cea24992325bec0bb85f10dd71d5db2a53a1dba81c59d6d24fe0280",
+    "vlp_patch.py": "85fd3a7c36ba27d27f0c64154726c91a97129f5c0c7dc9bee2da62d91a46ca4b"
+  },
+  "rows": [
+    {
+      "repo": "api-python-codebase",
+      "add": 29,
+      "base": "ddc0ff440f28f6a9b66bfb2abe07cf12d668c355",
+      "created_at": "2026-12-08T02:41:56Z",
+      "delete": 0,
+      "files": 4,
+      "head": "5b52721a9103369c33a28aa156d8ec4db0ae0b5c",
+      "merged_at": null,
+      "number": 1,
+      "state": "open",
+      "title": "Scaffold API service and PostgreSQL",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/1",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-01.json",
+      "statements": 6,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "app.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 4,
+        "described": 4,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 3.694
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 169,
+      "base": "5b52721a9103369c33a28aa156d8ec4db0ae0b5c",
+      "created_at": "2026-12-08T02:42:01Z",
+      "delete": 0,
+      "files": 2,
+      "head": "6ca93b0be99f38078d9192947b76069ff8cc4bad",
+      "merged_at": null,
+      "number": 2,
+      "state": "open",
+      "title": "Add identity schema and request transaction handling",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/2",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-02.json",
+      "statements": 134,
+      "links": 3,
+      "findings": 30,
+      "scope": [
+        "core.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 71,
+        "described": 71,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.274
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 13,
+      "base": "6ca93b0be99f38078d9192947b76069ff8cc4bad",
+      "created_at": "2026-12-08T02:42:15Z",
+      "delete": 0,
+      "files": 2,
+      "head": "c61e6676a35cca8f924368f391a2fa69bafca571",
+      "merged_at": null,
+      "number": 3,
+      "state": "open",
+      "title": "Register pending user accounts",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/3",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-03.json",
+      "statements": 17,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "app.py",
+        "endpoints/registration.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 9,
+        "described": 9,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.743
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 26,
+      "base": "c61e6676a35cca8f924368f391a2fa69bafca571",
+      "created_at": "2026-12-08T02:42:21Z",
+      "delete": 0,
+      "files": 2,
+      "head": "7ff8ed0b63861dc8866085ec7f861472e596806c",
+      "merged_at": null,
+      "number": 4,
+      "state": "open",
+      "title": "Authenticate active users and issue expiring sessions",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/4",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-04.json",
+      "statements": 34,
+      "links": 3,
+      "findings": 4,
+      "scope": [
+        "app.py",
+        "endpoints/login.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 18,
+        "described": 18,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 5.175
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 12,
+      "base": "7ff8ed0b63861dc8866085ec7f861472e596806c",
+      "created_at": "2026-12-08T02:42:26Z",
+      "delete": 0,
+      "files": 2,
+      "head": "21d75817d439c1128c7c95d7240e69c3eb344890",
+      "merged_at": null,
+      "number": 5,
+      "state": "open",
+      "title": "Revoke the current session on logout",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/5",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-05.json",
+      "statements": 17,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "app.py",
+        "endpoints/logout.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 10,
+        "described": 10,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.687
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 12,
+      "base": "21d75817d439c1128c7c95d7240e69c3eb344890",
+      "created_at": "2026-12-08T02:42:31Z",
+      "delete": 0,
+      "files": 2,
+      "head": "c4f6480d2924b9b17c3fe365d11b36897dac5281",
+      "merged_at": null,
+      "number": 6,
+      "state": "open",
+      "title": "Expose the authenticated user profile",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/6",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-06.json",
+      "statements": 19,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "app.py",
+        "endpoints/profile.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 12,
+        "described": 12,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 5.601
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 20,
+      "base": "c4f6480d2924b9b17c3fe365d11b36897dac5281",
+      "created_at": "2026-12-08T02:42:56Z",
+      "delete": 0,
+      "files": 2,
+      "head": "adfe20b0caf4e5e70d7e53fa41ef869d751a592e",
+      "merged_at": null,
+      "number": 7,
+      "state": "open",
+      "title": "Change passwords and revoke existing sessions",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/7",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-07.json",
+      "statements": 34,
+      "links": 3,
+      "findings": 3,
+      "scope": [
+        "app.py",
+        "endpoints/change_password.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 17,
+        "described": 17,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.427
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 41,
+      "base": "adfe20b0caf4e5e70d7e53fa41ef869d751a592e",
+      "created_at": "2026-12-08T02:43:04Z",
+      "delete": 0,
+      "files": 2,
+      "head": "bdee4f1d67305c42e70c07c631ab2c87bd462fac",
+      "merged_at": null,
+      "number": 8,
+      "state": "open",
+      "title": "Add permission-protected user CRUD",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/8",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-08.json",
+      "statements": 61,
+      "links": 3,
+      "findings": 7,
+      "scope": [
+        "app.py",
+        "endpoints/user_crud.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 25,
+        "described": 25,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.583
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 19,
+      "base": "bdee4f1d67305c42e70c07c631ab2c87bd462fac",
+      "created_at": "2026-12-08T02:43:12Z",
+      "delete": 0,
+      "files": 2,
+      "head": "2f710d4b0f0bc92e1fe2e90eaf5e955df2fbf6e0",
+      "merged_at": null,
+      "number": 9,
+      "state": "open",
+      "title": "Manage account activation and revoke blocked sessions",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/9",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-09.json",
+      "statements": 36,
+      "links": 3,
+      "findings": 3,
+      "scope": [
+        "app.py",
+        "endpoints/activation.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 19,
+        "described": 19,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.44
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 19,
+      "base": "2f710d4b0f0bc92e1fe2e90eaf5e955df2fbf6e0",
+      "created_at": "2026-12-08T02:43:18Z",
+      "delete": 0,
+      "files": 2,
+      "head": "d6c23435f5cd9ffdbd621691b89b9e4dc10d46b6",
+      "merged_at": null,
+      "number": 10,
+      "state": "open",
+      "title": "Manage account ban and revoke blocked sessions",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/10",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-10.json",
+      "statements": 38,
+      "links": 3,
+      "findings": 3,
+      "scope": [
+        "app.py",
+        "endpoints/ban.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 20,
+        "described": 20,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.382
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 42,
+      "base": "d6c23435f5cd9ffdbd621691b89b9e4dc10d46b6",
+      "created_at": "2026-12-08T02:43:26Z",
+      "delete": 0,
+      "files": 2,
+      "head": "feb862be4500e3f427eb00c5394deaf33cae630d",
+      "merged_at": null,
+      "number": 11,
+      "state": "open",
+      "title": "Manage the roles catalog",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/11",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-11.json",
+      "statements": 64,
+      "links": 3,
+      "findings": 5,
+      "scope": [
+        "app.py",
+        "endpoints/roles_crud.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 30,
+        "described": 30,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.373
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 42,
+      "base": "feb862be4500e3f427eb00c5394deaf33cae630d",
+      "created_at": "2026-12-08T02:43:33Z",
+      "delete": 0,
+      "files": 2,
+      "head": "186a5132f93c1ce6bd2d6a81d0a9c2e1345f1e9e",
+      "merged_at": null,
+      "number": 12,
+      "state": "open",
+      "title": "Manage the permissions catalog",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/12",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-12.json",
+      "statements": 66,
+      "links": 3,
+      "findings": 5,
+      "scope": [
+        "app.py",
+        "endpoints/permissions_crud.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 31,
+        "described": 31,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.828
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 28,
+      "base": "186a5132f93c1ce6bd2d6a81d0a9c2e1345f1e9e",
+      "created_at": "2026-12-08T02:43:42Z",
+      "delete": 0,
+      "files": 2,
+      "head": "351aa4848b82e962b71e9a61504d09d063f0be1a",
+      "merged_at": null,
+      "number": 13,
+      "state": "open",
+      "title": "Assign and revoke roles for users",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/13",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-13.json",
+      "statements": 51,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "app.py",
+        "endpoints/user_roles.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 23,
+        "described": 23,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 5.509
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 28,
+      "base": "351aa4848b82e962b71e9a61504d09d063f0be1a",
+      "created_at": "2026-12-08T02:43:54Z",
+      "delete": 0,
+      "files": 2,
+      "head": "06b0891b9f8bb905609dc4f90b450445cfa12e1b",
+      "merged_at": null,
+      "number": 14,
+      "state": "open",
+      "title": "Assign and revoke permissions for roles",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/14",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-14.json",
+      "statements": 53,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "app.py",
+        "endpoints/role_permissions.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 24,
+        "described": 24,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 5.893
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 13,
+      "base": "06b0891b9f8bb905609dc4f90b450445cfa12e1b",
+      "created_at": "2026-12-08T02:47:51Z",
+      "delete": 0,
+      "files": 2,
+      "head": "0c88b774f36da39367617ad141efbb92b9c37bf7",
+      "merged_at": null,
+      "number": 15,
+      "state": "open",
+      "title": "Expose current role-based permissions",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/15",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-15.json",
+      "statements": 41,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "app.py",
+        "endpoints/effective_permissions.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 22,
+        "described": 22,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.834
+    },
+    {
+      "repo": "api-python-codebase",
+      "add": 89,
+      "base": "0c88b774f36da39367617ad141efbb92b9c37bf7",
+      "created_at": "2026-12-08T02:47:54Z",
+      "delete": 0,
+      "files": 3,
+      "head": "2fde71d749332236c419882088e8c47170f13e4a",
+      "merged_at": null,
+      "number": 16,
+      "state": "open",
+      "title": "Bootstrap a superuser and document local setup",
+      "url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/16",
+      "status": "analyzed",
+      "evidence": "api-python-codebase-16.json",
+      "statements": 15,
+      "links": 2,
+      "findings": 1,
+      "scope": [
+        "seed_admin.py"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 8,
+        "described": 8,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 3.77
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 1191,
+      "base": "ddc0ff440f28f6a9b66bfb2abe07cf12d668c355",
+      "created_at": "2026-12-08T02:47:50Z",
+      "delete": 0,
+      "files": 6,
+      "head": "b0797715b370c81e276d37c460acab4398367c97",
+      "merged_at": null,
+      "number": 1,
+      "state": "open",
+      "title": "Scaffold API service and PostgreSQL",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/1",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-01.json",
+      "statements": 11,
+      "links": 0,
+      "findings": 1,
+      "scope": [
+        "src/app.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 6,
+        "described": 6,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.266
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 179,
+      "base": "b0797715b370c81e276d37c460acab4398367c97",
+      "created_at": "2026-12-08T02:47:53Z",
+      "delete": 0,
+      "files": 2,
+      "head": "250be5b6c3052d6fb14d16137b488cfe69ab11e3",
+      "merged_at": null,
+      "number": 2,
+      "state": "open",
+      "title": "Add identity schema and request transaction handling",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/2",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-02.json",
+      "statements": 140,
+      "links": 3,
+      "findings": 25,
+      "scope": [
+        "src/core.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 89,
+        "described": 84,
+        "unsupported": [
+          {
+            "path": "src/core.ts",
+            "line": 11,
+            "node": "TypeAliasDeclaration"
+          },
+          {
+            "path": "src/core.ts",
+            "line": 12,
+            "node": "TypeAliasDeclaration"
+          },
+          {
+            "path": "src/core.ts",
+            "line": 13,
+            "node": "TypeAliasDeclaration"
+          },
+          {
+            "path": "src/core.ts",
+            "line": 14,
+            "node": "TypeAliasDeclaration"
+          },
+          {
+            "path": "src/core.ts",
+            "line": 106,
+            "node": "TryStatement"
+          }
+        ],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 3.929
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 12,
+      "base": "250be5b6c3052d6fb14d16137b488cfe69ab11e3",
+      "created_at": "2026-12-08T02:47:56Z",
+      "delete": 0,
+      "files": 2,
+      "head": "e616d5afd8633477fc21c5ac60d9a4792f4e1487",
+      "merged_at": null,
+      "number": 3,
+      "state": "open",
+      "title": "Register pending user accounts",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/3",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-03.json",
+      "statements": 24,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/registration.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 13,
+        "described": 13,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.59
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 23,
+      "base": "e616d5afd8633477fc21c5ac60d9a4792f4e1487",
+      "created_at": "2026-12-08T02:47:59Z",
+      "delete": 0,
+      "files": 2,
+      "head": "3c53ba8aae3e908c82beaa1dd721091ba3076205",
+      "merged_at": null,
+      "number": 4,
+      "state": "open",
+      "title": "Authenticate active users and issue expiring sessions",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/4",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-04.json",
+      "statements": 45,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/login.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 26,
+        "described": 26,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.732
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 11,
+      "base": "3c53ba8aae3e908c82beaa1dd721091ba3076205",
+      "created_at": "2026-12-08T02:48:02Z",
+      "delete": 0,
+      "files": 2,
+      "head": "9bc0e9950b0634b065375628422d284e884ea30a",
+      "merged_at": null,
+      "number": 5,
+      "state": "open",
+      "title": "Revoke the current session on logout",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/5",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-05.json",
+      "statements": 24,
+      "links": 3,
+      "findings": 0,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/logout.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 17,
+        "described": 17,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.617
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 9,
+      "base": "9bc0e9950b0634b065375628422d284e884ea30a",
+      "created_at": "2026-12-08T02:48:05Z",
+      "delete": 0,
+      "files": 2,
+      "head": "bafc644891e030a8aefe6cf03052d0f56849497d",
+      "merged_at": null,
+      "number": 6,
+      "state": "open",
+      "title": "Expose the authenticated user profile",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/6",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-06.json",
+      "statements": 24,
+      "links": 3,
+      "findings": 0,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/profile.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 18,
+        "described": 18,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 5.111
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 18,
+      "base": "bafc644891e030a8aefe6cf03052d0f56849497d",
+      "created_at": "2026-12-08T02:48:09Z",
+      "delete": 0,
+      "files": 2,
+      "head": "5f265d2ed497038d38b2c08e77192b6500226cea",
+      "merged_at": null,
+      "number": 7,
+      "state": "open",
+      "title": "Change passwords and revoke existing sessions",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/7",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-07.json",
+      "statements": 46,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/change-password.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 29,
+        "described": 29,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.585
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 30,
+      "base": "5f265d2ed497038d38b2c08e77192b6500226cea",
+      "created_at": "2026-12-08T02:48:12Z",
+      "delete": 0,
+      "files": 2,
+      "head": "a63937dd53b6ed64609c039cdf3c70d3b40f60ae",
+      "merged_at": null,
+      "number": 8,
+      "state": "open",
+      "title": "Add permission-protected user CRUD",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/8",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-08.json",
+      "statements": 65,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/user-crud.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 32,
+        "described": 32,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.42
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 18,
+      "base": "a63937dd53b6ed64609c039cdf3c70d3b40f60ae",
+      "created_at": "2026-12-08T02:48:15Z",
+      "delete": 0,
+      "files": 2,
+      "head": "2be3b2d5d6651da7a61d0542c65d97a0f7f5123f",
+      "merged_at": null,
+      "number": 9,
+      "state": "open",
+      "title": "Manage account activation and revoke blocked sessions",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/9",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-09.json",
+      "statements": 42,
+      "links": 3,
+      "findings": 3,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/activation.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 31,
+        "described": 31,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.92
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 18,
+      "base": "2be3b2d5d6651da7a61d0542c65d97a0f7f5123f",
+      "created_at": "2026-12-08T02:48:18Z",
+      "delete": 0,
+      "files": 2,
+      "head": "b22c7f9e66b077a1b387641d0656269b18ffbcf9",
+      "merged_at": null,
+      "number": 10,
+      "state": "open",
+      "title": "Manage account ban and revoke blocked sessions",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/10",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-10.json",
+      "statements": 44,
+      "links": 3,
+      "findings": 3,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/ban.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 33,
+        "described": 33,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.917
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 30,
+      "base": "b22c7f9e66b077a1b387641d0656269b18ffbcf9",
+      "created_at": "2026-12-08T02:48:20Z",
+      "delete": 0,
+      "files": 2,
+      "head": "ed0a982bec74309b1fadcf3de402686812f75d24",
+      "merged_at": null,
+      "number": 11,
+      "state": "open",
+      "title": "Manage the roles catalog",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/11",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-11.json",
+      "statements": 68,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/roles-crud.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 38,
+        "described": 38,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.383
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 30,
+      "base": "ed0a982bec74309b1fadcf3de402686812f75d24",
+      "created_at": "2026-12-08T02:48:23Z",
+      "delete": 0,
+      "files": 2,
+      "head": "d40e62ef76639feb027d9df92df3e382d0282c64",
+      "merged_at": null,
+      "number": 12,
+      "state": "open",
+      "title": "Manage the permissions catalog",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/12",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-12.json",
+      "statements": 70,
+      "links": 3,
+      "findings": 2,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/permissions-crud.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 40,
+        "described": 40,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.903
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 23,
+      "base": "d40e62ef76639feb027d9df92df3e382d0282c64",
+      "created_at": "2026-12-08T02:48:26Z",
+      "delete": 0,
+      "files": 2,
+      "head": "39072dcadbfe110909d56f3b98ffcc829e70686d",
+      "merged_at": null,
+      "number": 13,
+      "state": "open",
+      "title": "Assign and revoke roles for users",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/13",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-13.json",
+      "statements": 60,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/user-roles.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 40,
+        "described": 40,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.866
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 23,
+      "base": "39072dcadbfe110909d56f3b98ffcc829e70686d",
+      "created_at": "2026-12-08T02:48:29Z",
+      "delete": 0,
+      "files": 2,
+      "head": "09de823c7666e26de0cfbede54c785953070e954",
+      "merged_at": null,
+      "number": 14,
+      "state": "open",
+      "title": "Assign and revoke permissions for roles",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/14",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-14.json",
+      "statements": 62,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/role-permissions.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 42,
+        "described": 42,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.932
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 12,
+      "base": "09de823c7666e26de0cfbede54c785953070e954",
+      "created_at": "2026-12-08T02:48:32Z",
+      "delete": 0,
+      "files": 2,
+      "head": "96f14fa5b3e8deec70bb85173b2056e22a541d76",
+      "merged_at": null,
+      "number": 15,
+      "state": "open",
+      "title": "Expose current role-based permissions",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/15",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-15.json",
+      "statements": 48,
+      "links": 3,
+      "findings": 1,
+      "scope": [
+        "src/app.ts",
+        "src/endpoints/effective-permissions.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 38,
+        "described": 38,
+        "unsupported": [],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 4.569
+    },
+    {
+      "repo": "api-typescript-codebase",
+      "add": 88,
+      "base": "96f14fa5b3e8deec70bb85173b2056e22a541d76",
+      "created_at": "2026-12-08T02:48:35Z",
+      "delete": 0,
+      "files": 3,
+      "head": "797f40dc9748443c1a9c7386fbc80b09446b8c29",
+      "merged_at": null,
+      "number": 16,
+      "state": "open",
+      "title": "Bootstrap a superuser and document local setup",
+      "url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/16",
+      "status": "analyzed",
+      "evidence": "api-typescript-codebase-16.json",
+      "statements": 17,
+      "links": 3,
+      "findings": 0,
+      "scope": [
+        "src/seed-admin.ts"
+      ],
+      "api_checks": null,
+      "coverage": {
+        "statements": 10,
+        "described": 8,
+        "unsupported": [
+          {
+            "path": "src/seed-admin.ts",
+            "line": 3,
+            "node": "TryStatement"
+          },
+          {
+            "path": "src/seed-admin.ts",
+            "line": 7,
+            "node": "TryStatement"
+          }
+        ],
+        "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+      },
+      "crosshair": "not_run",
+      "seconds": 3.945
+    }
+  ]
+}

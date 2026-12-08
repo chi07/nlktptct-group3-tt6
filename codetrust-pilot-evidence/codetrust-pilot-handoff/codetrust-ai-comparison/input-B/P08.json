@@ -1,0 +1,82 @@
+{
+  "pr": "P08",
+  "head": "bdee4f1d67305c42e70c07c631ab2c87bd462fac",
+  "repo": "api-python-codebase",
+  "criterion": "CRUD user kiểm tra quyền theo hành động và bảo vệ tài khoản superuser khỏi cập nhật hoặc xóa qua endpoint.",
+  "diff": "diff --git a/app.py b/app.py\nindex adbed36..b643997 100644\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,4 @@\n+from endpoints import user_crud\n from endpoints import change_password\n from endpoints import profile\n from endpoints import logout\n@@ -21,3 +22,5 @@ logout.mount(app)\n profile.mount(app)\n \n change_password.mount(app)\n+\n+user_crud.mount(app)\ndiff --git a/endpoints/user_crud.py b/endpoints/user_crud.py\nnew file mode 100644\nindex 0000000..b15624e\n--- /dev/null\n+++ b/endpoints/user_crud.py\n@@ -0,0 +1,38 @@\n+from core import USER_FIELDS, email, fail, identifier, new_password, one, password_hash, query, required, route\n+\n+\n+def page(request):\n+    raw = request.query_params.get(\"offset\", \"0\")\n+    if not raw.isascii() or not raw.isdecimal() or len(raw) > 9:\n+        fail(422, \"Invalid offset\")\n+    return int(raw)\n+\n+\n+def list_users(db, request, body, user, token):\n+    return query(db, f\"SELECT {USER_FIELDS} FROM users ORDER BY id LIMIT 100 OFFSET ?\", page(request)).fetchall()\n+\n+\n+def find_user(db, request, body, user, token):\n+    return required(one(db, f\"SELECT {USER_FIELDS} FROM users WHERE id=?\", identifier(request, \"id\")))\n+\n+\n+def create_user(db, request, body, user, token):\n+    return one(db, f\"INSERT INTO users (email, password_hash) VALUES (?, ?) RETURNING {USER_FIELDS}\",\n+               email(body), password_hash(new_password(body)))\n+\n+\n+def update_user(db, request, body, user, token):\n+    return required(one(db, f\"UPDATE users SET email=? WHERE id=? AND NOT superuser RETURNING {USER_FIELDS}\",\n+                        email(body), identifier(request, \"id\")))\n+\n+\n+def delete_user(db, request, body, user, token):\n+    required(one(db, \"DELETE FROM users WHERE id=? AND NOT superuser RETURNING id\", identifier(request, \"id\")))\n+\n+\n+def mount(app):\n+    route(app, \"GET\", \"/v1/users\", list_users, scope=\"users.read\")\n+    route(app, \"GET\", \"/v1/users/{id}\", find_user, scope=\"users.read\")\n+    route(app, \"POST\", \"/v1/users\", create_user, scope=\"users.create\", status=201)\n+    route(app, \"PATCH\", \"/v1/users/{id}\", update_user, scope=\"users.update\")\n+    route(app, \"DELETE\", \"/v1/users/{id}\", delete_user, scope=\"users.delete\", status=204)\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "app.py",
+        "line": 1,
+        "score": 0.25,
+        "statement_id": "app.py:1:1"
+      },
+      {
+        "path": "app.py",
+        "line": 26,
+        "score": 0.091,
+        "statement_id": "app.py:26:18"
+      },
+      {
+        "path": "endpoints/user_crud.py",
+        "line": 15,
+        "score": 0.083,
+        "statement_id": "endpoints/user_crud.py:15:17"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-app.py:14:11",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{'status': 'ok'}`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "app.py",
+        "line": 14
+      },
+      {
+        "id": "finding-untraced-endpoints/user_crud.py:6:5",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not raw.isascii() or not raw.isdecimal() or len(raw) > 9` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "endpoints/user_crud.py",
+        "line": 6
+      },
+      {
+        "id": "finding-untraced-endpoints/user_crud.py:8:10",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `int(raw)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "endpoints/user_crud.py",
+        "line": 8
+      },
+      {
+        "id": "finding-untraced-endpoints/user_crud.py:12:13",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `query(db, f'SELECT {USER_FIELDS} FROM users ORDER BY id LIMIT 100 OFFSET ?', page(request)).fetchall()`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "endpoints/user_crud.py",
+        "line": 12
+      },
+      {
+        "id": "finding-untraced-endpoints/user_crud.py:16:18",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `required(one(db, f'SELECT {USER_FIELDS} FROM users WHERE id=?', identifier(request, 'id')))`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "endpoints/user_crud.py",
+        "line": 16
+      },
+      {
+        "id": "finding-untraced-endpoints/user_crud.py:20:23",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `one(db, f'INSERT INTO users (email, password_hash) VALUES (?, ?) RETURNING {USER_FIELDS}', email(body), password_hash(new_password(body)))`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "endpoints/user_crud.py",
+        "line": 20
+      },
+      {
+        "id": "finding-untraced-endpoints/user_crud.py:25:29",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `required(one(db, f'UPDATE users SET email=? WHERE id=? AND NOT superuser RETURNING {USER_FIELDS}', email(body), identifier(request, 'id')))`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "endpoints/user_crud.py",
+        "line": 25
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

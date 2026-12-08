@@ -1,0 +1,1287 @@
+{
+  "api_checks": {
+    "kb": "codetrust-python-stdlib-kb",
+    "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+    "entries": 186,
+    "verified_with": [
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "pythons": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "violations": [],
+    "warnings": [],
+    "checked_calls": 0,
+    "unresolved": [
+      {
+        "path": "app.py",
+        "line": 17,
+        "call": "app.get(\"/health\")",
+        "candidates": [
+          {
+            "kb_id": "ast.get_source_segment",
+            "qualname": "ast.get_source_segment",
+            "score": 0.0909,
+            "source_url": "https://docs.python.org/3/library/ast.html#ast.get_source_segment"
+          },
+          {
+            "kb_id": "os.environ.get",
+            "qualname": "os.environ.get",
+            "score": 0.0769,
+            "source_url": "https://docs.python.org/3/library/os.html#os.environ"
+          }
+        ],
+        "status": "candidate_unselected"
+      },
+      {
+        "path": "endpoints/user_roles.py",
+        "line": 8,
+        "call": "query(db, \"SELECT i.id, i.name FROM roles i JOIN user_roles j ON i.id=j.role_id \"\n                     \"WHERE j.user_id=",
+        "candidates": [
+          {
+            "kb_id": "builtins.list",
+            "qualname": "list",
+            "score": 0.04,
+            "source_url": "https://docs.python.org/3/library/stdtypes.html#list"
+          },
+          {
+            "kb_id": "builtins.set",
+            "qualname": "set",
+            "score": 0.04,
+            "source_url": "https://docs.python.org/3/library/stdtypes.html#set"
+          },
+          {
+            "kb_id": "builtins.tuple",
+            "qualname": "tuple",
+            "score": 0.04,
+            "source_url": "https://docs.python.org/3/library/stdtypes.html#tuple"
+          }
+        ],
+        "status": "candidate_unselected"
+      }
+    ],
+    "kb_misses": [],
+    "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+    "coverage": {
+      "stdlib_calls": 0,
+      "in_kb": 0,
+      "ratio": null
+    }
+  },
+  "target_pythons": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+  ],
+  "external_ai_consent": false,
+  "grammar_coverage": {
+    "statements": 23,
+    "described": 23,
+    "unsupported": [],
+    "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+  },
+  "id": "da382409-9ebc-4055-bba0-f2abf7280f98",
+  "title": "PR #13 · Assign and revoke roles for users",
+  "prompt": "Assign and revoke roles for users",
+  "acceptance_criteria": "",
+  "requirements_text": "Assign and revoke roles for users",
+  "source": {
+    "repository": "BKplusSoftInc/api-python-codebase",
+    "base_commit": "186a5132f93c1ce6bd2d6a81d0a9c2e1345f1e9e",
+    "head_commit": "351aa4848b82e962b71e9a61504d09d063f0be1a",
+    "snapshot_kind": "github_pr",
+    "commit_verified": true,
+    "pr_url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/13",
+    "patch_unavailable": [],
+    "manual_repository": null,
+    "snapshot_sha256": "38aa832578e016a462041a8da110487ac99f91646be8ef28a083cae1f7aa5706"
+  },
+  "manifest": [
+    {
+      "path": "app.py",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 727,
+      "sha256": "65449c9cf54c6635b3f2e9772070f611d3db14b17c8c1f3227c7625536c2292b"
+    },
+    {
+      "path": "endpoints/user_roles.py",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 1145,
+      "sha256": "04ede24a7fe2aff51271a3bf1cc9a13ae4f09a56a9888257cd978d8d84890beb"
+    }
+  ],
+  "diff": {
+    "app.py": "@@ -1,3 +1,4 @@\n+from endpoints import user_roles\n from endpoints import permissions_crud\n from endpoints import roles_crud\n from endpoints import ban\n@@ -36,3 +37,5 @@ def health():\n roles_crud.mount(app)\n \n permissions_crud.mount(app)\n+\n+user_roles.mount(app)",
+    "endpoints/user_roles.py": "@@ -0,0 +1,25 @@\n+from core import identifier, one, query, required, route\n+from endpoints.user_crud import page\n+\n+\n+def list_items(db, request, body, user, token):\n+    parent_id = identifier(request, \"id\")\n+    required(one(db, \"SELECT id FROM users WHERE id=?\", parent_id))\n+    return query(db, \"SELECT i.id, i.name FROM roles i JOIN user_roles j ON i.id=j.role_id \"\n+                     \"WHERE j.user_id=? ORDER BY i.id LIMIT 100 OFFSET ?\", parent_id, page(request)).fetchall()\n+\n+\n+def assign(db, request, body, user, token):\n+    query(db, \"INSERT INTO user_roles (user_id, role_id) VALUES (?, ?) ON CONFLICT DO NOTHING\",\n+          identifier(request, \"id\"), identifier(request, \"target\"))\n+\n+\n+def revoke(db, request, body, user, token):\n+    query(db, \"DELETE FROM user_roles WHERE user_id=? AND role_id=?\",\n+          identifier(request, \"id\"), identifier(request, \"target\"))\n+\n+\n+def mount(app):\n+    route(app, \"GET\", \"/v1/users/{id}/roles\", list_items, scope=\"user_roles.read\")\n+    route(app, \"PUT\", \"/v1/users/{id}/roles/{target}\", assign, scope=\"superuser\", status=204)\n+    route(app, \"DELETE\", \"/v1/users/{id}/roles/{target}\", revoke, scope=\"superuser\", status=204)"
+  },
+  "changed_lines": {
+    "app.py": [
+      [
+        1,
+        1
+      ],
+      [
+        40,
+        41
+      ]
+    ],
+    "endpoints/user_roles.py": [
+      [
+        1,
+        25
+      ]
+    ]
+  },
+  "prompt_source": "reconstructed",
+  "ai_generated_files": [
+    "app.py",
+    "endpoints/user_roles.py"
+  ],
+  "files": [
+    {
+      "path": "app.py",
+      "content": "from endpoints import user_roles\nfrom endpoints import permissions_crud\nfrom endpoints import roles_crud\nfrom endpoints import ban\nfrom endpoints import activation\nfrom endpoints import user_crud\nfrom endpoints import change_password\nfrom endpoints import profile\nfrom endpoints import logout\nfrom endpoints import login\nfrom endpoints import registration\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"Base API\")\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n\nregistration.mount(app)\n\nlogin.mount(app)\n\nlogout.mount(app)\n\nprofile.mount(app)\n\nchange_password.mount(app)\n\nuser_crud.mount(app)\n\nactivation.mount(app)\n\nban.mount(app)\n\nroles_crud.mount(app)\n\npermissions_crud.mount(app)\n\nuser_roles.mount(app)\n"
+    },
+    {
+      "path": "endpoints/user_roles.py",
+      "content": "from core import identifier, one, query, required, route\nfrom endpoints.user_crud import page\n\n\ndef list_items(db, request, body, user, token):\n    parent_id = identifier(request, \"id\")\n    required(one(db, \"SELECT id FROM users WHERE id=?\", parent_id))\n    return query(db, \"SELECT i.id, i.name FROM roles i JOIN user_roles j ON i.id=j.role_id \"\n                     \"WHERE j.user_id=? ORDER BY i.id LIMIT 100 OFFSET ?\", parent_id, page(request)).fetchall()\n\n\ndef assign(db, request, body, user, token):\n    query(db, \"INSERT INTO user_roles (user_id, role_id) VALUES (?, ?) ON CONFLICT DO NOTHING\",\n          identifier(request, \"id\"), identifier(request, \"target\"))\n\n\ndef revoke(db, request, body, user, token):\n    query(db, \"DELETE FROM user_roles WHERE user_id=? AND role_id=?\",\n          identifier(request, \"id\"), identifier(request, \"target\"))\n\n\ndef mount(app):\n    route(app, \"GET\", \"/v1/users/{id}/roles\", list_items, scope=\"user_roles.read\")\n    route(app, \"PUT\", \"/v1/users/{id}/roles/{target}\", assign, scope=\"superuser\", status=204)\n    route(app, \"DELETE\", \"/v1/users/{id}/roles/{target}\", revoke, scope=\"superuser\", status=204)\n"
+    }
+  ],
+  "statements": [
+    {
+      "id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "Nhập `user_roles` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "app.py:2:2",
+      "path": "app.py",
+      "line": 2,
+      "end_line": 2,
+      "kind": "import",
+      "text": "Nhập `permissions_crud` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:3:3",
+      "path": "app.py",
+      "line": 3,
+      "end_line": 3,
+      "kind": "import",
+      "text": "Nhập `roles_crud` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:4:4",
+      "path": "app.py",
+      "line": 4,
+      "end_line": 4,
+      "kind": "import",
+      "text": "Nhập `ban` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:5:5",
+      "path": "app.py",
+      "line": 5,
+      "end_line": 5,
+      "kind": "import",
+      "text": "Nhập `activation` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:6:6",
+      "path": "app.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "import",
+      "text": "Nhập `user_crud` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:7:7",
+      "path": "app.py",
+      "line": 7,
+      "end_line": 7,
+      "kind": "import",
+      "text": "Nhập `change_password` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:8:8",
+      "path": "app.py",
+      "line": 8,
+      "end_line": 8,
+      "kind": "import",
+      "text": "Nhập `profile` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:9:9",
+      "path": "app.py",
+      "line": 9,
+      "end_line": 9,
+      "kind": "import",
+      "text": "Nhập `logout` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:10:10",
+      "path": "app.py",
+      "line": 10,
+      "end_line": 10,
+      "kind": "import",
+      "text": "Nhập `login` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:11:11",
+      "path": "app.py",
+      "line": 11,
+      "end_line": 11,
+      "kind": "import",
+      "text": "Nhập `registration` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:12:12",
+      "path": "app.py",
+      "line": 12,
+      "end_line": 12,
+      "kind": "import",
+      "text": "Nhập `FastAPI` từ module `fastapi`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:14:13",
+      "path": "app.py",
+      "line": 14,
+      "end_line": 14,
+      "kind": "assignment",
+      "text": "Gán giá trị `FastAPI(title='Base API')` cho `app`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:14:14",
+      "path": "app.py",
+      "line": 14,
+      "end_line": 14,
+      "kind": "call",
+      "text": "Gọi `FastAPI(title='Base API')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:18:15",
+      "path": "app.py",
+      "line": 18,
+      "end_line": 19,
+      "kind": "function",
+      "text": "Khai báo hàm `health()`. Được trang trí bởi `@app.get('/health')`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:19:16",
+      "path": "app.py",
+      "line": 19,
+      "end_line": 19,
+      "kind": "return",
+      "text": "Trả về `{'status': 'ok'}`.",
+      "source": "ast_rule",
+      "function_context": "health",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "app.py:18:15",
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:17:17",
+      "path": "app.py",
+      "line": 17,
+      "end_line": 17,
+      "kind": "call",
+      "text": "Gọi `app.get('/health')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "health",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:21:18",
+      "path": "app.py",
+      "line": 21,
+      "end_line": 21,
+      "kind": "call",
+      "text": "Gọi `registration.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:23:19",
+      "path": "app.py",
+      "line": 23,
+      "end_line": 23,
+      "kind": "call",
+      "text": "Gọi `login.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:25:20",
+      "path": "app.py",
+      "line": 25,
+      "end_line": 25,
+      "kind": "call",
+      "text": "Gọi `logout.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:27:21",
+      "path": "app.py",
+      "line": 27,
+      "end_line": 27,
+      "kind": "call",
+      "text": "Gọi `profile.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:29:22",
+      "path": "app.py",
+      "line": 29,
+      "end_line": 29,
+      "kind": "call",
+      "text": "Gọi `change_password.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:31:23",
+      "path": "app.py",
+      "line": 31,
+      "end_line": 31,
+      "kind": "call",
+      "text": "Gọi `user_crud.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:33:24",
+      "path": "app.py",
+      "line": 33,
+      "end_line": 33,
+      "kind": "call",
+      "text": "Gọi `activation.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:35:25",
+      "path": "app.py",
+      "line": 35,
+      "end_line": 35,
+      "kind": "call",
+      "text": "Gọi `ban.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:37:26",
+      "path": "app.py",
+      "line": 37,
+      "end_line": 37,
+      "kind": "call",
+      "text": "Gọi `roles_crud.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:39:27",
+      "path": "app.py",
+      "line": 39,
+      "end_line": 39,
+      "kind": "call",
+      "text": "Gọi `permissions_crud.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:41:28",
+      "path": "app.py",
+      "line": 41,
+      "end_line": 41,
+      "kind": "call",
+      "text": "Gọi `user_roles.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:1:1",
+      "path": "endpoints/user_roles.py",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "Nhập `identifier, one, query, required, route` từ module `core`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:2:2",
+      "path": "endpoints/user_roles.py",
+      "line": 2,
+      "end_line": 2,
+      "kind": "import",
+      "text": "Nhập `page` từ module `endpoints.user_crud`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:5:3",
+      "path": "endpoints/user_roles.py",
+      "line": 5,
+      "end_line": 9,
+      "kind": "function",
+      "text": "Khai báo hàm `list_items(db, request, body, user, token)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:6:4",
+      "path": "endpoints/user_roles.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "assignment",
+      "text": "Gán giá trị `identifier(request, 'id')` cho `parent_id`.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:6:5",
+      "path": "endpoints/user_roles.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:7:6",
+      "path": "endpoints/user_roles.py",
+      "line": 7,
+      "end_line": 7,
+      "kind": "call",
+      "text": "Gọi `required(one(db, 'SELECT id FROM users WHERE id=?', parent_id))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:7:7",
+      "path": "endpoints/user_roles.py",
+      "line": 7,
+      "end_line": 7,
+      "kind": "call",
+      "text": "Gọi `one(db, 'SELECT id FROM users WHERE id=?', parent_id)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:8:8",
+      "path": "endpoints/user_roles.py",
+      "line": 8,
+      "end_line": 9,
+      "kind": "return",
+      "text": "Trả về `query(db, 'SELECT i.id, i.name FROM roles i JOIN user_roles j ON i.id=j.role_id WHERE j.user_id=? ORDER BY i.id LIMIT 100 OFFSET ?', parent_id, page(request)).fetchall()`.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:8:9",
+      "path": "endpoints/user_roles.py",
+      "line": 8,
+      "end_line": 9,
+      "kind": "call",
+      "text": "Gọi `query(db, 'SELECT i.id, i.name FROM roles i JOIN user_roles j ON i.id=j.role_id WHERE j.user_id=? ORDER BY i.id LIMIT 100 OFFSET ?', parent_id, page(request)).fetchall()`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:8:10",
+      "path": "endpoints/user_roles.py",
+      "line": 8,
+      "end_line": 9,
+      "kind": "call",
+      "text": "Gọi `query(db, 'SELECT i.id, i.name FROM roles i JOIN user_roles j ON i.id=j.role_id WHERE j.user_id=? ORDER BY i.id LIMIT 100 OFFSET ?', parent_id, page(request))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:9:11",
+      "path": "endpoints/user_roles.py",
+      "line": 9,
+      "end_line": 9,
+      "kind": "call",
+      "text": "Gọi `page(request)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "list_items",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:5:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:12:12",
+      "path": "endpoints/user_roles.py",
+      "line": 12,
+      "end_line": 14,
+      "kind": "function",
+      "text": "Khai báo hàm `assign(db, request, body, user, token)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:13:13",
+      "path": "endpoints/user_roles.py",
+      "line": 13,
+      "end_line": 14,
+      "kind": "call",
+      "text": "Gọi `query(db, 'INSERT INTO user_roles (user_id, role_id) VALUES (?, ?) ON CONFLICT DO NOTHING', identifier(request, 'id'), identifier(request, 'target'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "assign",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:12:12",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:14:14",
+      "path": "endpoints/user_roles.py",
+      "line": 14,
+      "end_line": 14,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "assign",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:12:12",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:14:15",
+      "path": "endpoints/user_roles.py",
+      "line": 14,
+      "end_line": 14,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'target')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "assign",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:12:12",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:17:16",
+      "path": "endpoints/user_roles.py",
+      "line": 17,
+      "end_line": 19,
+      "kind": "function",
+      "text": "Khai báo hàm `revoke(db, request, body, user, token)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:18:17",
+      "path": "endpoints/user_roles.py",
+      "line": 18,
+      "end_line": 19,
+      "kind": "call",
+      "text": "Gọi `query(db, 'DELETE FROM user_roles WHERE user_id=? AND role_id=?', identifier(request, 'id'), identifier(request, 'target'))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "revoke",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:17:16",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:19:18",
+      "path": "endpoints/user_roles.py",
+      "line": 19,
+      "end_line": 19,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'id')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "revoke",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:17:16",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:19:19",
+      "path": "endpoints/user_roles.py",
+      "line": 19,
+      "end_line": 19,
+      "kind": "call",
+      "text": "Gọi `identifier(request, 'target')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "revoke",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:17:16",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:22:20",
+      "path": "endpoints/user_roles.py",
+      "line": 22,
+      "end_line": 25,
+      "kind": "function",
+      "text": "Khai báo hàm `mount(app)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:23:21",
+      "path": "endpoints/user_roles.py",
+      "line": 23,
+      "end_line": 23,
+      "kind": "call",
+      "text": "Gọi `route(app, 'GET', '/v1/users/{id}/roles', list_items, scope='user_roles.read')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "mount",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:22:20",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:24:22",
+      "path": "endpoints/user_roles.py",
+      "line": 24,
+      "end_line": 24,
+      "kind": "call",
+      "text": "Gọi `route(app, 'PUT', '/v1/users/{id}/roles/{target}', assign, scope='superuser', status=204)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "mount",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:22:20",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/user_roles.py:25:23",
+      "path": "endpoints/user_roles.py",
+      "line": 25,
+      "end_line": 25,
+      "kind": "call",
+      "text": "Gọi `route(app, 'DELETE', '/v1/users/{id}/roles/{target}', revoke, scope='superuser', status=204)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "mount",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/user_roles.py:22:20",
+      "ai_generated_scope": true,
+      "in_diff": true
+    }
+  ],
+  "trace_links": [
+    {
+      "id": "trace-1-endpoints/user_roles.py:24:22",
+      "requirement_index": 0,
+      "requirement": "Assign and revoke roles for users",
+      "statement_id": "endpoints/user_roles.py:24:22",
+      "path": "endpoints/user_roles.py",
+      "line": 24,
+      "score": 0.103,
+      "overlap_terms": [
+        "assign",
+        "roles",
+        "users"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-endpoints/user_roles.py:25:23",
+      "requirement_index": 0,
+      "requirement": "Assign and revoke roles for users",
+      "statement_id": "endpoints/user_roles.py:25:23",
+      "path": "endpoints/user_roles.py",
+      "line": 25,
+      "score": 0.103,
+      "overlap_terms": [
+        "revoke",
+        "roles",
+        "users"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-app.py:1:1",
+      "requirement_index": 0,
+      "requirement": "Assign and revoke roles for users",
+      "statement_id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "score": 0.1,
+      "overlap_terms": [
+        "roles"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-untraced-app.py:19:16",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{'status': 'ok'}`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "app.py:19:16",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-endpoints/user_roles.py:8:8",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `query(db, 'SELECT i.id, i.name FROM roles i JOIN user_roles j ON i.id=j.role_id WHERE j.user_id=? ORDER BY i.id LIMIT 100 OFFSET ?', parent_id, page(request)).fetchall()`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "endpoints/user_roles.py:8:8",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    }
+  ],
+  "call_edges": [
+    {
+      "from_path": "app.py",
+      "line": 41,
+      "to_path": "endpoints/user_roles.py",
+      "to_line": 22,
+      "symbol": "mount",
+      "resolution": "import"
+    }
+  ],
+  "created_at": "2026-12-08T02:54:36.775199+00:00",
+  "crosshair": {
+    "status": "not_run",
+    "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+  },
+  "snapshot_sha256": "38aa832578e016a462041a8da110487ac99f91646be8ef28a083cae1f7aa5706",
+  "validation_history": [],
+  "requirements_sha256": "abc31f48f5048544f08c2c812ebd05eb07e7d65a8e6bd2ca4c1797ef54e2cd13",
+  "root_review_id": "da382409-9ebc-4055-bba0-f2abf7280f98",
+  "repair_round": 0,
+  "max_repair_rounds": 3,
+  "children": [],
+  "analysis_mode": "local_heuristic",
+  "vlp": {
+    "model": "gpt-5.4-2026-03-05",
+    "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."
+  }
+}

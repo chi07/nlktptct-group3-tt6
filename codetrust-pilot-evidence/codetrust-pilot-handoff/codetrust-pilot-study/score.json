@@ -1,0 +1,70 @@
+{
+  "mode_results": {
+    "A": {
+      "planned": 64,
+      "completed": 0,
+      "timed_out": 0,
+      "excluded": 0,
+      "scored": 0,
+      "trace_correct": 0,
+      "trace_total": 0,
+      "trace_accuracy": null,
+      "median_trace_seconds": null,
+      "tp": null,
+      "fp": null,
+      "fn": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "median_active_seconds": null
+    },
+    "B": {
+      "planned": 64,
+      "completed": 0,
+      "timed_out": 0,
+      "excluded": 0,
+      "scored": 0,
+      "trace_correct": 0,
+      "trace_total": 0,
+      "trace_accuracy": null,
+      "median_trace_seconds": null,
+      "tp": null,
+      "fp": null,
+      "fn": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "median_active_seconds": null
+    },
+    "C": {
+      "planned": 64,
+      "completed": 0,
+      "timed_out": 0,
+      "excluded": 0,
+      "scored": 0,
+      "trace_correct": 0,
+      "trace_total": 0,
+      "trace_accuracy": null,
+      "median_trace_seconds": null,
+      "tp": null,
+      "fp": null,
+      "fn": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "median_active_seconds": null
+    }
+  },
+  "paired_active_time": {
+    "B_minus_A": {
+      "reviewer_pairs": 0,
+      "median_delta_seconds": null
+    },
+    "C_minus_A": {
+      "reviewer_pairs": 0,
+      "median_delta_seconds": null
+    }
+  },
+  "locked_oracles": 0,
+  "selected_prs": 32
+}

@@ -1,0 +1,32 @@
+{
+  "pr": "T06",
+  "head": "bafc644891e030a8aefe6cf03052d0f56849497d",
+  "repo": "api-typescript-codebase",
+  "criterion": "GET /v1/me trả hồ sơ của token hợp lệ, không có password hash. Thiếu token nhận 401.",
+  "diff": "diff --git a/src/app.ts b/src/app.ts\nindex d5f1d65..d315ffe 100644\n--- a/src/app.ts\n+++ b/src/app.ts\n@@ -1,3 +1,4 @@\n+import { mount as profile } from './endpoints/profile.js';\n import { mount as logout } from './endpoints/logout.js';\n import { mount as login } from './endpoints/login.js';\n import { mount as registration } from './endpoints/registration.js';\n@@ -10,4 +11,5 @@ app.get('/health', (_req, res) => res.json({ status: 'ok' }));\n registration(app);\n login(app);\n logout(app);\n+profile(app);\n app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\ndiff --git a/src/endpoints/profile.ts b/src/endpoints/profile.ts\nnew file mode 100644\nindex 0000000..6c2670b\n--- /dev/null\n+++ b/src/endpoints/profile.ts\n@@ -0,0 +1,7 @@\n+import type { Express } from 'express';\n+import { route } from '../core.js';\n+\n+\n+export function mount(app: Express) {\n+  route(app, 'get', '/v1/me', async (_db, _req, _body, user) => user);\n+}\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "src/app.ts",
+        "line": 14,
+        "score": 0.167,
+        "statement_id": "src/app.ts:14:17"
+      },
+      {
+        "path": "src/app.ts",
+        "line": 1,
+        "score": 0.111,
+        "statement_id": "src/app.ts:1:1"
+      },
+      {
+        "path": "src/endpoints/profile.ts",
+        "line": 6,
+        "score": 0.091,
+        "statement_id": "src/endpoints/profile.ts:6:23"
+      }
+    ],
+    "findings": [],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

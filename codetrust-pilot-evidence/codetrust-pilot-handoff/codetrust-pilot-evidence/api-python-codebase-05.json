@@ -1,0 +1,566 @@
+{
+  "api_checks": {
+    "kb": "codetrust-python-stdlib-kb",
+    "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+    "entries": 186,
+    "verified_with": [
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "pythons": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "violations": [],
+    "warnings": [],
+    "checked_calls": 0,
+    "unresolved": [
+      {
+        "path": "app.py",
+        "line": 9,
+        "call": "app.get(\"/health\")",
+        "candidates": [
+          {
+            "kb_id": "ast.get_source_segment",
+            "qualname": "ast.get_source_segment",
+            "score": 0.0909,
+            "source_url": "https://docs.python.org/3/library/ast.html#ast.get_source_segment"
+          },
+          {
+            "kb_id": "os.environ.get",
+            "qualname": "os.environ.get",
+            "score": 0.0769,
+            "source_url": "https://docs.python.org/3/library/os.html#os.environ"
+          }
+        ],
+        "status": "candidate_unselected"
+      }
+    ],
+    "kb_misses": [],
+    "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+    "coverage": {
+      "stdlib_calls": 0,
+      "in_kb": 0,
+      "ratio": null
+    }
+  },
+  "target_pythons": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+  ],
+  "external_ai_consent": false,
+  "grammar_coverage": {
+    "statements": 10,
+    "described": 10,
+    "unsupported": [],
+    "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+  },
+  "id": "ce6e6899-e0e0-4301-a163-3e4f61ad1ca6",
+  "title": "PR #5 · Revoke the current session on logout",
+  "prompt": "Revoke the current session on logout",
+  "acceptance_criteria": "",
+  "requirements_text": "Revoke the current session on logout",
+  "source": {
+    "repository": "BKplusSoftInc/api-python-codebase",
+    "base_commit": "7ff8ed0b63861dc8866085ec7f861472e596806c",
+    "head_commit": "21d75817d439c1128c7c95d7240e69c3eb344890",
+    "snapshot_kind": "github_pr",
+    "commit_verified": true,
+    "pr_url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/5",
+    "patch_unavailable": [],
+    "manual_repository": null,
+    "snapshot_sha256": "2a8f8c22c1600273a4b55707b98c929a7d5caaa145bba38b8751a7d80582fc05"
+  },
+  "manifest": [
+    {
+      "path": "app.py",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 279,
+      "sha256": "93b4e3c591c89beab60e63603f725df651bf56298befe357dbe727dafa2496b9"
+    },
+    {
+      "path": "endpoints/logout.py",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 223,
+      "sha256": "fe3c314de9ea98d3cfd3cc1489deec95f41e3e7924e3077e0783cd2413de6c7d"
+    }
+  ],
+  "diff": {
+    "app.py": "@@ -1,3 +1,4 @@\n+from endpoints import logout\n from endpoints import login\n from endpoints import registration\n from fastapi import FastAPI\n@@ -12,3 +13,5 @@ def health():\n registration.mount(app)\n \n login.mount(app)\n+\n+logout.mount(app)",
+    "endpoints/logout.py": "@@ -0,0 +1,9 @@\n+from core import query, route\n+\n+\n+def logout(db, request, body, user, token):\n+    query(db, \"DELETE FROM sessions WHERE token_hash=?\", token)\n+\n+\n+def mount(app):\n+    route(app, \"DELETE\", \"/v1/auth/session\", logout, status=204)"
+  },
+  "changed_lines": {
+    "app.py": [
+      [
+        1,
+        1
+      ],
+      [
+        16,
+        17
+      ]
+    ],
+    "endpoints/logout.py": [
+      [
+        1,
+        9
+      ]
+    ]
+  },
+  "prompt_source": "reconstructed",
+  "ai_generated_files": [
+    "app.py",
+    "endpoints/logout.py"
+  ],
+  "files": [
+    {
+      "path": "app.py",
+      "content": "from endpoints import logout\nfrom endpoints import login\nfrom endpoints import registration\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"Base API\")\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n\nregistration.mount(app)\n\nlogin.mount(app)\n\nlogout.mount(app)\n"
+    },
+    {
+      "path": "endpoints/logout.py",
+      "content": "from core import query, route\n\n\ndef logout(db, request, body, user, token):\n    query(db, \"DELETE FROM sessions WHERE token_hash=?\", token)\n\n\ndef mount(app):\n    route(app, \"DELETE\", \"/v1/auth/session\", logout, status=204)\n"
+    }
+  ],
+  "statements": [
+    {
+      "id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "Nhập `logout` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "app.py:2:2",
+      "path": "app.py",
+      "line": 2,
+      "end_line": 2,
+      "kind": "import",
+      "text": "Nhập `login` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:3:3",
+      "path": "app.py",
+      "line": 3,
+      "end_line": 3,
+      "kind": "import",
+      "text": "Nhập `registration` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:4:4",
+      "path": "app.py",
+      "line": 4,
+      "end_line": 4,
+      "kind": "import",
+      "text": "Nhập `FastAPI` từ module `fastapi`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:6:5",
+      "path": "app.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "assignment",
+      "text": "Gán giá trị `FastAPI(title='Base API')` cho `app`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:6:6",
+      "path": "app.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "call",
+      "text": "Gọi `FastAPI(title='Base API')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:10:7",
+      "path": "app.py",
+      "line": 10,
+      "end_line": 11,
+      "kind": "function",
+      "text": "Khai báo hàm `health()`. Được trang trí bởi `@app.get('/health')`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:11:8",
+      "path": "app.py",
+      "line": 11,
+      "end_line": 11,
+      "kind": "return",
+      "text": "Trả về `{'status': 'ok'}`.",
+      "source": "ast_rule",
+      "function_context": "health",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "app.py:10:7",
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:9:9",
+      "path": "app.py",
+      "line": 9,
+      "end_line": 9,
+      "kind": "call",
+      "text": "Gọi `app.get('/health')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "health",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:13:10",
+      "path": "app.py",
+      "line": 13,
+      "end_line": 13,
+      "kind": "call",
+      "text": "Gọi `registration.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:15:11",
+      "path": "app.py",
+      "line": 15,
+      "end_line": 15,
+      "kind": "call",
+      "text": "Gọi `login.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:17:12",
+      "path": "app.py",
+      "line": 17,
+      "end_line": 17,
+      "kind": "call",
+      "text": "Gọi `logout.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/logout.py:1:1",
+      "path": "endpoints/logout.py",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "Nhập `query, route` từ module `core`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/logout.py:4:2",
+      "path": "endpoints/logout.py",
+      "line": 4,
+      "end_line": 5,
+      "kind": "function",
+      "text": "Khai báo hàm `logout(db, request, body, user, token)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/logout.py:5:3",
+      "path": "endpoints/logout.py",
+      "line": 5,
+      "end_line": 5,
+      "kind": "call",
+      "text": "Gọi `query(db, 'DELETE FROM sessions WHERE token_hash=?', token)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "logout",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/logout.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/logout.py:8:4",
+      "path": "endpoints/logout.py",
+      "line": 8,
+      "end_line": 9,
+      "kind": "function",
+      "text": "Khai báo hàm `mount(app)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/logout.py:9:5",
+      "path": "endpoints/logout.py",
+      "line": 9,
+      "end_line": 9,
+      "kind": "call",
+      "text": "Gọi `route(app, 'DELETE', '/v1/auth/session', logout, status=204)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "mount",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/logout.py:8:4",
+      "ai_generated_scope": true,
+      "in_diff": true
+    }
+  ],
+  "trace_links": [
+    {
+      "id": "trace-1-app.py:1:1",
+      "requirement_index": 0,
+      "requirement": "Revoke the current session on logout",
+      "statement_id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "score": 0.125,
+      "overlap_terms": [
+        "logout"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-endpoints/logout.py:4:2",
+      "requirement_index": 0,
+      "requirement": "Revoke the current session on logout",
+      "statement_id": "endpoints/logout.py:4:2",
+      "path": "endpoints/logout.py",
+      "line": 4,
+      "score": 0.083,
+      "overlap_terms": [
+        "logout"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-endpoints/logout.py:9:5",
+      "requirement_index": 0,
+      "requirement": "Revoke the current session on logout",
+      "statement_id": "endpoints/logout.py:9:5",
+      "path": "endpoints/logout.py",
+      "line": 9,
+      "score": 0.077,
+      "overlap_terms": [
+        "logout",
+        "session"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-untraced-app.py:11:8",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{'status': 'ok'}`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "app.py:11:8",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    }
+  ],
+  "call_edges": [
+    {
+      "from_path": "app.py",
+      "line": 17,
+      "to_path": "endpoints/logout.py",
+      "to_line": 8,
+      "symbol": "mount",
+      "resolution": "import"
+    }
+  ],
+  "created_at": "2026-12-08T02:54:22.549396+00:00",
+  "crosshair": {
+    "status": "not_run",
+    "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+  },
+  "snapshot_sha256": "2a8f8c22c1600273a4b55707b98c929a7d5caaa145bba38b8751a7d80582fc05",
+  "validation_history": [],
+  "requirements_sha256": "b6bfb66ea7eb99a00507acb56b16f0f4188a2f118ec9d6b04db8c2b021dee304",
+  "root_review_id": "ce6e6899-e0e0-4301-a163-3e4f61ad1ca6",
+  "repair_round": 0,
+  "max_repair_rounds": 3,
+  "children": [],
+  "analysis_mode": "local_heuristic",
+  "vlp": {
+    "model": "gpt-5.4-2026-03-05",
+    "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."
+  }
+}

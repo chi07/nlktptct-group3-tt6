@@ -1,0 +1,40 @@
+{
+  "pr": "P01",
+  "head": "5b52721a9103369c33a28aa156d8ec4db0ae0b5c",
+  "repo": "api-python-codebase",
+  "criterion": "GET /health trả 200 khi khởi động API và cấu hình PostgreSQL chạy theo hướng dẫn.",
+  "diff": "diff --git a/.gitignore b/.gitignore\nnew file mode 100644\nindex 0000000..e4fe0c5\n--- /dev/null\n+++ b/.gitignore\n@@ -0,0 +1,5 @@\n+.env\n+.venv/\n+__pycache__/\n+node_modules/\n+dist/\ndiff --git a/app.py b/app.py\nnew file mode 100644\nindex 0000000..ffd8e89\n--- /dev/null\n+++ b/app.py\n@@ -0,0 +1,8 @@\n+from fastapi import FastAPI\n+\n+app = FastAPI(title=\"Base API\")\n+\n+\n+@app.get(\"/health\")\n+def health():\n+    return {\"status\": \"ok\"}\ndiff --git a/compose.yaml b/compose.yaml\nnew file mode 100644\nindex 0000000..5697190\n--- /dev/null\n+++ b/compose.yaml\n@@ -0,0 +1,13 @@\n+services:\n+  postgres:\n+    image: postgres:17\n+    environment:\n+      POSTGRES_USER: api\n+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}\n+      POSTGRES_DB: api\n+    ports:\n+      - \"127.0.0.1:5432:5432\"\n+    volumes:\n+      - postgres:/var/lib/postgresql/data\n+volumes:\n+  postgres:\ndiff --git a/requirements.txt b/requirements.txt\nnew file mode 100644\nindex 0000000..5275ade\n--- /dev/null\n+++ b/requirements.txt\n@@ -0,0 +1,3 @@\n+fastapi>=0.115,<1\n+psycopg[binary]>=3.2,<4\n+uvicorn>=0.34,<1\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "app.py",
+        "line": 1,
+        "score": 0.1,
+        "statement_id": "app.py:1:1"
+      },
+      {
+        "path": "app.py",
+        "line": 3,
+        "score": 0.071,
+        "statement_id": "app.py:3:2"
+      },
+      {
+        "path": "app.py",
+        "line": 3,
+        "score": 0.043,
+        "statement_id": "app.py:3:3"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-app.py:8:5",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{'status': 'ok'}`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "app.py",
+        "line": 8
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

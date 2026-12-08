@@ -1,0 +1,989 @@
+{
+  "api_checks": {
+    "kb": "codetrust-python-stdlib-kb",
+    "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+    "entries": 186,
+    "verified_with": [
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "pythons": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "violations": [],
+    "warnings": [],
+    "checked_calls": 0,
+    "unresolved": [],
+    "kb_misses": [],
+    "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+    "coverage": {
+      "stdlib_calls": 0,
+      "in_kb": 0,
+      "ratio": null
+    }
+  },
+  "target_pythons": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+  ],
+  "external_ai_consent": false,
+  "grammar_coverage": {
+    "statements": 29,
+    "described": 29,
+    "unsupported": [],
+    "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+  },
+  "id": "d995dee2-e408-4c2d-acf7-0644aaa814af",
+  "title": "PR #7 · Change passwords and revoke existing sessions",
+  "prompt": "Change passwords and revoke existing sessions",
+  "acceptance_criteria": "",
+  "requirements_text": "Change passwords and revoke existing sessions",
+  "source": {
+    "repository": "BKplusSoftInc/api-typescript-codebase",
+    "base_commit": "bafc644891e030a8aefe6cf03052d0f56849497d",
+    "head_commit": "5f265d2ed497038d38b2c08e77192b6500226cea",
+    "snapshot_kind": "github_pr",
+    "commit_verified": true,
+    "pr_url": "https://github.com/BKplusSoftInc/api-typescript-codebase/pull/7",
+    "patch_unavailable": [],
+    "manual_repository": null,
+    "snapshot_sha256": "8ec9748717a6dced2ea10b2f49109035f769d01a0608362cdb5ade5e016968a2"
+  },
+  "manifest": [
+    {
+      "path": "src/app.ts",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 663,
+      "sha256": "1303d9f89318963cc8c4259bdc1f29422368c9292b6e9faf5745af7d31ccdcd9"
+    },
+    {
+      "path": "src/endpoints/change-password.ts",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 896,
+      "sha256": "fd388258cc3d420fed9340b8eed199e1299c0e0a9f0d53b7aff777dacdbdc2f5"
+    }
+  ],
+  "diff": {
+    "src/app.ts": "@@ -1,3 +1,4 @@\n+import { mount as change_password } from './endpoints/change-password.js';\n import { mount as profile } from './endpoints/profile.js';\n import { mount as logout } from './endpoints/logout.js';\n import { mount as login } from './endpoints/login.js';\n@@ -12,4 +13,5 @@ registration(app);\n login(app);\n logout(app);\n profile(app);\n+change_password(app);\n app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');",
+    "src/endpoints/change-password.ts": "@@ -0,0 +1,16 @@\n+import type { Express } from 'express';\n+import { fail, field, newPassword, one, passwordHash, query, required, route, verify } from '../core.js';\n+\n+\n+export function mount(app: Express) {\n+  route(app, 'patch', '/v1/me/password', async (db, _req, body, user) => {\n+    const current = field(body, 'current_password');\n+    const replacement = newPassword(body, 'new_password');\n+    const row = required(await one<{ password_hash: string }>(db,\n+      'SELECT password_hash FROM users WHERE id=?', user.id));\n+    if (!await verify(current, row.password_hash)) fail(403, 'Current password is incorrect');\n+    if (current === replacement) fail(422, 'New password must differ from current password');\n+    await query(db, 'UPDATE users SET password_hash=? WHERE id=?', await passwordHash(replacement), user.id);\n+    await query(db, 'DELETE FROM sessions WHERE user_id=?', user.id);\n+  }, { status: 204 });\n+}"
+  },
+  "changed_lines": {
+    "src/app.ts": [
+      [
+        1,
+        1
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "src/endpoints/change-password.ts": [
+      [
+        1,
+        16
+      ]
+    ]
+  },
+  "prompt_source": "reconstructed",
+  "ai_generated_files": [
+    "src/app.ts",
+    "src/endpoints/change-password.ts"
+  ],
+  "files": [
+    {
+      "path": "src/app.ts",
+      "content": "import { mount as change_password } from './endpoints/change-password.js';\nimport { mount as profile } from './endpoints/profile.js';\nimport { mount as logout } from './endpoints/logout.js';\nimport { mount as login } from './endpoints/login.js';\nimport { mount as registration } from './endpoints/registration.js';\nimport express from 'express';\n\nconst app = express();\napp.disable('x-powered-by');\napp.use(express.json({ limit: '32kb' }));\napp.get('/health', (_req, res) => res.json({ status: 'ok' }));\nregistration(app);\nlogin(app);\nlogout(app);\nprofile(app);\nchange_password(app);\napp.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\n"
+    },
+    {
+      "path": "src/endpoints/change-password.ts",
+      "content": "import type { Express } from 'express';\nimport { fail, field, newPassword, one, passwordHash, query, required, route, verify } from '../core.js';\n\n\nexport function mount(app: Express) {\n  route(app, 'patch', '/v1/me/password', async (db, _req, body, user) => {\n    const current = field(body, 'current_password');\n    const replacement = newPassword(body, 'new_password');\n    const row = required(await one<{ password_hash: string }>(db,\n      'SELECT password_hash FROM users WHERE id=?', user.id));\n    if (!await verify(current, row.password_hash)) fail(403, 'Current password is incorrect');\n    if (current === replacement) fail(422, 'New password must differ from current password');\n    await query(db, 'UPDATE users SET password_hash=? WHERE id=?', await passwordHash(replacement), user.id);\n    await query(db, 'DELETE FROM sessions WHERE user_id=?', user.id);\n  }, { status: 204 });\n}\n"
+    }
+  ],
+  "statements": [
+    {
+      "id": "src/app.ts:1:1",
+      "path": "src/app.ts",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "import { mount as change_password } from './endpoints/change-password.js';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/app.ts:2:2",
+      "path": "src/app.ts",
+      "line": 2,
+      "end_line": 2,
+      "kind": "import",
+      "text": "import { mount as profile } from './endpoints/profile.js';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:3:3",
+      "path": "src/app.ts",
+      "line": 3,
+      "end_line": 3,
+      "kind": "import",
+      "text": "import { mount as logout } from './endpoints/logout.js';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:4:4",
+      "path": "src/app.ts",
+      "line": 4,
+      "end_line": 4,
+      "kind": "import",
+      "text": "import { mount as login } from './endpoints/login.js';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:5:5",
+      "path": "src/app.ts",
+      "line": 5,
+      "end_line": 5,
+      "kind": "import",
+      "text": "import { mount as registration } from './endpoints/registration.js';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:6:6",
+      "path": "src/app.ts",
+      "line": 6,
+      "end_line": 6,
+      "kind": "import",
+      "text": "import express from 'express';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:8:7",
+      "path": "src/app.ts",
+      "line": 8,
+      "end_line": 8,
+      "kind": "assignment",
+      "text": "const app = express();",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:8:8",
+      "path": "src/app.ts",
+      "line": 8,
+      "end_line": 8,
+      "kind": "call",
+      "text": "express()",
+      "parent_id": "src/app.ts:8:7",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:9:9",
+      "path": "src/app.ts",
+      "line": 9,
+      "end_line": 9,
+      "kind": "call",
+      "text": "app.disable('x-powered-by')",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:10:10",
+      "path": "src/app.ts",
+      "line": 10,
+      "end_line": 10,
+      "kind": "call",
+      "text": "app.use(express.json({ limit: '32kb' }))",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:10:11",
+      "path": "src/app.ts",
+      "line": 10,
+      "end_line": 10,
+      "kind": "call",
+      "text": "express.json({ limit: '32kb' })",
+      "parent_id": "src/app.ts:10:10",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:11:12",
+      "path": "src/app.ts",
+      "line": 11,
+      "end_line": 11,
+      "kind": "call",
+      "text": "app.get('/health', (_req, res) => res.json({ status: 'ok' }))",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:11:13",
+      "path": "src/app.ts",
+      "line": 11,
+      "end_line": 11,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số _req, res. Trả về `res.json({ status: 'ok' })`.",
+      "parent_id": "src/app.ts:11:12",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:11:14",
+      "path": "src/app.ts",
+      "line": 11,
+      "end_line": 11,
+      "kind": "call",
+      "text": "res.json({ status: 'ok' })",
+      "parent_id": "src/app.ts:11:13",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:12:15",
+      "path": "src/app.ts",
+      "line": 12,
+      "end_line": 12,
+      "kind": "call",
+      "text": "registration(app)",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:13:16",
+      "path": "src/app.ts",
+      "line": 13,
+      "end_line": 13,
+      "kind": "call",
+      "text": "login(app)",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:14:17",
+      "path": "src/app.ts",
+      "line": 14,
+      "end_line": 14,
+      "kind": "call",
+      "text": "logout(app)",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:15:18",
+      "path": "src/app.ts",
+      "line": 15,
+      "end_line": 15,
+      "kind": "call",
+      "text": "profile(app)",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:16:19",
+      "path": "src/app.ts",
+      "line": 16,
+      "end_line": 16,
+      "kind": "call",
+      "text": "change_password(app)",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/app.ts:17:20",
+      "path": "src/app.ts",
+      "line": 17,
+      "end_line": 17,
+      "kind": "call",
+      "text": "app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1')",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/app.ts:17:21",
+      "path": "src/app.ts",
+      "line": 17,
+      "end_line": 17,
+      "kind": "call",
+      "text": "Number(process.env.PORT ?? 8000)",
+      "parent_id": "src/app.ts:17:20",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "src/endpoints/change-password.ts:1:22",
+      "path": "src/endpoints/change-password.ts",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "import type { Express } from 'express';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:2:23",
+      "path": "src/endpoints/change-password.ts",
+      "line": 2,
+      "end_line": 2,
+      "kind": "import",
+      "text": "import { fail, field, newPassword, one, passwordHash, query, required, route, verify } from '../core.js';",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:5:24",
+      "path": "src/endpoints/change-password.ts",
+      "line": 5,
+      "end_line": 16,
+      "kind": "function",
+      "text": "Khai báo hàm mount với tham số app: Express.",
+      "parent_id": null,
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:6:25",
+      "path": "src/endpoints/change-password.ts",
+      "line": 6,
+      "end_line": 15,
+      "kind": "call",
+      "text": "route(app, 'patch', '/v1/me/password', async (db, _req, body, user) => {\n    const current = field(body, 'current_password');\n    const replacement = newPassword(body, 'new_password');\n    const row = required(await one<{ password_hash: string }>(db,\n      'SELECT password_hash FROM users WHERE id=?",
+      "parent_id": "src/endpoints/change-password.ts:5:24",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:6:26",
+      "path": "src/endpoints/change-password.ts",
+      "line": 6,
+      "end_line": 15,
+      "kind": "function",
+      "text": "Khai báo hàm (ẩn danh) với tham số db, _req, body, user.",
+      "parent_id": "src/endpoints/change-password.ts:6:25",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:7:27",
+      "path": "src/endpoints/change-password.ts",
+      "line": 7,
+      "end_line": 7,
+      "kind": "assignment",
+      "text": "const current = field(body, 'current_password');",
+      "parent_id": "src/endpoints/change-password.ts:6:26",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:7:28",
+      "path": "src/endpoints/change-password.ts",
+      "line": 7,
+      "end_line": 7,
+      "kind": "call",
+      "text": "field(body, 'current_password')",
+      "parent_id": "src/endpoints/change-password.ts:7:27",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:8:29",
+      "path": "src/endpoints/change-password.ts",
+      "line": 8,
+      "end_line": 8,
+      "kind": "assignment",
+      "text": "const replacement = newPassword(body, 'new_password');",
+      "parent_id": "src/endpoints/change-password.ts:6:26",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:8:30",
+      "path": "src/endpoints/change-password.ts",
+      "line": 8,
+      "end_line": 8,
+      "kind": "call",
+      "text": "newPassword(body, 'new_password')",
+      "parent_id": "src/endpoints/change-password.ts:8:29",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:9:31",
+      "path": "src/endpoints/change-password.ts",
+      "line": 9,
+      "end_line": 10,
+      "kind": "assignment",
+      "text": "const row = required(await one<{ password_hash: string }>(db,\n      'SELECT password_hash FROM users WHERE id=?', user.id));",
+      "parent_id": "src/endpoints/change-password.ts:6:26",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:9:32",
+      "path": "src/endpoints/change-password.ts",
+      "line": 9,
+      "end_line": 10,
+      "kind": "call",
+      "text": "required(await one<{ password_hash: string }>(db,\n      'SELECT password_hash FROM users WHERE id=?', user.id))",
+      "parent_id": "src/endpoints/change-password.ts:9:31",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:9:33",
+      "path": "src/endpoints/change-password.ts",
+      "line": 9,
+      "end_line": 10,
+      "kind": "await",
+      "text": "await one<{ password_hash: string }>(db,\n      'SELECT password_hash FROM users WHERE id=?', user.id)",
+      "parent_id": "src/endpoints/change-password.ts:9:32",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:9:34",
+      "path": "src/endpoints/change-password.ts",
+      "line": 9,
+      "end_line": 10,
+      "kind": "call",
+      "text": "one<{ password_hash: string }>(db,\n      'SELECT password_hash FROM users WHERE id=?', user.id)",
+      "parent_id": "src/endpoints/change-password.ts:9:33",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:11:35",
+      "path": "src/endpoints/change-password.ts",
+      "line": 11,
+      "end_line": 11,
+      "kind": "condition",
+      "text": "Kiểm tra `!await verify(current, row.password_hash)` để chọn nhánh if.",
+      "parent_id": "src/endpoints/change-password.ts:6:26",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:11:36",
+      "path": "src/endpoints/change-password.ts",
+      "line": 11,
+      "end_line": 11,
+      "kind": "await",
+      "text": "await verify(current, row.password_hash)",
+      "parent_id": "src/endpoints/change-password.ts:11:35",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:11:37",
+      "path": "src/endpoints/change-password.ts",
+      "line": 11,
+      "end_line": 11,
+      "kind": "call",
+      "text": "verify(current, row.password_hash)",
+      "parent_id": "src/endpoints/change-password.ts:11:36",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:11:38",
+      "path": "src/endpoints/change-password.ts",
+      "line": 11,
+      "end_line": 11,
+      "kind": "call",
+      "text": "fail(403, 'Current password is incorrect')",
+      "parent_id": "src/endpoints/change-password.ts:11:35",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:12:39",
+      "path": "src/endpoints/change-password.ts",
+      "line": 12,
+      "end_line": 12,
+      "kind": "condition",
+      "text": "Kiểm tra `current === replacement` để chọn nhánh if.",
+      "parent_id": "src/endpoints/change-password.ts:6:26",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:12:40",
+      "path": "src/endpoints/change-password.ts",
+      "line": 12,
+      "end_line": 12,
+      "kind": "call",
+      "text": "fail(422, 'New password must differ from current password')",
+      "parent_id": "src/endpoints/change-password.ts:12:39",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:13:41",
+      "path": "src/endpoints/change-password.ts",
+      "line": 13,
+      "end_line": 13,
+      "kind": "await",
+      "text": "await query(db, 'UPDATE users SET password_hash=? WHERE id=?', await passwordHash(replacement), user.id)",
+      "parent_id": "src/endpoints/change-password.ts:6:26",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:13:42",
+      "path": "src/endpoints/change-password.ts",
+      "line": 13,
+      "end_line": 13,
+      "kind": "call",
+      "text": "query(db, 'UPDATE users SET password_hash=? WHERE id=?', await passwordHash(replacement), user.id)",
+      "parent_id": "src/endpoints/change-password.ts:13:41",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:13:43",
+      "path": "src/endpoints/change-password.ts",
+      "line": 13,
+      "end_line": 13,
+      "kind": "await",
+      "text": "await passwordHash(replacement)",
+      "parent_id": "src/endpoints/change-password.ts:13:42",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:13:44",
+      "path": "src/endpoints/change-password.ts",
+      "line": 13,
+      "end_line": 13,
+      "kind": "call",
+      "text": "passwordHash(replacement)",
+      "parent_id": "src/endpoints/change-password.ts:13:43",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:14:45",
+      "path": "src/endpoints/change-password.ts",
+      "line": 14,
+      "end_line": 14,
+      "kind": "await",
+      "text": "await query(db, 'DELETE FROM sessions WHERE user_id=?', user.id)",
+      "parent_id": "src/endpoints/change-password.ts:6:26",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "src/endpoints/change-password.ts:14:46",
+      "path": "src/endpoints/change-password.ts",
+      "line": 14,
+      "end_line": 14,
+      "kind": "call",
+      "text": "query(db, 'DELETE FROM sessions WHERE user_id=?', user.id)",
+      "parent_id": "src/endpoints/change-password.ts:14:45",
+      "language": "typescript",
+      "source": "ast_rule",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "ai_generated_scope": true,
+      "in_diff": true
+    }
+  ],
+  "trace_links": [
+    {
+      "id": "trace-1-src/app.ts:16:19",
+      "requirement_index": 0,
+      "requirement": "Change passwords and revoke existing sessions",
+      "statement_id": "src/app.ts:16:19",
+      "path": "src/app.ts",
+      "line": 16,
+      "score": 0.125,
+      "overlap_terms": [
+        "change"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-src/app.ts:1:1",
+      "requirement_index": 0,
+      "requirement": "Change passwords and revoke existing sessions",
+      "statement_id": "src/app.ts:1:1",
+      "path": "src/app.ts",
+      "line": 1,
+      "score": 0.091,
+      "overlap_terms": [
+        "change"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-src/endpoints/change-password.ts:14:46",
+      "requirement_index": 0,
+      "requirement": "Change passwords and revoke existing sessions",
+      "statement_id": "src/endpoints/change-password.ts:14:46",
+      "path": "src/endpoints/change-password.ts",
+      "line": 14,
+      "score": 0.091,
+      "overlap_terms": [
+        "sessions"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-untraced-src/endpoints/change-password.ts:11:35",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!await verify(current, row.password_hash)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/endpoints/change-password.ts:11:35",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-src/endpoints/change-password.ts:12:39",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `current === replacement` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "src/endpoints/change-password.ts:12:39",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    }
+  ],
+  "call_edges": [],
+  "created_at": "2026-12-08T02:54:50.982646+00:00",
+  "crosshair": {
+    "status": "not_run",
+    "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+  },
+  "snapshot_sha256": "8ec9748717a6dced2ea10b2f49109035f769d01a0608362cdb5ade5e016968a2",
+  "validation_history": [],
+  "requirements_sha256": "83ba29408c521b36b675aacee3dbfb9262399eb5e3e961689fb31c586e1dcc87",
+  "root_review_id": "d995dee2-e408-4c2d-acf7-0644aaa814af",
+  "repair_round": 0,
+  "max_repair_rounds": 3,
+  "children": [],
+  "analysis_mode": "local_heuristic",
+  "vlp": {
+    "model": "gpt-5.4-2026-03-05",
+    "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."
+  }
+}

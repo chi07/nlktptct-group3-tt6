@@ -35,3 +35,27 @@ Tiêu chí đưa vào gồm công trình đề xuất hoặc đánh giá phươn
 | [Peffers và cộng sự, 2007](https://doi.org/10.2753/MIS0742-1222240302) | Phương pháp Design Science Research | Sáu hoạt động từ xác định vấn đề đến truyền đạt | Cấu trúc hóa chu trình xây dựng và kiểm tra CodeTrust |
 
 Hai bài Tool-Guided Repair và HyTri trong repo cung cấp bối cảnh sửa mã và triage. Các nghiên cứu về review theo diff và làm rõ yêu cầu ở trên gần với đơn vị đánh giá của CodeTrust hơn. Hiệu quả từ công trình khác không được dùng làm ước lượng hiệu quả tại BKplusSoft.
+
+## Từ nguồn đến quyết định và phép đo
+
+| Nguồn | Quyết định cho CodeTrust | Điều kiện và bằng chứng cần ở BKplusSoft |
+|---|---|---|
+| VLP §IV-B–C, Bảng I–II | Neo mệnh đề vào SHA và dòng diff. Dùng câu hỏi tại chỗ có sai lệch khả dĩ. | Kiểm tra có tiêu chí truy nguyên từ ticket. Đo định vị đúng và thời gian đến bằng chứng đúng theo RQ1. |
+| VLP §IV-D và §V-F | Kiểm chứng thuộc tính đã xác nhận. Tách ablation của dữ kiện phiên bản khỏi đo hiệu quả review. | Ghi tỷ lệ tiêu chí lập được hợp đồng, bằng chứng tăng thêm, timeout và unsupported theo RQ3. |
+| Microsoft và Google, modern code review | Dùng quy trình review đang vận hành làm baseline, ghi tìm ngữ cảnh và vòng trao đổi. | Xác nhận bằng phỏng vấn và nhật ký được duyệt. Tách thời gian xử lý của reviewer khỏi thời gian PR chờ. |
+| TiCoder và ClarifyGPT | Chuẩn bị ca biên và hỏi làm rõ đặc tả khi bằng chứng chưa đủ. | Ghi bao nhiêu nhận xét có bằng chứng và bao nhiêu lượt phải hỏi lại theo RQ2. |
+| Peffers và cộng sự | Nối vấn đề thực tế với thiết kế, phép đo và điều kiện phủ định giả thuyết. | Chốt ngưỡng ý nghĩa với đơn vị trước pilot. Báo kết quả âm tính cùng giới hạn hiệu lực. |
+
+Khi cập nhật lượt tìm, lưu từng dòng theo mẫu `ngày | cơ sở dữ liệu | truy vấn nguyên văn | số tìm thấy | số sau bỏ trùng | số giữ | lý do loại | liên kết`. Số không còn truy nguyên được ghi NA. Nhật ký ngày 07/12 là rà soát có định hướng.
+
+## Rà soát có thể lặp lại trên bộ PDF trong repo
+
+Phạm vi bổ sung là toàn bộ ba PDF trong `papers/` tại lần rà soát ngày 08/12/2026. Đây là rà soát hồ sơ cục bộ. Có 3 tài liệu đầu vào, 0 trùng, 3 giữ. Dùng tiêu chí: mô tả một bước trong luồng CodeTrust hoặc một đối chứng thiết kế liên quan đến sửa mã hay triage theo thay đổi.
+
+| PDF | Vị trí và nội dung giữ | Quyết định áp dụng |
+|---|---|---|
+| [VLP](../papers/2607.02333v1.pdf) | §IV-B và Bảng I về dịch cú pháp. §IV-C và Bảng II về truy vết và phân loại. §IV-D về verifier. §V-A–F về thiết kế đánh giá. | Nguồn trực tiếp cho chuỗi diễn giải, truy vết, xác nhận và kiểm chứng. Pass@1 chỉ là kết quả tham chiếu của thiết kế sinh mã. |
+| [Tool-Guided Retrieval-Augmented Repair](../papers/2607.21641v1.pdf) | Tóm tắt và phần phương pháp về vòng sửa mã C có tín hiệu công cụ. | Đối chiếu ý tưởng dùng tín hiệu kiểm tra để đề xuất bản sửa. Giữ SHA, diff và hợp đồng cố định khi kiểm tra lại. Giới hạn chuyển giao do ngôn ngữ, nhiệm vụ và đơn vị đo khác nhau. |
+| [HyTri](../papers/3832783.3837467.pdf) | Tóm tắt và phần phương pháp về triage lỗi CI bằng lập luận ngữ nghĩa và quy kết thay đổi. | Đối chiếu cách ưu tiên vị trí thay đổi. Đánh giá riêng việc định vị trong diff và việc kết luận hành vi đáp ứng tiêu chí. |
+
+Các số liệu của nhật ký tìm web cũ chưa đủ để phục dựng từng vòng sàng lọc. Dùng ba PDF trên như bộ nguồn cục bộ đã xác định. Danh sách 12 công trình là rà soát có định hướng bổ sung.

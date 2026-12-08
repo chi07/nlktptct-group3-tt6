@@ -1,0 +1,5 @@
+{
+  "case": "Q08",
+  "criterion": "Deduplication keeps values in first-occurrence order.",
+  "source": "def unique(values):\n    return list(dict.fromkeys(values))\n"
+}

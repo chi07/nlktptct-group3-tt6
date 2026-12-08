@@ -1,0 +1,82 @@
+{
+  "case": "Q01",
+  "criterion": "parse_limit('0') raises ValueError; positive values return an integer.",
+  "source": "def parse_limit(raw):\n    value = int(raw)\n    if value < 0:\n        raise ValueError('invalid limit')\n    return value\n",
+  "code_trust": {
+    "links": [
+      {
+        "id": "trace-1-fixture.py:4:5",
+        "requirement_index": 0,
+        "requirement": "parse_limit('0') raises ValueError; positive values return an integer.",
+        "statement_id": "fixture.py:4:5",
+        "path": "fixture.py",
+        "line": 4,
+        "score": 0.25,
+        "overlap_terms": [
+          "error",
+          "limit",
+          "value"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:1:1",
+        "requirement_index": 0,
+        "requirement": "parse_limit('0') raises ValueError; positive values return an integer.",
+        "statement_id": "fixture.py:1:1",
+        "path": "fixture.py",
+        "line": 1,
+        "score": 0.154,
+        "overlap_terms": [
+          "limit",
+          "parse"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:4:6",
+        "requirement_index": 0,
+        "requirement": "parse_limit('0') raises ValueError; positive values return an integer.",
+        "statement_id": "fixture.py:4:6",
+        "path": "fixture.py",
+        "line": 4,
+        "score": 0.12,
+        "overlap_terms": [
+          "error",
+          "limit",
+          "value"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-fixture.py:3:4",
+        "kind": "untraced_behavior",
+        "severity": "review",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `value < 0` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "requirement_index": null,
+        "statement_id": "fixture.py:3:4",
+        "validation": {
+          "status": "pending",
+          "note": ""
+        }
+      },
+      {
+        "id": "finding-untraced-fixture.py:5:7",
+        "kind": "untraced_behavior",
+        "severity": "review",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "requirement_index": null,
+        "statement_id": "fixture.py:5:7",
+        "validation": {
+          "status": "pending",
+          "note": ""
+        }
+      }
+    ]
+  }
+}

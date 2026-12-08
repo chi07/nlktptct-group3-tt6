@@ -1,0 +1,7 @@
+{
+  "pr": "P05",
+  "head": "21d75817d439c1128c7c95d7240e69c3eb344890",
+  "repo": "api-python-codebase",
+  "criterion": "Đăng xuất thu hồi session hiện tại và token đó không còn truy cập được API.",
+  "diff": "diff --git a/app.py b/app.py\nindex f261993..85a936f 100644\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,4 @@\n+from endpoints import logout\n from endpoints import login\n from endpoints import registration\n from fastapi import FastAPI\n@@ -12,3 +13,5 @@ def health():\n registration.mount(app)\n \n login.mount(app)\n+\n+logout.mount(app)\ndiff --git a/endpoints/logout.py b/endpoints/logout.py\nnew file mode 100644\nindex 0000000..3f828f0\n--- /dev/null\n+++ b/endpoints/logout.py\n@@ -0,0 +1,9 @@\n+from core import query, route\n+\n+\n+def logout(db, request, body, user, token):\n+    query(db, \"DELETE FROM sessions WHERE token_hash=?\", token)\n+\n+\n+def mount(app):\n+    route(app, \"DELETE\", \"/v1/auth/session\", logout, status=204)\n"
+}

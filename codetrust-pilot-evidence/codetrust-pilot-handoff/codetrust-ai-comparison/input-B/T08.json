@@ -1,0 +1,47 @@
+{
+  "pr": "T08",
+  "head": "a63937dd53b6ed64609c039cdf3c70d3b40f60ae",
+  "repo": "api-typescript-codebase",
+  "criterion": "CRUD user kiểm tra quyền theo hành động và bảo vệ tài khoản superuser khỏi cập nhật hoặc xóa qua endpoint.",
+  "diff": "diff --git a/src/app.ts b/src/app.ts\nindex d814a67..6cdd0f9 100644\n--- a/src/app.ts\n+++ b/src/app.ts\n@@ -1,3 +1,4 @@\n+import { mount as user_crud } from './endpoints/user-crud.js';\n import { mount as change_password } from './endpoints/change-password.js';\n import { mount as profile } from './endpoints/profile.js';\n import { mount as logout } from './endpoints/logout.js';\n@@ -14,4 +15,5 @@ login(app);\n logout(app);\n profile(app);\n change_password(app);\n+user_crud(app);\n app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\ndiff --git a/src/endpoints/user-crud.ts b/src/endpoints/user-crud.ts\nnew file mode 100644\nindex 0000000..6ad9e70\n--- /dev/null\n+++ b/src/endpoints/user-crud.ts\n@@ -0,0 +1,28 @@\n+import type { Express } from 'express';\n+import type { Request } from 'express';\n+import { USER_FIELDS, email, fail, identifier, newPassword, one, passwordHash, query, required, route } from '../core.js';\n+\n+\n+export function page(req: Request) {\n+  const raw = req.query.offset ?? '0';\n+  if (typeof raw !== 'string' || !/^\\d{1,9}$/.test(raw)) fail(422, 'Invalid offset');\n+  return Number(raw);\n+}\n+\n+export function mount(app: Express) {\n+  route(app, 'get', '/v1/users', async (db, req) =>\n+    (await query(db, `SELECT ${USER_FIELDS} FROM users ORDER BY id LIMIT 100 OFFSET ?`, page(req))).rows,\n+    { scope: 'users.read' });\n+  route(app, 'get', '/v1/users/:id', async (db, req) =>\n+    required(await one(db, `SELECT ${USER_FIELDS} FROM users WHERE id=?`, identifier(req, 'id'))),\n+    { scope: 'users.read' });\n+  route(app, 'post', '/v1/users', async (db, _req, body) =>\n+    one(db, `INSERT INTO users (email, password_hash) VALUES (?, ?) RETURNING ${USER_FIELDS}`,\n+      email(body), await passwordHash(newPassword(body))), { scope: 'users.create', status: 201 });\n+  route(app, 'patch', '/v1/users/:id', async (db, req, body) =>\n+    required(await one(db, `UPDATE users SET email=? WHERE id=? AND NOT superuser RETURNING ${USER_FIELDS}`,\n+      email(body), identifier(req, 'id'))), { scope: 'users.update' });\n+  route(app, 'delete', '/v1/users/:id', async (db, req) =>\n+    required(await one(db, 'DELETE FROM users WHERE id=? AND NOT superuser RETURNING id', identifier(req, 'id'))),\n+    { scope: 'users.delete', status: 204 });\n+}\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "src/app.ts",
+        "line": 18,
+        "score": 0.333,
+        "statement_id": "src/app.ts:18:21"
+      },
+      {
+        "path": "src/app.ts",
+        "line": 1,
+        "score": 0.222,
+        "statement_id": "src/app.ts:1:1"
+      },
+      {
+        "path": "src/endpoints/user-crud.ts",
+        "line": 17,
+        "score": 0.077,
+        "statement_id": "src/endpoints/user-crud.ts:17:44"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-src/endpoints/user-crud.ts:8:29",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `typeof raw !== 'string' || !/^\\d{1,9}$/.test(raw)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/user-crud.ts",
+        "line": 8
+      },
+      {
+        "id": "finding-untraced-src/endpoints/user-crud.ts:9:32",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `Number(raw)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/user-crud.ts",
+        "line": 9
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

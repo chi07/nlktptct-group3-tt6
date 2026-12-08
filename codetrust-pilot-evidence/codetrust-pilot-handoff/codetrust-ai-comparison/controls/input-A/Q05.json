@@ -1,0 +1,5 @@
+{
+  "case": "Q05",
+  "criterion": "Offset zero returns the first page of the given size.",
+  "source": "def page(values, size, offset):\n    return values[offset + 1:offset + size + 1]\n"
+}

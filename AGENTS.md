@@ -6,3 +6,5 @@
 - Cập nhật plan.md, CONTEXT.md và docs/implement_notes.md sau mỗi mốc đã kiểm chứng.
 - Từ thư mục gốc, chạy make run để mở ứng dụng và make test để kiểm thử. Chạy node --check codetrust/static/app.js để kiểm tra cú pháp giao diện.
 - Kiểm tra git status --short trước và sau khi sửa. Bảo toàn thay đổi đang có.
+
+- Báo cáo/slide LaTeX: `cd output/latex && latexmk -xelatex report.tex slides.tex`.

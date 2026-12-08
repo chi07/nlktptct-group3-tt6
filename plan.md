@@ -555,3 +555,25 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [ ] Đối chiếu trực tiếp bản hướng dẫn IT5440 và cập nhật bản Google Docs khi có bản nguồn xác nhận.
 
 - Thống nhất cách gọi **thực nghiệm cục bộ do nhóm thực hiện** trên 100 ca PR do nhóm xây dựng. Số liệu lấy từ lượt chạy thực tế và lưu theo SHA trong `reports/pr100/`.
+
+## Nghiệm thu mục tiêu 9,5 theo năm tiêu chí
+
+| Tiêu chí | Ưu tiên | Chủ trì | Bằng chứng cần có trước khi đóng |
+|---|---|---|---|
+| 1. Tài liệu | P0–P1 | Phạm Văn Chí | Hướng dẫn học phần chính thức, nhật ký truy vấn kiểm tra được, ma trận nguồn → quyết định → phép đo. Ma trận đã soạn trong docs/related_work.md. |
+| 2. Hiện trạng và RQ | P0 | Phạm Văn Chí, Nguyễn Minh Phương | Biên bản AS-IS xác nhận, nguồn tiêu chí PR, baseline và ba RQ gắn với điểm nghẽn quan sát được. |
+| 3. Thử nghiệm công cụ | P0–P1 | Trần Duy Mẫn, Nguyễn Nhật Minh, Lê Tuấn Đạt, Bùi Tú Hoàng, phụ trách S09 | Kết quả theo RQ đã có trong báo cáo. Còn nghiệm thu luồng HTTP/kiểm chứng và khóa môi trường tái lập. |
+| 4. Phương pháp | P0–P1 | Nguyễn Minh Phương, Trần Duy Mẫn | Phê duyệt và khóa giao thức, hai lượt chấm độc lập, oracle riêng, quy tắc phân xử và phân tích sai lệch giao thức. |
+| 5. Pilot doanh nghiệp | P0–P2 | Phạm Văn Chí và cả nhóm | Phiên reviewer người, dữ liệu ẩn danh theo phiên, báo cáo đối chứng, phụ lục tái lập và bản thảo theo RQ. P2 mở rộng PR nhiều thời điểm. |
+
+- [x] Soạn giao thức, câu hỏi khảo sát và mẫu dữ liệu tại docs/bkplussoft_human_protocol.md.
+- [x] Tổ chức kết luận thực nghiệm theo RQ, đồng bộ mẫu số API và ghi trạng thái FR-01 trong báo cáo LaTeX.
+- [ ] Tuần 1: hỏi chính thức về hướng dẫn học phần, xác nhận với BKplusSoft, khảo sát AS-IS, khóa lịch, mẫu và giao thức.
+- [ ] Tuần 2: diễn tập, chạy phiên theo phân công đã duyệt, khóa dữ liệu và oracle. Chạy lại kiểm thử trên môi trường có loopback và CrossHair.
+- [ ] Tuần 3: phân tích theo RQ, tái tính chỉ số từ dữ liệu gốc, kiểm chứng chéo bản thảo và cập nhật các trường NA.
+
+- [x] Đối chiếu 32 bản ghi hiện trạng, đánh dấu giới hạn dữ liệu và bổ sung kết quả vào báo cáo.
+- [x] Nghiệm thu cục bộ có quyền loopback và cô lập, tái lập PR100, CrossHair và API held-out, ghi cấu hình và kết quả tại docs/assessment_evidence.md.
+- [x] Đối chiếu toàn bộ ba bài PDF trong hồ sơ và ghi tiêu chí chọn bài, vị trí nguồn, quyết định sử dụng.
+- [ ] Xác nhận AS-IS và nguồn tiêu chí với đại diện doanh nghiệp. Đối chiếu baseline review với dữ liệu được duyệt.
+- [ ] Chốt hướng dẫn học phần, rà lại lịch sử truy vấn tài liệu và kiểm tra độc lập mẫu oracle nếu mở đợt nghiệm thu phương pháp.

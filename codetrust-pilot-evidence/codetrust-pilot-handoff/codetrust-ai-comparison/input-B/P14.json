@@ -1,0 +1,47 @@
+{
+  "pr": "P14",
+  "head": "06b0891b9f8bb905609dc4f90b450445cfa12e1b",
+  "repo": "api-python-codebase",
+  "criterion": "Gỡ permission khỏi role làm quyền tương ứng mất hiệu lực.",
+  "diff": "diff --git a/app.py b/app.py\nindex 48677fe..e7accbe 100644\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,4 @@\n+from endpoints import role_permissions\n from endpoints import user_roles\n from endpoints import permissions_crud\n from endpoints import roles_crud\n@@ -39,3 +40,5 @@ roles_crud.mount(app)\n permissions_crud.mount(app)\n \n user_roles.mount(app)\n+\n+role_permissions.mount(app)\ndiff --git a/endpoints/role_permissions.py b/endpoints/role_permissions.py\nnew file mode 100644\nindex 0000000..273b073\n--- /dev/null\n+++ b/endpoints/role_permissions.py\n@@ -0,0 +1,25 @@\n+from core import identifier, one, query, required, route\n+from endpoints.user_crud import page\n+\n+\n+def list_items(db, request, body, user, token):\n+    parent_id = identifier(request, \"id\")\n+    required(one(db, \"SELECT id FROM roles WHERE id=?\", parent_id))\n+    return query(db, \"SELECT i.id, i.name FROM permissions i JOIN role_permissions j ON i.id=j.permission_id \"\n+                     \"WHERE j.role_id=? ORDER BY i.id LIMIT 100 OFFSET ?\", parent_id, page(request)).fetchall()\n+\n+\n+def assign(db, request, body, user, token):\n+    query(db, \"INSERT INTO role_permissions (role_id, permission_id) VALUES (?, ?) ON CONFLICT DO NOTHING\",\n+          identifier(request, \"id\"), identifier(request, \"target\"))\n+\n+\n+def revoke(db, request, body, user, token):\n+    query(db, \"DELETE FROM role_permissions WHERE role_id=? AND permission_id=?\",\n+          identifier(request, \"id\"), identifier(request, \"target\"))\n+\n+\n+def mount(app):\n+    route(app, \"GET\", \"/v1/roles/{id}/permissions\", list_items, scope=\"role_permissions.read\")\n+    route(app, \"PUT\", \"/v1/roles/{id}/permissions/{target}\", assign, scope=\"superuser\", status=204)\n+    route(app, \"DELETE\", \"/v1/roles/{id}/permissions/{target}\", revoke, scope=\"superuser\", status=204)\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "endpoints/role_permissions.py",
+        "line": 24,
+        "score": 0.103,
+        "statement_id": "endpoints/role_permissions.py:24:22"
+      },
+      {
+        "path": "endpoints/role_permissions.py",
+        "line": 25,
+        "score": 0.103,
+        "statement_id": "endpoints/role_permissions.py:25:23"
+      },
+      {
+        "path": "app.py",
+        "line": 1,
+        "score": 0.1,
+        "statement_id": "app.py:1:1"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-app.py:20:17",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{'status': 'ok'}`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "app.py",
+        "line": 20
+      },
+      {
+        "id": "finding-untraced-endpoints/role_permissions.py:8:8",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `query(db, 'SELECT i.id, i.name FROM permissions i JOIN role_permissions j ON i.id=j.permission_id WHERE j.role_id=? ORDER BY i.id LIMIT 100 OFFSET ?', parent_id, page(request)).fetchall()`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "endpoints/role_permissions.py",
+        "line": 8
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

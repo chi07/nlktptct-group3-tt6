@@ -1,0 +1,40 @@
+{
+  "pr": "P03",
+  "head": "c61e6676a35cca8f924368f391a2fa69bafca571",
+  "repo": "api-python-codebase",
+  "criterion": "Đăng ký hợp lệ trả 201 và tạo tài khoản chưa kích hoạt.",
+  "diff": "diff --git a/app.py b/app.py\nindex ffd8e89..c1f30a4 100644\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,4 @@\n+from endpoints import registration\n from fastapi import FastAPI\n \n app = FastAPI(title=\"Base API\")\n@@ -6,3 +7,5 @@ app = FastAPI(title=\"Base API\")\n @app.get(\"/health\")\n def health():\n     return {\"status\": \"ok\"}\n+\n+registration.mount(app)\ndiff --git a/endpoints/registration.py b/endpoints/registration.py\nnew file mode 100644\nindex 0000000..e393f7a\n--- /dev/null\n+++ b/endpoints/registration.py\n@@ -0,0 +1,10 @@\n+from core import USER_FIELDS, email, new_password, one, password_hash, route\n+\n+\n+def register(db, request, body, user, token):\n+    return one(db, f\"INSERT INTO users (email, password_hash) VALUES (?, ?) RETURNING {USER_FIELDS}\",\n+               email(body), password_hash(new_password(body)))\n+\n+\n+def mount(app):\n+    route(app, \"POST\", \"/v1/auth/register\", register, authenticated=False, status=201)\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "endpoints/registration.py",
+        "line": 4,
+        "score": 0.2,
+        "statement_id": "endpoints/registration.py:4:2"
+      },
+      {
+        "path": "endpoints/registration.py",
+        "line": 1,
+        "score": 0.071,
+        "statement_id": "endpoints/registration.py:1:1"
+      },
+      {
+        "path": "endpoints/registration.py",
+        "line": 5,
+        "score": 0.059,
+        "statement_id": "endpoints/registration.py:5:3"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-app.py:9:6",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{'status': 'ok'}`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "app.py",
+        "line": 9
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

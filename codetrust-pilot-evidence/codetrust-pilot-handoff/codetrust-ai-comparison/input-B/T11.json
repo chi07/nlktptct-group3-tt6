@@ -1,0 +1,47 @@
+{
+  "pr": "T11",
+  "head": "ed0a982bec74309b1fadcf3de402686812f75d24",
+  "repo": "api-typescript-codebase",
+  "criterion": "Danh mục role hỗ trợ đọc theo quyền và chỉ superuser được tạo, sửa hoặc xóa role.",
+  "diff": "diff --git a/src/app.ts b/src/app.ts\nindex 01a9b8b..22396a5 100644\n--- a/src/app.ts\n+++ b/src/app.ts\n@@ -1,3 +1,4 @@\n+import { mount as roles_crud } from './endpoints/roles-crud.js';\n import { mount as ban } from './endpoints/ban.js';\n import { mount as activation } from './endpoints/activation.js';\n import { mount as user_crud } from './endpoints/user-crud.js';\n@@ -20,4 +21,5 @@ change_password(app);\n user_crud(app);\n activation(app);\n ban(app);\n+roles_crud(app);\n app.listen(Number(process.env.PORT ?? 8000), process.env.HOST ?? '127.0.0.1');\ndiff --git a/src/endpoints/roles-crud.ts b/src/endpoints/roles-crud.ts\nnew file mode 100644\nindex 0000000..4d2b5e9\n--- /dev/null\n+++ b/src/endpoints/roles-crud.ts\n@@ -0,0 +1,28 @@\n+import type { Express } from 'express';\n+import { fail, field, identifier, one, query, required, route, type Body } from '../core.js';\n+import { page } from './user-crud.js';\n+\n+\n+function name(body: Body) {\n+  const value = field(body, 'name');\n+  if (!/^[a-z][a-z0-9_-]{0,63}$/.test(value)) fail(422, 'Invalid name');\n+  return value;\n+}\n+\n+export function mount(app: Express) {\n+  route(app, 'get', '/v1/roles', async (db, req) =>\n+    (await query(db, 'SELECT id, name FROM roles ORDER BY id LIMIT 100 OFFSET ?', page(req))).rows,\n+    { scope: 'roles.read' });\n+  route(app, 'get', '/v1/roles/:id', async (db, req) =>\n+    required(await one(db, 'SELECT id, name FROM roles WHERE id=?', identifier(req, 'id'))),\n+    { scope: 'roles.read' });\n+  route(app, 'post', '/v1/roles', async (db, _req, body) =>\n+    one(db, 'INSERT INTO roles (name) VALUES (?) RETURNING id, name', name(body)),\n+    { scope: 'superuser', status: 201 });\n+  route(app, 'patch', '/v1/roles/:id', async (db, req, body) =>\n+    required(await one(db, 'UPDATE roles SET name=? WHERE id=? RETURNING id, name', name(body), identifier(req, 'id'))),\n+    { scope: 'superuser' });\n+  route(app, 'delete', '/v1/roles/:id', async (db, req) =>\n+    required(await one(db, 'DELETE FROM roles WHERE id=? RETURNING id', identifier(req, 'id'))),\n+    { scope: 'superuser', status: 204 });\n+}\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "src/app.ts",
+        "line": 24,
+        "score": 0.167,
+        "statement_id": "src/app.ts:24:27"
+      },
+      {
+        "path": "src/app.ts",
+        "line": 1,
+        "score": 0.111,
+        "statement_id": "src/app.ts:1:1"
+      },
+      {
+        "path": "src/endpoints/roles-crud.ts",
+        "line": 17,
+        "score": 0.091,
+        "statement_id": "src/endpoints/roles-crud.ts:17:50"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-src/endpoints/roles-crud.ts:8:36",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!/^[a-z][a-z0-9_-]{0,63}$/.test(value)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/roles-crud.ts",
+        "line": 8
+      },
+      {
+        "id": "finding-untraced-src/endpoints/roles-crud.ts:9:39",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/endpoints/roles-crud.ts",
+        "line": 9
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

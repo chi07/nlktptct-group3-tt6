@@ -1,0 +1,929 @@
+{
+  "api_checks": {
+    "kb": "codetrust-python-stdlib-kb",
+    "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+    "entries": 186,
+    "verified_with": [
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "pythons": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "violations": [],
+    "warnings": [],
+    "checked_calls": 0,
+    "unresolved": [
+      {
+        "path": "app.py",
+        "line": 11,
+        "call": "app.get(\"/health\")",
+        "candidates": [
+          {
+            "kb_id": "ast.get_source_segment",
+            "qualname": "ast.get_source_segment",
+            "score": 0.0909,
+            "source_url": "https://docs.python.org/3/library/ast.html#ast.get_source_segment"
+          },
+          {
+            "kb_id": "os.environ.get",
+            "qualname": "os.environ.get",
+            "score": 0.0769,
+            "source_url": "https://docs.python.org/3/library/os.html#os.environ"
+          }
+        ],
+        "status": "candidate_unselected"
+      }
+    ],
+    "kb_misses": [],
+    "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+    "coverage": {
+      "stdlib_calls": 0,
+      "in_kb": 0,
+      "ratio": null
+    }
+  },
+  "target_pythons": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+  ],
+  "external_ai_consent": false,
+  "grammar_coverage": {
+    "statements": 17,
+    "described": 17,
+    "unsupported": [],
+    "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+  },
+  "id": "8d9f269a-2d3a-48d7-8343-126ad116d72c",
+  "title": "PR #7 · Change passwords and revoke existing sessions",
+  "prompt": "Change passwords and revoke existing sessions",
+  "acceptance_criteria": "",
+  "requirements_text": "Change passwords and revoke existing sessions",
+  "source": {
+    "repository": "BKplusSoftInc/api-python-codebase",
+    "base_commit": "c4f6480d2924b9b17c3fe365d11b36897dac5281",
+    "head_commit": "adfe20b0caf4e5e70d7e53fa41ef869d751a592e",
+    "snapshot_kind": "github_pr",
+    "commit_verified": true,
+    "pr_url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/7",
+    "patch_unavailable": [],
+    "manual_repository": null,
+    "snapshot_sha256": "be3d0325aefd4a7aca24f5d6a02540f8482aa740c1b1ced4247d580e687c89de"
+  },
+  "manifest": [
+    {
+      "path": "app.py",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 395,
+      "sha256": "fe17a14ffdde65c4349855ab72a7abe1cbb955805aeb5c7cec9bb03465b28f83"
+    },
+    {
+      "path": "endpoints/change_password.py",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 772,
+      "sha256": "39a595a96d7fa353311a6c7d52bedaaf5961930112b7e6c1d889c2ee653cf6f1"
+    }
+  ],
+  "diff": {
+    "app.py": "@@ -1,3 +1,4 @@\n+from endpoints import change_password\n from endpoints import profile\n from endpoints import logout\n from endpoints import login\n@@ -18,3 +19,5 @@ def health():\n logout.mount(app)\n \n profile.mount(app)\n+\n+change_password.mount(app)",
+    "endpoints/change_password.py": "@@ -0,0 +1,17 @@\n+from core import fail, field, new_password, one, password_hash, query, route, verify\n+\n+\n+def change_password(db, request, body, user, token):\n+    current = field(body, \"current_password\")\n+    replacement = new_password(body, \"new_password\")\n+    row = one(db, \"SELECT password_hash FROM users WHERE id=?\", user[\"id\"])\n+    if not verify(current, row[\"password_hash\"]):\n+        fail(403, \"Current password is incorrect\")\n+    if current == replacement:\n+        fail(422, \"New password must differ from current password\")\n+    query(db, \"UPDATE users SET password_hash=? WHERE id=?\", password_hash(replacement), user[\"id\"])\n+    query(db, \"DELETE FROM sessions WHERE user_id=?\", user[\"id\"])\n+\n+\n+def mount(app):\n+    route(app, \"PATCH\", \"/v1/me/password\", change_password, status=204)"
+  },
+  "changed_lines": {
+    "app.py": [
+      [
+        1,
+        1
+      ],
+      [
+        22,
+        23
+      ]
+    ],
+    "endpoints/change_password.py": [
+      [
+        1,
+        17
+      ]
+    ]
+  },
+  "prompt_source": "reconstructed",
+  "ai_generated_files": [
+    "app.py",
+    "endpoints/change_password.py"
+  ],
+  "files": [
+    {
+      "path": "app.py",
+      "content": "from endpoints import change_password\nfrom endpoints import profile\nfrom endpoints import logout\nfrom endpoints import login\nfrom endpoints import registration\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"Base API\")\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n\nregistration.mount(app)\n\nlogin.mount(app)\n\nlogout.mount(app)\n\nprofile.mount(app)\n\nchange_password.mount(app)\n"
+    },
+    {
+      "path": "endpoints/change_password.py",
+      "content": "from core import fail, field, new_password, one, password_hash, query, route, verify\n\n\ndef change_password(db, request, body, user, token):\n    current = field(body, \"current_password\")\n    replacement = new_password(body, \"new_password\")\n    row = one(db, \"SELECT password_hash FROM users WHERE id=?\", user[\"id\"])\n    if not verify(current, row[\"password_hash\"]):\n        fail(403, \"Current password is incorrect\")\n    if current == replacement:\n        fail(422, \"New password must differ from current password\")\n    query(db, \"UPDATE users SET password_hash=? WHERE id=?\", password_hash(replacement), user[\"id\"])\n    query(db, \"DELETE FROM sessions WHERE user_id=?\", user[\"id\"])\n\n\ndef mount(app):\n    route(app, \"PATCH\", \"/v1/me/password\", change_password, status=204)\n"
+    }
+  ],
+  "statements": [
+    {
+      "id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "Nhập `change_password` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "app.py:2:2",
+      "path": "app.py",
+      "line": 2,
+      "end_line": 2,
+      "kind": "import",
+      "text": "Nhập `profile` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:3:3",
+      "path": "app.py",
+      "line": 3,
+      "end_line": 3,
+      "kind": "import",
+      "text": "Nhập `logout` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:4:4",
+      "path": "app.py",
+      "line": 4,
+      "end_line": 4,
+      "kind": "import",
+      "text": "Nhập `login` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:5:5",
+      "path": "app.py",
+      "line": 5,
+      "end_line": 5,
+      "kind": "import",
+      "text": "Nhập `registration` từ module `endpoints`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:6:6",
+      "path": "app.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "import",
+      "text": "Nhập `FastAPI` từ module `fastapi`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:8:7",
+      "path": "app.py",
+      "line": 8,
+      "end_line": 8,
+      "kind": "assignment",
+      "text": "Gán giá trị `FastAPI(title='Base API')` cho `app`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:8:8",
+      "path": "app.py",
+      "line": 8,
+      "end_line": 8,
+      "kind": "call",
+      "text": "Gọi `FastAPI(title='Base API')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:12:9",
+      "path": "app.py",
+      "line": 12,
+      "end_line": 13,
+      "kind": "function",
+      "text": "Khai báo hàm `health()`. Được trang trí bởi `@app.get('/health')`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:13:10",
+      "path": "app.py",
+      "line": 13,
+      "end_line": 13,
+      "kind": "return",
+      "text": "Trả về `{'status': 'ok'}`.",
+      "source": "ast_rule",
+      "function_context": "health",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "app.py:12:9",
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:11:11",
+      "path": "app.py",
+      "line": 11,
+      "end_line": 11,
+      "kind": "call",
+      "text": "Gọi `app.get('/health')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "health",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:15:12",
+      "path": "app.py",
+      "line": 15,
+      "end_line": 15,
+      "kind": "call",
+      "text": "Gọi `registration.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:17:13",
+      "path": "app.py",
+      "line": 17,
+      "end_line": 17,
+      "kind": "call",
+      "text": "Gọi `login.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:19:14",
+      "path": "app.py",
+      "line": 19,
+      "end_line": 19,
+      "kind": "call",
+      "text": "Gọi `logout.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:21:15",
+      "path": "app.py",
+      "line": 21,
+      "end_line": 21,
+      "kind": "call",
+      "text": "Gọi `profile.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": false
+    },
+    {
+      "id": "app.py:23:16",
+      "path": "app.py",
+      "line": 23,
+      "end_line": 23,
+      "kind": "call",
+      "text": "Gọi `change_password.mount(app)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:1:1",
+      "path": "endpoints/change_password.py",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "Nhập `fail, field, new_password, one, password_hash, query, route, verify` từ module `core`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:4:2",
+      "path": "endpoints/change_password.py",
+      "line": 4,
+      "end_line": 13,
+      "kind": "function",
+      "text": "Khai báo hàm `change_password(db, request, body, user, token)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:5:3",
+      "path": "endpoints/change_password.py",
+      "line": 5,
+      "end_line": 5,
+      "kind": "assignment",
+      "text": "Gán giá trị `field(body, 'current_password')` cho `current`.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:5:4",
+      "path": "endpoints/change_password.py",
+      "line": 5,
+      "end_line": 5,
+      "kind": "call",
+      "text": "Gọi `field(body, 'current_password')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:6:5",
+      "path": "endpoints/change_password.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "assignment",
+      "text": "Gán giá trị `new_password(body, 'new_password')` cho `replacement`.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:6:6",
+      "path": "endpoints/change_password.py",
+      "line": 6,
+      "end_line": 6,
+      "kind": "call",
+      "text": "Gọi `new_password(body, 'new_password')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:7:7",
+      "path": "endpoints/change_password.py",
+      "line": 7,
+      "end_line": 7,
+      "kind": "assignment",
+      "text": "Gán giá trị `one(db, 'SELECT password_hash FROM users WHERE id=?', user['id'])` cho `row`.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:7:8",
+      "path": "endpoints/change_password.py",
+      "line": 7,
+      "end_line": 7,
+      "kind": "call",
+      "text": "Gọi `one(db, 'SELECT password_hash FROM users WHERE id=?', user['id'])`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:8:9",
+      "path": "endpoints/change_password.py",
+      "line": 8,
+      "end_line": 9,
+      "kind": "condition",
+      "text": "Nếu `not verify(current, row['password_hash'])` thì thực hiện nhánh điều kiện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:8:10",
+      "path": "endpoints/change_password.py",
+      "line": 8,
+      "end_line": 8,
+      "kind": "call",
+      "text": "Gọi `verify(current, row['password_hash'])`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:8:9",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:9:11",
+      "path": "endpoints/change_password.py",
+      "line": 9,
+      "end_line": 9,
+      "kind": "call",
+      "text": "Gọi `fail(403, 'Current password is incorrect')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:8:9",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:10:12",
+      "path": "endpoints/change_password.py",
+      "line": 10,
+      "end_line": 11,
+      "kind": "condition",
+      "text": "Nếu `current == replacement` thì thực hiện nhánh điều kiện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:11:13",
+      "path": "endpoints/change_password.py",
+      "line": 11,
+      "end_line": 11,
+      "kind": "call",
+      "text": "Gọi `fail(422, 'New password must differ from current password')`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:10:12",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:12:14",
+      "path": "endpoints/change_password.py",
+      "line": 12,
+      "end_line": 12,
+      "kind": "call",
+      "text": "Gọi `query(db, 'UPDATE users SET password_hash=? WHERE id=?', password_hash(replacement), user['id'])`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:12:15",
+      "path": "endpoints/change_password.py",
+      "line": 12,
+      "end_line": 12,
+      "kind": "call",
+      "text": "Gọi `password_hash(replacement)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:13:16",
+      "path": "endpoints/change_password.py",
+      "line": 13,
+      "end_line": 13,
+      "kind": "call",
+      "text": "Gọi `query(db, 'DELETE FROM sessions WHERE user_id=?', user['id'])`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "change_password",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:4:2",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:16:17",
+      "path": "endpoints/change_password.py",
+      "line": 16,
+      "end_line": 17,
+      "kind": "function",
+      "text": "Khai báo hàm `mount(app)`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "endpoints/change_password.py:17:18",
+      "path": "endpoints/change_password.py",
+      "line": 17,
+      "end_line": 17,
+      "kind": "call",
+      "text": "Gọi `route(app, 'PATCH', '/v1/me/password', change_password, status=204)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "mount",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "endpoints/change_password.py:16:17",
+      "ai_generated_scope": true,
+      "in_diff": true
+    }
+  ],
+  "trace_links": [
+    {
+      "id": "trace-1-app.py:1:1",
+      "requirement_index": 0,
+      "requirement": "Change passwords and revoke existing sessions",
+      "statement_id": "app.py:1:1",
+      "path": "app.py",
+      "line": 1,
+      "score": 0.1,
+      "overlap_terms": [
+        "change"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-endpoints/change_password.py:4:2",
+      "requirement_index": 0,
+      "requirement": "Change passwords and revoke existing sessions",
+      "statement_id": "endpoints/change_password.py:4:2",
+      "path": "endpoints/change_password.py",
+      "line": 4,
+      "score": 0.071,
+      "overlap_terms": [
+        "change"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-app.py:23:16",
+      "requirement_index": 0,
+      "requirement": "Change passwords and revoke existing sessions",
+      "statement_id": "app.py:23:16",
+      "path": "app.py",
+      "line": 23,
+      "score": 0.042,
+      "overlap_terms": [
+        "change"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-untraced-app.py:13:10",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{'status': 'ok'}`. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "app.py:13:10",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-endpoints/change_password.py:8:9",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not verify(current, row['password_hash'])` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "endpoints/change_password.py:8:9",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "finding-untraced-endpoints/change_password.py:10:12",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `current == replacement` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "endpoints/change_password.py:10:12",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    }
+  ],
+  "call_edges": [
+    {
+      "from_path": "app.py",
+      "line": 23,
+      "to_path": "endpoints/change_password.py",
+      "to_line": 16,
+      "symbol": "mount",
+      "resolution": "import"
+    }
+  ],
+  "created_at": "2026-12-08T02:54:26.884654+00:00",
+  "crosshair": {
+    "status": "not_run",
+    "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+  },
+  "snapshot_sha256": "be3d0325aefd4a7aca24f5d6a02540f8482aa740c1b1ced4247d580e687c89de",
+  "validation_history": [],
+  "requirements_sha256": "83ba29408c521b36b675aacee3dbfb9262399eb5e3e961689fb31c586e1dcc87",
+  "root_review_id": "8d9f269a-2d3a-48d7-8343-126ad116d72c",
+  "repair_round": 0,
+  "max_repair_rounds": 3,
+  "children": [],
+  "analysis_mode": "local_heuristic",
+  "vlp": {
+    "model": "gpt-5.4-2026-03-05",
+    "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."
+  }
+}

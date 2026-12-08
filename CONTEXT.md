@@ -143,3 +143,14 @@ Báo cáo nhóm trên Google Docs đã lưu. Báo cáo mô tả CodeTrust trong 
 - `reports/pr100/` chứa bundle, manifest, oracle và đầu ra. Thực nghiệm của nhóm chạy trên 100 ca PR do nhóm xây dựng, mỗi ca có cặp base/head trong Git, gồm 70 ca dương và 30 đối chứng. RQ1 đạt P 36,4%, R 50,0%. Proxy RQ2 có 0 TP, 20 FP và 70 FN. CrossHair trả 10 phản ví dụ và 10 `confirmed_all_paths` trên 20 ca ngưỡng đã hình thức hóa thủ công.
 - Chưa mở PR trên GitHub. `gh auth status` báo token không hợp lệ. Chưa có phiên review BKplusSoft hay phép so A/B/C trên 100 PR. Dùng mẫu chấm sau khi có dữ liệu được cấp quyền.
 - `make test` chạy 160 lượt, 1 skip. `make run` trả HTTP cho trang chính và PR mẫu trên localhost. `node --check` đạt. Hai lệnh cần bind localhost hoặc sandbox con đã được chạy với quyền môi trường tương ứng.
+
+## Hoàn thiện hồ sơ thực nghiệm ngày 08/12/2026
+
+- Phạm vi lần này là báo cáo và bằng chứng đánh giá, bỏ qua slide. Bản cập nhật là nguồn LaTeX và PDF báo cáo.
+- Giao thức pilot người và biểu mẫu khảo sát ở `docs/bkplussoft_human_protocol.md`. Còn chờ hướng dẫn học phần, xác nhận doanh nghiệp, lịch reviewer và dữ liệu thật. Chưa mở phiên reviewer người.
+- Báo cáo có phần trả lời RQ1–RQ3, giả thuyết triển khai, giới hạn bằng chứng và mẫu số API 772/822 khớp JSON hiện lưu.
+
+## Nghiệm thu lại bốn tiêu chí ngày 08/12/2026
+
+- `docs/assessment_evidence.md` lưu hiện trạng quan sát từ metadata, tiêu chí bác bỏ và kết quả tái chạy. Khảo sát phỏng vấn và baseline dài hạn vẫn chờ xác nhận.
+- Lượt cục bộ với quyền loopback và cơ chế cô lập đạt 159/160, 1 skip. Trang chính và API mẫu trả HTTP 200. PR100, API held-out và CrossHair khớp số đếm gốc. Quét độ phủ API cho mã hiện hành là 920/979, tách khỏi mẫu số lịch sử 772/822.

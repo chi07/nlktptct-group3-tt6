@@ -1,0 +1,243 @@
+{
+  "pr": "P02",
+  "head": "6ca93b0be99f38078d9192947b76069ff8cc4bad",
+  "repo": "api-python-codebase",
+  "criterion": "Migration tạo bảng định danh và quan hệ có ràng buộc. Session liên kết user và credential được lưu dưới dạng hash.",
+  "diff": "diff --git a/core.py b/core.py\nnew file mode 100644\nindex 0000000..7668734\n--- /dev/null\n+++ b/core.py\n@@ -0,0 +1,128 @@\n+import hashlib\n+import hmac\n+import os\n+import re\n+import secrets\n+from contextlib import contextmanager\n+from uuid import UUID\n+\n+import psycopg\n+from fastapi import Body, HTTPException, Request, Response\n+from psycopg.rows import dict_row\n+\n+USER_FIELDS = \"id, email, active, banned, superuser\"\n+PERMISSIONS = \"\"\"\n+    SELECT DISTINCT p.name FROM user_roles ur\n+    JOIN role_permissions rp ON rp.role_id = ur.role_id\n+    JOIN permissions p ON p.id = rp.permission_id\n+    WHERE ur.user_id = ?\n+\"\"\"\n+\n+\n+@contextmanager\n+def connection():\n+    with psycopg.connect(os.environ[\"DATABASE_URL\"], row_factory=dict_row) as db:\n+        yield db\n+\n+\n+def query(db, sql, *params):\n+    return db.execute(sql.replace(\"?\", \"%s\"), params)\n+\n+\n+def one(db, sql, *params):\n+    return query(db, sql, *params).fetchone()\n+\n+\n+def digest(token):\n+    return hashlib.sha256(token.encode()).hexdigest()\n+\n+\n+def password_hash(password, salt=None):\n+    salt = salt or secrets.token_bytes(16)\n+    key = hashlib.scrypt(password.encode(), salt=salt, n=32768, r=8, p=1,\n+                         dklen=64, maxmem=64 * 1024 * 1024)\n+    return f\"{salt.hex()}:{key.hex()}\"\n+\n+\n+def verify(password, encoded):\n+    salt = bytes.fromhex(encoded.split(\":\")[0])\n+    return hmac.compare_digest(password_hash(password, salt), encoded)\n+\n+\n+def fail(status, detail):\n+    raise HTTPException(status, detail)\n+\n+\n+def field(body, key):\n+    value = body.get(key)\n+    if not isinstance(value, str) or not value or len(value.encode(\"utf-8\", \"replace\")) > 254 or \"\\x00\" in value:\n+        fail(422, f\"Invalid {key}\")\n+    return value\n+\n+\n+def email(body):\n+    value = field(body, \"email\").strip().lower()\n+    if not re.fullmatch(r\"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+\", value):\n+        fail(422, \"Invalid email\")\n+    return value\n+\n+\n+def new_password(body, key=\"password\"):\n+    value = field(body, key)\n+    if len(value) < 12:\n+        fail(422, \"Password must have at least 12 characters\")\n+    return value\n+\n+\n+def identifier(request, key):\n+    value = request.path_params[key]\n+    if not re.fullmatch(r\"[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}\", value):\n+        fail(422, f\"Invalid {key}\")\n+    return UUID(value)\n+\n+\n+def required(row):\n+    if row is None:\n+        fail(404, \"Resource not found\")\n+    return row\n+\n+\n+def principal(db, request):\n+    match = re.fullmatch(r\"Bearer ([0-9a-f]{64})\", request.headers.get(\"authorization\", \"\"), re.I)\n+    if not match:\n+        fail(401, \"Authentication required\")\n+    token_hash = digest(match[1])\n+    user = one(db, f\"SELECT {USER_FIELDS} FROM users WHERE id = (\"\n+                   \"SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>now()) FOR UPDATE\",\n+               token_hash)\n+    if not user or not user[\"active\"] or user[\"banned\"] or not one(\n+        db, \"SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()\", token_hash\n+    ):\n+        fail(401, \"Authentication required\")\n+    return user, token_hash\n+\n+\n+def route(app, method, path, handler, *, authenticated=True, scope=None, status=200):\n+    def run(request, body):\n+        try:\n+            with connection() as db:\n+                user, token = principal(db, request) if authenticated else (None, None)\n+                if scope and not user[\"superuser\"]:\n+                    grants = query(db, PERMISSIONS, user[\"id\"]).fetchall()\n+                    if not any(grant[\"name\"] == scope for grant in grants):\n+                        fail(403, \"Permission denied\")\n+                result = handler(db, request, body, user, token)\n+            return Response(status_code=204) if status == 204 else result\n+        except (psycopg.errors.UniqueViolation, psycopg.errors.DeadlockDetected) as exc:\n+            raise HTTPException(409, \"Conflicting operation\") from exc\n+        except psycopg.errors.ForeignKeyViolation as exc:\n+            raise HTTPException(404, \"Related resource not found\") from exc\n+\n+    def read(request: Request):\n+        return run(request, {})\n+\n+    def write(request: Request, body: dict = Body(...)):\n+        return run(request, body)\n+\n+    app.add_api_route(path, write if method in (\"POST\", \"PATCH\") else read,\n+                      methods=[method], status_code=status, name=handler.__name__)\ndiff --git a/migrations/001_identity.sql b/migrations/001_identity.sql\nnew file mode 100644\nindex 0000000..eeccd10\n--- /dev/null\n+++ b/migrations/001_identity.sql\n@@ -0,0 +1,41 @@\n+BEGIN;\n+\n+CREATE TABLE users (\n+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n+    email text NOT NULL UNIQUE CHECK (length(email) <= 254),\n+    password_hash text NOT NULL,\n+    active boolean NOT NULL DEFAULT false,\n+    banned boolean NOT NULL DEFAULT false,\n+    superuser boolean NOT NULL DEFAULT false\n+);\n+\n+CREATE TABLE sessions (\n+    token_hash text PRIMARY KEY,\n+    user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,\n+    expires_at timestamptz NOT NULL DEFAULT (now() + interval '12 hours')\n+);\n+CREATE INDEX sessions_user_id_idx ON sessions (user_id);\n+CREATE INDEX sessions_expires_at_idx ON sessions (expires_at);\n+\n+CREATE TABLE roles (\n+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n+    name text NOT NULL UNIQUE\n+);\n+CREATE TABLE permissions (\n+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n+    name text NOT NULL UNIQUE\n+);\n+CREATE TABLE user_roles (\n+    user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,\n+    role_id uuid NOT NULL REFERENCES roles ON DELETE CASCADE,\n+    PRIMARY KEY (user_id, role_id)\n+);\n+CREATE INDEX user_roles_role_id_idx ON user_roles (role_id);\n+CREATE TABLE role_permissions (\n+    role_id uuid NOT NULL REFERENCES roles ON DELETE CASCADE,\n+    permission_id uuid NOT NULL REFERENCES permissions ON DELETE CASCADE,\n+    PRIMARY KEY (role_id, permission_id)\n+);\n+CREATE INDEX role_permissions_permission_id_idx ON role_permissions (permission_id);\n+\n+COMMIT;\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "core.py",
+        "line": 122,
+        "score": 0.111,
+        "statement_id": "core.py:122:127"
+      },
+      {
+        "path": "core.py",
+        "line": 125,
+        "score": 0.1,
+        "statement_id": "core.py:125:131"
+      },
+      {
+        "path": "core.py",
+        "line": 90,
+        "score": 0.091,
+        "statement_id": "core.py:90:85"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-core.py:29:18",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `db.execute(sql.replace('?', '%s'), params)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 29
+      },
+      {
+        "id": "finding-untraced-core.py:33:22",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `query(db, sql, *params).fetchone()`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 33
+      },
+      {
+        "id": "finding-untraced-core.py:37:26",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `hashlib.sha256(token.encode()).hexdigest()`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 37
+      },
+      {
+        "id": "finding-untraced-core.py:44:36",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `f'{salt.hex()}:{key.hex()}'`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 44
+      },
+      {
+        "id": "finding-untraced-core.py:49:43",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `hmac.compare_digest(password_hash(password, salt), encoded)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 49
+      },
+      {
+        "id": "finding-untraced-core.py:53:47",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Phát sinh `HTTPException(status, detail)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 53
+      },
+      {
+        "id": "finding-untraced-core.py:58:52",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not isinstance(value, str) or not value or len(value.encode('utf-8', 'replace')) > 254 or ('\\x00' in value)` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 58
+      },
+      {
+        "id": "finding-untraced-core.py:60:57",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 60
+      },
+      {
+        "id": "finding-untraced-core.py:65:63",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not re.fullmatch(\"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\\\.[a-z0-9-]+)+\", value)` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 65
+      },
+      {
+        "id": "finding-untraced-core.py:67:66",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 67
+      },
+      {
+        "id": "finding-untraced-core.py:72:70",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `len(value) < 12` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 72
+      },
+      {
+        "id": "finding-untraced-core.py:74:73",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 74
+      },
+      {
+        "id": "finding-untraced-core.py:79:76",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not re.fullmatch('[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}', value)` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 79
+      },
+      {
+        "id": "finding-untraced-core.py:81:79",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `UUID(value)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 81
+      },
+      {
+        "id": "finding-untraced-core.py:85:82",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `row is None` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 85
+      },
+      {
+        "id": "finding-untraced-core.py:87:84",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `row`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 87
+      },
+      {
+        "id": "finding-untraced-core.py:92:89",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not match` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 92
+      },
+      {
+        "id": "finding-untraced-core.py:98:95",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not user or not user['active'] or user['banned'] or (not one(db, 'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token_hash))` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 98
+      },
+      {
+        "id": "finding-untraced-core.py:102:98",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `(user, token_hash)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 102
+      },
+      {
+        "id": "finding-untraced-core.py:107:101",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Thực hiện khối `try`; các nhánh xử lý ngoại lệ được liệt kê riêng. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 107
+      },
+      {
+        "id": "finding-untraced-core.py:116:102",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Khi gặp (psycopg.errors.UniqueViolation, psycopg.errors.DeadlockDetected) dưới tên `exc`, thực hiện nhánh xử lý ngoại lệ. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 116
+      },
+      {
+        "id": "finding-untraced-core.py:118:103",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Khi gặp psycopg.errors.ForeignKeyViolation dưới tên `exc`, thực hiện nhánh xử lý ngoại lệ. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 118
+      },
+      {
+        "id": "finding-untraced-core.py:109:107",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Biểu thức điều kiện: lấy `principal(db, request)` nếu `authenticated` đúng, ngược lại lấy `(None, None)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 109
+      },
+      {
+        "id": "finding-untraced-core.py:110:109",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `scope and (not user['superuser'])` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 110
+      },
+      {
+        "id": "finding-untraced-core.py:112:113",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `not any((grant['name'] == scope for grant in grants))` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 112
+      },
+      {
+        "id": "finding-untraced-core.py:115:119",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `Response(status_code=204) if status == 204 else result`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 115
+      },
+      {
+        "id": "finding-untraced-core.py:115:120",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Biểu thức điều kiện: lấy `Response(status_code=204)` nếu `status == 204` đúng, ngược lại lấy `result`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 115
+      },
+      {
+        "id": "finding-untraced-core.py:117:122",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Phát sinh `HTTPException(409, 'Conflicting operation')`, với nguyên nhân `exc`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 117
+      },
+      {
+        "id": "finding-untraced-core.py:119:124",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Phát sinh `HTTPException(404, 'Related resource not found')`, với nguyên nhân `exc`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 119
+      },
+      {
+        "id": "finding-untraced-core.py:127:134",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Biểu thức điều kiện: lấy `write` nếu `method in ('POST', 'PATCH')` đúng, ngược lại lấy `read`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "core.py",
+        "line": 127
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}

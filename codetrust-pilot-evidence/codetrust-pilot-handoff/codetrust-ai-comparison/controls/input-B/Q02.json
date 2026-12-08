@@ -1,0 +1,38 @@
+{
+  "case": "Q02",
+  "criterion": "A health probe returns {'status': 'ok'}.",
+  "source": "def health():\n    return {'status': 'ok'}\n",
+  "code_trust": {
+    "links": [
+      {
+        "id": "trace-1-fixture.py:2:2",
+        "requirement_index": 0,
+        "requirement": "A health probe returns {'status': 'ok'}.",
+        "statement_id": "fixture.py:2:2",
+        "path": "fixture.py",
+        "line": 2,
+        "score": 0.2,
+        "overlap_terms": [
+          "status"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:1:1",
+        "requirement_index": 0,
+        "requirement": "A health probe returns {'status': 'ok'}.",
+        "statement_id": "fixture.py:1:1",
+        "path": "fixture.py",
+        "line": 1,
+        "score": 0.143,
+        "overlap_terms": [
+          "health"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      }
+    ],
+    "findings": []
+  }
+}

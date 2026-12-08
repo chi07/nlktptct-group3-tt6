@@ -1,0 +1,479 @@
+{
+  "api_checks": {
+    "kb": "codetrust-python-stdlib-kb",
+    "kb_doc_version": "Python 3 documentation (docs.python.org/3), hand-curated, not exhaustive",
+    "entries": 186,
+    "verified_with": [
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "pythons": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "violations": [],
+    "warnings": [],
+    "checked_calls": 1,
+    "unresolved": [],
+    "kb_misses": [],
+    "note": "Kiểm tra API thư viện chuẩn Python theo từng phiên bản đích; lời gọi ngoài KB được liệt kê ở kb_misses.",
+    "coverage": {
+      "stdlib_calls": 1,
+      "in_kb": 1,
+      "ratio": 1.0
+    }
+  },
+  "target_pythons": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+  ],
+  "external_ai_consent": false,
+  "grammar_coverage": {
+    "statements": 8,
+    "described": 8,
+    "unsupported": [],
+    "note": "Câu lệnh không có quy tắc dịch được liệt kê tại unsupported; Pass và biểu thức đơn thuần không tính."
+  },
+  "id": "99c10bf2-3726-4e6e-8cf4-27e9953c3a68",
+  "title": "PR #16 · Bootstrap a superuser and document local setup",
+  "prompt": "Bootstrap a superuser and document local setup",
+  "acceptance_criteria": "",
+  "requirements_text": "Bootstrap a superuser and document local setup",
+  "source": {
+    "repository": "BKplusSoftInc/api-python-codebase",
+    "base_commit": "0c88b774f36da39367617ad141efbb92b9c37bf7",
+    "head_commit": "2fde71d749332236c419882088e8c47170f13e4a",
+    "snapshot_kind": "github_pr",
+    "commit_verified": true,
+    "pr_url": "https://github.com/BKplusSoftInc/api-python-codebase/pull/16",
+    "patch_unavailable": [],
+    "manual_repository": null,
+    "snapshot_sha256": "977fd9651c45739fa2215450d03f3327511968aa106e518b1f22b726e5cd7109"
+  },
+  "manifest": [
+    {
+      "path": "README.md",
+      "status": "skipped",
+      "reason": "not_python",
+      "detail": "Định dạng không hỗ trợ. Chọn .py hoặc .ts.",
+      "role": "changed"
+    },
+    {
+      "path": "migrations/002_permission_catalog.sql",
+      "status": "skipped",
+      "reason": "not_python",
+      "detail": "Định dạng không hỗ trợ. Chọn .py hoặc .ts.",
+      "role": "changed"
+    },
+    {
+      "path": "seed_admin.py",
+      "status": "accepted",
+      "reason": null,
+      "detail": "",
+      "role": "changed",
+      "chars": 496,
+      "sha256": "2aa8f5b68662ac2242c7c095df0d0ae76635fb0227cfffa33af6691446afe774"
+    }
+  ],
+  "diff": {
+    "seed_admin.py": "@@ -0,0 +1,16 @@\n+import os\n+\n+from core import connection, email, new_password, one, password_hash\n+\n+\n+def main():\n+    address = email({\"email\": os.environ[\"ADMIN_EMAIL\"]})\n+    encoded = password_hash(new_password({\"password\": os.environ[\"ADMIN_PASSWORD\"]}))\n+    with connection() as db:\n+        admin = one(db, \"INSERT INTO users (email, password_hash, active, superuser) \"\n+                   \"VALUES (?, ?, true, true) RETURNING id\", address, encoded)\n+    print(admin[\"id\"])\n+\n+\n+if __name__ == \"__main__\":\n+    main()"
+  },
+  "changed_lines": {
+    "seed_admin.py": [
+      [
+        1,
+        16
+      ]
+    ]
+  },
+  "prompt_source": "reconstructed",
+  "ai_generated_files": [
+    "seed_admin.py"
+  ],
+  "files": [
+    {
+      "path": "seed_admin.py",
+      "content": "import os\n\nfrom core import connection, email, new_password, one, password_hash\n\n\ndef main():\n    address = email({\"email\": os.environ[\"ADMIN_EMAIL\"]})\n    encoded = password_hash(new_password({\"password\": os.environ[\"ADMIN_PASSWORD\"]}))\n    with connection() as db:\n        admin = one(db, \"INSERT INTO users (email, password_hash, active, superuser) \"\n                   \"VALUES (?, ?, true, true) RETURNING id\", address, encoded)\n    print(admin[\"id\"])\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    }
+  ],
+  "statements": [
+    {
+      "id": "seed_admin.py:1:1",
+      "path": "seed_admin.py",
+      "line": 1,
+      "end_line": 1,
+      "kind": "import",
+      "text": "Nhập module `os`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:3:2",
+      "path": "seed_admin.py",
+      "line": 3,
+      "end_line": 3,
+      "kind": "import",
+      "text": "Nhập `connection, email, new_password, one, password_hash` từ module `core`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:6:3",
+      "path": "seed_admin.py",
+      "line": 6,
+      "end_line": 12,
+      "kind": "function",
+      "text": "Khai báo hàm `main()`.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:7:4",
+      "path": "seed_admin.py",
+      "line": 7,
+      "end_line": 7,
+      "kind": "assignment",
+      "text": "Gán giá trị `email({'email': os.environ['ADMIN_EMAIL']})` cho `address`.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:6:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:7:5",
+      "path": "seed_admin.py",
+      "line": 7,
+      "end_line": 7,
+      "kind": "call",
+      "text": "Gọi `email({'email': os.environ['ADMIN_EMAIL']})`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:6:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:8:6",
+      "path": "seed_admin.py",
+      "line": 8,
+      "end_line": 8,
+      "kind": "assignment",
+      "text": "Gán giá trị `password_hash(new_password({'password': os.environ['ADMIN_PASSWORD']}))` cho `encoded`.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:6:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:8:7",
+      "path": "seed_admin.py",
+      "line": 8,
+      "end_line": 8,
+      "kind": "call",
+      "text": "Gọi `password_hash(new_password({'password': os.environ['ADMIN_PASSWORD']}))`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:6:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:8:8",
+      "path": "seed_admin.py",
+      "line": 8,
+      "end_line": 8,
+      "kind": "call",
+      "text": "Gọi `new_password({'password': os.environ['ADMIN_PASSWORD']})`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:6:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:9:9",
+      "path": "seed_admin.py",
+      "line": 9,
+      "end_line": 11,
+      "kind": "context",
+      "text": "Mở ngữ cảnh `connection() as db`, thực hiện thân khối rồi đóng ngữ cảnh khi kết thúc khối.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:6:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:9:10",
+      "path": "seed_admin.py",
+      "line": 9,
+      "end_line": 9,
+      "kind": "call",
+      "text": "Gọi `connection()`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:9:9",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:10:11",
+      "path": "seed_admin.py",
+      "line": 10,
+      "end_line": 11,
+      "kind": "assignment",
+      "text": "Gán giá trị `one(db, 'INSERT INTO users (email, password_hash, active, superuser) VALUES (?, ?, true, true) RETURNING id', address, encoded)` cho `admin`.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:9:9",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:10:12",
+      "path": "seed_admin.py",
+      "line": 10,
+      "end_line": 11,
+      "kind": "call",
+      "text": "Gọi `one(db, 'INSERT INTO users (email, password_hash, active, superuser) VALUES (?, ?, true, true) RETURNING id', address, encoded)`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:9:9",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:12:13",
+      "path": "seed_admin.py",
+      "line": 12,
+      "end_line": 12,
+      "kind": "call",
+      "text": "Gọi `print(admin['id'])`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": "main",
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:6:3",
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:15:14",
+      "path": "seed_admin.py",
+      "line": 15,
+      "end_line": 16,
+      "kind": "condition",
+      "text": "Nếu `__name__ == '__main__'` thì thực hiện nhánh điều kiện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": false,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": null,
+      "ai_generated_scope": true,
+      "in_diff": true
+    },
+    {
+      "id": "seed_admin.py:16:15",
+      "path": "seed_admin.py",
+      "line": 16,
+      "end_line": 16,
+      "kind": "call",
+      "text": "Gọi `main()`. Tên API và ngữ nghĩa lời gọi cần được xác minh theo tài liệu thư viện.",
+      "source": "ast_rule",
+      "function_context": null,
+      "class_context": null,
+      "python_level": true,
+      "verification_kind": null,
+      "validation": {
+        "status": "pending",
+        "note": ""
+      },
+      "parent_id": "seed_admin.py:15:14",
+      "ai_generated_scope": true,
+      "in_diff": true
+    }
+  ],
+  "trace_links": [
+    {
+      "id": "trace-1-seed_admin.py:10:11",
+      "requirement_index": 0,
+      "requirement": "Bootstrap a superuser and document local setup",
+      "statement_id": "seed_admin.py:10:11",
+      "path": "seed_admin.py",
+      "line": 10,
+      "score": 0.042,
+      "overlap_terms": [
+        "superuser"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    },
+    {
+      "id": "trace-1-seed_admin.py:10:12",
+      "requirement_index": 0,
+      "requirement": "Bootstrap a superuser and document local setup",
+      "statement_id": "seed_admin.py:10:12",
+      "path": "seed_admin.py",
+      "line": 10,
+      "score": 0.029,
+      "overlap_terms": [
+        "superuser"
+      ],
+      "method": "lexical_candidate",
+      "status": "needs_review"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-untraced-seed_admin.py:15:14",
+      "kind": "untraced_behavior",
+      "severity": "review",
+      "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Nếu `__name__ == '__main__'` thì thực hiện nhánh điều kiện. — đây có phải hành vi dự kiến không?",
+      "requirement_index": null,
+      "statement_id": "seed_admin.py:15:14",
+      "validation": {
+        "status": "pending",
+        "note": ""
+      }
+    }
+  ],
+  "call_edges": [
+    {
+      "from_path": "seed_admin.py",
+      "line": 16,
+      "to_path": "seed_admin.py",
+      "to_line": 6,
+      "symbol": "main",
+      "resolution": "same_file"
+    }
+  ],
+  "created_at": "2026-12-08T02:54:40.546537+00:00",
+  "crosshair": {
+    "status": "not_run",
+    "reason": "Chưa chạy: cần reviewer xác nhận mệnh đề, phê duyệt kiểm tra rồi chạy (xem verifier.py về giới hạn cô lập)."
+  },
+  "snapshot_sha256": "977fd9651c45739fa2215450d03f3327511968aa106e518b1f22b726e5cd7109",
+  "validation_history": [],
+  "requirements_sha256": "4f7f386e6b717172d156abaf73b06871f19f548afe7e9ff5c2d814fd752e6089",
+  "root_review_id": "99c10bf2-3726-4e6e-8cf4-27e9953c3a68",
+  "repair_round": 0,
+  "max_repair_rounds": 3,
+  "children": [],
+  "analysis_mode": "local_heuristic",
+  "vlp": {
+    "model": "gpt-5.4-2026-03-05",
+    "note": "Chưa gửi nội dung sang mô hình; trace links chỉ là heuristic cục bộ."
+  }
+}

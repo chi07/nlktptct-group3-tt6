@@ -1,0 +1,55 @@
+{
+  "case": "Q03",
+  "criterion": "Fallback uses default only for None; zero is kept.",
+  "source": "def fallback(value, default):\n    return default if value is None else value\n",
+  "code_trust": {
+    "links": [
+      {
+        "id": "trace-1-fixture.py:2:2",
+        "requirement_index": 0,
+        "requirement": "Fallback uses default only for None; zero is kept.",
+        "statement_id": "fixture.py:2:2",
+        "path": "fixture.py",
+        "line": 2,
+        "score": 0.182,
+        "overlap_terms": [
+          "default",
+          "none"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:1:1",
+        "requirement_index": 0,
+        "requirement": "Fallback uses default only for None; zero is kept.",
+        "statement_id": "fixture.py:1:1",
+        "path": "fixture.py",
+        "line": 1,
+        "score": 0.167,
+        "overlap_terms": [
+          "default",
+          "fallback"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      },
+      {
+        "id": "trace-1-fixture.py:2:3",
+        "requirement_index": 0,
+        "requirement": "Fallback uses default only for None; zero is kept.",
+        "statement_id": "fixture.py:2:3",
+        "path": "fixture.py",
+        "line": 2,
+        "score": 0.111,
+        "overlap_terms": [
+          "default",
+          "none"
+        ],
+        "method": "lexical_candidate",
+        "status": "needs_review"
+      }
+    ],
+    "findings": []
+  }
+}

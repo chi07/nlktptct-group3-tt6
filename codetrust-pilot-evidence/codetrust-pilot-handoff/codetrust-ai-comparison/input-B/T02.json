@@ -1,0 +1,208 @@
+{
+  "pr": "T02",
+  "head": "250be5b6c3052d6fb14d16137b488cfe69ab11e3",
+  "repo": "api-typescript-codebase",
+  "criterion": "Migration tạo bảng định danh và quan hệ có ràng buộc. Session liên kết user và credential được lưu dưới dạng hash.",
+  "diff": "diff --git a/migrations/001_identity.sql b/migrations/001_identity.sql\nnew file mode 100644\nindex 0000000..eeccd10\n--- /dev/null\n+++ b/migrations/001_identity.sql\n@@ -0,0 +1,41 @@\n+BEGIN;\n+\n+CREATE TABLE users (\n+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n+    email text NOT NULL UNIQUE CHECK (length(email) <= 254),\n+    password_hash text NOT NULL,\n+    active boolean NOT NULL DEFAULT false,\n+    banned boolean NOT NULL DEFAULT false,\n+    superuser boolean NOT NULL DEFAULT false\n+);\n+\n+CREATE TABLE sessions (\n+    token_hash text PRIMARY KEY,\n+    user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,\n+    expires_at timestamptz NOT NULL DEFAULT (now() + interval '12 hours')\n+);\n+CREATE INDEX sessions_user_id_idx ON sessions (user_id);\n+CREATE INDEX sessions_expires_at_idx ON sessions (expires_at);\n+\n+CREATE TABLE roles (\n+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n+    name text NOT NULL UNIQUE\n+);\n+CREATE TABLE permissions (\n+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n+    name text NOT NULL UNIQUE\n+);\n+CREATE TABLE user_roles (\n+    user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,\n+    role_id uuid NOT NULL REFERENCES roles ON DELETE CASCADE,\n+    PRIMARY KEY (user_id, role_id)\n+);\n+CREATE INDEX user_roles_role_id_idx ON user_roles (role_id);\n+CREATE TABLE role_permissions (\n+    role_id uuid NOT NULL REFERENCES roles ON DELETE CASCADE,\n+    permission_id uuid NOT NULL REFERENCES permissions ON DELETE CASCADE,\n+    PRIMARY KEY (role_id, permission_id)\n+);\n+CREATE INDEX role_permissions_permission_id_idx ON role_permissions (permission_id);\n+\n+COMMIT;\ndiff --git a/src/core.ts b/src/core.ts\nnew file mode 100644\nindex 0000000..38ed89c\n--- /dev/null\n+++ b/src/core.ts\n@@ -0,0 +1,138 @@\n+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';\n+import { promisify } from 'node:util';\n+import type { Express, Request } from 'express';\n+import pg from 'pg';\n+\n+export const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });\n+const derive = promisify(scrypt) as (\n+  password: string, salt: Buffer, keylen: number, options: object\n+) => Promise<Buffer>;\n+\n+export type DB = pg.PoolClient;\n+export type Body = Record<string, unknown>;\n+export type User = { id: string; email: string; active: boolean; banned: boolean; superuser: boolean };\n+type Handler = (db: DB, req: Request, body: Body, user: User, token: string) => Promise<unknown>;\n+export const USER_FIELDS = 'id, email, active, banned, superuser';\n+export const PERMISSIONS = `\n+  SELECT DISTINCT p.name FROM user_roles ur\n+  JOIN role_permissions rp ON rp.role_id = ur.role_id\n+  JOIN permissions p ON p.id = rp.permission_id\n+  WHERE ur.user_id = ?\n+`;\n+\n+export function query(db: DB, sql: string, ...params: unknown[]) {\n+  let index = 0;\n+  return db.query(sql.replaceAll('?', () => '$' + ++index), params);\n+}\n+\n+export async function one<T = Record<string, unknown>>(db: DB, sql: string, ...params: unknown[]) {\n+  return (await query(db, sql, ...params)).rows[0] as T | undefined;\n+}\n+\n+export function digest(token: string) {\n+  return createHash('sha256').update(token).digest('hex');\n+}\n+\n+export async function passwordHash(password: string, salt = randomBytes(16)) {\n+  const key = await derive(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });\n+  return salt.toString('hex') + ':' + key.toString('hex');\n+}\n+\n+export async function verify(password: string, encoded: string) {\n+  const candidate = await passwordHash(password, Buffer.from(encoded.split(':')[0], 'hex'));\n+  return timingSafeEqual(Buffer.from(candidate), Buffer.from(encoded));\n+}\n+\n+class ApiError extends Error {\n+  constructor(readonly status: number, message: string) {\n+    super(message);\n+  }\n+}\n+\n+export function fail(status: number, detail: string): never {\n+  throw new ApiError(status, detail);\n+}\n+\n+export function field(body: Body, key: string) {\n+  const value = body[key];\n+  if (typeof value !== 'string' || !value || Buffer.byteLength(value) > 254 || value.includes('\\0')) {\n+    fail(422, 'Invalid ' + key);\n+  }\n+  return value;\n+}\n+\n+export function email(body: Body) {\n+  const value = field(body, 'email').trim().toLowerCase();\n+  if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(value)) fail(422, 'Invalid email');\n+  return value;\n+}\n+\n+export function newPassword(body: Body, key = 'password') {\n+  const value = field(body, key);\n+  if ([...value].length < 12) fail(422, 'Password must have at least 12 characters');\n+  return value;\n+}\n+\n+export function identifier(req: Request, key: string) {\n+  const value = req.params[key];\n+  if (typeof value !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)) {\n+    fail(422, 'Invalid ' + key);\n+  }\n+  return value;\n+}\n+\n+export function required<T>(value: T | undefined): T {\n+  if (value === undefined) fail(404, 'Resource not found');\n+  return value;\n+}\n+\n+async function principal(db: DB, req: Request) {\n+  const match = /^Bearer ([0-9a-f]{64})$/i.exec(req.get('authorization') ?? '');\n+  if (!match) fail(401, 'Authentication required');\n+  const token = digest(match[1]);\n+  const user = await one<User>(db, `SELECT ${USER_FIELDS} FROM users WHERE id = (\n+    SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>now()) FOR UPDATE`, token);\n+  if (!user?.active || user.banned || !await one(db,\n+    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)) {\n+    fail(401, 'Authentication required');\n+  }\n+  return { user, token };\n+}\n+\n+export function route(app: Express, method: 'get' | 'post' | 'patch' | 'put' | 'delete',\n+  path: string, handler: Handler, options: { public?: true; scope?: string; status?: number } = {}) {\n+  app[method](path, async (req, res) => {\n+    const db = await pool.connect();\n+    try {\n+      await db.query('BEGIN');\n+      const auth = options.public ? undefined : await principal(db, req);\n+      if (options.scope && !auth?.user.superuser) {\n+        const grants = await query(db, PERMISSIONS, auth?.user.id);\n+        if (!grants.rows.some(grant => grant.name === options.scope)) fail(403, 'Permission denied');\n+      }\n+      const body: unknown = req.body;\n+      if (['post', 'patch'].includes(method) && (!body || typeof body !== 'object' || Array.isArray(body))) {\n+        fail(422, 'Expected a JSON object');\n+      }\n+      const result = await handler(db, req, (body ?? {}) as Body, auth?.user as User, auth?.token ?? '');\n+      await db.query('COMMIT');\n+      res.status(options.status ?? 200).json(result);\n+    } catch (error) {\n+      await db.query('ROLLBACK');\n+      if (error instanceof ApiError) {\n+        res.status(error.status).json({ detail: error.message });\n+        return;\n+      }\n+      const code = (error as { code?: string }).code;\n+      if (code === '23505' || code === '40P01') {\n+        res.status(409).json({ detail: 'Conflicting operation' });\n+      } else if (code === '23503') {\n+        res.status(404).json({ detail: 'Related resource not found' });\n+      } else {\n+        throw error;\n+      }\n+    } finally {\n+      db.release();\n+    }\n+  });\n+}\n",
+  "heuristic": {
+    "links": [
+      {
+        "path": "src/core.ts",
+        "line": 3,
+        "score": 0.091,
+        "statement_id": "src/core.ts:3:3"
+      },
+      {
+        "path": "src/core.ts",
+        "line": 89,
+        "score": 0.071,
+        "statement_id": "src/core.ts:89:79"
+      },
+      {
+        "path": "src/core.ts",
+        "line": 76,
+        "score": 0.062,
+        "statement_id": "src/core.ts:76:69"
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-untraced-src/core.ts:25:12",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `db.query(sql.replaceAll('?', () => '$' + ++index), params)`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 25
+      },
+      {
+        "id": "finding-untraced-src/core.ts:29:17",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `(await query(db, sql, ...params)).rows[0] as T | undefined`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 29
+      },
+      {
+        "id": "finding-untraced-src/core.ts:33:21",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `createHash('sha256').update(token).digest('hex')`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 33
+      },
+      {
+        "id": "finding-untraced-src/core.ts:38:30",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `salt.toString('hex') + ':' + key.toString('hex')`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 38
+      },
+      {
+        "id": "finding-untraced-src/core.ts:43:39",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `timingSafeEqual(Buffer.from(candidate), Buffer.from(encoded))`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 43
+      },
+      {
+        "id": "finding-untraced-src/core.ts:58:49",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `typeof value !== 'string' || !value || Buffer.byteLength(value) > 254 || value.includes('\\0')` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 58
+      },
+      {
+        "id": "finding-untraced-src/core.ts:61:53",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 61
+      },
+      {
+        "id": "finding-untraced-src/core.ts:66:59",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(value)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 66
+      },
+      {
+        "id": "finding-untraced-src/core.ts:67:62",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 67
+      },
+      {
+        "id": "finding-untraced-src/core.ts:72:66",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `[...value].length < 12` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 72
+      },
+      {
+        "id": "finding-untraced-src/core.ts:73:68",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 73
+      },
+      {
+        "id": "finding-untraced-src/core.ts:78:71",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `typeof value !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 78
+      },
+      {
+        "id": "finding-untraced-src/core.ts:81:74",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 81
+      },
+      {
+        "id": "finding-untraced-src/core.ts:85:76",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `value === undefined` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 85
+      },
+      {
+        "id": "finding-untraced-src/core.ts:86:78",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `value`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 86
+      },
+      {
+        "id": "finding-untraced-src/core.ts:91:83",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!match` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 91
+      },
+      {
+        "id": "finding-untraced-src/core.ts:95:90",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!user?.active || user.banned || !await one(db,\n    'SELECT 1 FROM sessions WHERE token_hash=? AND expires_at>now()', token)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 95
+      },
+      {
+        "id": "finding-untraced-src/core.ts:99:94",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về `{ user, token }`. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 99
+      },
+      {
+        "id": "finding-untraced-src/core.ts:109:106",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `options.scope && !auth?.user.superuser` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 109
+      },
+      {
+        "id": "finding-untraced-src/core.ts:111:110",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `!grants.rows.some(grant => grant.name === options.scope)` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 111
+      },
+      {
+        "id": "finding-untraced-src/core.ts:114:115",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `['post', 'patch'].includes(method) && (!body || typeof body !== 'object' || Array.isArray(body))` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 114
+      },
+      {
+        "id": "finding-untraced-src/core.ts:122:128",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `error instanceof ApiError` để chọn nhánh if. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 122
+      },
+      {
+        "id": "finding-untraced-src/core.ts:124:131",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Trả về không có biểu thức. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 124
+      },
+      {
+        "id": "finding-untraced-src/core.ts:127:133",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `code === '23505' || code === '40P01'` để chọn nhánh if hoặc else. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 127
+      },
+      {
+        "id": "finding-untraced-src/core.ts:129:136",
+        "question": "Mệnh đề mã này chưa có yêu cầu truy vết: Kiểm tra `code === '23503'` để chọn nhánh if hoặc else. — đây có phải hành vi dự kiến không?",
+        "kind": "untraced_behavior",
+        "path": "src/core.ts",
+        "line": 129
+      }
+    ],
+    "api_warnings": [],
+    "api_violations": []
+  }
+}
