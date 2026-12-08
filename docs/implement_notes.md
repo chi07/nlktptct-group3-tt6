@@ -408,3 +408,9 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Báo cáo §4.6 và slide 18 đối chiếu quyết định sàng lọc do hồ sơ bàn giao ghi nhận, replay 25/29 có thể kết luận và trạng thái 32 PR trên hai snapshot GitHub. Thời gian trung vị 50,816 ms chỉ đo xác minh vị trí bằng chứng đã lưu. Snapshot có 0 review và 0 merge. Thời gian xử lý vận hành vẫn là NA.
 - Nguồn mới là `bkpussoft-pilot-reports/`. Đã cập nhật đường dẫn cho script thống kê và script dựng ca CrossHair. Chạy lại script thống kê khớp số đếm đã lưu. Đối soát replay theo từng head SHA khớp 32/32. Giao thức đo đợt tiếp theo ghi tại `docs/analysis_plan.md`.
 - Cả hai PDF biên dịch thành công bằng XeLaTeX và đã rà các trang render. `make run` trả HTTP 200 ở trang chính và API mẫu. `make test` với Python dự án đạt 159/160, một lượt bỏ qua. `node --check codetrust/static/app.js` đạt.
+
+## Đối soát bốn tiêu chí đầu
+
+- Chạy `python3 reports/verify_submission_evidence.py` trên hồ sơ lưu. Tìm kiếm có 2.140 lượt khớp, 354 mục lưu, 305 tiêu đề duy nhất và 23/23 tài liệu chọn từ cơ sở dữ liệu truy ngược được tới mục lưu. Đây là kiểm toán khả năng truy nguyên, chưa phải lượt sàng lọc độc lập.
+- Ghép 32 PR theo head SHA giữa catalog, snapshot, lượt reviewer và bảng phân luồng. Trên 24 tiêu chí oracle đạt, A và B cùng xác nhận ba ca, C* giữ ba ca đó và xác nhận thêm bốn ca.
+- Báo cáo có bảng nghiên cứu liên quan → quyết định → phép đo và bảng hiện trạng → bằng chứng → khoảng trống. Kế hoạch có phân công cân bằng, ba trạng thái diễn giải giả thuyết và quy tắc báo NA.

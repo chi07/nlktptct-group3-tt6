@@ -58,7 +58,7 @@ CrossHair: \texttt{apply(1)} trả \texttt{False}, trong khi yêu cầu chấp n
 \scriptsize
 \begin{tikzpicture}[node distance=0.18cm]
 \tikzset{p/.style={box,text width=4.2cm,minimum height=0.55cm,font=\scriptsize}}
-\node[p](a){arXiv 520 + OpenAlex 1.620 = 2.140};
+\node[p](a){2.140 lượt khớp truy vấn};
 \node[p,below=of a](b){Top 25 mỗi truy vấn/nguồn: 354};
 \node[p,below=of b](c){Bỏ trùng: 305};
 \node[p,below=of c](d){Giữ sau sàng lọc tiêu đề: 23};
@@ -79,7 +79,7 @@ SGCR (neo đặc tả) & chung & có & không & có\\
 
 SGCR: nhận xét neo đặc tả được chấp nhận 42\% so với 22\%. SpecPylot sinh hợp đồng Python rồi kiểm bằng CrossHair, đúng bước CodeTrust còn nhập tay.
 \end{columns}
-\src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); một người sàng lọc tiêu đề}
+\src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); 23 mục từ cơ sở dữ liệu đã đối soát, một người sàng lọc}
 \end{frame}
 
 \begin{frame}{VLP: diễn giải, truy vết, kiểm chứng}
@@ -221,7 +221,7 @@ Truyền đạt & đã có\\\bottomrule
 \begin{frame}{Hiện trạng và quy trình đích tại BKplusSoft}
 \small
 \begin{itemize}
-\item Đã có: metadata 32 PR (trung vị 23 dòng, 2 tệp mỗi PR), cả 32 PR còn mở.
+\item Đối chiếu đủ 32 head SHA giữa catalog và snapshot GitHub. Trung vị 23 dòng, 2 tệp mỗi PR. Cả 32 PR còn mở.
 \item Chưa có: phỏng vấn, thời gian tới approve, số vòng review, lỗi sau merge. Bộ phỏng vấn 3 vai trò đã soạn ở \texttt{docs/asis\_interviews.md}.
 \end{itemize}
 \vspace{3mm}
@@ -350,7 +350,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \begin{frame}{Đọc kết quả BKplusSoft thế nào}
 \begin{itemize}
 \item Ba cấu hình bỏ sót 4/4 tiêu chí không đạt. Trong 3, 3 và 7 kết luận đạt, không có dương tính giả.
-\item Heuristic của CodeTrust tăng số trích dẫn trùng dòng oracle (17 so với 15) mà không đổi kết luận.
+\item B trùng dòng 17/28, A trùng 15/28. A và B xác nhận cùng 3/24 tiêu chí đạt. C* xác nhận thêm 4 tiêu chí.
 \item Bốn tiêu chí không đạt ở P11, P12, T11, T12 là cùng một vấn đề: điều kiện chỉ superuser chưa được bảo đảm ở mọi trạng thái schema cho phép. Không ai bắt được.
 \item Reviewer cùng họ mô hình, mỗi cấu hình một agent. Chưa thể quy toàn bộ chênh lệch A, B, C* cho thông tin bổ sung.
 \item C* được chọn làm nhánh chính sau lượt chạy thăm dò. Chưa có số đo với reviewer là người.

@@ -1,0 +1,114 @@
+"""Recalculate submission counts using saved evidence only."""
+
+from collections import Counter
+import csv
+import json
+from pathlib import Path
+from statistics import median, quantiles
+import re
+import unicodedata
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LITERATURE = ROOT / "docs/lit_search"
+PILOT = ROOT / "bkpussoft-pilot-reports"
+COMPARISON = PILOT / "codetrust-ai-comparison"
+OPERATION = PILOT / "operation-evidence"
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def normalized_title(title):
+    text = unicodedata.normalize("NFKC", title).casefold()
+    return re.sub(r"[^\w]+", " ", text).strip()
+
+
+def literature_counts():
+    files = [read(LITERATURE / "raw" / f"Q{number}.json") for number in range(1, 10)]
+    hits = [item for record in files for source in ("arxiv_top", "openalex_top")
+            for item in record[source]]
+    deduplicated = {normalized_title(item[1]) for item in hits}
+    with (LITERATURE / "included.csv").open(newline="") as manifest:
+        included = list(csv.DictReader(manifest))
+    database = [row for row in included if row["source"] == "database"]
+    for row in database:
+        assert normalized_title(row["title"]) in deduplicated, row["key"]
+    assert len({normalized_title(row["title"]) for row in included}) == len(included)
+    return {
+        "reported_hits_by_query": sum(row["openalex_total"] + row["arxiv_total"] for row in files),
+        "saved_hits": len(hits),
+        "unique_normalized_titles": len(deduplicated),
+        "included_sources": dict(Counter(row["source"] for row in included)),
+    }
+
+
+def pilot_counts():
+    github = {
+        f"{prefix}{row['number']:02}": row
+        for language, prefix in (("python", "P"), ("typescript", "T"))
+        for row in read(OPERATION / f"github-{language}.json")
+    }
+    triage = {row["pr"]: row for row in read(COMPARISON / "triage-replay.json")["rows"]}
+    catalog = read(PILOT / "codetrust-pilot-evidence/catalog.json")["rows"]
+    oracle = read(COMPARISON / "oracle-scores.json")["locked"]
+    followup = read(OPERATION / "followup-replay.json")
+    rows = followup["rows"]
+    assert len(github) == len(triage) == len(catalog) == 32
+    assert set(github) == set(triage)
+    assert all(row["head"] == github[pr]["headRefOid"] for pr, row in triage.items())
+    assert {row["head"] for row in catalog} == {row["head"] for row in triage.values()}
+    assert len(rows) == len({row["pr"] for row in rows})
+    assert {row["pr"] for row in rows} == {
+        pr for pr, row in triage.items() if row["action"] == "collect_additional_evidence"
+    }
+    for row in rows:
+        pr = row["pr"]
+        assert row["head"] == triage[pr]["head"]
+        assert row["decision"] == oracle.get(pr, {}).get("status", "pending")
+    times = [row["verification_ms"] for row in rows if row["decision"] != "pending"]
+    assert followup["followup"] == dict(Counter(row["decision"] for row in rows))
+    assert followup["verification_ms"]["median"] == median(times)
+    assert followup["verification_ms"]["p75"] == quantiles(times, n=4, method="inclusive")[2]
+
+    reviews = {
+        mode: {row["pr"]: row for row in read(COMPARISON / filename)}
+        for mode, filename in {"A": "review-A.json", "B": "review-B.json",
+                                "C*": "review-C-star.json"}.items()
+    }
+    for mode, records in reviews.items():
+        assert set(records) == set(triage), mode
+        assert all(records[pr]["head"] == row["head"] for pr, row in triage.items()), mode
+        for pr, row in triage.items():
+            assert records[pr]["status"] == row["verdicts"][mode], pr
+    met = {pr for pr, row in oracle.items() if row["status"] == "met"}
+    unmet = {pr for pr, row in oracle.items() if row["status"] == "unmet"}
+    assert all(pr in triage and row["head"] == triage[pr]["head"] for pr, row in oracle.items())
+    per_mode = {
+        mode: {
+            "confirmed_met": sum(records[pr]["status"] == "met" for pr in met),
+            "detected_unmet": sum(records[pr]["status"] == "unmet" for pr in unmet),
+        } for mode, records in reviews.items()
+    }
+    paired = {
+        mode: dict(Counter(
+            (("yes" if reviews["A"][pr]["status"] == "met" else "no") + "/" +
+             ("yes" if reviews[mode][pr]["status"] == "met" else "no")) for pr in sorted(met)
+        )) for mode in ("B", "C*")
+    }
+    return {
+        "pinned_prs": len(github),
+        "github_states": dict(Counter(row["state"] for row in github.values())),
+        "submitted_reviews": sum(len(row["reviews"]) for row in github.values()),
+        "merged": sum(row["mergedAt"] is not None for row in github.values()),
+        "followup": followup["followup"],
+        "confirmed_oracle_met": len(met),
+        "confirmed_oracle_unmet": len(unmet),
+        "per_mode": per_mode,
+        "paired_confirmation_A_vs_mode": paired,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps({"literature": literature_counts(), "pilot": pilot_counts()}, indent=2))

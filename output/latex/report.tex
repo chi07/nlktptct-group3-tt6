@@ -178,7 +178,7 @@ Các giả thuyết và điều kiện bác bỏ dưới đây là đề xuất 
 RQ & Giả thuyết (B so với A) & Bác bỏ khi\\\midrule
 RQ1 & Trung vị thời gian tới vị trí đúng đầu tiên giảm ít nhất 20\%, tỷ lệ định vị đúng không giảm & Giảm dưới 10\% hoặc tỷ lệ định vị đúng giảm quá 5 điểm\\
 RQ2 & Recall tiêu chí không đạt tăng ít nhất 0,15, precision không thấp hơn 0,7 & Recall tăng dưới 0,05 hoặc precision dưới 0,5\\
-RQ3 & Với tiêu chí có hợp đồng, verifier đổi đúng ít nhất 1 quyết định trên 10 tiêu chí và không đổi sai quyết định nào & Không đổi quyết định nào hoặc có quyết định bị đổi sai\\\bottomrule
+RQ3 & Với tiêu chí có hợp đồng, verifier đổi đúng ít nhất 1 quyết định trên 10 tiêu chí và không đổi sai quyết định nào & Không có quyết định nào đổi đúng hoặc có quyết định đổi sai\\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -219,7 +219,7 @@ Nhóm tìm trên hai nguồn có API công khai để số đếm tái lập đ�
 \begin{figure}[H]\centering
 \begin{tikzpicture}[node distance=0.35cm]
 \tikzset{p/.style={box,text width=6.6cm,minimum height=0.8cm},q/.style={box,text width=4.4cm,minimum height=0.8cm,fill=white}}
-\node[p](a){Nhận diện: 2.140 bản ghi (arXiv 520, OpenAlex 1.620)};
+\node[p](a){Tổng lượt khớp truy vấn: 2.140 (arXiv 520, OpenAlex 1.620)};
 \node[p,below=of a](b){25 bản ghi đầu mỗi truy vấn và nguồn: 354};
 \node[p,below=of b](c){Sau bỏ trùng theo tiêu đề: 305};
 \node[p,below=of c](d){Giữ sau sàng lọc tiêu đề: 23};
@@ -231,12 +231,12 @@ Nhóm tìm trên hai nguồn có API công khai để số đếm tái lập đ�
 \caption{Sơ đồ sàng lọc tài liệu kiểu PRISMA, ngày 08/12/2026}\label{fig:prisma}
 \end{figure}
 
-Tiêu chí giữ là công trình đề xuất hoặc đánh giá phương pháp về một trong sáu chủ đề: xác nhận ý định với mã do LLM sinh, truy vết yêu cầu tới mã, review mã có số đo (ưu tiên bối cảnh công nghiệp), kiểm chứng hoặc phát hiện dùng sai API, thực nghiệm tại doanh nghiệp, và phương pháp luận nghiên cứu thiết kế. Một thành viên sàng lọc tiêu đề. Bước kiểm tra chéo trên 30 tiêu đề ngẫu nhiên bởi người thứ hai chưa thực hiện, và các cơ sở IEEE Xplore, ACM DL, Scopus chưa được tìm vì cần quyền thư viện.
+Tiêu chí giữ là công trình đề xuất hoặc đánh giá phương pháp về một trong sáu chủ đề: xác nhận ý định với mã do LLM sinh, truy vết yêu cầu tới mã, review mã có số đo (ưu tiên bối cảnh công nghiệp), kiểm chứng hoặc phát hiện dùng sai API, thực nghiệm tại doanh nghiệp, và phương pháp luận nghiên cứu thiết kế. Một thành viên sàng lọc tiêu đề. Kiểm toán cục bộ xác nhận 354 mục lưu, 305 tiêu đề sau chuẩn hóa và cả 23 mục chọn từ cơ sở dữ liệu đều xuất hiện trong hồ sơ truy vấn. Năm mục bổ sung có nguồn trích dẫn ngược. Tổng 2.140 là lượt khớp cộng theo truy vấn và cơ sở dữ liệu, có thể lặp giữa truy vấn. Lệnh kiểm toán là \path{python3 reports/verify_submission_evidence.py}. Bước kiểm tra chéo trên 30 tiêu đề ngẫu nhiên bởi người thứ hai chưa thực hiện, và các cơ sở IEEE Xplore, ACM DL, Scopus chưa được tìm vì cần quyền thư viện.
 
 \subsection{Tổng hợp theo chủ đề}
 \textit{Làm rõ và xác nhận ý định.} ClarifyGPT hỏi lại khi các chương trình ứng viên cho kết quả khác nhau \cite{clarify}. TiCoder dùng ca kiểm thử đề xuất để người dùng xác nhận hành vi \cite{ticoder}. PInG cho sửa bình luận gắn với dòng mã theo hai chiều \cite{ping}. VLP kết hợp diễn giải, truy vết và kiểm chứng \cite{vlp}. Ở phía người dùng, một nghiên cứu trong phòng thí nghiệm với 28 người cho thấy khi không được báo, lập trình viên thường không nhận ra đoạn mã do LLM sinh \cite{devbehav}. Tambon và cộng sự phân tích 333 lỗi trong mã do ba mô hình sinh và rút ra 10 mẫu lỗi, trong đó có hiểu sai yêu cầu và thiếu ca biên \cite{tambon}. Hai kết quả này là lý do CodeTrust bắt buộc khai báo phạm vi mã AI và tập trung vào điều kiện biên.
 
-\textit{Truy vết yêu cầu tới mã.} T-BERT dùng mô hình tiền huấn luyện để sinh liên kết giữa văn bản và mã \cite{tbert}. LiSSA dùng truy hồi kết hợp sinh cho truy vết tổng quát \cite{lissa}. Code Gradients thử truy vết mã do LLM sinh về yêu cầu bằng gradient của mô hình \cite{codegrad}. Vogelsang và cộng sự cho thấy ``mùi'' trong cách viết yêu cầu có ảnh hưởng nhỏ nhưng có ý nghĩa thống kê khi dự đoán một yêu cầu đã được cài đặt hay chưa \cite{smells}. Các công trình này đo truy vết trên kho tĩnh. CodeTrust đo truy vết trên diff của một PR và gắn kết quả với SHA. Precision 36,4\% ở §\ref{sec:pr100} cho thấy truy vết theo trùng từ còn kém xa các phương pháp học sâu.
+\textit{Truy vết yêu cầu tới mã.} T-BERT dùng mô hình tiền huấn luyện để sinh liên kết giữa văn bản và mã \cite{tbert}. LiSSA dùng truy hồi kết hợp sinh cho truy vết tổng quát \cite{lissa}. Code Gradients thử truy vết mã do LLM sinh về yêu cầu bằng gradient của mô hình \cite{codegrad}. Vogelsang và cộng sự cho thấy ``mùi'' trong cách viết yêu cầu có ảnh hưởng nhỏ nhưng có ý nghĩa thống kê khi dự đoán một yêu cầu đã được cài đặt hay chưa \cite{smells}. Các công trình này đo truy vết trên kho tĩnh. CodeTrust đo truy vết trên diff của một PR và gắn kết quả với SHA. Precision 36,4\% ở §\ref{sec:pr100} cho thấy còn nhiều ứng viên sai trên PR100. Các công trình trên dùng bộ dữ liệu và giao thức khác, nên phép đo này không ước lượng chênh lệch với mô hình học sâu.
 
 \textit{Review mã và review bằng LLM.} Nghiên cứu ở Microsoft cho thấy hiểu thay đổi chiếm phần lớn công sức review \cite{bacchelli}. Nghiên cứu ở Google mô tả quy trình review nhẹ trên log hàng triệu thay đổi \cite{sadowski}. McIntosh và cộng sự liên hệ độ phủ và mức tham gia review với chất lượng phần mềm \cite{mcintosh}. CodeReviewer học sinh nhận xét từ diff mã nguồn mở \cite{codereviewer}, còn Tufano và cộng sự chỉ ra rằng các chỉ số định lượng của tự động hóa review che khuất loại thay đổi mà kỹ thuật thực sự làm được \cite{tufano}. Trong công nghiệp, RovoDev tại Atlassian \cite{rovo}, BitsAI-CR tại ByteDance \cite{bitsai}, nghiên cứu với 238 người dùng một công cụ dựa trên Qodo PR Agent \cite{acrpractice} và báo cáo kinh nghiệm tại Ericsson \cite{ericsson} đều đo việc đưa nhận xét do LLM sinh vào quy trình thật. SGCR gần CodeTrust nhất: nhận xét được neo vào đặc tả do người viết, và tỷ lệ nhận xét được chấp nhận là 42\% so với 22\% của LLM không neo \cite{sgcr}. CodeTrust khác ở chỗ neo vào tiêu chí chấp nhận của từng PR và bổ sung kiểm chứng hình thức thay vì chỉ sinh nhận xét.
 
@@ -253,6 +253,18 @@ Truy vết T-BERT, LiSSA \cite{tbert,lissa} & có & không & không & không\\
 Review LLM công nghiệp \cite{rovo,bitsai,acrpractice,ericsson} & không & có & không & có\\
 SGCR \cite{sgcr} & đặc tả chung & có & không & có\\
 CodeTrust & có & có & có (Python) & đang thực hiện\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Từ nghiên cứu liên quan đến thiết kế và phép đánh giá}
+\label{tab:literature-decisions}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}XX@{}}\toprule
+Bằng chứng & Quyết định thiết kế & Cách kiểm tra trong bối cảnh PR\\\midrule
+Review công nghiệp \cite{bacchelli,sadowski} & Ghim head SHA và đưa reviewer đến dòng liên quan. & RQ1 đo trùng tệp/dòng. Pilot tiếp theo đo thời gian tìm đúng vị trí.\\
+Truy vết và xác nhận ý định \cite{tbert,vlp} & Tách tiêu chí và lưu liên kết với mệnh đề. Reviewer có thể yêu cầu thêm bằng chứng. & RQ1 chấm liên kết. RQ2 chấm riêng sai lệch và kết luận thiếu bằng chứng.\\
+Dùng sai API và kiểm chứng \cite{mubench,amann,vlp} & Kiểm tra phiên bản Python và thuộc tính đã xác nhận. & RQ3 đo held-out, ablation theo phiên bản và trạng thái checker theo hợp đồng.\\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -335,6 +347,19 @@ Cần lưu ý nguồn gốc của mẫu. Cả 32 PR được tạo trong khoản
 \end{tikzpicture}
 \caption{Quy trình đích đề xuất tại BKplusSoft (chưa được doanh nghiệp xác nhận)}\label{fig:tobe}
 \end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Căn cứ về hiện trạng BKplusSoft theo phạm vi quan sát}
+\label{tab:asis-evidence}
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}XX@{}}\toprule
+Bước & Bằng chứng hiện có & Dữ liệu cần xác nhận cho quy trình thường kỳ\\\midrule
+Nguồn yêu cầu & Một tiêu chí đại diện trên mỗi PR mẫu, dựng lại từ tên PR. & Ticket gốc, người chốt và thời điểm khóa tiêu chí.\\
+Mở và nhập PR & 32/32 head SHA khớp giữa catalog, lượt sàng lọc và snapshot GitHub. & Cửa sổ PR liên tiếp, phạm vi dữ liệu và lý do loại PR.\\
+Sàng lọc & Báo cáo bàn giao ghi xác nhận dùng reviewer AI trong hai kho pilot. & Người nhận yêu cầu bổ sung, chứng từ và thời điểm giao nhận.\\
+Review và merge & Cả 32 PR mẫu mở, 0 review đã nộp và 0 merge tại snapshot. & Thời điểm quyết định, số vòng và quy tắc phê duyệt thực tế.\\\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Phương pháp khảo sát hiện trạng}\label{sec:asis_method}
 Khảo sát hiện trạng dùng ba nguồn bổ sung cho nhau. Nguồn thứ nhất là log GitHub của kho được cấp quyền, gồm thời gian tới review đầu, thời gian tới approve, số review và số lần yêu cầu sửa trên mỗi PR, thu bằng \texttt{docs/asis\_metrics.py}. Nguồn thứ hai là phiếu khảo sát 12 câu (\texttt{docs/asis\_survey.md}) cho mọi người tham gia review, gồm số PR đã review, thời gian tự báo cáo, nguồn tiêu chí và hai câu Likert về khả năng định vị và độ tin vào test. Nguồn thứ ba là phỏng vấn 20 phút với tác giả PR, reviewer và người phụ trách quy trình (\texttt{docs/asis\_interviews.md}), mỗi câu trả lời phải kèm một chứng từ đã ẩn danh. Kết quả được đối chiếu chéo, ví dụ thời gian review tự báo cáo so với số đo của chế độ A trong pilot. Hồ sơ có snapshot của hai kho pilot. Chưa có lịch sử review đại diện cho quy trình thường kỳ, phản hồi khảo sát hoặc biên bản phỏng vấn đã xác nhận.
@@ -430,7 +455,7 @@ Phát hiện tiêu chí không đạt (cả ba) & 0 / 0 / 4 & -- & 0\% & -- & --
 \end{tabular}
 \end{table}
 
-Trên tập oracle đã khóa, các nhánh A, B và C* không có dương tính giả trong lần lượt 3, 3 và 7 kết luận đạt. Cả ba đều thận trọng: phần lớn tiêu chí đạt bị đánh là thiếu bằng chứng và được tính vào FN (Bảng~\ref{tab:pilot}). Nhánh B có 17/28 lượt trùng dòng oracle, so với 15/28 ở nhánh A. Hai nhánh cùng xác nhận đúng 3/24 tiêu chí đạt. Ghi chú ngữ nghĩa nâng số tiêu chí đạt được xác nhận từ 3 lên 7. Bốn tiêu chí không đạt ở P11, P12, T11 và T12 cùng xuất phát từ một điểm thiết kế: điều kiện chỉ superuser mới được thao tác chưa được bảo đảm ở mọi trạng thái mà schema cho phép. Cả ba cấu hình đều bỏ sót nhóm này. Vì bốn tiêu chí chỉ là một vấn đề, recall 0/4 không đủ để ước lượng khả năng phát hiện nói chung. Các agent cùng họ mô hình và mỗi cấu hình chỉ có một agent ra quyết định, nên chưa thể quy chênh lệch giữa A, B và C* hoàn toàn cho thông tin bổ sung. Cấu hình C* được chọn làm nhánh chính sau một lượt chạy thăm dò, nên kết quả của nó cần được xác nhận lại ở lượt đo mới.
+Trên tập oracle đã khóa, các nhánh A, B và C* không có dương tính giả trong lần lượt 3, 3 và 7 kết luận đạt. Cả ba đều thận trọng: phần lớn tiêu chí đạt bị đánh là thiếu bằng chứng và được tính vào FN (Bảng~\ref{tab:pilot}). Nhánh B có 17/28 lượt trùng dòng oracle, so với 15/28 ở nhánh A. Hai nhánh cùng xác nhận đúng 3/24 tiêu chí đạt. Ghi chú ngữ nghĩa nâng số tiêu chí đạt được xác nhận từ 3 lên 7. So theo cặp trên 24 tiêu chí oracle đạt, A và B xác nhận đúng cùng ba ca. C* giữ ba ca đó và xác nhận thêm bốn ca. Trong 17 ca còn lại, cả A và C* đều chưa xác nhận đúng. Bảng ghép cặp giúp xác định chênh lệch đến từ ca nào; phép đo mô tả cấu hình quan sát được vì agent và thông tin đầu vào thay đổi cùng lúc. Bốn tiêu chí không đạt ở P11, P12, T11 và T12 cùng xuất phát từ một điểm thiết kế: điều kiện chỉ superuser mới được thao tác chưa được bảo đảm ở mọi trạng thái mà schema cho phép. Cả ba cấu hình đều bỏ sót nhóm này. Vì bốn tiêu chí chỉ là một vấn đề, recall 0/4 không đủ để ước lượng khả năng phát hiện nói chung. Các agent cùng họ mô hình và mỗi cấu hình chỉ có một agent ra quyết định, nên chưa thể quy chênh lệch giữa A, B và C* hoàn toàn cho thông tin bổ sung. Cấu hình C* được chọn làm nhánh chính sau một lượt chạy thăm dò, nên kết quả của nó cần được xác nhận lại ở lượt đo mới.
 
 \section{Sàng lọc và đối chiếu bằng chứng sau sàng lọc}\label{sec:followup}
 Báo cáo bàn giao ghi nhận chủ dự án đồng ý áp dụng quy tắc sàng lọc trong hai kho pilot. Một tiêu chí được ghi nhận có bằng chứng khi cả A, B và C* cùng kết luận đạt. Kết luận không đạt dẫn tới yêu cầu làm rõ và cung cấp bằng chứng sửa. Các trường hợp thiếu dữ liệu, bất đồng hoặc lỗi thực thi được chuyển sang bước bổ sung mã tại head SHA hoặc ca kiểm thử. Quyền review và merge tiếp tục theo chính sách kho.
@@ -471,7 +496,7 @@ CrossHair tìm cùng một phản ví dụ \texttt{(superuser=False, grants=['su
 Phép đo có ba giới hạn. Thứ nhất, hợp đồng được viết sau khi đã biết kết luận của oracle, nên đây là xác nhận lại một lỗi đã biết, chưa phải phép phát hiện mù. Thứ hai, CSDL và xác thực là stub, nên kết luận chỉ áp dụng cho logic phân quyền trong mã ứng dụng. Thứ ba, T11 và T12 là mã TypeScript, nằm ngoài phạm vi CrossHair. Lượt đo tiếp theo cần người viết hợp đồng không biết kết quả oracle.
 
 \section{Đối chiếu với kết quả công bố của VLP}
-Bài gốc báo cáo pass@1, tức tỷ lệ bài mà bản mã cuối vượt qua toàn bộ kiểm thử, trên BCB-All, BCB-Hard và QCE-Full với hai mô hình \cite[§V-B, Hình 4]{vlp}. Bảng~\ref{tab:vlp} trích các mốc đó.
+Bài gốc báo cáo pass@1, tức tỷ lệ bài mà một bản triển khai sinh ra vượt qua toàn bộ kiểm thử và bộ kiểm tra thuộc tính của benchmark, trên BCB-All, BCB-Hard và QCE-Full với hai mô hình \cite[§V-B, Hình 4]{vlp}. Bảng~\ref{tab:vlp} trích các mốc đó.
 
 \begin{table}[H]\centering\small
 \caption{Pass@1 công bố của VLP \cite[Hình 4, §V-F]{vlp}. Các số 47,3\% và 30,4\% chỉ đọc được từ Hình 4. CodeTrust chưa được đo trên các tập này.}\label{tab:vlp}
@@ -524,7 +549,8 @@ Từ thư mục gốc của kho mã, chạy \texttt{make run} để mở ứng d
 \begin{small}\begin{verbatim}
 PYTHONPATH=codetrust python3 -m benchmark.pr_run /tmp/codetrust-pr100
 PYTHONPATH=codetrust python3 -m benchmark.pr_contracts /tmp/codetrust-pr100
-cd codetrust && python3 -m benchmark.api_run --seed-set heldout
+python3 reports/verify_submission_evidence.py
+(cd codetrust && python3 -m benchmark.api_run --seed-set heldout)
 \end{verbatim}\end{small}
 
 Mỗi lượt đánh giá lưu mã tập nhiệm vụ, SHA hoặc mã băm snapshot, phiên bản mô hình, cấu hình kiểm tra, trạng thái kết thúc và thời gian. Hồ sơ một phiên rà soát gồm định danh PR, SHA base/head, phạm vi tệp, nguồn và nội dung tiêu chí, danh sách mệnh đề kèm vị trí, quyết định của người rà soát, hợp đồng đã duyệt, cấu hình checker và trạng thái từng lượt chạy. Phiên sau sửa dẫn chiếu phiên trước. Đầu ra thô của đợt BKplusSoft nằm trong \path{bkpussoft-pilot-reports/}, kèm giao thức và script chấm oracle trong bộ bàn giao. Kiểm tra đầy đủ vị trí oracle bằng script cần checkout hai kho tại các commit tương ứng.

@@ -45,3 +45,9 @@ pilot_id,pr_id,head_sha,criterion_id,criterion_source,arm,event,event_utc,eviden
 ```
 
 Giá trị `event` gồm `evidence_requested`, `evidence_received`, `evidence_verified`, `review_decided`, `merge_state_observed`. Trường chưa có để trống trong log và báo NA kèm lý do khi tổng hợp. Hai người kiểm tra độc lập khóa nhãn trước khi xem kết quả đối chứng.
+
+### Phân công cân bằng và quy tắc diễn giải
+
+Chia 12 PR thành hai khối 6 PR có phân bố độ khó và ngôn ngữ gần nhau. Hai reviewer dùng A cho khối thứ nhất và B cho khối thứ hai. Hai reviewer còn lại dùng B cho khối thứ nhất và A cho khối thứ hai. Trong mỗi cặp reviewer, đảo thứ tự hai khối để cân bằng A/B và AB/BA. Khóa thứ tự PR trong mỗi khối sau khi chốt mẫu; reviewer không đọc lại cùng PR. Ghép kết quả theo PR cùng head SHA và kiểm tra độ nhạy khi bỏ từng reviewer hoặc PR. Nếu độ phủ theo khối thay đổi do mất phiên, báo kết quả cả mẫu phân công và mẫu có đủ lượt.
+
+Với mỗi RQ, kết luận báo một trong ba trạng thái: đạt ngưỡng ủng hộ, chạm điều kiện bác bỏ hoặc chưa đủ căn cứ. Mẫu không có tiêu chí không đạt thì recall RQ2 là NA. Mẫu RQ3 dưới 10 tiêu chí có hợp đồng được báo mô tả, chưa áp dụng ngưỡng thành công. Khoảng thời gian RQ1 loại lượt định vị sai khỏi trung vị và vẫn tính chúng vào mẫu số độ đúng. Phân tích hiệu quả theo PR không sử dụng kết quả replay của các ca đã biết oracle làm dữ liệu kiểm định.

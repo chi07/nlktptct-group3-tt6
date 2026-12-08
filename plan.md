@@ -585,3 +585,10 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Biên dịch, rà PDF và xác minh lại HTTP, kiểm thử, cú pháp giao diện. Bản nộp dùng PDF, bản chỉnh sửa dùng LaTeX.
 - [ ] Đối chiếu hướng dẫn IT5440 bản chính thức và biên bản xác nhận AS-IS của BKplusSoft.
 - [ ] Thu sự kiện từ lúc yêu cầu bổ sung bằng chứng đến quyết định review và trạng thái merge. Đánh giá tác động trên đợt độc lập theo giao thức đã khóa.
+
+## Kiểm toán tiêu chí 1–4
+
+- [x] Kiểm toán nguồn tìm kiếm và đối chiếu 23 mục tuyển từ cơ sở dữ liệu. Đưa ma trận tài liệu → thiết kế → phép đo vào báo cáo.
+- [x] Đối chiếu 32 head SHA, mô tả hiện trạng quan sát được và ghi nguồn cần có để xác minh quy trình thường kỳ.
+- [x] Đưa đối chiếu cặp A/B/C* vào báo cáo và slide. Định rõ trường hợp giả thuyết đạt, bị bác bỏ và chưa đủ căn cứ.
+- [ ] Một người sàng lọc độc lập, hướng dẫn IT5440 chính thức, xác nhận AS-IS và dữ liệu cho đợt đánh giá độc lập.
