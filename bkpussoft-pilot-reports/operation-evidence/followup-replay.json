@@ -1,0 +1,193 @@
+{
+  "followup": {
+    "pending": 4,
+    "met": 21,
+    "unmet": 4
+  },
+  "verification_ms": {
+    "n": 25,
+    "median": 50.816,
+    "p75": 59.606
+  },
+  "github_states": {
+    "OPEN": 32
+  },
+  "github_submitted_reviews": 0,
+  "github_merged": 0,
+  "rows": [
+    {
+      "pr": "P01",
+      "head": "5b52721a9103369c33a28aa156d8ec4db0ae0b5c",
+      "decision": "pending",
+      "verification_ms": 0.001
+    },
+    {
+      "pr": "P02",
+      "head": "6ca93b0be99f38078d9192947b76069ff8cc4bad",
+      "decision": "pending",
+      "verification_ms": 0.001
+    },
+    {
+      "pr": "P03",
+      "head": "c61e6676a35cca8f924368f391a2fa69bafca571",
+      "decision": "met",
+      "verification_ms": 42.854
+    },
+    {
+      "pr": "P05",
+      "head": "21d75817d439c1128c7c95d7240e69c3eb344890",
+      "decision": "met",
+      "verification_ms": 54.109
+    },
+    {
+      "pr": "P06",
+      "head": "c4f6480d2924b9b17c3fe365d11b36897dac5281",
+      "decision": "met",
+      "verification_ms": 40.379
+    },
+    {
+      "pr": "P08",
+      "head": "bdee4f1d67305c42e70c07c631ab2c87bd462fac",
+      "decision": "met",
+      "verification_ms": 71.602
+    },
+    {
+      "pr": "P09",
+      "head": "2f710d4b0f0bc92e1fe2e90eaf5e955df2fbf6e0",
+      "decision": "met",
+      "verification_ms": 63.511
+    },
+    {
+      "pr": "P10",
+      "head": "d6c23435f5cd9ffdbd621691b89b9e4dc10d46b6",
+      "decision": "met",
+      "verification_ms": 59.531
+    },
+    {
+      "pr": "P11",
+      "head": "feb862be4500e3f427eb00c5394deaf33cae630d",
+      "decision": "unmet",
+      "verification_ms": 29.502
+    },
+    {
+      "pr": "P12",
+      "head": "186a5132f93c1ce6bd2d6a81d0a9c2e1345f1e9e",
+      "decision": "unmet",
+      "verification_ms": 31.037
+    },
+    {
+      "pr": "P13",
+      "head": "351aa4848b82e962b71e9a61504d09d063f0be1a",
+      "decision": "met",
+      "verification_ms": 87.496
+    },
+    {
+      "pr": "P14",
+      "head": "06b0891b9f8bb905609dc4f90b450445cfa12e1b",
+      "decision": "met",
+      "verification_ms": 69.484
+    },
+    {
+      "pr": "P15",
+      "head": "0c88b774f36da39367617ad141efbb92b9c37bf7",
+      "decision": "met",
+      "verification_ms": 49.625
+    },
+    {
+      "pr": "P16",
+      "head": "2fde71d749332236c419882088e8c47170f13e4a",
+      "decision": "met",
+      "verification_ms": 49.095
+    },
+    {
+      "pr": "T01",
+      "head": "b0797715b370c81e276d37c460acab4398367c97",
+      "decision": "pending",
+      "verification_ms": 0.0
+    },
+    {
+      "pr": "T02",
+      "head": "250be5b6c3052d6fb14d16137b488cfe69ab11e3",
+      "decision": "pending",
+      "verification_ms": 0.0
+    },
+    {
+      "pr": "T03",
+      "head": "e616d5afd8633477fc21c5ac60d9a4792f4e1487",
+      "decision": "met",
+      "verification_ms": 68.598
+    },
+    {
+      "pr": "T04",
+      "head": "3c53ba8aae3e908c82beaa1dd721091ba3076205",
+      "decision": "met",
+      "verification_ms": 50.816
+    },
+    {
+      "pr": "T05",
+      "head": "9bc0e9950b0634b065375628422d284e884ea30a",
+      "decision": "met",
+      "verification_ms": 59.468
+    },
+    {
+      "pr": "T06",
+      "head": "bafc644891e030a8aefe6cf03052d0f56849497d",
+      "decision": "met",
+      "verification_ms": 53.959
+    },
+    {
+      "pr": "T08",
+      "head": "a63937dd53b6ed64609c039cdf3c70d3b40f60ae",
+      "decision": "met",
+      "verification_ms": 59.606
+    },
+    {
+      "pr": "T09",
+      "head": "2be3b2d5d6651da7a61d0542c65d97a0f7f5123f",
+      "decision": "met",
+      "verification_ms": 49.344
+    },
+    {
+      "pr": "T10",
+      "head": "b22c7f9e66b077a1b387641d0656269b18ffbcf9",
+      "decision": "met",
+      "verification_ms": 64.975
+    },
+    {
+      "pr": "T11",
+      "head": "ed0a982bec74309b1fadcf3de402686812f75d24",
+      "decision": "unmet",
+      "verification_ms": 30.366
+    },
+    {
+      "pr": "T12",
+      "head": "d40e62ef76639feb027d9df92df3e382d0282c64",
+      "decision": "unmet",
+      "verification_ms": 29.53
+    },
+    {
+      "pr": "T13",
+      "head": "39072dcadbfe110909d56f3b98ffcc829e70686d",
+      "decision": "met",
+      "verification_ms": 49.027
+    },
+    {
+      "pr": "T14",
+      "head": "09de823c7666e26de0cfbede54c785953070e954",
+      "decision": "met",
+      "verification_ms": 58.975
+    },
+    {
+      "pr": "T15",
+      "head": "96f14fa5b3e8deec70bb85173b2056e22a541d76",
+      "decision": "met",
+      "verification_ms": 41.412
+    },
+    {
+      "pr": "T16",
+      "head": "797f40dc9748443c1a9c7386fbc80b09446b8c29",
+      "decision": "met",
+      "verification_ms": 50.036
+    }
+  ]
+}

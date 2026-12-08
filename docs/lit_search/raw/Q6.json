@@ -1,0 +1,200 @@
+{
+ "arxiv_query": "\"modern code review\" AND (industrial OR industry OR \"case study\")",
+ "arxiv_total": 10,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2102.05201v1",
+   "Refactoring Practices in the Context of Modern Code Review: An Industrial Case Study at Xerox"
+  ],
+  [
+   "http://arxiv.org/abs/2405.13565v1",
+   "AI-Assisted Assessment of Coding Practices in Modern Code Review"
+  ],
+  [
+   "http://arxiv.org/abs/2307.00692v2",
+   "Exploring the Advances in Identifying Useful Code Review Comments"
+  ],
+  [
+   "http://arxiv.org/abs/2102.05916v1",
+   "Using Machine Intelligence to Prioritise Code Review Requests"
+  ],
+  [
+   "http://arxiv.org/abs/2203.14404v1",
+   "Code Review Practices for Refactoring Changes: An Empirical Study on OpenStack"
+  ],
+  [
+   "http://arxiv.org/abs/2405.18216v2",
+   "A Roadmap on Modern Code Review: Challenges and Opportunities"
+  ],
+  [
+   "http://arxiv.org/abs/2306.06956v1",
+   "Assessing the Impact of File Ordering Strategies on Code Review Process"
+  ],
+  [
+   "http://arxiv.org/abs/2410.04678v2",
+   "Deciphering Refactoring Branch Dynamics in Modern Code Review: An Empirical Study on Qt"
+  ],
+  [
+   "http://arxiv.org/abs/2402.03777v1",
+   "Improving Automated Code Reviews: Learning from Experience"
+  ],
+  [
+   "http://arxiv.org/abs/1806.10277v1",
+   "The Impact of Human Factors on the Participation Decision of Reviewers in Modern Code Review"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:\"modern code review\" AND (industrial OR industry OR \"case study\")",
+ "openalex_total": 60,
+ "openalex_top": [
+  [
+   "https://doi.org/10.1109/icse.2013.6606617",
+   "Expectations, outcomes, and challenges of modern code review",
+   2013,
+   1118
+  ],
+  [
+   "https://doi.org/10.1145/3183519.3183525",
+   "Modern code review: a case study at google",
+   2018,
+   556
+  ],
+  [
+   "https://doi.org/10.1007/s10664-015-9381-9",
+   "An empirical study of the impact of modern code review practices on software quality",
+   2015,
+   500
+  ],
+  [
+   "https://doi.org/10.1145/2597073.2597076",
+   "The impact of code review coverage and code review participation on software quality: a case study of the qt, VTK, and ITK projects",
+   2014,
+   476
+  ],
+  [
+   "https://doi.org/10.1145/2597073.2597082",
+   "Modern code reviews in open-source projects: which problems do they fix?",
+   2014,
+   347
+  ],
+  [
+   "https://doi.org/10.1109/saner.2015.7081824",
+   "Who should review my code? A file location-based code-reviewer recommendation approach for Modern Code Review",
+   2015,
+   320
+  ],
+  [
+   "https://doi.org/10.1109/saner.2015.7081827",
+   "Do code review practices impact design quality? A case study of the Qt, VTK, and ITK projects",
+   2015,
+   187
+  ],
+  [
+   "https://doi.org/10.1145/2884781.2884852",
+   "Revisiting code ownership and its relationship with software quality in the scope of modern code review",
+   2016,
+   186
+  ],
+  [
+   "https://doi.org/10.1109/tse.2022.3144348",
+   "DeepLineDP: Towards a Deep Learning Approach for Line-Level Defect Prediction",
+   2022,
+   171
+  ],
+  [
+   "https://openalex.org/W2091990486",
+   "Expectations, outcomes, and challenges of modern code review",
+   2013,
+   170
+  ],
+  [
+   "https://doi.org/10.1007/s10664-016-9452-6",
+   "Review participation in modern code review: An empirical study of the android, Qt, and OpenStack projects",
+   2016,
+   162
+  ],
+  [
+   "https://doi.org/10.1145/3664646.3665664",
+   "AI-Assisted Assessment of Coding Practices in Modern Code Review",
+   2024,
+   81
+  ],
+  [
+   "https://doi.org/10.1016/j.asoc.2020.106908",
+   "WhoReview: A multi-objective search-based approach for code reviewers recommendation in modern code review",
+   2020,
+   79
+  ],
+  [
+   "https://doi.org/10.1109/icse-seip52600.2021.00044",
+   "Refactoring Practices in the Context of Modern Code Review: An Industrial Case Study at Xerox",
+   2021,
+   78
+  ],
+  [
+   "https://doi.org/10.1007/s10664-018-9646-1",
+   "The impact of human factors on the participation decision of reviewers in modern code review",
+   2018,
+   76
+  ],
+  [
+   "https://doi.org/10.1109/saner.2019.8667996",
+   "A Study on the Interplay between Pull Request Review and Continuous Integration Builds",
+   2019,
+   73
+  ],
+  [
+   "https://doi.org/10.1145/3180155.3180217",
+   "\"Was my contribution fairly reviewed?\": a framework to study the perception of fairness in modern code reviews",
+   2018,
+   73
+  ],
+  [
+   "https://doi.org/10.1145/3127005.3127014",
+   "A Large-Scale Study of Modern Code Review and Security in Open Source Projects",
+   2017,
+   64
+  ],
+  [
+   "https://doi.org/10.1145/3800963",
+   "A Roadmap for Modern Code Review: Challenges and Opportunities",
+   2026,
+   43
+  ],
+  [
+   "https://doi.org/10.1007/s10664-021-09997-x",
+   "Understanding shared links and their intentions to meet information needs in modern code review: A case study of the OpenStack and Qt projects",
+   2021,
+   42
+  ],
+  [
+   "https://doi.org/10.1145/3643991.3644910",
+   "Improving Automated Code Reviews: Learning From Experience",
+   2024,
+   40
+  ],
+  [
+   "https://doi.org/10.1145/3524842.3527932",
+   "Code review practices for refactoring changes: an empirical study on OpenStack",
+   2022,
+   40
+  ],
+  [
+   "https://doi.org/10.1016/j.infsof.2022.106855",
+   "An empirical study on self-admitted technical debt in modern code review",
+   2022,
+   40
+  ],
+  [
+   "https://doi.org/10.1007/978-3-319-69926-4_9",
+   "The Choice of Code Review Process: A Survey on the State of the Practice",
+   2017,
+   40
+  ],
+  [
+   "https://doi.org/10.1109/iwesep.2014.11",
+   "Assessing MCR Discussion Usefulness Using Semantic Similarity",
+   2014,
+   32
+  ]
+ ]
+}

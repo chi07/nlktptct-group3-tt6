@@ -1,0 +1,7 @@
+date,database,query,hits,after_dedup,kept,exclusion_reason,link
+2026-12-07,web (xếp hạng),modern code review Google Microsoft,NA,NA,2,Rà soát có định hướng; chưa ghi số kết quả,https://research.google/pubs/modern-code-review-a-case-study-at-google/
+2026-12-07,web (xếp hạng),ClarifyGPT TiCoder PInG,NA,NA,3,Rà soát có định hướng; chưa ghi số kết quả,https://doi.org/10.1145/3660810
+2026-12-07,web (xếp hạng),CodeReviewer automating code review large-scale pretraining,NA,NA,1,Rà soát có định hướng; chưa ghi số kết quả,https://arxiv.org/abs/2203.09095
+2026-12-07,web (xếp hạng),AI coding assistant enterprise randomized trial,NA,NA,4,Rà soát có định hướng; chưa ghi số kết quả,https://doi.org/10.1287/mnsc.2025.00535
+2026-12-07,web (xếp hạng),design science research methodology Peffers,NA,NA,1,Rà soát có định hướng; chưa ghi số kết quả,https://doi.org/10.2753/MIS0742-1222240302
+2026-12-07,PDF nhóm lưu,papers/2607.02333v1.pdf,1,1,1,Bài gốc của đề tài,papers/2607.02333v1.pdf

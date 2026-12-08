@@ -1,0 +1,260 @@
+{
+ "arxiv_query": "\"code review\" AND (\"large language model\" OR LLM)",
+ "arxiv_total": 225,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2406.04346v1",
+   "Automating Patch Set Generation from Code Review Comments Using Large Language Models"
+  ],
+  [
+   "http://arxiv.org/abs/2508.09832v1",
+   "Exploring the Potential of Large Language Models in Fine-Grained Review Comment Classification"
+  ],
+  [
+   "http://arxiv.org/abs/2507.18476v1",
+   "Automated Code Review Using Large Language Models with Symbolic Reasoning"
+  ],
+  [
+   "http://arxiv.org/abs/2402.00905v4",
+   "Fine-Tuning and Prompt Engineering for Large Language Models-based Code Review Automation"
+  ],
+  [
+   "http://arxiv.org/abs/2602.13377v2",
+   "A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era"
+  ],
+  [
+   "http://arxiv.org/abs/2601.01129v2",
+   "RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian"
+  ],
+  [
+   "http://arxiv.org/abs/2607.13196v1",
+   "From Human-Centric to Agentic Code Review: The Impact of Different Generations of Generative AI Technology on Review Quality"
+  ],
+  [
+   "http://arxiv.org/abs/2502.20747v1",
+   "Measuring Determinism in Large Language Models for Software Code Review"
+  ],
+  [
+   "http://arxiv.org/abs/2402.02172v5",
+   "CodeAgent: Autonomous Communicative Agents for Code Review"
+  ],
+  [
+   "http://arxiv.org/abs/2512.17540v2",
+   "SGCR: A Specification-Grounded Framework for Trustworthy LLM Code Review"
+  ],
+  [
+   "http://arxiv.org/abs/2601.19072v3",
+   "HalluJudge: A Reference-Free Hallucination Detection for Context Misalignment in Code Review Automation"
+  ],
+  [
+   "http://arxiv.org/abs/2507.19115v2",
+   "Automated Code Review Using Large Language Models at Ericsson: An Experience Report"
+  ],
+  [
+   "http://arxiv.org/abs/2510.05450v1",
+   "What Types of Code Review Comments Do Developers Most Frequently Resolve?"
+  ],
+  [
+   "http://arxiv.org/abs/2411.10129v1",
+   "Prompting and Fine-tuning Large Language Models for Automated Code Review Comment Generation"
+  ],
+  [
+   "http://arxiv.org/abs/2606.13175v1",
+   "The End of Code Review: Coding Agents Supersede Human Inspection"
+  ],
+  [
+   "http://arxiv.org/abs/2508.06879v6",
+   "Quo Vadis, Code Review? Exploring the Future of Code Review"
+  ],
+  [
+   "http://arxiv.org/abs/2404.18496v2",
+   "AI-powered Code Review with LLMs: Early Results"
+  ],
+  [
+   "http://arxiv.org/abs/2512.01356v2",
+   "LAURA: Enhancing Code Review Generation with Context-Enriched Retrieval-Augmented LLM"
+  ],
+  [
+   "http://arxiv.org/abs/2601.19138v2",
+   "AgenticSCR: An Autonomous Agentic Secure Code Review for Immature Vulnerabilities Detection"
+  ],
+  [
+   "http://arxiv.org/abs/2510.04796v1",
+   "RevMine: An LLM-Assisted Tool for Code Review Mining and Analysis Across Git Platforms"
+  ],
+  [
+   "http://arxiv.org/abs/2608.27442v1",
+   "From Static to Dynamic: Benchmarking Real-World Code Review with MCR-Bench"
+  ],
+  [
+   "http://arxiv.org/abs/2605.26100v1",
+   "Beyond Summaries: Structure-Aware Labeling of Code Changes with Large Language Models"
+  ],
+  [
+   "http://arxiv.org/abs/2412.15676v1",
+   "Code Review Automation Via Multi-task Federated LLM -- An Empirical Study"
+  ],
+  [
+   "http://arxiv.org/abs/2505.20206v1",
+   "Evaluating Large Language Models for Code Review"
+  ],
+  [
+   "http://arxiv.org/abs/2511.09223v1",
+   "AILINKPREVIEWER: Enhancing Code Reviews with LLM-Powered Link Previews"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:\"code review\" AND (\"large language model\" OR LLM)",
+ "openalex_total": 651,
+ "openalex_top": [
+  [
+   "https://doi.org/10.1109/issre59848.2023.00026",
+   "LLaMA-Reviewer: Advancing Code Review Automation with Large Language Models through Parameter-Efficient Fine-Tuning",
+   2023,
+   267
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2407.00215",
+   "LLM Critics Help Catch LLM Bugs",
+   2024,
+   247
+  ],
+  [
+   "https://doi.org/10.1007/978-3-031-46002-9_23",
+   "Large Language Model Assisted Software Engineering: Prospects, Challenges, and a Case Study",
+   2023,
+   205
+  ],
+  [
+   "https://doi.org/10.1109/apsec60848.2023.00085",
+   "ChatGPT for Vulnerability Detection, Classification, and Repair: How Far Are We?",
+   2023,
+   204
+  ],
+  [
+   "https://doi.org/10.1016/j.infsof.2024.107523",
+   "Fine-tuning and prompt engineering for large language models-based code review automation",
+   2024,
+   191
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00140",
+   "SOEN-101: Code Generation by Emulating Software Process Models Using Large Language Model Agents",
+   2025,
+   176
+  ],
+  [
+   "https://doi.org/10.1145/3551349.3556955",
+   "CoditT5: Pretraining for Source Code and Natural Language Editing",
+   2022,
+   148
+  ],
+  [
+   "https://doi.org/10.18653/v1/2024.emnlp-main.632",
+   "CodeAgent: Autonomous Communicative Agents for Code Review",
+   2024,
+   145
+  ],
+  [
+   "https://doi.org/10.1145/3712005",
+   "The Current Challenges of Software Engineering in the Era of Large Language Models",
+   2025,
+   135
+  ],
+  [
+   "https://doi.org/10.1109/tse.2023.3348172",
+   "Code Review Automation: Strengths and Weaknesses of the State of the Art",
+   2024,
+   123
+  ],
+  [
+   "https://doi.org/10.1109/icse-seip66354.2025.00043",
+   "Automated Code Review in Practice",
+   2025,
+   105
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2404.18496",
+   "AI-powered Code Review with LLMs: Early Results",
+   2024,
+   103
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2305.16837",
+   "ChatGPT: A Study on its Utility for Ubiquitous Software Engineering Tasks",
+   2023,
+   97
+  ],
+  [
+   "https://doi.org/10.1145/3650212.3680328",
+   "CREF: An LLM-Based Conversational Software Repair Framework for Programming Tutors",
+   2024,
+   94
+  ],
+  [
+   "https://doi.org/10.1145/3709358",
+   "Exploring the Capabilities of LLMs for Code-Change-Related Tasks",
+   2025,
+   92
+  ],
+  [
+   "https://doi.org/10.1145/3643991.3645081",
+   "How to refactor this code? An exploratory study on developer-ChatGPT refactoring conversations",
+   2024,
+   90
+  ],
+  [
+   "https://doi.org/10.1145/3695993",
+   "Fine-Tuning Large Language Models to Improve Accuracy and Comprehensibility of Automated Code Review",
+   2024,
+   84
+  ],
+  [
+   "https://doi.org/10.1145/3664646.3665664",
+   "AI-Assisted Assessment of Coding Practices in Modern Code Review",
+   2024,
+   81
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3728552",
+   "BitsAI-CR: Automated Code Review via LLM in Practice",
+   2025,
+   65
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00146",
+   "Leveraging Large Language Models to Detect NPM Malicious Packages",
+   2025,
+   64
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2401.16310",
+   "An Insight into Security Code Review with LLMs: Capabilities, Obstacles, and Influential Factors",
+   2024,
+   56
+  ],
+  [
+   "https://doi.org/10.1145/3661167.3661183",
+   "On the Use of ChatGPT for Code Review: Do Developers Like Reviews By ChatGPT?",
+   2024,
+   51
+  ],
+  [
+   "https://doi.org/10.1016/j.eswa.2024.126357",
+   "Collaboration between intelligent agents and large language models: A novel approach for enhancing code generation capability",
+   2025,
+   49
+  ],
+  [
+   "https://doi.org/10.1109/tse.2024.3428324",
+   "Towards Efficient Fine-Tuning of Language Models With Organizational Data for Automated Software Review",
+   2024,
+   48
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2408.03354",
+   "The Use of Large Language Models (LLM) for Cyber Threat Intelligence (CTI) in Cybercrime Forums",
+   2024,
+   45
+  ]
+ ]
+}

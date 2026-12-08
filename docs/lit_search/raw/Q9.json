@@ -1,0 +1,260 @@
+{
+ "arxiv_query": "(\"AI pair programmer\" OR \"coding assistant\") AND (experiment OR \"field study\")",
+ "arxiv_total": 84,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2302.06590v1",
+   "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot"
+  ],
+  [
+   "http://arxiv.org/abs/2503.16491v1",
+   "The Impact of Generative AI Coding Assistants on Developers Who Are Visually Impaired"
+  ],
+  [
+   "http://arxiv.org/abs/2112.02969v1",
+   "Jigsaw: Large Language Models meet Program Synthesis"
+  ],
+  [
+   "http://arxiv.org/abs/2311.01020v4",
+   "Exploring the Problems, their Causes and Solutions of AI Pair Programming: A Study on GitHub and Stack Overflow"
+  ],
+  [
+   "http://arxiv.org/abs/2610.07130v1",
+   "Is this machine playing?"
+  ],
+  [
+   "http://arxiv.org/abs/2601.20112v1",
+   "Usage, Effects and Requirements for AI Coding Assistants in the Enterprise: An Empirical Study"
+  ],
+  [
+   "http://arxiv.org/abs/2403.14592v1",
+   "Envisioning the Next-Generation AI Coding Assistants: Insights &amp; Proposals"
+  ],
+  [
+   "http://arxiv.org/abs/2604.10747v1",
+   "Engineering Students' Usage and Perceptions of GitHub Copilot in Open-Source Projects"
+  ],
+  [
+   "http://arxiv.org/abs/2508.12285v1",
+   "\"My productivity is boosted, but ...\" Demystifying Users' Perception on AI Coding Assistants"
+  ],
+  [
+   "http://arxiv.org/abs/2412.06603v2",
+   "Examining the Use and Impact of an AI Code Assistant on Developer Productivity and Experience in the Enterprise"
+  ],
+  [
+   "http://arxiv.org/abs/2605.23135v2",
+   "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study"
+  ],
+  [
+   "http://arxiv.org/abs/2406.17910v1",
+   "Transforming Software Development: Evaluating the Efficiency and Challenges of GitHub Copilot in Real-World Projects"
+  ],
+  [
+   "http://arxiv.org/abs/2602.20082v1",
+   "Machine-Generated, Machine-Checked Proofs for a Verified Compiler (Experience Report)"
+  ],
+  [
+   "http://arxiv.org/abs/2611.31083v1",
+   "AI-Assisted Programming and Labor Demand"
+  ],
+  [
+   "http://arxiv.org/abs/2508.04667v1",
+   "How are CS students using resources and AI tools for coding tasks?"
+  ],
+  [
+   "http://arxiv.org/abs/2603.20028v1",
+   "Orchestrating Human-AI Software Delivery: A Retrospective Longitudinal Field Study of Three Software Modernization Programs"
+  ],
+  [
+   "http://arxiv.org/abs/2610.41192v1",
+   "Cognitive Inclusivity in AI Coding Assistants: Evidence from GitHub Copilot"
+  ],
+  [
+   "http://arxiv.org/abs/2505.10494v1",
+   "Can You Really Trust Code Copilots? Evaluating Large Language Models from a Code Security Perspective"
+  ],
+  [
+   "http://arxiv.org/abs/2311.18452v1",
+   "Developer Experiences with a Contextualized AI Coding Assistant: Usability, Expectations, and Outcomes"
+  ],
+  [
+   "http://arxiv.org/abs/2604.01110v1",
+   "Harnessing Hype to Teach Empirical Thinking: An Experience With AI Coding Assistants"
+  ],
+  [
+   "http://arxiv.org/abs/2607.09215v1",
+   "Configurable AI Coding Assistants: Designing For Developers Who Like to Be in Control"
+  ],
+  [
+   "http://arxiv.org/abs/2406.01422v2",
+   "Alibaba LingmaAgent: Improving Automated Issue Resolution via Comprehensive Repository Exploration"
+  ],
+  [
+   "http://arxiv.org/abs/2508.16713v1",
+   "CelloAI: Leveraging Large Language Models for HPC Software Development in High Energy Physics"
+  ],
+  [
+   "http://arxiv.org/abs/2608.11924v1",
+   "Spark-to-Paper: End-to-End Research Paper Generation as a Composable Skill"
+  ],
+  [
+   "http://arxiv.org/abs/2412.13386v1",
+   "An Exploratory Study of ML Sketches and Visual Code Assistants"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:(\"AI pair programmer\" OR \"coding assistant\") AND (experiment OR \"field study\")",
+ "openalex_total": 147,
+ "openalex_top": [
+  [
+   "https://doi.org/10.48550/arxiv.2302.06590",
+   "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+   2023,
+   1836
+  ],
+  [
+   "https://doi.org/10.1287/mnsc.2025.00535",
+   "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+   2026,
+   408
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2206.12839",
+   "Repository-Level Prompt Generation for Large Language Models of Code",
+   2023,
+   176
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3728549",
+   "Alibaba LingmaAgent: Improving Automated Issue Resolution via Comprehensive Repository Exploration",
+   2025,
+   166
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2306.10998",
+   "RepoFusion: Training Code Models to Understand Your Repository",
+   2023,
+   99
+  ],
+  [
+   "https://doi.org/10.1145/3702652.3744219",
+   "The Effects of GitHub Copilot on Computing Students' Programming Effectiveness, Efficiency, and Processes in Brownfield Coding Tasks",
+   2025,
+   95
+  ],
+  [
+   "https://doi.org/10.21428/e4baedd9.3ad85f1c",
+   "The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot",
+   2024,
+   70
+  ],
+  [
+   "https://doi.org/10.1109/msr59073.2023.00033",
+   "On Codex Prompt Engineering for OCL Generation: An Empirical Study",
+   2023,
+   69
+  ],
+  [
+   "https://doi.org/10.1145/3650105.3652299",
+   "Fine Tuning Large Language Model for Secure Code Generation",
+   2024,
+   60
+  ],
+  [
+   "https://doi.org/10.1145/3641822.3641882",
+   "\"You're on a bicycle with a little motor\": Benefits and Challenges of Using AI Code Assistants",
+   2024,
+   45
+  ],
+  [
+   "https://doi.org/10.1145/3643795.3648392",
+   "Enhancing LLM-Based Coding Tools through Native Integration of IDE-Derived Static Context",
+   2024,
+   43
+  ],
+  [
+   "https://doi.org/10.1007/s10664-026-10803-9",
+   "An exploratory study on fine-tuning large language models for secure code generation",
+   2026,
+   33
+  ],
+  [
+   "https://doi.org/10.61784/adsj03036",
+   "TEAS: TOKEN- AND ENERGY-AWARE AUTOSCALING FOR COST-EFFICIENT LLM SERVING",
+   2025,
+   32
+  ],
+  [
+   "https://doi.org/10.1145/3695868",
+   "Building a Coding Assistant via the Retrieval-Augmented Language Model",
+   2025,
+   28
+  ],
+  [
+   "https://doi.org/10.1145/3702980",
+   "Trained without My Consent: Detecting Code Inclusion in Language Models Trained on Code",
+   2025,
+   23
+  ],
+  [
+   "https://doi.org/10.1109/access.2024.3486365",
+   "Assessing GitHub Copilot in Solidity Development: Capabilities, Testing, and Bug Fixing",
+   2024,
+   16
+  ],
+  [
+   "https://doi.org/10.1145/3742413.3789148",
+   "Developer Interaction Patterns with Proactive AI: A Five-Day Field Study",
+   2026,
+   14
+  ],
+  [
+   "https://doi.org/10.18653/v1/2025.acl-long.849",
+   "Can You Really Trust Code Copilot? Evaluating Large Language Models from a Code Security Perspective",
+   2025,
+   13
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2407.03157",
+   "Let the Code LLM Edit Itself When You Edit the Code",
+   2025,
+   12
+  ],
+  [
+   "https://doi.org/10.1145/3742413.3789121",
+   "Whose Code Is It? How AI Autonomy Reshapes Ownership, Responsibility, and Disclosure in AI-Assisted Programming",
+   2026,
+   11
+  ],
+  [
+   "https://doi.org/10.1145/3786583.3786870",
+   "Developers’ Experience with Generative AI - First Insights from an Empirical Mixed-Methods Field Study",
+   2026,
+   10
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2505.10494",
+   "Can You Really Trust Code Copilots? Evaluating Large Language Models from a Code Security Perspective",
+   2025,
+   10
+  ],
+  [
+   "https://doi.org/10.69013/nw0187qm",
+   "Evaluating the Quality, Maintainability, and Security of AI-Generated Source Code in Enterprise Systems",
+   2022,
+   10
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00124",
+   "An Exploratory Study of ML Sketches and Visual Code Assistants",
+   2025,
+   8
+  ],
+  [
+   "https://doi.org/10.1145/3847122",
+   "Developers’ Experience with Generative AI Beyond Productivity Assessment – Insights from an Empirical Mixed-Methods Field Study",
+   2026,
+   7
+  ]
+ ]
+}

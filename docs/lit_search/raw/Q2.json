@@ -1,0 +1,236 @@
+{
+ "arxiv_query": "\"human-in-the-loop\" AND \"code generation\" AND LLM",
+ "arxiv_total": 19,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2601.03878v1",
+   "Understanding Specification-Driven Code Generation with LLMs: An Empirical Study Design"
+  ],
+  [
+   "http://arxiv.org/abs/2505.22906v2",
+   "HiLDe: Intentional Code Generation via Human-in-the-Loop Decoding"
+  ],
+  [
+   "http://arxiv.org/abs/2604.05839v1",
+   "Vision-Guided Iterative Refinement for Frontend Code Generation"
+  ],
+  [
+   "http://arxiv.org/abs/2507.15850v3",
+   "3LM: Bridging Arabic, STEM, and Code through Benchmarking"
+  ],
+  [
+   "http://arxiv.org/abs/2608.04270v2",
+   "CURATE: Leveraging LLM Agents to Compose, Catalog, and Deploy Reproducible Workflows"
+  ],
+  [
+   "http://arxiv.org/abs/2508.11824v1",
+   "Rethinking Autonomy: Preventing Failures in AI-Driven Software Engineering"
+  ],
+  [
+   "http://arxiv.org/abs/2608.02323v2",
+   "ECLAIR: A Causally-Grounded AI Framework for Scientific Discovery in Empirical Software Engineering"
+  ],
+  [
+   "http://arxiv.org/abs/2510.18551v2",
+   "SOCIA-Nabla: Textual Gradient Meets Multi-Agent Orchestration for Automated Simulator Generation"
+  ],
+  [
+   "http://arxiv.org/abs/2608.19752v1",
+   "A Fully Automated, Deployment-Aware Testing Pipeline for IoT-Based Automotive Applications"
+  ],
+  [
+   "http://arxiv.org/abs/2601.20879v1",
+   "A Survey on Large Language Model Impact on Software Evolvability and Maintainability: the Good, the Bad, the Ugly, and the Remedy"
+  ],
+  [
+   "http://arxiv.org/abs/2404.11376v2",
+   "From Image to UML: First Results of Image Based UML Diagram Generation Using LLMs"
+  ],
+  [
+   "http://arxiv.org/abs/2606.16871v1",
+   "Human-on-the-Bridge: Scalable Evaluation for AI Agents"
+  ],
+  [
+   "http://arxiv.org/abs/2602.08422v1",
+   "LLMs + Security = Trouble"
+  ],
+  [
+   "http://arxiv.org/abs/2611.32374v1",
+   "Validating Multi-Model AI-Generated Acceptance Criteria in Requirements Engineering"
+  ],
+  [
+   "http://arxiv.org/abs/2604.14696v1",
+   "Development of an LLM-Based System for Automatic Code Generation from HEP Publications"
+  ],
+  [
+   "http://arxiv.org/abs/2604.00281v1",
+   "Human-in-the-Loop Control of Objective Drift in LLM-Assisted Computer Science Education"
+  ],
+  [
+   "http://arxiv.org/abs/2509.02449v1",
+   "KubeIntellect: A Modular LLM-Orchestrated Agent Framework for End-to-End Kubernetes Management"
+  ],
+  [
+   "http://arxiv.org/abs/2602.05472v2",
+   "ALIVE: Awakening LLM Reasoning via Adversarial Learning and Instructive Verbal Evaluation"
+  ],
+  [
+   "http://arxiv.org/abs/2606.09577v1",
+   "Code Is More Than Text: Uncertainty Estimation for Code Generation"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:\"human-in-the-loop\" AND \"code generation\" AND LLM",
+ "openalex_total": 91,
+ "openalex_top": [
+  [
+   "https://doi.org/10.48550/arxiv.2404.11376",
+   "From Image to UML: First Results of Image Based UML Diagram Generation Using LLMs",
+   2024,
+   67
+  ],
+  [
+   "https://doi.org/10.1111/tgis.70135",
+   "GeoAnalystBench: A GeoAI Benchmark for Assessing Large Language Models for Spatial Analysis Workflow and Code Generation",
+   2025,
+   54
+  ],
+  [
+   "https://doi.org/10.2196/74142",
+   "Evaluating the Reasoning Capabilities of Large Language Models for Medical Coding and Hospital Readmission Risk Stratification: Zero-Shot Prompting Approach",
+   2025,
+   43
+  ],
+  [
+   "https://doi.org/10.1038/s44387-025-00057-z",
+   "A self-correcting multi-agent LLM framework for language-based physics simulation and explanation",
+   2026,
+   42
+  ],
+  [
+   "https://doi.org/10.1145/3797142",
+   "Deployability-Centric Infrastructure-as-Code Generation: Fail, Learn, Refine, and Succeed through LLM-Empowered DevOps Simulation",
+   2026,
+   33
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2508.11824",
+   "Rethinking Autonomy: Preventing Failures in AI-Driven Software Engineering",
+   2025,
+   21
+  ],
+  [
+   "https://doi.org/10.3390/ai6090206",
+   "Unlocking the Potential of the Prompt Engineering Paradigm in Software Engineering: A Systematic Literature Review",
+   2025,
+   19
+  ],
+  [
+   "https://doi.org/10.37547/tajet/volume05issue12-13",
+   "Ethical Considerations of LLM-Driven Quantum Code Generation for Optimization Tasks",
+   2023,
+   14
+  ],
+  [
+   "https://doi.org/10.1016/j.mlwa.2025.100804",
+   "Benchmarking and validation of prompting techniques for AI-assisted industrial PLC programming",
+   2025,
+   13
+  ],
+  [
+   "https://doi.org/10.36227/techrxiv.174702077.78864934/v1",
+   "Human-in-the-Loop Testing for LLM-Integrated Software: A Quality Engineering Framework for Trust and Safety",
+   2025,
+   13
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2601.03878",
+   "Understanding Specification-Driven Code Generation with LLMs: An Empirical Study Design",
+   2026,
+   9
+  ],
+  [
+   "https://doi.org/10.18653/v1/2026.acl-long.1057",
+   "FormalScience: Scalable Human-in-the-Loop Autoformalisation of Science with Agentic Code Generation in Lean",
+   2026,
+   9
+  ],
+  [
+   "https://doi.org/10.1016/j.jss.2025.112723",
+   "Applying generative artificial intelligence for vulnerability fixing in a proprietary software ecosystem",
+   2025,
+   9
+  ],
+  [
+   "https://doi.org/10.18653/v1/2025.findings-emnlp.150",
+   "UIOrchestra: Generating High-Fidelity Code from UI Designs with a Multi-agent System",
+   2025,
+   9
+  ],
+  [
+   "https://doi.org/10.1111/cobi.70287",
+   "Emerging applications of large language models in ecology and conservation science",
+   2026,
+   8
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2601.20879",
+   "A Survey on Large Language Model Impact on Software Evolvability and Maintainability: the Good, the Bad, the Ugly, and the Remedy",
+   2026,
+   8
+  ],
+  [
+   "https://doi.org/10.1109/vl-hcc65237.2025.00032",
+   "HiLDE: Intentional Code Generation via Human-in-the-Loop Decoding",
+   2025,
+   7
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2606.09577",
+   "Code Is More Than Text: Uncertainty Estimation for Code Generation",
+   2026,
+   6
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2604.05839",
+   "Vision-Guided Iterative Refinement for Frontend Code Generation",
+   2026,
+   5
+  ],
+  [
+   "https://doi.org/10.2196/78332",
+   "Enabling Just-in-Time Clinical Oncology Analysis With Large Language Models: Feasibility and Validation Study Using Unstructured Synthetic Data",
+   2025,
+   5
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2505.12006",
+   "SOCIA-$\\nabla$: Textual Gradient Meets Multi-Agent Orchestration for Automated Simulator Generation",
+   2025,
+   5
+  ],
+  [
+   "https://doi.org/10.18653/v1/2025.arabicnlp-main.4",
+   "3LM: Bridging Arabic, STEM, and Code through Benchmarking",
+   2025,
+   5
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2606.16871",
+   "Human-on-the-Bridge: Scalable Evaluation for AI Agents",
+   2026,
+   4
+  ],
+  [
+   "https://doi.org/10.59324/ejsmt.2026.2(3).12",
+   "Human-in-the-Loop Governance for LLM-Generated Code: An Engineering Control, Accountability, and Verification Model in AI-Augmented Software Development",
+   2026,
+   4
+  ],
+  [
+   "https://doi.org/10.5124/jkma.25.0163",
+   "Limitations and mitigation strategies for using generative artificial intelligence in medical writing: a narrative review",
+   2026,
+   4
+  ]
+ ]
+}

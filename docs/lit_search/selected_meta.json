@@ -1,0 +1,170 @@
+{
+ "mubench": {
+  "doi": "10.1145/2901739.2903506",
+  "title": "MUBench: a benchmark for API-misuse detectors",
+  "year": 2016,
+  "authors": [
+   "Sven Amann",
+   "Sarah Nadi",
+   "Hoan Anh Nguyen",
+   "Tien N. Nguyen",
+   "Mira Mezini"
+  ],
+  "venue": "International Conference on Mining Software Repositories (MSR)"
+ },
+ "tbert": {
+  "doi": "10.1109/icse43902.2021.00040",
+  "title": "Traceability Transformed: Generating More Accurate Links with Pre-Trained BERT Models",
+  "year": 2021,
+  "authors": [
+   "Jinfeng Lin",
+   "Yalin Liu",
+   "Qingkai Zeng",
+   "Meng Jiang",
+   "Jane Cleland‐Huang"
+  ],
+  "venue": "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+ },
+ "lissa": {
+  "doi": "10.1109/icse55347.2025.00186",
+  "title": "LiSSA: Toward Generic Traceability Link Recovery Through Retrieval-Augmented Generation",
+  "year": 2025,
+  "authors": [
+   "Dominik Fuchß",
+   "Tobias Hey",
+   "Jan Keim",
+   "Haoyu Liu",
+   "Niklas Ewald",
+   "Tobias Thirolf",
+   "Anne Koziolek"
+  ],
+  "venue": "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+ },
+ "codegrad": {
+  "doi": "10.1109/re59067.2024.00038",
+  "title": "Code Gradients: Towards Automated Traceability of LLM-Generated Code",
+  "year": 2024,
+  "authors": [
+   "Marc North",
+   "Amir Atapour–Abarghouei",
+   "Nelly Bencomo"
+  ],
+  "venue": "IEEE International Requirements Engineering Conference (RE)"
+ },
+ "acrpractice": {
+  "doi": "10.1109/icse-seip66354.2025.00043",
+  "title": "Automated Code Review in Practice",
+  "year": 2025,
+  "authors": [
+   "Umut Cihan",
+   "Vahid Haratian",
+   "Arda İçöz",
+   "Mert Kaan Gül",
+   "Ömercan Devran",
+   "Emircan Furkan Bayendur",
+   "Baykal Mehmet Uçar",
+   "Eray Tüzün"
+  ],
+  "venue": "IEEE/ACM International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)"
+ },
+ "bitsai": {
+  "doi": "10.1145/3696630.3728552",
+  "title": "BitsAI-CR: Automated Code Review via LLM in Practice",
+  "year": 2025,
+  "authors": [
+   "Tao Sun",
+   "Jian Xu",
+   "Yuanpeng Li",
+   "Zhao Yan",
+   "Ge Zhang",
+   "Lintao Xie",
+   "Lu Geng",
+   "Zheng Wang",
+   "Yueyan Chen",
+   "Qin Lin",
+   "Wenbo Duan",
+   "Kaixin Sui",
+   "Yuanshuo Zhu"
+  ],
+  "venue": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+ },
+ "devbehav": {
+  "doi": "10.1109/vl/hcc60511.2024.00015",
+  "title": "Developer Behaviors in Validating and Repairing LLM-Generated Code Using IDE and Eye Tracking",
+  "year": 2024,
+  "authors": [
+   "Ningzhi Tang",
+   "Meng Chen",
+   "Zheng Ning",
+   "Aakash Bansal",
+   "Yu Huang",
+   "Collin McMillan",
+   "Toby Jia-Jun Li"
+  ],
+  "venue": "IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC)"
+ },
+ "tufano": {
+  "doi": "10.1109/tse.2023.3348172",
+  "title": "Code Review Automation: Strengths and Weaknesses of the State of the Art",
+  "year": 2024,
+  "authors": [
+   "Rosalia Tufano",
+   "Ozren Dabić",
+   "Antonio Mastropaolo",
+   "Matteo Ciniselli",
+   "Gabriele Bavota"
+  ],
+  "venue": "IEEE Transactions on Software Engineering"
+ },
+ "mcintosh": {
+  "doi": "10.1007/s10664-015-9381-9",
+  "title": "An empirical study of the impact of modern code review practices on software quality",
+  "year": 2015,
+  "authors": [
+   "Shane McIntosh",
+   "Yasutaka Kamei",
+   "Bram Adams",
+   "Ahmed E. Hassan"
+  ],
+  "venue": "Empirical Software Engineering"
+ },
+ "smells": {
+  "doi": "10.1109/icse-nier66352.2025.00016",
+  "title": "On the Impact of Requirements Smells in Prompts: The Case of Automated Traceability",
+  "year": 2025,
+  "authors": [
+   "Andreas Vogelsang",
+   "Alexander Korn",
+   "Giovanna Broccia",
+   "Alessio Ferrari",
+   "Jannik Fischbach",
+   "Chetan Arora"
+  ],
+  "venue": "IEEE/ACM International Conference on Software Engineering: New Ideas and Emerging Results (ICSE-NIER)"
+ },
+ "specpylot": {
+  "doi": "10.1145/3803437.3806427",
+  "title": "SpecPylot: Python Specification Generation with Large Language Models",
+  "year": 2026,
+  "authors": [
+   "Ragib Shahariar Ayon",
+   "Shibbir Ahmed"
+  ],
+  "venue": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+ },
+ "mcrroad": {
+  "doi": "10.1145/3800963",
+  "title": "A Roadmap for Modern Code Review: Challenges and Opportunities",
+  "year": 2026,
+  "authors": [
+   "Zezhou Yang",
+   "Cuiyun Gao",
+   "Zhaoqiang Guo",
+   "Zhenhao Li",
+   "Kui Liu",
+   "Xin Xia",
+   "Yuming Zhou"
+  ],
+  "venue": "ACM Transactions on Software Engineering and Methodology"
+ }
+}

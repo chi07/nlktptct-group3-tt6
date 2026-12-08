@@ -577,3 +577,11 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Đối chiếu toàn bộ ba bài PDF trong hồ sơ và ghi tiêu chí chọn bài, vị trí nguồn, quyết định sử dụng.
 - [ ] Xác nhận AS-IS và nguồn tiêu chí với đại diện doanh nghiệp. Đối chiếu baseline review với dữ liệu được duyệt.
 - [ ] Chốt hướng dẫn học phần, rà lại lịch sử truy vấn tài liệu và kiểm tra độc lập mẫu oracle nếu mở đợt nghiệm thu phương pháp.
+
+## Bản nộp LaTeX theo gói bàn giao doanh nghiệp
+
+- [x] Đối soát gói BKplusSoft theo SHA và đưa số liệu sau sàng lọc vào báo cáo §4.6 và slide 18. Nguồn kỹ thuật và số đo vận hành có mẫu số riêng.
+- [x] Sửa thiết kế 48 phiên thành bốn lượt riêng trên mỗi PR, hai A và hai B. Thêm giao thức đo theo sự kiện cho đợt reviewer AI.
+- [x] Biên dịch, rà PDF và xác minh lại HTTP, kiểm thử, cú pháp giao diện. Bản nộp dùng PDF, bản chỉnh sửa dùng LaTeX.
+- [ ] Đối chiếu hướng dẫn IT5440 bản chính thức và biên bản xác nhận AS-IS của BKplusSoft.
+- [ ] Thu sự kiện từ lúc yêu cầu bổ sung bằng chứng đến quyết định review và trạng thái merge. Đánh giá tác động trên đợt độc lập theo giao thức đã khóa.

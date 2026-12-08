@@ -1,0 +1,10 @@
+date,qid,topic,arxiv_abs_query,arxiv_total,openalex_total_same_query_from2013
+2026-12-08,Q1,intent / clarification,"""requirements clarification"" AND ""code generation""",4,6
+2026-12-08,Q2,human-in-the-loop,"""human-in-the-loop"" AND ""code generation"" AND LLM",19,91
+2026-12-08,Q3,validation of LLM code,"""LLM-generated code"" AND (validation OR verification)",72,219
+2026-12-08,Q4,traceability,"traceability AND requirements AND code AND ""language model""",64,293
+2026-12-08,Q5,code review,"""code review"" AND (""large language model"" OR LLM)",225,651
+2026-12-08,Q6,industrial code review,"""modern code review"" AND (industrial OR industry OR ""case study"")",10,60
+2026-12-08,Q7,symbolic execution,"""symbolic execution"" AND Python AND (contract OR property)",2,13
+2026-12-08,Q8,API misuse,"""API misuse"" AND detection",40,140
+2026-12-08,Q9,field experiment,"(""AI pair programmer"" OR ""coding assistant"") AND (experiment OR ""field study"")",84,147

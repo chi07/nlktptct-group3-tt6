@@ -154,3 +154,7 @@ Báo cáo nhóm trên Google Docs đã lưu. Báo cáo mô tả CodeTrust trong 
 
 - `docs/assessment_evidence.md` lưu hiện trạng quan sát từ metadata, tiêu chí bác bỏ và kết quả tái chạy. Khảo sát phỏng vấn và baseline dài hạn vẫn chờ xác nhận.
 - Lượt cục bộ với quyền loopback và cơ chế cô lập đạt 159/160, 1 skip. Trang chính và API mẫu trả HTTP 200. PR100, API held-out và CrossHair khớp số đếm gốc. Quét độ phủ API cho mã hiện hành là 920/979, tách khỏi mẫu số lịch sử 772/822.
+
+## Bản nộp theo phản hồi BKplusSoft
+
+Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkpussoft-pilot-reports/`. Phân biệt phân tích cục bộ 32/32, sàng lọc 3/32 đủ bằng chứng, replay oracle 25/29 ca chuyển tiếp và trạng thái GitHub 32 mở, 0 review, 0 merge. Trung vị 50,816 ms là phép xác minh vị trí trong replay. Giao thức đo thời gian từ yêu cầu đến quyết định nằm trong `docs/analysis_plan.md`. Bản DOCX/PPTX cũ chưa đồng bộ và không dùng làm bản nộp. Xem `docs/implement_notes.md` để đối chiếu build và kiểm thử.

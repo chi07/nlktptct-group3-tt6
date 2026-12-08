@@ -1,0 +1,62 @@
+{
+ "arxiv_query": "\"requirements clarification\" AND \"code generation\"",
+ "arxiv_total": 4,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2504.16331v2",
+   "Can Code Language Models Learn Clarification-Seeking Behaviors?"
+  ],
+  [
+   "http://arxiv.org/abs/2610.13022v1",
+   "Don't Guess, Just Ask: Evaluating Interactive Requirement Clarification for Repository-Level Software Development"
+  ],
+  [
+   "http://arxiv.org/abs/2607.00711v2",
+   "ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation"
+  ],
+  [
+   "http://arxiv.org/abs/2608.09072v1",
+   "A Unified Issue Resolution Benchmark for Requirement Clarification, Planning, and Code Generation for Coding Agents"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:\"requirements clarification\" AND \"code generation\"",
+ "openalex_total": 6,
+ "openalex_top": [
+  [
+   "https://doi.org/10.1145/3660810",
+   "ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification",
+   2024,
+   292
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2607.00711",
+   "ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation",
+   2026,
+   13
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2608.09072",
+   "A Unified Issue Resolution Benchmark for Requirement Clarification, Planning, and Code Generation for Coding Agents",
+   2026,
+   7
+  ],
+  [
+   "https://doi.org/10.1109/ccet66260.2025.11199679",
+   "Debate, Verify, and Debug: A Multi-Agent Planning Framework for Reliable Code Generation",
+   2025,
+   1
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2610.13022",
+   "Don't Guess, Just Ask: Evaluating Interactive Requirement Clarification for Repository-Level Software Development",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.5281/zenodo.21550003",
+   "GeoCode Forge: An Intelligent Assistant for Google Earth Engine",
+   2026,
+   0
+  ]
+ ]
+}

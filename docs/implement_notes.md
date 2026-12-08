@@ -386,3 +386,25 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Đã khôi phục quyền chạy các phép thử cục bộ cần loopback và sandbox con. `make test` với venv đạt 159, skip 1. `make run` trả HTTP 200 cho / và /api/sample. CrossHair 0.0.113 khớp 10 phản ví dụ, 10 confirmed_all_paths. PR100 và API held-out khớp số đếm gốc.
 - Tính baseline mô tả từ đủ 32 bản ghi catalog, gồm 23 dòng và 2 tệp trung vị mỗi PR. Danh mục chỉ đại diện cho đợt tạo mẫu và thiếu sự kiện review. Đưa quan sát và khoảng trống xác nhận vào báo cáo LaTeX.
 - Thêm quy trình lựa chọn ba PDF cục bộ vào nhật ký tài liệu, tách khỏi khảo sát web cũ. Lưu cách bác bỏ từng giả thuyết, đơn vị đo và lệnh tái lập ở `docs/assessment_evidence.md`.
+
+## Bổ sung sau phản biện (08/12/2026)
+
+- Báo cáo: thêm §1.4 triết lý khoa học (DSR, Peffers) với bảng sáu hoạt động và bảng ngưỡng bác bỏ; §2.2 công trình liên quan; quy trình đích và nguồn gốc mẫu trong §3 hiện trạng; §4 kế hoạch pilot rút gọn 48 phiên.
+- Sửa tuyên bố: 2,33–6,99 lần là hiệu quả chi phí (token gấp 7,66 lần) theo VLP §V-E; Hình 5 PInG 4,2 > VLP 4,1 về hiểu mã, VLP 2,4 về công sức; 47,3% và 30,4% chỉ đọc từ Hình 4; 32 PR BKplusSoft ghi là PR mẫu do Codex sinh, reviewer là agent AI.
+- Slide: thêm slide DSR và hiện trạng/quy trình đích (18 slide). `.pptx` cũ sửa 7 đoạn chữ (tiêu đề, "dẫn đầu 3 tiêu chí", "tuyệt đối", chi phí).
+- Tài liệu mới: `docs/asis_interviews.md`, `docs/analysis_plan.md`, `docs/search_log.csv` (mẫu, chưa có dữ liệu người).
+
+## Nâng tiêu chí 1–4 (08/12/2026)
+
+- Tìm tài liệu có hệ thống: `docs/lit_search/` (arXiv + OpenAlex, 9 truy vấn, 2.140 bản ghi → 305 sau bỏ trùng → 28 công trình). Báo cáo §2.2 có sơ đồ PRISMA và bảng khoảng trống; bib thêm 16 mục.
+- CrossHair trên mã PR Python BKplusSoft: `reports/bkplus_crosshair/build_and_run.py`. 4/16 tiêu chí viết được hợp đồng; phản ví dụ `(False, ['superuser'])` ở P11 (2 hàm) và P12, không có phản ví dụ ở P04, P08. Hợp đồng viết sau khi biết oracle.
+- Thống kê: `reports/stats/intervals.py` → Wilson 95% cho mọi tỷ lệ, Cohen's kappa hai oracle = 0,351 (26/32; 4 nhãn unmet đều từ oracle-r1).
+- Hiện trạng: `docs/asis_survey.md` (12 câu), `docs/asis_metrics.py` (log GitHub). Kho BKplusSoftInc trả 404 với tài khoản hiện tại nên chưa có dữ liệu.
+- Báo cáo 29 trang, slide 20 trang.
+
+## Nghiệm thu báo cáo và slide theo hồ sơ bàn giao BKplusSoft
+
+- Bản nộp là hai PDF trong `output/` và bản LaTeX tương ứng trong `output/latex/`. DOCX và PPTX hiện có là bản làm việc cũ, còn biểu đồ Pass@1 minh họa. Dùng PDF đã nghiệm thu khi nộp.
+- Báo cáo §4.6 và slide 18 đối chiếu quyết định sàng lọc do hồ sơ bàn giao ghi nhận, replay 25/29 có thể kết luận và trạng thái 32 PR trên hai snapshot GitHub. Thời gian trung vị 50,816 ms chỉ đo xác minh vị trí bằng chứng đã lưu. Snapshot có 0 review và 0 merge. Thời gian xử lý vận hành vẫn là NA.
+- Nguồn mới là `bkpussoft-pilot-reports/`. Đã cập nhật đường dẫn cho script thống kê và script dựng ca CrossHair. Chạy lại script thống kê khớp số đếm đã lưu. Đối soát replay theo từng head SHA khớp 32/32. Giao thức đo đợt tiếp theo ghi tại `docs/analysis_plan.md`.
+- Cả hai PDF biên dịch thành công bằng XeLaTeX và đã rà các trang render. `make run` trả HTTP 200 ở trang chính và API mẫu. `make test` với Python dự án đạt 159/160, một lượt bỏ qua. `node --check codetrust/static/app.js` đạt.

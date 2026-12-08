@@ -1,0 +1,260 @@
+{
+ "arxiv_query": "\"LLM-generated code\" AND (validation OR verification)",
+ "arxiv_total": 72,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2508.11665v2",
+   "StackPilot: Autonomous Function Agents for Scalable and Environment-Free Code Execution"
+  ],
+  [
+   "http://arxiv.org/abs/2603.21149v1",
+   "Emergent Formal Verification: How an Autonomous AI Ecosystem Independently Discovered SMT-Based Safety Across Six Domains"
+  ],
+  [
+   "http://arxiv.org/abs/2503.06327v3",
+   "A Taxonomy of Inefficiencies in LLM-Generated Python Code"
+  ],
+  [
+   "http://arxiv.org/abs/2607.02333v1",
+   "Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming"
+  ],
+  [
+   "http://arxiv.org/abs/2611.13401v1",
+   "SPARK: Semantic-preserving Prompt Mutation for Code Generation using Consensus-based Verification Framework"
+  ],
+  [
+   "http://arxiv.org/abs/2604.23340v1",
+   "Can LLMs be Effective Code Contributors? A Study on Open-source Projects"
+  ],
+  [
+   "http://arxiv.org/abs/2502.07728v1",
+   "Verifying LLM-Generated Code in the Context of Software Verification with Ada/SPARK"
+  ],
+  [
+   "http://arxiv.org/abs/2504.20612v1",
+   "The Hidden Risks of LLM-Generated Web Application Code: A Security-Centric Evaluation of Code Generation Capabilities in Large Language Models"
+  ],
+  [
+   "http://arxiv.org/abs/2405.16081v1",
+   "A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions"
+  ],
+  [
+   "http://arxiv.org/abs/2605.11315v1",
+   "Natural Language based Specification and Verification"
+  ],
+  [
+   "http://arxiv.org/abs/2406.00602v2",
+   "From Effectiveness to Efficiency: Uncovering Linguistic Bias in Large Language Model-based Code Generation"
+  ],
+  [
+   "http://arxiv.org/abs/2408.01703v1",
+   "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization"
+  ],
+  [
+   "http://arxiv.org/abs/2507.13290v2",
+   "Towards Formal Verification of LLM-Generated Code from Natural Language Prompts"
+  ],
+  [
+   "http://arxiv.org/abs/2601.05467v3",
+   "STELP: Secure Transpilation and Execution of LLM-Generated Programs"
+  ],
+  [
+   "http://arxiv.org/abs/2604.14867v1",
+   "Vibe-Coding: Feedback-Based Automated Verification with no Human Code Inspection, a Feasibility Study"
+  ],
+  [
+   "http://arxiv.org/abs/2510.11151v1",
+   "TypePilot: Leveraging the Scala Type System for Secure LLM-generated Code"
+  ],
+  [
+   "http://arxiv.org/abs/2507.09135v1",
+   "Position Paper: Programming Language Techniques for Bridging LLM Code Generation Semantic Gaps"
+  ],
+  [
+   "http://arxiv.org/abs/2502.02068v3",
+   "Robust and Secure Code Watermarking for Large Language Models via ML/Crypto Codesign"
+  ],
+  [
+   "http://arxiv.org/abs/2403.08937v2",
+   "Bugs in Large Language Models Generated Code: An Empirical Study"
+  ],
+  [
+   "http://arxiv.org/abs/2502.02827v1",
+   "COFFE: A Code Efficiency Benchmark for Code Generation"
+  ],
+  [
+   "http://arxiv.org/abs/2605.13280v2",
+   "Characterizing Readability Issue Patterns and the Role of Prompt Design in LLM-Generated Code"
+  ],
+  [
+   "http://arxiv.org/abs/2512.21132v2",
+   "AutoBaxBuilder: Bootstrapping Code Security Benchmarking"
+  ],
+  [
+   "http://arxiv.org/abs/2606.00186v2",
+   "How to Compare the Security of Code Written by Humans to LLM-generated Code"
+  ],
+  [
+   "http://arxiv.org/abs/2412.11387v1",
+   "How Can LLMs and Knowledge Graphs Contribute to Robot Safety? A Few-Shot Learning Approach"
+  ],
+  [
+   "http://arxiv.org/abs/2611.23638v1",
+   "When Do LLMs Model the Right Target? Problem Formulation in High-Stakes Risk Prediction"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:\"LLM-generated code\" AND (validation OR verification)",
+ "openalex_total": 219,
+ "openalex_top": [
+  [
+   "https://doi.org/10.1145/3663529.3663839",
+   "Automated Unit Test Improvement using Large Language Models at Meta",
+   2024,
+   345
+  ],
+  [
+   "https://doi.org/10.1007/s10664-025-10614-4",
+   "Bugs in large language models generated code: an empirical study",
+   2025,
+   219
+  ],
+  [
+   "https://doi.org/10.1145/3654777.3676374",
+   "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization",
+   2024,
+   132
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2505.23135",
+   "VERINA: Benchmarking Verifiable Code Generation",
+   2026,
+   82
+  ],
+  [
+   "https://doi.org/10.1109/vl/hcc60511.2024.00015",
+   "Developer Behaviors in Validating and Repairing LLM-Generated Code Using IDE and Eye Tracking",
+   2024,
+   78
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2310.00749",
+   "SEED: Domain-Specific Data Curation With Large Language Models",
+   2023,
+   77
+  ],
+  [
+   "https://doi.org/10.1145/3704905",
+   "Automated Program Refinement: Guide and Verify Code Large Language Model with Refinement Calculus",
+   2025,
+   57
+  ],
+  [
+   "https://doi.org/10.1109/icsme64153.2025.00043",
+   "A Taxonomy of Inefficiencies in LLM-Generated Python Code",
+   2025,
+   51
+  ],
+  [
+   "https://doi.org/10.1109/icsme64153.2025.00109",
+   "LLMLOOP: Improving LLM-Generated Code and Tests Through Automated Iterative Feedback Loops",
+   2025,
+   45
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2501.16857",
+   "Comparing Human and LLM Generated Code: The Jury is Still Out!",
+   2025,
+   45
+  ],
+  [
+   "https://doi.org/10.1109/esem64174.2025.00036",
+   "Is LLM-Generated Code More Maintainable & Reliable Than Human-Written Code?",
+   2025,
+   43
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2505.24098",
+   "HARDTESTGEN: A High-Quality RL Verifier Generation Pipeline for LLM Algorithmic Coding",
+   2026,
+   35
+  ],
+  [
+   "https://doi.org/10.1109/re59067.2024.00038",
+   "Code Gradients: Towards Automated Traceability of LLM-Generated Code",
+   2024,
+   34
+  ],
+  [
+   "https://doi.org/10.65405/cw4c3851",
+   "Assessing the Quality and Security of AI-Generated Code: A Quantitative Analysis",
+   2026,
+   32
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2411.10129",
+   "Prompting and Fine-tuning Large Language Models for Automated Code Review Comment Generation",
+   2024,
+   27
+  ],
+  [
+   "https://doi.org/10.1109/vl-hcc57772.2023.00017",
+   "COLDECO: An End User Spreadsheet Inspection Tool for AI-Generated Code",
+   2023,
+   27
+  ],
+  [
+   "https://doi.org/10.1007/978-3-032-13714-2_3",
+   "The Hidden Risks of LLM-Generated Web Application Code: A Security-Centric Evaluation of Code Generation Capabilities in Large Language Models",
+   2025,
+   26
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2507.13290",
+   "Towards Formal Verification of LLM-Generated Code from Natural Language Prompts",
+   2025,
+   26
+  ],
+  [
+   "https://doi.org/10.1109/scw63240.2024.00238",
+   "LLM4VV: Exploring LLM-as-a-Judge for Validation and Verification Testsuites",
+   2024,
+   24
+  ],
+  [
+   "https://doi.org/10.52202/079017-3339",
+   "Synthetic Programming Elicitation for Text-to-Code in Very Low-Resource Programming and Formal Languages",
+   2024,
+   22
+  ],
+  [
+   "https://doi.org/10.1111/2041-210x.14454",
+   "The use of generative AI for coding in academia",
+   2024,
+   21
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2409.01382",
+   "Automatic Detection of LLM-Generated Code: A Comparative Case Study of Contemporary Models Across Function and Class Granularities",
+   2024,
+   21
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2406.14836",
+   "Identifying Inaccurate Descriptions in LLM-generated Code Comments via Test Execution",
+   2024,
+   21
+  ],
+  [
+   "https://doi.org/10.1145/3664646.3664772",
+   "Chain of Targeted Verification Questions to Improve the Reliability of Code Generated by LLMs",
+   2024,
+   19
+  ],
+  [
+   "https://doi.org/10.1177/16094069261426100",
+   "Large Language Models in Qualitative Analysis: Comparing Traditional and Researcher-Interpreted Approaches",
+   2026,
+   18
+  ]
+ ]
+}

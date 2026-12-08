@@ -39,11 +39,10 @@ Hà Nội, tháng 12/2026}
 \column{0.52\textwidth}
 \begin{itemize}
 \item Yêu cầu: chấp nhận đơn khi \texttt{quantity >= minimum}.
-\item Mã AI sinh viết \texttt{>}. Mọi ca kiểm thử đều dùng giá trị khác ngưỡng, nên CI vẫn xanh.
+\item Mã dùng \texttt{>} bỏ sót ca bằng ngưỡng. Bộ test thiếu ca này có thể vẫn đạt.
 \item Người rà soát phải tự ghép tiêu chí trong mô tả PR với các dòng nằm rải trên nhiều tệp.
 \end{itemize}
-\vspace{3mm}
-Câu hỏi của nhóm: làm sao cho người rà soát thấy hành vi thật của mã, gắn với đúng dòng thay đổi, và có bằng chứng kiểm tra được?
+
 \column{0.44\textwidth}
 \begin{block}{PR-006 trong tập PR100}
 \small Hợp đồng \texttt{\_\_return\_\_ == (quantity >= minimum)}\\[2pt]
@@ -51,6 +50,36 @@ CrossHair: \texttt{apply(1)} trả \texttt{False}, trong khi yêu cầu chấp n
 \end{block}
 \end{columns}
 \src{\texttt{reports/pr100/crosshair.json}}
+\end{frame}
+
+\begin{frame}{Tài liệu liên quan: tìm có hệ thống và khoảng trống}
+\begin{columns}[T]
+\column{0.38\textwidth}
+\scriptsize
+\begin{tikzpicture}[node distance=0.18cm]
+\tikzset{p/.style={box,text width=4.2cm,minimum height=0.55cm,font=\scriptsize}}
+\node[p](a){arXiv 520 + OpenAlex 1.620 = 2.140};
+\node[p,below=of a](b){Top 25 mỗi truy vấn/nguồn: 354};
+\node[p,below=of b](c){Bỏ trùng: 305};
+\node[p,below=of c](d){Giữ sau sàng lọc tiêu đề: 23};
+\node[p,draw=bk,fill=bk!8,below=of d](e){+5 trích dẫn ngược = 28};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);
+\end{tikzpicture}
+\column{0.6\textwidth}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}\toprule
+Hướng & Tiêu chí & Diff & Kiểm chứng & DN\\\midrule
+ClarifyGPT, TiCoder, PInG, VLP & có & không & chỉ VLP & không\\
+T-BERT, LiSSA (truy vết) & có & không & không & không\\
+RovoDev, BitsAI-CR, Ericsson & không & có & không & có\\
+SGCR (neo đặc tả) & chung & có & không & có\\
+\textbf{CodeTrust} & có & có & có & pilot\\\bottomrule
+\end{tabularx}
+\vspace{2mm}
+
+SGCR: nhận xét neo đặc tả được chấp nhận 42\% so với 22\%. SpecPylot sinh hợp đồng Python rồi kiểm bằng CrossHair, đúng bước CodeTrust còn nhập tay.
+\end{columns}
+\src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); một người sàng lọc tiêu đề}
 \end{frame}
 
 \begin{frame}{VLP: diễn giải, truy vết, kiểm chứng}
@@ -87,15 +116,15 @@ Sai luồng điều khiển & Cập nhật tồn kho trước khi kiểm tra quy
 \column{0.5\textwidth}
 \includegraphics[width=\linewidth]{fig/vlp_pass1.png}
 \column{0.47\textwidth}
-\small
+\footnotesize
 \begin{itemize}
-\item Pass@1 với GPT-5.4: 93,5\% BCB-All, 91,9\% BCB-Hard (PInG 47,3\%), 92,1\% QCE-Full.
+\item Pass@1 tăng từ 28,7--73,2\% lên 65,4--93,5\%. Với GPT-5.4: 93,5\% BCB-All, 91,9\% BCB-Hard (PInG 47,3\%), 92,1\% QCE-Full.
 \item DeepSeek V4 Flash, BCB-Hard: 66,2\% so với 30,4\% của Default Code.
-\item 8 người dùng thật chấm VLP 4,6/5 về hỗ trợ tìm lỗi, 4,1/5 về giúp hiểu mã.
-\item Chi phí token gấp 2,33 đến 6,99 lần các phương pháp khác.
+\item 8 người dùng thật: VLP 4,6/5 về hỗ trợ tìm lỗi (cao nhất), 4,1/5 về hiểu mã (PInG 4,2), 2,4/5 về mức công sức (PInG 4,2).
+\item DeepSeek + VLP dùng nhiều hơn 7,66 lần token để tiến gần GPT-5.4 trên QCE, nhưng hiệu quả chi phí cao hơn 2,33 đến 6,99 lần.
 \end{itemize}
 \end{columns}
-\src{VLP, §V-B--V-E, Hình 4, Bảng III, Hình 5}
+\src{VLP, tóm tắt, §V-E, §V-F, Hình 4, Hình 5. Số 47,3\% và 30,4\% đọc từ Hình 4.}
 \end{frame}
 
 \begin{frame}{VLP làm ở bước sinh mã. PR thì khác}
@@ -144,10 +173,10 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \column{0.5\textwidth}
 \small
 \begin{itemize}
-\item Cơ sở tri thức 186 mục, mỗi mục được chạy thật trên CPython 3.9 đến 3.13.
+\item Cơ sở tri thức 186 mục, đối chiếu bằng probe CPython 3.9--3.13 và tài liệu.
 \item Lượt khảo sát bác bỏ 6 dữ kiện soạn từ tài liệu, ví dụ \texttt{logging.warn} vẫn còn ở 3.13.
 \item Python 3.13 đổi tham số đầu của \texttt{hashlib.sha256}, nên nhóm lưu chữ ký riêng cho từng phiên bản.
-\item Phủ 93,9\% lời gọi thư viện chuẩn trong chính mã CodeTrust (768/818).
+\item Phủ 93,9\% lời gọi thư viện chuẩn trong chính mã CodeTrust (772/822 trong lượt quét lưu).
 \end{itemize}
 \column{0.46\textwidth}
 \begin{tikzpicture}
@@ -162,6 +191,53 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \src{\texttt{reports/s06\_results.md}; bộ held-out 185 mã lỗi × 4 phiên bản, chạy một lần sau khi đóng băng KB}
 \end{frame}
 
+\begin{frame}{Triết lý khoa học: Design Science Research}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small Hệ hình thực dụng: hiện vật có giá trị khi giải quyết được vấn đề trong bối cảnh cụ thể và đo được. Quy trình theo sáu hoạt động của Peffers và cộng sự (2007).
+\vspace{2mm}
+
+\scriptsize
+\begin{tabular}{@{}ll@{}}\toprule
+Hoạt động & Trạng thái\\\midrule
+Xác định vấn đề & thiếu phỏng vấn\\
+Đặt mục tiêu (RQ, ngưỡng) & đã có\\
+Thiết kế, phát triển & đã có, 160 kiểm thử\\
+Trình diễn & đã có\\
+Đánh giá & thiếu reviewer người\\
+Truyền đạt & đã có\\\bottomrule
+\end{tabular}
+\column{0.46\textwidth}
+\textbf{Ngưỡng bác bỏ (B so với A)}
+\begin{itemize}\scriptsize
+\item RQ1: thời gian tới vị trí đúng giảm ít nhất 20\%. Bác bỏ nếu giảm dưới 10\%.
+\item RQ2: recall tiêu chí không đạt tăng ít nhất 0,15, precision từ 0,7. Bác bỏ nếu tăng dưới 0,05.
+\item RQ3: verifier đổi đúng ít nhất 1/10 quyết định, không đổi sai.
+\end{itemize}
+{\scriptsize\color{gray}Chờ BKplusSoft xác nhận trước pilot.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Hiện trạng và quy trình đích tại BKplusSoft}
+\small
+\begin{itemize}
+\item Đã có: metadata 32 PR (trung vị 23 dòng, 2 tệp mỗi PR), cả 32 PR còn mở.
+\item Chưa có: phỏng vấn, thời gian tới approve, số vòng review, lỗi sau merge. Bộ phỏng vấn 3 vai trò đã soạn ở \texttt{docs/asis\_interviews.md}.
+\end{itemize}
+\vspace{3mm}
+\centering
+\begin{tikzpicture}[node distance=0.3cm]
+\tikzset{b/.style={box,text width=2cm,font=\scriptsize}}
+\node[b](ba){BA chốt tiêu chí trong ticket};
+\node[b,right=of ba](dev){Dev mở PR, khai báo phạm vi AI};
+\node[b,draw=bk,fill=bk!8,right=of dev](ct){CodeTrust: mệnh đề, trace, câu hỏi};
+\node[b,draw=bk,fill=bk!8,right=of ct](rv){Reviewer xác nhận, duyệt hợp đồng};
+\node[b,right=of rv](mg){Merge theo chính sách kho};
+\draw[arr](ba)--(dev);\draw[arr](dev)--(ct);\draw[arr](ct)--(rv);\draw[arr](rv)--(mg);
+\end{tikzpicture}
+\src{Quy trình đích đề xuất, chưa được doanh nghiệp xác nhận}
+\end{frame}
+
 \begin{frame}{Câu hỏi nghiên cứu và tập đánh giá}
 \small
 \begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
@@ -174,7 +250,7 @@ RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập đư
 \begin{itemize}
 \item PR100: 100 PR Python cùng base, 70 ca lỗi (10 mỗi loại), 30 ca sạch, lưu dạng Git bundle.
 \item LLM-21: 21 ca (14 lỗi, 7 sạch) cho bộ phát hiện chạy qua Ollama.
-\item BKplusSoft: 32 PR thật, 16 Python và 16 TypeScript.
+\item BKplusSoft: 32 PR mẫu do Codex sinh, 16 Python và 16 TypeScript, reviewer là agent AI.
 \end{itemize}
 \end{frame}
 
@@ -182,9 +258,9 @@ RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập đư
 \small
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Phép đo & TP & FP & FN & Precision & Recall\\\midrule
-RQ1 truy vết (160 chuẩn, 220 dự đoán) & 80 & 140 & 80 & 36,4\% & 50,0\%\\
-RQ2 sai lệch, proxy heuristic & 0 & 20 & 70 & 0\% & 0\%\\
-RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\%\\\bottomrule
+RQ1 truy vết (160 chuẩn, 220 dự đoán) & 80 & 140 & 80 & 36,4\% {\tiny[30;43]} & 50,0\% {\tiny[42;58]}\\
+RQ2 sai lệch, proxy heuristic & 0 & 20 & 70 & 0\% & 0\% {\tiny[0;5]}\\
+RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tiny[72;100]}\\\bottomrule
 \end{tabular}
 \vspace{4mm}
 \begin{itemize}
@@ -219,17 +295,19 @@ RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\%\\\bot
 \src{\texttt{reports/benchmark\_llm\_llama3\_local.json}, \texttt{benchmark\_llm\_qwen3.6\_local.json}}
 \end{frame}
 
-\begin{frame}{Áp dụng thử tại BKplusSoft: 32 PR thật}
+\begin{frame}{Đánh giá khả thi trên 32 PR mẫu của BKplusSoft}
 \begin{columns}[T]
 \column{0.42\textwidth}
-\small
+\footnotesize
 \begin{itemize}
+\item 32 PR do Codex sinh trong 7 phút trên hai kho của BKplusSoft, tiêu chí dựng lại từ tên PR.
 \item CodeTrust cục bộ phân tích 32/32 PR, trung vị 4,60 giây mỗi PR, 0 lỗi vận hành.
 \item 1.476 mệnh đề, 92 liên kết ứng viên, 117 câu hỏi cần xác nhận.
-\item Reviewer là agent AI (chủ dự án xác nhận). Oracle: 2 agent đọc độc lập, đồng thuận 26/32, sau phân xử còn 28 tiêu chí (24 đạt, 4 không đạt).
+\item Reviewer là agent AI (chủ dự án xác nhận). Oracle: 2 agent đọc độc lập, đồng thuận 26/32 ($\kappa=0{,}35$), sau phân xử còn 28 tiêu chí (24 đạt, 4 không đạt).
 \end{itemize}
 \column{0.55\textwidth}
 \scriptsize
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lrrr@{}}\toprule
 Cấu hình & TP/FP/FN & Recall & Trùng dòng\\\midrule
 A: diff + tiêu chí & 3/0/21 & 12,5\% & 15/28\\
@@ -239,36 +317,56 @@ Tiêu chí không đạt & 0/0/4 & 0\% & --\\\bottomrule
 \end{tabular}
 \vspace{2mm}
 
-Cấu hình C (VLP qua Llama 3) chỉ hoàn tất 7/32 lượt: 21 lỗi đầu ra sai cấu trúc.
+{\footnotesize Cấu hình C (VLP qua Llama 3) hoàn tất 7/32 lượt. Có 21 lỗi định dạng.}
 \end{columns}
-\src{\texttt{codetrust-pilot-evidence/bkplussoft\_codetrust\_pilot\_report.md}, \texttt{oracle-scores.json}}
+\src{Báo cáo bàn giao BKplusSoft và \texttt{oracle-scores.json}}
+\end{frame}
+
+\begin{frame}{CrossHair trên mã PR của BKplusSoft (RQ3)}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\scriptsize
+\begin{tabular}{@{}lp{3.1cm}l@{}}\toprule
+PR & Hậu điều kiện & Kết quả\\\midrule
+P11 role & được phép $\Rightarrow$ superuser & phản ví dụ\\
+P12 permission & được phép $\Rightarrow$ superuser & phản ví dụ\\
+P08 xóa user & được phép $\Rightarrow$ superuser hoặc \texttt{users.delete} & không có\\
+P04 đăng nhập & token $\Leftrightarrow$ active, không ban, mật khẩu đúng & không có\\\bottomrule
+\end{tabular}
+\vspace{2mm}
+
+Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="superuser"} bị xử lý như tên một permission.
+\column{0.38\textwidth}
+\footnotesize
+\begin{itemize}
+\item Khớp 2/2 nhãn không đạt Python của oracle, không báo nhầm ở 2 PR đạt.
+\item 4/16 tiêu chí Python viết được hợp đồng; 12 còn lại phụ thuộc CSDL.
+\item Giới hạn: hợp đồng viết sau khi biết oracle; CSDL là stub; T11, T12 là TypeScript.
+\end{itemize}
+\end{columns}
+\src{\texttt{reports/bkplus\_crosshair/}; mã dựng lại từ snapshot CodeTrust tại head SHA}
 \end{frame}
 
 \begin{frame}{Đọc kết quả BKplusSoft thế nào}
 \begin{itemize}
-\item Không cấu hình nào kết luận sai, nhưng cả ba đều quá thận trọng: phần lớn tiêu chí đạt bị đánh là thiếu bằng chứng.
+\item Ba cấu hình bỏ sót 4/4 tiêu chí không đạt. Trong 3, 3 và 7 kết luận đạt, không có dương tính giả.
 \item Heuristic của CodeTrust tăng số trích dẫn trùng dòng oracle (17 so với 15) mà không đổi kết luận.
 \item Bốn tiêu chí không đạt ở P11, P12, T11, T12 là cùng một vấn đề: điều kiện chỉ superuser chưa được bảo đảm ở mọi trạng thái schema cho phép. Không ai bắt được.
 \item Reviewer cùng họ mô hình, mỗi cấu hình một agent. Chưa thể quy toàn bộ chênh lệch A, B, C* cho thông tin bổ sung.
-\item Chưa có số đo với reviewer là người. Ma trận 192 phiên (6 reviewer × 32 PR) đã lập, chờ thực hiện.
+\item C* được chọn làm nhánh chính sau lượt chạy thăm dò. Chưa có số đo với reviewer là người.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Tự phản biện: khẳng định và bằng chứng}
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}XXl@{}}\toprule
-Khẳng định & Bằng chứng & Trạng thái\\\midrule
-Truy vết cục bộ P 36,4\%, R 50,0\% & \texttt{reports/pr100/local.json} & có căn cứ\\
-CrossHair 10/10 lỗi ngưỡng, 0 báo nhầm & \texttt{reports/pr100/crosshair.json} & có căn cứ\\
-API held-out P 100\%, R 54,2\% & \texttt{s06\_api\_benchmark\_heldout.json} & có căn cứ\\
-Thông tin phiên bản: 19/19 so với 9/19 & \texttt{s06\_api\_benchmark.json} & tập dev\\
-BKplusSoft C* xác nhận 7/24 so với 3/24 & \texttt{oracle-scores.json} & reviewer AI\\
-CodeTrust giúp reviewer người nhanh hơn & chưa có phiên với người & cần bằng chứng\\
-Pass@1 của CodeTrust trên BCB/QCE & chưa chạy & cần bằng chứng\\\bottomrule
-\end{tabularx}
-\vspace{3mm}
-
-\small Bản trước có bảng pass@1 mô phỏng cho CodeTrust (cao hơn VLP 0,5 đến 0,6 điểm). Bảng đó đã bị gỡ vì không có lượt chạy tương ứng.
+\begin{frame}{Theo dõi sau sàng lọc tại BKplusSoft}
+\small
+\begin{itemize}
+\item Chủ dự án xác nhận quy tắc sàng lọc của reviewer AI trong hai kho pilot.
+\item Sàng lọc từ đầu ra lưu sẵn: 3/32 tiêu chí có bằng chứng, 29/32 cần xem tiếp.
+\item Đối chiếu oracle tại head SHA: 25/29 có thể kết luận, gồm 21 đạt và 4 không đạt. Còn 4 ca chờ.
+\item Trung vị xác minh vị trí bằng chứng là 50,8 ms (25 ca). Thời gian xử lý từ yêu cầu đến quyết định chưa đo.
+\item Snapshot GitHub: 32 PR mở, 0 review đã nộp, 0 merge.
+\end{itemize}
+\src{Gói bàn giao BKplusSoft, \texttt{operation-evidence/followup-replay.json} và hai snapshot GitHub}
 \end{frame}
 
 \begin{frame}{Kết luận và bước tiếp theo}
@@ -287,10 +385,10 @@ Pass@1 của CodeTrust trên BCB/QCE & chưa chạy & cần bằng chứng\\\bot
 \column{0.46\textwidth}
 \textbf{Thứ tự ưu tiên}
 \begin{enumerate}\small
-\item Đo với reviewer là người tại BKplusSoft, ghi thời gian định vị và rà soát.
+\item Xác nhận hiện trạng và theo dõi yêu cầu bổ sung tới quyết định review.
 \item Mở rộng tập lỗi thật để có khoảng tin cậy cho RQ2.
 \item Thêm kiểu tham số từ typeshed cho bộ kiểm tra API.
-\item Đóng gói BCB/QCE thành PR để đo pass@1 theo giao thức gốc.
+\item Khóa một đợt đối chứng mới trên tiêu chí từ ticket.
 \end{enumerate}
 \end{columns}
 \end{frame}

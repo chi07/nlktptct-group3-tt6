@@ -1,0 +1,29 @@
+key,title,role,source
+vlp,Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming,Nền tảng phương pháp,database
+clarify,ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification,Đối chứng làm rõ yêu cầu,database
+ticoder,LLM-Based Test-Driven Interactive Code Generation: User Study and Empirical Evaluation,Đối chứng kiểm thử tương tác,snowballing
+ping,Enhancing Code Generation via Bidirectional Comment-Level Mutual Grounding,Đối chứng bình luận,snowballing
+bacchelli,"Expectations, outcomes, and challenges of modern code review",Review công nghiệp,database
+sadowski,Modern code review: a case study at google,Review công nghiệp,database
+mcintosh,An empirical study of the impact of modern code review practices on software quality,Review và chất lượng,database
+codereviewer,Automating Code Review Activities by Large-Scale Pre-training,Tự động hóa review,snowballing
+tufano,Code Review Automation: Strengths and Weaknesses of the State of the Art,Đánh giá tự động hóa review,database
+rovo,RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian,Review LLM tại doanh nghiệp,database
+acrpractice,Automated Code Review in Practice,Review LLM tại doanh nghiệp,database
+bitsai,BitsAI-CR: Automated Code Review via LLM in Practice,Review LLM tại doanh nghiệp,database
+ericsson,Automated Code Review Using Large Language Models at Ericsson: An Experience Report,Review LLM tại doanh nghiệp,database
+sgcr,SGCR: A Specification-Grounded Framework for Trustworthy LLM Code Review,Review neo vào đặc tả,database
+tbert,Traceability Transformed: Generating More Accurate Links with Pre-Trained BERT Models,Truy vết,database
+lissa,LiSSA: Toward Generic Traceability Link Recovery Through Retrieval-Augmented Generation,Truy vết LLM,database
+codegrad,Code Gradients: Towards Automated Traceability of LLM-Generated Code,Truy vết mã LLM,database
+smells,On the Impact of Requirements Smells in Prompts: The Case of Automated Traceability,Chất lượng yêu cầu,database
+devbehav,Developer Behaviors in Validating and Repairing LLM-Generated Code Using IDE and Eye Tracking,Xác thực mã LLM bởi người,database
+tambon,Bugs in Large Language Models Generated Code: An Empirical Study,Phân loại lỗi mã LLM,database
+mubench,MUBench: a benchmark for API-misuse detectors,Dùng sai API,database
+amann,A Systematic Evaluation of Static API-Misuse Detectors,Dùng sai API,database
+specpylot,SpecPylot: Python Specification Generation with Large Language Models,Sinh hợp đồng + CrossHair,database
+peng,The Impact of AI on Developer Productivity: Evidence from GitHub Copilot,Thực nghiệm năng suất,database
+cui,The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers,Thực nghiệm doanh nghiệp,database
+paradis,How Much Does AI Impact Development Speed? An Enterprise-Based Randomized Controlled Trial,Thực nghiệm doanh nghiệp,snowballing
+vukovic,"Usage, Effects and Requirements for AI Coding Assistants in the Enterprise: An Empirical Study",Khảo sát doanh nghiệp,database
+peffers,A Design Science Research Methodology for Information Systems Research,Phương pháp luận,snowballing

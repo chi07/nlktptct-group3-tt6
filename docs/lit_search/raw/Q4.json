@@ -1,0 +1,260 @@
+{
+ "arxiv_query": "traceability AND requirements AND code AND \"language model\"",
+ "arxiv_total": 64,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2608.15726v1",
+   "An Empirical Study on the Impact of Normalized Use-Case Specifications on Traceability"
+  ],
+  [
+   "http://arxiv.org/abs/2309.14992v2",
+   "Exploring the ChatGPT Approach for Bidirectional Traceability Problem between Design Models and Code"
+  ],
+  [
+   "http://arxiv.org/abs/2603.25769v1",
+   "IncreRTL: Traceability-Guided Incremental RTL Generation under Requirement Evolution"
+  ],
+  [
+   "http://arxiv.org/abs/2607.18886v1",
+   "TraceDev: A Traceability-Driven Multi-agent Framework for Requirement-to-Code Development"
+  ],
+  [
+   "http://arxiv.org/abs/2604.10392v1",
+   "Intent-aligned Formal Specification Synthesis via Traceable Refinement"
+  ],
+  [
+   "http://arxiv.org/abs/2509.20149v2",
+   "Synergistic Enhancement of Requirement-to-Code Traceability: A Framework Combining Large Language Model based Data Augmentation and an Advanced Encoder"
+  ],
+  [
+   "http://arxiv.org/abs/2611.09162v1",
+   "Rethinking Requirement-to-Code Traceability Through Single-Agent and Multi-Agent Approaches"
+  ],
+  [
+   "http://arxiv.org/abs/2607.00939v2",
+   "QPipe: LLM-Based Agentic Quantum Application Generation for Test Optimization"
+  ],
+  [
+   "http://arxiv.org/abs/2606.30689v1",
+   "Citation Discipline in Spec-Driven Development: A Cross-Model Empirical Study of Output Determinism and Automated Hallucination Detection in LLM-Generated Code"
+  ],
+  [
+   "http://arxiv.org/abs/2503.12043v1",
+   "An LLM-Integrated Framework for Completion, Management, and Tracing of STPA"
+  ],
+  [
+   "http://arxiv.org/abs/2606.21836v1",
+   "AgentDSE: Reasoning-Augmented Architectural Design Space Exploration"
+  ],
+  [
+   "http://arxiv.org/abs/2611.21624v1",
+   "Trustworthy AI Teammates for Software Engineering: A Research Agenda for Lifecycle Context, Explainability, and Agentic Collaboration"
+  ],
+  [
+   "http://arxiv.org/abs/2609.32754v2",
+   "Adaptive Consistency Graph for Long-Horizon Agents"
+  ],
+  [
+   "http://arxiv.org/abs/2611.32374v1",
+   "Validating Multi-Model AI-Generated Acceptance Criteria in Requirements Engineering"
+  ],
+  [
+   "http://arxiv.org/abs/2602.13723v6",
+   "Compiling Large Multi-Modal Requirement Documents into Runnable Software Systems: From an Agentic Test-Driven Perspective"
+  ],
+  [
+   "http://arxiv.org/abs/2603.15691v1",
+   "VibeContract: The Missing Quality Assurance Piece in Vibe Coding"
+  ],
+  [
+   "http://arxiv.org/abs/2606.18976v1",
+   "CAPRA: Scaling Feedback on Software Architecture Deliverables with a Multi-Agent LLM System"
+  ],
+  [
+   "http://arxiv.org/abs/2607.16708v1",
+   "Model-Driven Discipline for Multi-Agent LLMs: Requirement-to-Verification Generation of Traceable System Models"
+  ],
+  [
+   "http://arxiv.org/abs/2609.20836v1",
+   "PhysioBench: A Unified Benchmark for Physiological Signal Question Answering"
+  ],
+  [
+   "http://arxiv.org/abs/2602.02584v1",
+   "Constitutional Spec-Driven Development: Enforcing Security by Construction in AI-Assisted Code Generation"
+  ],
+  [
+   "http://arxiv.org/abs/2605.31281v3",
+   "Wind Turbine Maintenance Log Labelling Framework: LLM-Driven Data Correction and Enrichment via Semantic Extraction of Reliability Intelligence"
+  ],
+  [
+   "http://arxiv.org/abs/2509.14778v2",
+   "OpenLens AI: Fully Autonomous Research Agent for Health Infomatics"
+  ],
+  [
+   "http://arxiv.org/abs/2611.29305v2",
+   "CT-Navigator: Towards Interpretable and Generalizable CT Understanding through Agentic Perception and Tool-Invocation"
+  ],
+  [
+   "http://arxiv.org/abs/2610.26006v1",
+   "Scaling Synthetic Pre-training Data and Evaluation for Indic LLMs"
+  ],
+  [
+   "http://arxiv.org/abs/2501.19340v2",
+   "Adaptive Self-Improvement for Smarter Energy Systems using Agentic Policy Search"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:traceability AND requirements AND code AND \"language model\"",
+ "openalex_total": 293,
+ "openalex_top": [
+  [
+   "https://doi.org/10.1109/icse43902.2021.00040",
+   "Traceability Transformed: Generating More Accurate Links with Pre-Trained BERT Models",
+   2021,
+   235
+  ],
+  [
+   "https://doi.org/10.1145/3620665.3640411",
+   "SpotServe: Serving Generative Large Language Models on Preemptible Instances",
+   2024,
+   215
+  ],
+  [
+   "https://doi.org/10.1016/j.cose.2024.104220",
+   "AttacKG+: Boosting attack graph construction with Large Language Models",
+   2024,
+   121
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00186",
+   "LiSSA: Toward Generic Traceability Link Recovery Through Retrieval-Augmented Generation",
+   2025,
+   85
+  ],
+  [
+   "https://doi.org/10.1109/iclad65226.2025.00013",
+   "Spec2RTL-Agent: Automated Hardware Code Generation from Complex Specifications Using LLM Agent Systems",
+   2025,
+   56
+  ],
+  [
+   "https://doi.org/10.1007/s00766-021-00370-4",
+   "On the relationship between similar requirements and similar software: A case study in the railway domain",
+   2022,
+   51
+  ],
+  [
+   "https://doi.org/10.1007/978-3-031-75872-0_16",
+   "Establishing Traceability Between Natural Language Requirements and Software Artifacts by Combining RAG and LLMs",
+   2024,
+   41
+  ],
+  [
+   "https://doi.org/10.1109/re59067.2024.00024",
+   "Requirements Classification for Traceability Link Recovery",
+   2024,
+   38
+  ],
+  [
+   "https://doi.org/10.1109/icse-nier66352.2025.00016",
+   "On the Impact of Requirements Smells in Prompts: The Case of Automated Traceability",
+   2025,
+   35
+  ],
+  [
+   "https://doi.org/10.1109/re59067.2024.00038",
+   "Code Gradients: Towards Automated Traceability of LLM-Generated Code",
+   2024,
+   34
+  ],
+  [
+   "https://doi.org/10.1109/modre.2014.6890820",
+   "Model Driven Requirements Engineering: Mapping the field and beyond",
+   2014,
+   32
+  ],
+  [
+   "https://doi.org/10.3390/app15073502",
+   "Automated Identification and Representation of System Requirements Based on Large Language Models and Knowledge Graphs",
+   2025,
+   22
+  ],
+  [
+   "https://doi.org/10.1145/3768292.3771251",
+   "Structured Agentic Workflows for Financial Time-Series Modelling with LLMs and Reflective Feedback",
+   2025,
+   21
+  ],
+  [
+   "https://doi.org/10.1016/j.jss.2025.112536",
+   "Machine learning approaches for automated software traceability: A systematic literature review",
+   2025,
+   21
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2102.04411",
+   "Traceability Transformed: Generating more Accurate Links with Pre-Trained BERT Models",
+   2021,
+   20
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2509.18808",
+   "SR-Eval: Evaluating LLMs on Code Generation under Stepwise Requirement Refinement",
+   2025,
+   16
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2309.14992",
+   "Exploring the ChatGPT Approach for Bidirectional Traceability Problem between Design Models and Code",
+   2023,
+   11
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2509.14778",
+   "OpenLens AI: Fully Autonomous Research Agent for Health Infomatics",
+   2025,
+   10
+  ],
+  [
+   "https://doi.org/10.1016/j.infsof.2025.107806",
+   "Leveraging synthetic trace generation of modeling operations for intelligent modeling assistants using large language models",
+   2025,
+   10
+  ],
+  [
+   "https://doi.org/10.1093/ije/dyaf118",
+   "Data Resource Profile: The Lithuanian health data reuse pathway",
+   2025,
+   10
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2602.13574",
+   "Execution-State-Aware LLM Reasoning for Automated Proof-of-Vulnerability Generation",
+   2026,
+   9
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3730569",
+   "Embedding Traceability in Large Language Model Code Generation: Towards Trustworthy AI-Augmented Software Engineering",
+   2025,
+   9
+  ],
+  [
+   "https://doi.org/10.1016/j.csi.2024.103850",
+   "Multi-type requirements traceability prediction by code data augmentation and fine-tuning MS-CodeBERT",
+   2024,
+   9
+  ],
+  [
+   "https://doi.org/10.1145/3832196",
+   "Compiling Large Multi-modal Requirement Documents into Runnable Software Systems: From an Agentic Test-Driven Perspective",
+   2026,
+   8
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2604.10392",
+   "Intent-aligned Formal Specification Synthesis via Traceable Refinement",
+   2026,
+   8
+  ]
+ ]
+}

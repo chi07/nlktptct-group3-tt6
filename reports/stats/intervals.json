@@ -1,0 +1,103 @@
+{
+ "pr100_trace_precision": [
+  0.3636,
+  0.3029,
+  0.429
+ ],
+ "pr100_trace_recall": [
+  0.5,
+  0.4234,
+  0.5766
+ ],
+ "pr100_mismatch_recall": [
+  0.0,
+  0,
+  0.052
+ ],
+ "pr100_crosshair_detect": [
+  1.0,
+  0.7225,
+  1.0
+ ],
+ "pr100_crosshair_clean_ok": [
+  1.0,
+  0.7225,
+  1.0
+ ],
+ "api_heldout_recall_all": [
+  0.5423,
+  0.5011,
+  0.5828
+ ],
+ "api_heldout_recall_inkb": [
+  0.7333,
+  0.6891,
+  0.7734
+ ],
+ "api_heldout_precision": [
+  1.0,
+  0.9877,
+  1.0
+ ],
+ "api_dev_version_full": [
+  1.0,
+  0.8318,
+  1.0
+ ],
+ "api_dev_version_ablated": [
+  0.4737,
+  0.2733,
+  0.6829
+ ],
+ "llm_llama3_precision": [
+  0.0753,
+  0.0369,
+  0.1473
+ ],
+ "llm_llama3_recall": [
+  0.5,
+  0.268,
+  0.732
+ ],
+ "llm_qwen_precision": [
+  0.4615,
+  0.2321,
+  0.7086
+ ],
+ "llm_qwen_recall": [
+  0.4286,
+  0.2138,
+  0.6741
+ ],
+ "bkplus_A_recall_met": [
+  0.125,
+  0.0434,
+  0.31
+ ],
+ "bkplus_B_recall_met": [
+  0.125,
+  0.0434,
+  0.31
+ ],
+ "bkplus_C*_recall_met": [
+  0.2917,
+  0.1491,
+  0.4917
+ ],
+ "bkplus_defect_recall": [
+  0.0,
+  0,
+  0.4899
+ ],
+ "bkplus_oracle_raw_agreement": [
+  26,
+  32
+ ],
+ "bkplus_oracle_kappa": 0.351,
+ "bkplus_oracle_confusion": {
+  "insufficient_evidence|insufficient_evidence": 2,
+  "insufficient_evidence|met": 2,
+  "met|met": 24,
+  "unmet|met": 4
+ }
+}

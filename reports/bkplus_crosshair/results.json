@@ -1,0 +1,43 @@
+{
+ "tool": "crosshair",
+ "python": "3.14.7",
+ "per_condition_timeout": 10,
+ "core_source": "snapshot P02 (unchanged in P03..P16 diffs)",
+ "rows": [
+  {
+   "pr": "P11",
+   "contract": "p11_create_role",
+   "status": "counterexample",
+   "elapsed_seconds": 0.295,
+   "crosshair_output": "/private/tmp/codetrust-bkplus-crosshair/harness.py:51: error: false when calling p11_create_role(False, ['superuser']) (which returns True)"
+  },
+  {
+   "pr": "P11",
+   "contract": "p11_delete_role",
+   "status": "counterexample",
+   "elapsed_seconds": 0.313,
+   "crosshair_output": "/private/tmp/codetrust-bkplus-crosshair/harness.py:57: error: false when calling p11_delete_role(False, ['superuser']) (which returns True)"
+  },
+  {
+   "pr": "P12",
+   "contract": "p12_create_permission",
+   "status": "counterexample",
+   "elapsed_seconds": 0.28,
+   "crosshair_output": "/private/tmp/codetrust-bkplus-crosshair/harness.py:64: error: false when calling p12_create_permission(False, ['superuser']) (which returns True)"
+  },
+  {
+   "pr": "P08",
+   "contract": "p08_delete_user",
+   "status": "no_counterexample",
+   "elapsed_seconds": 10.22,
+   "crosshair_output": ""
+  },
+  {
+   "pr": "P04",
+   "contract": "p04_login",
+   "status": "no_counterexample",
+   "elapsed_seconds": 0.254,
+   "crosshair_output": ""
+  }
+ ]
+}

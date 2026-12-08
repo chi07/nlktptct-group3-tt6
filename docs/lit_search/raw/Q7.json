@@ -1,0 +1,96 @@
+{
+ "arxiv_query": "\"symbolic execution\" AND Python AND (contract OR property)",
+ "arxiv_total": 2,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2611.15596v1",
+   "Bug Finding With Agentic Symbolic Execution"
+  ],
+  [
+   "http://arxiv.org/abs/2604.16560v1",
+   "SpecPylot: Python Specification Generation using Large Language Models"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:\"symbolic execution\" AND Python AND (contract OR property)",
+ "openalex_total": 13,
+ "openalex_top": [
+  [
+   "https://doi.org/10.1145/3611643.3616363",
+   "Program Repair Guided by Datalog-Defined Static Analysis",
+   2023,
+   32
+  ],
+  [
+   "https://doi.org/10.1007/978-3-031-37709-9_20",
+   "Kratos2: An SMT-Based Model Checker for Imperative Programs",
+   2023,
+   30
+  ],
+  [
+   "https://doi.org/10.1109/synasc.2013.81",
+   "Specifying Languages and Verifying Programs with K",
+   2013,
+   5
+  ],
+  [
+   "https://doi.org/10.1145/3803437.3806427",
+   "SpecPylot: Python Specification Generation with Large Language Models",
+   2026,
+   3
+  ],
+  [
+   "https://doi.org/10.5075/epfl-thesis-10169",
+   "Verification of Software Network Functions with No Verification Expertise",
+   2020,
+   1
+  ],
+  [
+   "https://doi.org/10.6084/m9.figshare.32835236",
+   "Bug Finding with Agentic Symbolic Execution: Reproduction Artifact",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2611.15596",
+   "Bug Finding With Agentic Symbolic Execution",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.5281/zenodo.15844050",
+   "Tharkun at SV-COMP 2027",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.20944/preprints202609.2695.v1",
+   "Business Graph: A Computable Foundation for Verifiable Business Reasoning",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.5281/zenodo.23027828",
+   "Business Graph Reference Implementation v0.6.0: BGQL, Neuro-Symbolic Reasoning, and Executable AI Contracts",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.5281/zenodo.19042065",
+   "darkoss1/pysymex: pysymex v0.1.1a2",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.6084/m9.figshare.31869670",
+   "EvoPoC",
+   2026,
+   0
+  ],
+  [
+   "https://openalex.org/W7113013056",
+   "Toward Bridging the Semantic Gap Between x86-64 Software Binaries and Abstract Languages for Formal Verification and Security",
+   2025,
+   0
+  ]
+ ]
+}
