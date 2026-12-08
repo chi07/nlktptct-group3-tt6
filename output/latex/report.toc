@@ -1,0 +1,49 @@
+\contentsline {chapter}{Cam kết về tính trung thực}{i}{chapter*.1}%
+\contentsline {chapter}{Tóm tắt}{ii}{chapter*.2}%
+\contentsline {chapter}{DANH MỤC HÌNH}{v}{chapter*.4}%
+\contentsline {chapter}{DANH MỤC BẢNG}{vi}{chapter*.5}%
+\contentsline {chapter}{Danh mục chữ viết tắt}{vii}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Bối cảnh và câu hỏi nghiên cứu}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Bài toán rà soát mã do AI tạo}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Từ VLP đến rà soát PR}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Câu hỏi nghiên cứu}{1}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Triết lý khoa học và phương pháp luận}{2}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Đóng góp}{3}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Cơ sở kỹ thuật}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Verifiable Literate Programming}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Công trình liên quan}{4}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Quy trình tìm kiếm}{4}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Tổng hợp theo chủ đề}{5}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Các phương pháp đối chứng}{6}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Cây cú pháp và vị trí bằng chứng}{7}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Hợp đồng và thực thi ký hiệu}{7}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Thiết kế CodeTrust}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Kiến trúc}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Tiếp nhận PR và phạm vi phân tích}{8}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Truy vết và câu hỏi}{8}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Kiểm tra API theo phiên bản}{9}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Vòng sửa và kiểm tra lại}{9}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Hiện trạng quan sát từ metadata PR}{9}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Phương pháp khảo sát hiện trạng}{10}{subsection.3.6.1}%
+\contentsline {section}{\numberline {3.7}Vận hành tại BKplusSoft}{11}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Đánh giá}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Thiết kế đánh giá}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}PR100: tập PR có kiểm soát}{12}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Kiểm tra API theo phiên bản}{13}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Bộ phát hiện sai lệch dùng mô hình cục bộ}{13}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Đánh giá khả thi trên 32 PR mẫu của BKplusSoft}{14}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Sàng lọc và đối chiếu bằng chứng sau sàng lọc}{15}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Panel agent 48 phiên trên 12 PR pilot}{15}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Kiểm chứng hợp đồng trên mã PR của BKplusSoft}{16}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Đối chiếu với kết quả công bố của VLP}{16}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Trả lời các câu hỏi nghiên cứu}{17}{section.4.10}%
+\contentsline {paragraph}{RQ1 — Định vị.}{17}{section.4.10}%
+\contentsline {paragraph}{RQ2 — Phát hiện sai lệch.}{17}{section.4.10}%
+\contentsline {paragraph}{RQ3 — Kiểm chứng.}{17}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Giả thuyết triển khai và phép đo tiếp theo}{17}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Kế hoạch pilot với reviewer là người}{18}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Các mối đe dọa đến tính hợp lệ}{18}{section.4.13}%
+\contentsline {chapter}{\numberline {5}Kết luận}{19}{chapter.5}%
+\contentsline {chapter}{\numberline {A}Hồ sơ tái lập}{20}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Tự rà soát theo năm tiêu chí}{21}{appendix.B}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{22}{appendix*.30}%

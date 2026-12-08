@@ -19,7 +19,6 @@ Trước khi sửa mã, hãy đọc:
 - docs/srs.md và docs/implement_notes.md.
 - codetrust/README.md, mã nguồn và kiểm thử hiện có.
 - papers/2607.02333v1.pdf.
-- docs/course/HuongDanTieuLuan 2026.pdf để xác định yêu cầu báo cáo và đánh giá.
 
 Đối chiếu thông tin trong tài liệu với mã nguồn và kết quả chạy thực tế. Khi có mâu thuẫn, ghi nhận và sửa tài liệu theo yêu cầu người dùng, bài báo và bằng chứng hiện có. Những nội dung kế hoạch cũ chưa được xác nhận phải được đánh dấu rõ.
 

@@ -43,7 +43,7 @@
 
 # Rà soát mã và giảm trùng lặp
 
-- Soát đường gọi Python bằng AST và tìm tham chiếu, đối chiếu selector CSS với HTML/JS, đọc kiểm thử và danh sách tệp. Bỏ hai helper không có nơi gọi, selector không dùng và comment CSS chỉ nhắc lại vai trò hiển thị. Giữ các mẫu VLP, tài liệu IT5440 và số liệu benchmark phục vụ tái lập.
+- Soát đường gọi Python bằng AST và tìm tham chiếu, đối chiếu selector CSS với HTML/JS, đọc kiểm thử và danh sách tệp. Bỏ hai helper không có nơi gọi, selector không dùng và comment CSS chỉ nhắc lại vai trò hiển thị. Giữ các mẫu VLP và số liệu benchmark phục vụ tái lập.
 - Chuẩn hóa đường dẫn theo một hàm cho snapshot và phạm vi AI. Dùng chung visitor hàm Python đồng bộ/bất đồng bộ, và một formatter diff cho PR lẫn bản vá trong vòng §IV-A/Hình 3. Các API phiên định tuyến theo cấu trúc đầy đủ. Test HTTP xác nhận route thừa segment trả 404 và phiên vẫn đọc được qua route chính xác.
 - Luồng xử lý lỗi VLP đóng phản hồi HTTP và chấp nhận trường lỗi 429 sai kiểu mà vẫn dùng retry. Bộ test chạy cục bộ, không gọi model thật.
 - `make test` đạt 95/95. `make run` mở trên loopback. `node --check` cho JS giao diện, parser TypeScript và browser test đạt. Playwright/Chrome chạy toàn bộ vòng sửa với fixture model và CrossHair 0.0.113 ở 1440/768/390, gồm hiển thị diff, áp dụng, xác nhận lại và xuất JSON. Trước sửa có phản ví dụ `clamp(1, 0)`, sau sửa công cụ trả `confirmed_all_paths` trong giới hạn.
@@ -70,7 +70,7 @@
 
 # Đầu vào cấp pull request — 2026-11-18
 
-- §IV-A tr. 4 và Hình 3 tr. 5 của bài VLP mô tả vòng rà soát và sửa. CodeTrust dùng một GitHub PR làm đơn vị tích hợp cho vòng này. Đây là quyết định triển khai của dự án, phù hợp yêu cầu trình diễn trên phần mềm thực tế trong hướng dẫn IT5440 mục I.4.
+- §IV-A tr. 4 và Hình 3 tr. 5 của bài VLP mô tả vòng rà soát và sửa. CodeTrust dùng một GitHub PR làm đơn vị tích hợp cho vòng này. Đây là quyết định triển khai của dự án, phù hợp yêu cầu trình diễn trên phần mềm thực tế của đề tài.
 - `POST /api/snapshots/github-pr` trả snapshot mã thay đổi đọc theo blob, metadata base/head và manifest. `POST /api/reviews/analyze` lấy mã và provenance từ snapshot GitHub hoặc PR mẫu do server lập. Hai route nhập ZIP/Git cục bộ được bỏ khỏi HTTP. Hàm phân tích nội bộ vẫn phục vụ benchmark và vòng sửa. PR mẫu dùng source kind `sample_pr`, không mang SHA đã xác minh. Oracle Hình 3 nằm trong mã tái tạo và test.
 - `CODETRUST_PORT=8011 make run` mở ứng dụng cục bộ. `make test` chạy 99 ca, tất cả đạt, gồm GitHub giả lập, guard HTTP và vòng sửa từ mẫu. `node --check codetrust/static/app.js` và `git diff --check` đạt. Lượt này dùng dữ liệu mẫu, không gọi GitHub thật hoặc mô hình ngoài.
 - Playwright/Chrome với server cục bộ kiểm tra không có input upload, nút phân tích chỉ bật sau khi tải, sửa số PR vô hiệu hóa snapshot cũ, và PR mẫu Hình 3 phân tích thành công bằng payload có snapshot ID mà không gửi mã. Bước tải GitHub ở trình duyệt dùng phản hồi giả lập.
@@ -196,7 +196,7 @@ File này ghi nhận các phần đã thực sự hoàn tất, các quyết đ�
 - [x] Cập nhật phạm vi kỹ thuật theo quyết định mới: mã mục tiêu là Python trong một PR/commit nhiều file; dùng CrossHair cho bounded model checking theo nguyên mẫu bài báo. React vẫn là lựa chọn giao diện; Node.js/TypeScript nếu dùng chỉ là backend của CodeTrust, không phải ngôn ngữ mã được phân tích.
 - [x] Cập nhật phạm vi theo yêu cầu: mỗi phiên xử lý một PR hoặc commit/thay đổi cụ thể, phân tích diff và lần theo các file/module liên quan trong giới hạn cấu hình; không giới hạn thành phân tích toàn bộ repository.
 - [x] Rà soát nội dung bài VLP và cập nhật kế hoạch để bám sát cơ chế cốt lõi: tài liệu hành vi có cấu trúc, trace links prompt–tài liệu–mã, mismatch detection/câu hỏi xác thực tập trung, xác nhận/chỉnh sửa của con người, suy ra API checks/thuộc tính đã xác nhận. Ghi bằng chứng bài báo dùng Python/CrossHair (Hình 1, tr. 1–2; §IV-D, tr. 7) và chuyển mã mục tiêu CodeTrust sang Python theo quyết định người dùng.
-- [x] Rà soát `HuongDanTieuLuan 2026.pdf` và ghi vào kế hoạch các yêu cầu của hướng đánh giá triển khai thực tế, tối thiểu ba RQs dự kiến, khảo sát công ty, đánh giá có đo lường/xác nhận, bố cục và quy cách báo cáo.
+- [x] Ghi vào kế hoạch các yêu cầu của hướng đánh giá triển khai thực tế, tối thiểu ba RQs dự kiến, khảo sát công ty, đánh giá có đo lường/xác nhận, bố cục và quy cách báo cáo.
 - [x] Soạn/cập nhật kế hoạch chi tiết tại [`plan.md`](plan.md): bối cảnh, mục tiêu, phạm vi, luồng sử dụng, chức năng, kiến trúc cloud-portable, an toàn, giai đoạn, đánh giá, rủi ro, tiêu chí nghiệm thu, liên kết với VLP và yêu cầu tiểu luận.
 - [x] Soạn SRS nháp tại [`srs.md`](srs.md): vai trò, đầu vào/luồng PR nhiều file, 12 nhóm yêu cầu chức năng, giao diện, dữ liệu/API, bảo mật/cô lập CrossHair, nghiệm thu và quyết định còn mở.
 - [x] Điều chỉnh lịch trong [`plan.md`](plan.md) theo khung tiểu luận ba tuần của hướng dẫn; tách prototype/báo cáo khỏi triển khai production toàn công ty.
@@ -414,3 +414,32 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Chạy `python3 reports/verify_submission_evidence.py` trên hồ sơ lưu. Tìm kiếm có 2.140 lượt khớp, 354 mục lưu, 305 tiêu đề duy nhất và 23/23 tài liệu chọn từ cơ sở dữ liệu truy ngược được tới mục lưu. Đây là kiểm toán khả năng truy nguyên, chưa phải lượt sàng lọc độc lập.
 - Ghép 32 PR theo head SHA giữa catalog, snapshot, lượt reviewer và bảng phân luồng. Trên 24 tiêu chí oracle đạt, A và B cùng xác nhận ba ca, C* giữ ba ca đó và xác nhận thêm bốn ca.
 - Báo cáo có bảng nghiên cứu liên quan → quyết định → phép đo và bảng hiện trạng → bằng chứng → khoảng trống. Kế hoạch có phân công cân bằng, ba trạng thái diễn giải giả thuyết và quy tắc báo NA.
+
+## Kiểm chứng bổ sung cho bản nộp
+
+Script `reports/verify_submission_evidence.py` tính phần giao và phần khác của tập PR khớp vị trí với oracle theo SHA. Khi bỏ từng bối cảnh PR100, script tính lại precision và recall từ TP/FP/FN. Kết quả và giới hạn ở `docs/assessment_evidence.md`. Báo cáo và slide dùng lại dữ liệu lưu, giữ riêng lớp dương xác nhận tiêu chí đạt và phát hiện tiêu chí không đạt.
+
+## Chuẩn bị nghiệm thu theo năm tiêu chí
+
+`reports/prepare_human_pilot.py` nhận 12 PR và bốn bí danh reviewer, xuất 48 phiên có hai lượt mỗi chế độ trên từng PR. Đầu vào chỉ chứa metadata và không mang nhãn oracle. Slide làm rõ phạm vi của heuristic, mẫu số API và số đo replay. Các điều kiện bàn giao và phần chờ bằng chứng được ghi trong `docs/submission_acceptance.md`.
+
+Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên dữ liệu thử, cân bằng A/B theo PR và reviewer, cân bằng AB/BA và từ chối bí danh trùng. `make run` trả HTTP 200 tại `/` và `/api/sample` trên loopback. `make test` dùng Python trong `codetrust/.venv` đạt 159 lượt, bỏ qua 1. Kiểm tra cú pháp JS và script đối soát đều đạt. Phiếu sàng lọc độc lập 30 tiêu đề đã tạo từ dữ liệu lưu, cột quyết định chờ người đọc thứ hai.
+
+## Sàng lọc độc lập lần hai và đồng bộ bàn giao doanh nghiệp (10/12/2026)
+
+- Người đọc thứ hai (agent) chấm 30 tiêu đề trong `docs/lit_search/second_screening_sample.csv`: 12 include, 3 uncertain, 15 exclude. Đồng thuận với lượt một 19/30; phân xử bằng tóm tắt OpenAlex/arXiv đưa thêm 8 công trình (req2code, devexp, codeagent, aicodeeval, linkshare, agenticsymex, clarifyseek, mudetect). Tổng tổng hợp 36 công trình; đối soát chi tiết ở `docs/lit_search/README.md`.
+- Báo cáo §Công trình liên quan: cập nhật sơ đồ PRISMA (36), đoạn kiểm tra chéo, chèn 8 công trình mới vào các đoạn tổng hợp và bảng vị trí; bib 30 → 38 mục.
+- Sửa đường dẫn cũ trong `docs/assessment_evidence.md` sang `bkpussoft-pilot-reports/`.
+- Không chạy được vòng vận hành thật trên GitHub: token hiện tại trả 401 với `api.github.com`. Việc nộp review AI lên PR và đóng 4 oracle mở cần tài khoản có quyền trong `BKplusSoftInc`.
+
+## Nộp review lên GitHub và panel agent 48 phiên (10/12/2026)
+
+- `bkpussoft-pilot-reports/operation-evidence/submit_reviews.py`: nộp kết quả sàng lọc lên cả 32 PR dạng review COMMENT (33 review gồm cả lượt lặp trên P11). Tài khoản đo là tác giả PR nên không dùng được APPROVE/REQUEST_CHANGES; kết luận chặn ghi trong nội dung. Kết quả API ở `review-submit.json`.
+- `reports/agent_panel/`: 48 phiên agent (4 persona R1--R4, qwen3.6 qua Ollama) trên 12 PR, phân công bằng `prepare_human_pilot.py`. Kết quả: 0 lỗi chạy, trung vị 43,9 giây; confirm TP9/FP8/FN3 mỗi chế độ; phát hiện không-đạt 0/8 mỗi chế độ; B không đổi bộ đếm so với A. Ghi nhãn panel agent trong báo cáo §4.x và slide.
+- Xóa tham chiếu `docs/course/` và `HuongDanTieuLuan` khỏi requirements.md, CONTEXT.md, plan.md, docs/srs.md, docs/implement_notes.md, docs/submission_acceptance.md theo yêu cầu; tên học phần trên bìa giữ nguyên.
+
+## Dữ liệu AS-IS từ GitHub (10/12/2026)
+
+- Chạy `docs/asis_metrics.py` trên hai kho pilot thật (`BKplusSoftInc/api-python-codebase`, `api-typescript-codebase`): `docs/asis_data/metrics_api-*.json`. Cả hai kho: 16 PR, 0 merge, trung vị 6,2–6,3 giờ tới review đầu, 1,0 review/PR, 0 approve. Lưu ý phạm vi: chỉ số phản ánh đợt sàng lọc nộp review bằng API, không phải quy trình thường kỳ.
+- `docs/asis_data/README.md` mô tả hai tệp còn chờ (`survey.csv`, `interviews.csv`). `asis_ingest.py` sinh `output/latex/asis_results.tex` đã \input vào §Hiện trạng; ô khảo sát/phỏng vấn ghi NA cho tới khi có dữ liệu thật.
+- Khảo sát và biên bản phỏng vấn không tự tạo: cần người BKplusSoft trả lời.

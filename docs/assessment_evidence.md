@@ -4,7 +4,7 @@ Phạm vi ngày 08/12/2026 gồm tài liệu, khảo sát hiện trạng từ d�
 
 ## Hiện trạng quan sát được
 
-Từ `codetrust-pilot-evidence/codetrust-pilot-evidence/catalog.json`, lấy toàn bộ 32 bản ghi, không loại dòng. Cửa sổ tạo PR là 09:41:56–09:48:35 ngày 08/12/2026 (UTC+7). Đây là một đợt tạo mẫu trên hai kho API. Trung vị kích thước là 23 dòng thêm cộng xóa và 2 tệp mỗi PR. Tại thời điểm thu thập, 32/32 PR mở, 0/32 có thời điểm merge trong catalog.
+Từ `bkpussoft-pilot-reports/codetrust-pilot-evidence/catalog.json`, lấy toàn bộ 32 bản ghi, không loại dòng. Cửa sổ tạo PR là 09:41:56–09:48:35 ngày 08/12/2026 (UTC+7). Đây là một đợt tạo mẫu trên hai kho API. Trung vị kích thước là 23 dòng thêm cộng xóa và 2 tệp mỗi PR. Tại thời điểm thu thập, 32/32 PR mở, 0/32 có thời điểm merge trong catalog.
 
 | Kho | Số PR | Trung vị dòng thay đổi | Trung vị số tệp |
 |---|---:|---:|---:|
@@ -49,3 +49,12 @@ PYTHONPATH=codetrust codetrust/.venv/bin/python -m benchmark.pr_contracts /tmp/c
 ```
 
 Bộ API dùng oracle đã lưu cho 4 phiên bản. Python 3.14 dùng để chạy bộ chấm hiện hành. HTTP và CrossHair có thể báo lỗi môi trường trong sandbox giới hạn loopback hoặc tiến trình cô lập.
+
+## Kiểm tra bổ sung sau phản biện
+
+Chạy `python3 reports/verify_submission_evidence.py` tại thư mục gốc. Script dùng artifact đã lưu và không gửi dữ liệu ra mạng.
+
+- **Tiêu chí 1.** Đối chiếu trực tiếp Hình 5, trang 8 của VLP. Cột Low effort là VLP 2,4 và PInG 1,7. Điểm 4,2 của PInG thuộc cột Code understanding. Hình 4 đo pass@1 có người dùng mô phỏng và vòng xác nhận/sửa ở §IV-A. Tỷ lệ SGCR đã được bỏ khỏi bản nộp. Dữ liệu truy vấn gồm 2.140 lượt khớp, 354 mục lấy về, 305 tiêu đề khác nhau, 23 mục giữ từ cơ sở dữ liệu và 5 mục bổ sung qua trích dẫn ngược. Cần lưu quyết định nhận/loại của người sàng lọc thứ hai trước khi gọi quy trình này là đã kiểm tra độc lập.
+- **Tiêu chí 2.** Có 16 PR mỗi ngôn ngữ và 14 tiêu chí mỗi ngôn ngữ chấm được theo oracle lưu. Để xác nhận từng bước AS-IS, dùng `asis_interviews.md` và ghi một dòng cho mỗi bước: `step,role,ticket_or_event_ref,window_start,window_end,anonymized_evidence,confirmed_at`. Giữ nguồn tiêu chí dựng từ tên PR riêng với tiêu chí do doanh nghiệp cung cấp. Dữ liệu khảo sát hiện còn trống.
+- **Tiêu chí 3.** Đếm lại đúng bộ ba tiêu chí, đường dẫn, dòng trên từng PR. Trong 28 PR có oracle, B khớp cả 15 PR A đã khớp, thêm P09 và T09, còn 11 PR cả hai không khớp. Python từ 8/14 lên 9/14 và TypeScript từ 7/14 lên 8/14. C* khớp cùng 15 PR với A. Hai ca tăng thêm cùng tiêu chí quản lý trạng thái người dùng. Các số này đo khớp vị trí, chưa có số đo thời gian reviewer.
+- **Tiêu chí 4.** PR100 gồm 10 bối cảnh nghiệp vụ, mỗi bối cảnh có cùng 8 TP, 14 FP và 8 FN ở RQ1. Loại lần lượt từng bối cảnh giữ nguyên precision 36,4% và recall 50,0%. Tính ổn định này phản ánh cấu trúc ca lặp. Đợt tiếp theo cần khóa trước giao thức, tránh đếm các bản chuyển ngôn ngữ của cùng một tiêu chí là những vấn đề độc lập, và báo riêng kết luận định vị với kết luận hành vi.

@@ -43,7 +43,7 @@ Kiểm thử phải bao gồm đầu vào trống, prompt thiếu, file trùng, 
 **Trạng thái:** Bản nháp dùng để thảo luận; chưa được BKplusSoft hoặc giảng viên phê duyệt.  
 **Phiên bản:** 0.1  
 **Đề tài:** Xây dựng phần mềm CodeTrust hỗ trợ lập trình viên rà soát và xác nhận mã nguồn do AI tạo ra tại BKplusSoft.  
-**Tài liệu liên quan:** [`plan.md`](plan.md), `HuongDanTieuLuan 2026.pdf`, bài *Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming*.
+**Tài liệu liên quan:** [`plan.md`](plan.md), bài *Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming*.
 
 ## 1. Mục đích và quy ước
 
@@ -275,7 +275,7 @@ Các API phiên dưới đây gồm cả tên định hướng.
 7. Worker/test runner được kiểm tra có timeout, giới hạn tài nguyên và không có network/credential.
 8. Báo cáo phiên chứa provenance, kết quả, giới hạn và không lẫn unit-test pass với formal checking.
 9. Xóa phiên và chính sách log/retention hoạt động theo cấu hình đã phê duyệt.
-10. Pilot/reporting đáp ứng các yêu cầu nghiên cứu và hình thức trong `HuongDanTieuLuan 2026.pdf`; kết quả triển khai công ty có bằng chứng/xác nhận phù hợp.
+10. Pilot/reporting đáp ứng các yêu cầu nghiên cứu và hình thức của học phần; kết quả triển khai công ty có bằng chứng/xác nhận phù hợp.
 
 ## 11. Quyết định còn mở — cần BKplusSoft/giảng viên xác nhận
 

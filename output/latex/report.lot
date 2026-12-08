@@ -1,0 +1,25 @@
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Từ vấn đề đến câu hỏi, chỉ số và dữ liệu}}{2}{table.caption.8}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Sáu hoạt động DSR và trạng thái trong dự án}}{2}{table.caption.9}%
+\contentsline {table}{\numberline {1.3}{\ignorespaces Giả thuyết và ngưỡng bác bỏ đề xuất cho pilot với reviewer là người}}{2}{table.caption.10}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Bảy loại sai lệch giữa yêu cầu và mã theo VLP \cite [Bảng II]{vlp}}}{4}{table.caption.11}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Vị trí của CodeTrust so với các hướng liên quan}}{6}{table.caption.13}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Từ nghiên cứu liên quan đến thiết kế và phép đánh giá}}{6}{table.caption.14}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Phương pháp và hiện vật người dùng tương tác}}{7}{table.caption.15}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Căn cứ về hiện trạng BKplusSoft theo phạm vi quan sát}}{10}{table.caption.18}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Hiện trạng review tại BKplusSoft (dữ liệu khảo sát, phỏng vấn và log GitHub)}}{10}{table.caption.19}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Các tập đánh giá và câu hỏi tương ứng}}{12}{table.caption.20}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Kết quả CodeTrust chế độ cục bộ trên PR100. Ngoặc vuông: khoảng tin cậy Wilson 95\%.}}{12}{table.caption.21}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Kiểm tra API trên bộ held-out (568 cặp lỗi và phiên bản)}}{13}{table.caption.22}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Reviewer AI trên 28 tiêu chí đã chấm tại BKplusSoft}}{14}{table.caption.24}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Kết quả sau sàng lọc trên hai kho pilot}}{15}{table.caption.25}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces CrossHair trên tiêu chí của PR Python BKplusSoft (giới hạn 10 giây mỗi điều kiện)}}{16}{table.caption.26}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Pass@1 công bố của VLP \cite [Hình 4, §V-F]{vlp}. Các số 47,3\% và 30,4\% chỉ đọc được từ Hình 4. CodeTrust chưa được đo trên các tập này.}}{17}{table.caption.27}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Câu hỏi tự phản biện và cách xử lý}}{21}{table.caption.28}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Đối chiếu khẳng định với bằng chứng}}{21}{table.caption.29}%

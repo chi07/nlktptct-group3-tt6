@@ -39,3 +39,29 @@ Lý do loại chính: ngoài miền phần mềm (y tế, sinh thái, phần c�
 - Một người sàng lọc tiêu đề; chưa có người thứ hai kiểm tra độc lập. Nên lấy ngẫu nhiên 30 tiêu đề cho người thứ hai và báo tỷ lệ đồng thuận.
 - Chỉ đọc 25 kết quả đầu mỗi truy vấn; phần còn lại của 2.140 bản ghi chưa được xem.
 - Chưa tìm trên IEEE Xplore, ACM DL, Scopus do cần quyền truy cập thư viện.
+
+## Phiếu sàng lọc độc lập
+
+`second_screening_sample.csv` gồm 30 tiêu đề từ các lượt truy vấn lưu sẵn. Mẫu được chọn bằng cách chuẩn hóa NFKC, chuyển về chữ thường, bỏ ký tự ngoài nhóm chữ/số và gạch dưới, sắp theo SHA-256 của `TT6-20261208:<tiêu đề chuẩn hóa>` rồi lấy 30 mục đầu. Phiếu chưa điền quyết định. Người đọc thứ hai ghi `include`, `exclude` hoặc `uncertain` và lý do theo tiêu chí ở trên, khóa phiếu trước khi mở danh mục đã giữ. Khi đối soát, báo số mục đồng thuận, bất đồng và chưa xác định trên 30 mục, kèm cách phân xử.
+
+## Kết quả sàng lọc độc lập lần hai (10/12/2026)
+
+Người sàng lọc thứ hai (agent Devin, đọc tiêu đề trước khi đối soát danh mục đã giữ) chấm 30 tiêu đề trong `second_screening_sample.csv` theo cùng tiêu chí: 12 `include`, 3 `uncertain`, 15 `exclude`. Đối soát với lượt một: đồng thuận 19/30 (4 cùng giữ, 15 cùng loại), bất đồng 8, còn 3 `uncertain`.
+
+Phân xử bằng tóm tắt truy xuất từ OpenAlex (và arXiv cho S23):
+
+| Mục | Lượt 1 | Lượt 2 | Phân xử | Căn cứ |
+|---|---|---|---|---|
+| S01 | loại | uncertain | loại | Truy vết trên mô hình hệ thống MDE, không phải mã nguồn |
+| S02 | loại | include | **giữ** | Truy vết yêu cầu–mã bằng agent LLM (b) |
+| S04 | loại | include | **giữ** | Nghiên cứu hiện trường GenAI tại doanh nghiệp (e) |
+| S07 | loại | uncertain | loại | Công cụ khai thác dữ liệu review, không đo chất lượng review |
+| S08 | loại | include | **giữ** | Review mã bằng đa agent, EMNLP 2024 (c) |
+| S10 | loại | include | **giữ** | Đánh giá chất lượng mã AI trong hệ doanh nghiệp (e) |
+| S12 | loại | include | loại | Bản báo cáo sớm của cùng nghiên cứu với S04 |
+| S13 | loại | include | **giữ** | Nghiên cứu ca MCR tại OpenStack/Qt (c) |
+| S15 | loại | uncertain | **giữ** | Agent viết hợp đồng CrossHair trên ứng dụng Python có CSDL (d) |
+| S23 | loại | include | **giữ** | Hành vi hỏi làm rõ của mô hình sinh mã (a) |
+| S24 | loại | include | **giữ** | Phát hiện dùng sai API tĩnh, MSR 2019 (d) |
+
+Đồng thuận sau phân xử: 11 mục đổi trạng thái, trong đó 8 công trình được đưa vào tổng hợp (S02, S04, S08, S10, S13, S15, S23, S24). Tổng cộng **36 công trình** (23 + 5 trích dẫn ngược + 8 phân xử). Lỗi của lượt một chủ yếu là loại quá chặt ở tiêu đề có thuật ngữ khó nhận diện (S02, S08, S24) và nhóm công nghiệp (S04, S10, S13).

@@ -97,6 +97,22 @@ def pilot_counts():
              ("yes" if reviews[mode][pr]["status"] == "met" else "no")) for pr in sorted(met)
         )) for mode in ("B", "C*")
     }
+    location_matches = {
+        mode: {
+            pr for pr, row in oracle.items()
+            if [records[pr]["trace_path"], records[pr]["trace_line"]] in row["locations"]
+        }
+        for mode, records in reviews.items()
+    }
+    paired_locations = {
+        mode: {
+            "both": len(location_matches["A"] & location_matches[mode]),
+            "a_only": sorted(location_matches["A"] - location_matches[mode]),
+            "other_only": sorted(location_matches[mode] - location_matches["A"]),
+            "neither": len(set(oracle) - (location_matches["A"] | location_matches[mode])),
+        }
+        for mode in ("B", "C*")
+    }
     return {
         "pinned_prs": len(github),
         "github_states": dict(Counter(row["state"] for row in github.values())),
@@ -107,8 +123,48 @@ def pilot_counts():
         "confirmed_oracle_unmet": len(unmet),
         "per_mode": per_mode,
         "paired_confirmation_A_vs_mode": paired,
+        "paired_location_A_vs_mode": paired_locations,
+        "catalog_by_language": {
+            prefix: {
+                "prs": sum(pr.startswith(prefix) for pr in github),
+                "scorable": sum(pr.startswith(prefix) for pr in oracle),
+                "location_matches": {
+                    mode: sum(pr.startswith(prefix) for pr in matches)
+                    for mode, matches in location_matches.items()
+                },
+            }
+            for prefix in ("P", "T")
+        },
+    }
+
+
+def pr100_counts():
+    corpus = ROOT / "reports/pr100"
+    oracle = {row["id"]: row for row in read(corpus / "oracle.json")}
+    families = {row["id"]: row["family"] for row in read(corpus / "manifest.json")}
+    local_results = read(corpus / "local.json")
+    measured = {row["id"]: row for row in local_results["rows"]}
+    assert set(oracle) == set(families) == set(measured)
+    by_family = {}
+    for pr, row in oracle.items():
+        expected = {tuple(link) for link in row["trace_targets"]}
+        predicted = {tuple(link) for link in measured[pr]["trace_links"]}
+        counts = by_family.setdefault(families[pr], Counter())
+        counts.update(tp=len(expected & predicted), fp=len(predicted - expected),
+                      fn=len(expected - predicted))
+
+    total = sum(by_family.values(), Counter())
+    assert all(total[key] == local_results["trace"][key] for key in ("tp", "fp", "fn"))
+    leave_one_out = [total - counts for counts in by_family.values()]
+    precision = [counts["tp"] / (counts["tp"] + counts["fp"]) for counts in leave_one_out]
+    recall = [counts["tp"] / (counts["tp"] + counts["fn"]) for counts in leave_one_out]
+    return {
+        "trace_by_family": by_family,
+        "leave_one_family_out_precision": [min(precision), max(precision)],
+        "leave_one_family_out_recall": [min(recall), max(recall)],
     }
 
 
 if __name__ == "__main__":
-    print(json.dumps({"literature": literature_counts(), "pilot": pilot_counts()}, indent=2))
+    print(json.dumps({"literature": literature_counts(), "pilot": pilot_counts(),
+                      "pr100": pr100_counts()}, indent=2))

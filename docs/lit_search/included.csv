@@ -27,3 +27,11 @@ cui,The Effects of Generative AI on High-Skilled Work: Evidence from Three Field
 paradis,How Much Does AI Impact Development Speed? An Enterprise-Based Randomized Controlled Trial,Thực nghiệm doanh nghiệp,snowballing
 vukovic,"Usage, Effects and Requirements for AI Coding Assistants in the Enterprise: An Empirical Study",Khảo sát doanh nghiệp,database
 peffers,A Design Science Research Methodology for Information Systems Research,Phương pháp luận,snowballing
+req2code,"Rethinking Requirement-to-Code Traceability Through Single-Agent and Multi-Agent Approaches",Truy vết LLM,second-screen
+devexp,Developers’ Experience with Generative AI Beyond Productivity Assessment – Insights from an Empirical Mixed-Methods Field Study,Thực nghiệm tại doanh nghiệp,second-screen
+codeagent,CodeAgent: Autonomous Communicative Agents for Code Review,Review LLM đa agent,second-screen
+aicodeeval,"Evaluating the Quality, Maintainability, and Security of AI-Generated Source Code in Enterprise Systems",Đánh giá mã AI doanh nghiệp,second-screen
+linkshare,Understanding shared links and their intentions to meet information needs in modern code review: A case study of the OpenStack and Qt projects,Review công nghiệp,second-screen
+agenticsymex,Bug Finding with Agentic Symbolic Execution,Kiểm chứng agentic,second-screen
+clarifyseek,Can Code Language Models Learn Clarification-Seeking Behaviors?,Làm rõ yêu cầu,second-screen
+mudetect,Investigating Next Steps in Static API-Misuse Detection,Phát hiện dùng sai API,second-screen

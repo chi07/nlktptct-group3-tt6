@@ -1,0 +1,98 @@
+{
+ "model": "qwen3.6:latest",
+ "sessions": 48,
+ "note": "Panel agent qua Ollama; không phải reviewer người. Oracle null (P02,T02) ghi pending, không tính mẫu số.",
+ "errors": 0,
+ "median_seconds": 43.88,
+ "by_mode": {
+  "A": {
+   "confirm": {
+    "tp": 9,
+    "fp": 8,
+    "fn": 3
+   },
+   "detect_unmet": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 8
+   },
+   "n": 20
+  },
+  "B": {
+   "confirm": {
+    "tp": 9,
+    "fp": 8,
+    "fn": 3
+   },
+   "detect_unmet": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 8
+   },
+   "n": 20
+  }
+ },
+ "by_reviewer": {
+  "R1": {
+   "confirm": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 2
+   },
+   "detect_unmet": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4
+   },
+   "n": 10
+  },
+  "R2": {
+   "confirm": {
+    "tp": 5,
+    "fp": 4,
+    "fn": 1
+   },
+   "detect_unmet": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4
+   },
+   "n": 10
+  },
+  "R3": {
+   "confirm": {
+    "tp": 5,
+    "fp": 4,
+    "fn": 1
+   },
+   "detect_unmet": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 4
+   },
+   "n": 10
+  },
+  "R4": {
+   "confirm": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 2
+   },
+   "detect_unmet": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 4
+   },
+   "n": 10
+  }
+ },
+ "pending_oracle": [
+  "P02",
+  "T02"
+ ],
+ "verdict_dist": {
+  "insufficient": 10,
+  "met": 36,
+  "unmet": 2
+ }
+}

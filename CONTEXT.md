@@ -97,7 +97,7 @@ Mốc FR-02/FR-03 (2026-11-18): nhập PR GitHub chỉ đọc theo URL hoặc s�
 
 Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùng bản sửa, đặt lại kết quả CrossHair khi xác nhận hoặc hợp đồng đổi, tổng hợp kết quả theo tập kiểm tra hiện hành. Kiểm thử cục bộ: 75/75 đạt, cú pháp JavaScript đạt.
 
-Mục tiêu là tái tạo VLP, áp dụng cho rà soát Python và đánh giá cải tiến. Nguồn chuẩn gồm requirements.md, papers/2607.02333v1.pdf và docs/course/HuongDanTieuLuan 2026.pdf. Theo dõi tiêu chí tại plan.md và đặc tả tại docs/srs.md.
+Mục tiêu là tái tạo VLP, áp dụng cho rà soát Python và đánh giá cải tiến. Nguồn chuẩn gồm requirements.md và papers/2607.02333v1.pdf. Theo dõi tiêu chí tại plan.md và đặc tả tại docs/srs.md.
 
 - S01–S02 đã có bằng chứng. Mẫu Hình 3 qua GET /api/sample/figure3 tải riêng hàm lỗi, mô hình tệp trong bộ nhớ. Oracle và bản sửa ở reproduction/figure3.py và tests/test_figure3.py. Hậu tố tăng dần là giả định minh họa.
 - S03 một phần: codetrust/benchmark/ (cases.py = dữ liệu cho detector, oracle.py = nhãn, run.py = chấm điểm). Chạy python3 -m benchmark.run --detector null|llm [--allow-external-ai] từ codetrust; chỉ có kết quả detector null (mọi recall 0, kiểm tra harness), chưa có kết quả LLM. Ghi chú cũ: bước tiếp theo S03. Bổ sung corpus có ca dương và âm, có oracle độc lập cho từng nhóm Bảng II, sau đó đo kết quả detector. Bộ lọc đã loại finding thiếu cả hai ID bằng chứng hoặc có nhãn ngoài taxonomy.
@@ -157,8 +157,20 @@ Báo cáo nhóm trên Google Docs đã lưu. Báo cáo mô tả CodeTrust trong 
 
 ## Bản nộp theo phản hồi BKplusSoft
 
-Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkpussoft-pilot-reports/`. Phân biệt phân tích cục bộ 32/32, sàng lọc 3/32 đủ bằng chứng, replay oracle 25/29 ca chuyển tiếp và trạng thái GitHub 32 mở, 0 review, 0 merge. Trung vị 50,816 ms là phép xác minh vị trí trong replay. Giao thức đo thời gian từ yêu cầu đến quyết định nằm trong `docs/analysis_plan.md`. Bản DOCX/PPTX cũ chưa đồng bộ và không dùng làm bản nộp. Xem `docs/implement_notes.md` để đối chiếu build và kiểm thử.
+Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkpussoft-pilot-reports/`. Phân biệt phân tích cục bộ 32/32, sàng lọc 3/32 đủ bằng chứng, replay oracle 25/29 ca chuyển tiếp và trạng thái GitHub 32 mở, 0 review, 0 merge ở snapshot bàn giao (đợt nộp review 10/12/2026 thêm 33 review COMMENT, chưa có merge). Trung vị 50,816 ms là phép xác minh vị trí trong replay. Giao thức đo thời gian từ yêu cầu đến quyết định nằm trong `docs/analysis_plan.md`. Bản DOCX/PPTX cũ chưa đồng bộ và không dùng làm bản nộp. Xem `docs/implement_notes.md` để đối chiếu build và kiểm thử.
+
+Đợt 10/12/2026: sàng lọc độc lập lần hai trên mẫu 30 tiêu đề (đồng thuận 19/30, phân xử +8 → tổng 36 công trình); nộp 33 review COMMENT lên 32 PR của hai kho pilot qua API (script `submit_reviews.py`, kết quả `review-submit.json`); chạy panel agent 48 phiên (4 persona, qwen3.6 qua Ollama) trên 12 PR trong `reports/agent_panel/` — tái hiện điểm mù superuser 0/8 phát hiện mỗi chế độ. Đã xóa tham chiếu `docs/course/` và `HuongDanTieuLuan` theo yêu cầu. Còn chờ dữ liệu AS-IS và đợt đối chứng reviewer người từ BKplusSoft.
 
 ## Củng cố tiêu chí 1–4
 
 Bản PDF cập nhật có hai ma trận bằng chứng và thêm đối chiếu theo cặp A/B/C* tại BKplusSoft. Script `reports/verify_submission_evidence.py` chạy cục bộ trên JSON/CSV lưu. Không có phản hồi khảo sát hay biên bản AS-IS trong `docs/asis_data/`. Xem kế hoạch phân tích để áp dụng giao thức cho đợt độc lập.
+
+## Hiệu chỉnh nguồn và kiểm tra theo cặp sau phản biện
+
+- Hình 5 của VLP ghi Low effort 2,4 cho VLP và 1,7 cho PInG. Đã sửa báo cáo và slide, đồng thời làm rõ vòng sửa, mẫu số API và lớp dương của bảng đối chứng.
+- `reports/verify_submission_evidence.py` đối chiếu vị trí theo cặp và theo ngôn ngữ. B giữ 15 ca khớp của A và có thêm P09, T09, cùng một tiêu chí được triển khai trên hai ngôn ngữ. Mười bối cảnh PR100 cho cùng số đếm trace.
+- Hồ sơ còn chờ xác nhận AS-IS và dữ liệu đợt đối chứng độc lập từ BKplusSoft.
+
+## Chuẩn bị đợt đối chứng reviewer người
+
+Có công cụ phân công từ CSV metadata và bảng điều kiện chấm lại cho cả năm tiêu chí trong `docs/submission_acceptance.md`. Cần xác nhận của BKplusSoft để đi từ hồ sơ khả thi sang thu dữ liệu người.

@@ -391,7 +391,7 @@ Giao diện chính gồm: danh sách phiên; form nhập; trang rà soát ba vù
 
 ## 11. Kế hoạch thực hiện theo giai đoạn
 
-Hướng dẫn IT5440 bố trí tiểu luận trong ba tuần. Do đó, bảng dưới đây là kế hoạch **prototype nghiên cứu và báo cáo trong ba tuần**, không phải cam kết triển khai production toàn công ty trong cùng thời gian. Ưu tiên chạy prototype trên dữ liệu tổng hợp/mã nguồn mở; chỉ pilot mã BKplusSoft khi có chấp thuận.
+Học phần bố trí tiểu luận trong ba tuần. Do đó, bảng dưới đây là kế hoạch **prototype nghiên cứu và báo cáo trong ba tuần**, không phải cam kết triển khai production toàn công ty trong cùng thời gian. Ưu tiên chạy prototype trên dữ liệu tổng hợp/mã nguồn mở; chỉ pilot mã BKplusSoft khi có chấp thuận.
 
 | Tuần | Công việc trọng tâm | Sản phẩm bàn giao | Tiêu chí hoàn tất |
 |---|---|---|---|
@@ -461,9 +461,9 @@ Trong khi chờ các quyết định này, phát triển và demo chỉ dùng d�
 6. Triển khai API checks và CrossHair bounded model checking trên thuộc tính đã xác nhận; bổ sung test sandbox.
 7. Triển khai staging sau khi cloud và điều kiện xử lý dữ liệu được phê duyệt.
 
-## 17. Tuân thủ hướng dẫn tiểu luận IT5440
+## 17. Yêu cầu đánh giá của đề tài
 
-Kế hoạch này thuộc hướng **đánh giá triển khai thực tế** tại BKplusSoft theo phân loại trong `docs/course/HuongDanTieuLuan 2026.pdf`; cần xác nhận chính thức mã hướng/đề tài với giảng viên. Hướng dẫn yêu cầu nghiên cứu bài báo và tài liệu liên quan, xác định từ khóa, khảo sát hiện trạng công ty, xây dựng tối thiểu ba RQs, phương án và đo lường đánh giá, nêu đóng góp cùng triết lý nghiên cứu, và báo cáo thực nghiệm có đủ chi tiết để thấy hiệu quả triển khai tại doanh nghiệp. Cần có xác nhận/cho phép của công ty đối với dữ liệu và pilot. Vì vậy, chỉ xây demo phần mềm mà không khảo sát, thử nghiệm và đánh giá sẽ chưa đáp ứng hướng triển khai thực tế.
+Kế hoạch này thuộc hướng **đánh giá triển khai thực tế** tại BKplusSoft; cần xác nhận chính thức mã hướng/đề tài với giảng viên. Yêu cầu đánh giá gồm: nghiên cứu bài báo và tài liệu liên quan, xác định từ khóa, khảo sát hiện trạng công ty, xây dựng tối thiểu ba RQs, phương án và đo lường đánh giá, nêu đóng góp cùng triết lý nghiên cứu, và báo cáo thực nghiệm có đủ chi tiết để thấy hiệu quả triển khai tại doanh nghiệp. Cần có xác nhận/cho phép của công ty đối với dữ liệu và pilot. Vì vậy, chỉ xây demo phần mềm mà không khảo sát, thử nghiệm và đánh giá sẽ chưa đáp ứng hướng triển khai thực tế.
 
 Khi soạn báo cáo đầy đủ, phải theo hướng dẫn PDF: trang bìa theo mẫu; cam kết trung thực; mục lục; danh sách bảng, hình và từ viết tắt; nội dung; phụ lục nếu có; tài liệu tham khảo. Quy cách gồm Times New Roman Unicode 13 pt (hoặc tương đương LaTeX), giãn dòng 1.5, lề trên 3.5 cm, dưới 3 cm, trái/phải 2.5 cm; tiêu đề chương/mục đúng cỡ và kiểu chữ hướng dẫn; đánh số đề mục tối đa bốn cấp, bảng/hình theo chương; viết tắt được giải nghĩa ở lần đầu; trích dẫn nguồn trong ngoặc vuông và chỉ liệt kê tài liệu thực sự được trích dẫn. Báo cáo ngắn cần theo cấu trúc bài báo khoa học gồm giới thiệu/đóng góp, nghiên cứu liên quan, cơ sở lý thuyết, giải pháp, cài đặt-thực nghiệm-đánh giá, kết luận.
 
@@ -552,8 +552,6 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Kiểm tra `make run`, HTTP trang chính và PR mẫu, `make test` (160 lượt, 1 skip), `node --check codetrust/static/app.js`.
 - [ ] Đăng PR lên GitHub khi xác thực và có kho đích. Hiện bộ Git ở dạng bundle.
 - [ ] Nhận dữ liệu được duyệt, khảo sát AS-IS, gán nhãn độc lập, chạy pilot A/B/C thực và kiểm tra lại hai mô hình trên corpus sau khi khóa cấu hình.
-- [ ] Đối chiếu trực tiếp bản hướng dẫn IT5440 và cập nhật bản Google Docs khi có bản nguồn xác nhận.
-
 - Thống nhất cách gọi **thực nghiệm cục bộ do nhóm thực hiện** trên 100 ca PR do nhóm xây dựng. Số liệu lấy từ lượt chạy thực tế và lưu theo SHA trong `reports/pr100/`.
 
 ## Nghiệm thu mục tiêu 9,5 theo năm tiêu chí
@@ -583,7 +581,7 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Đối soát gói BKplusSoft theo SHA và đưa số liệu sau sàng lọc vào báo cáo §4.6 và slide 18. Nguồn kỹ thuật và số đo vận hành có mẫu số riêng.
 - [x] Sửa thiết kế 48 phiên thành bốn lượt riêng trên mỗi PR, hai A và hai B. Thêm giao thức đo theo sự kiện cho đợt reviewer AI.
 - [x] Biên dịch, rà PDF và xác minh lại HTTP, kiểm thử, cú pháp giao diện. Bản nộp dùng PDF, bản chỉnh sửa dùng LaTeX.
-- [ ] Đối chiếu hướng dẫn IT5440 bản chính thức và biên bản xác nhận AS-IS của BKplusSoft.
+- [ ] Biên bản xác nhận AS-IS của BKplusSoft.
 - [ ] Thu sự kiện từ lúc yêu cầu bổ sung bằng chứng đến quyết định review và trạng thái merge. Đánh giá tác động trên đợt độc lập theo giao thức đã khóa.
 
 ## Kiểm toán tiêu chí 1–4
@@ -591,4 +589,16 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Kiểm toán nguồn tìm kiếm và đối chiếu 23 mục tuyển từ cơ sở dữ liệu. Đưa ma trận tài liệu → thiết kế → phép đo vào báo cáo.
 - [x] Đối chiếu 32 head SHA, mô tả hiện trạng quan sát được và ghi nguồn cần có để xác minh quy trình thường kỳ.
 - [x] Đưa đối chiếu cặp A/B/C* vào báo cáo và slide. Định rõ trường hợp giả thuyết đạt, bị bác bỏ và chưa đủ căn cứ.
-- [ ] Một người sàng lọc độc lập, hướng dẫn IT5440 chính thức, xác nhận AS-IS và dữ liệu cho đợt đánh giá độc lập.
+- [x] Sàng lọc độc lập lần hai trên mẫu 30 tiêu đề: đồng thuận 19/30, phân xử bằng tóm tắt đưa thêm 8 công trình, tổng tổng hợp 36. Đối soát ở `docs/lit_search/README.md`. Còn chờ: xác nhận AS-IS và dữ liệu cho đợt đánh giá độc lập.
+
+## Củng cố bốn tiêu chí sau phản biện
+
+- [x] Sửa điểm Low effort của VLP, mô tả vòng xác nhận và sửa trong VLP, mẫu số API và lớp dương của bảng A/B/C*.
+- [x] Tính lại RQ1 trên từng cặp PR BKplusSoft và theo từng ngôn ngữ. Kiểm tra độ nhạy khi bỏ từng bối cảnh PR100. Xem kết quả và lệnh ở `docs/assessment_evidence.md`.
+- [ ] Nghiệm thu mục tiêu 9,5 theo năm tiêu chí đánh giá, xác nhận AS-IS bằng ticket/sự kiện và đánh giá trên đợt PR mới đã khóa giao thức.
+
+## Nghiệm thu theo năm tiêu chí
+
+- [x] Thêm bảng điều kiện chấm lại và công cụ tạo ma trận 48 phiên cân bằng từ metadata đã duyệt.
+- [ ] Nhận xác nhận AS-IS, danh sách thành viên S09, phạm vi dữ liệu, reviewer và ticket từ các đầu mối.
+- [ ] Khóa giao thức và thực hiện pilot người. Dùng [điều kiện nghiệm thu](docs/submission_acceptance.md) để cập nhật điểm theo bằng chứng.

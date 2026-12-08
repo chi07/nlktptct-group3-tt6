@@ -47,7 +47,8 @@ def main():
     for m in metrics:
         rows.append((f"{m['repo']}: PR / đã merge", f"{m['n_prs']} / {m['merged']}"))
         for k in ("hours_to_first_review", "hours_to_approve", "reviews_per_pr"):
-            rows.append((f"{m['repo']}: trung vị {k}", f"{m[k]['median']} (n={m[k]['n']})"))
+            med = m[k]["median"]
+            rows.append((f"{m['repo']}: trung vị {k}", f"{med:g} (n={m[k]['n']})" if med is not None else "NA"))
     rows.append(("Dòng biên bản phỏng vấn / đã xác nhận", f"{len(interviews)} / {summary['confirmed_rows']}"))
     esc = lambda s: str(s).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
     out.append(r"\begin{table}[H]\centering\small" "\n" r"\caption{Hiện trạng review tại BKplusSoft (dữ liệu khảo sát, phỏng vấn và log GitHub)}\label{tab:asis}")
