@@ -1,0 +1,142 @@
+{
+ "rq1_trace_tolerance": {
+  "tolerance_0": {
+   "precision": [
+    0.3636,
+    0.3029,
+    0.429
+   ],
+   "precision_counts": [
+    80,
+    220
+   ],
+   "recall": [
+    0.5,
+    0.4234,
+    0.5766
+   ],
+   "recall_counts": [
+    80,
+    160
+   ]
+  },
+  "tolerance_1": {
+   "precision": [
+    0.8136,
+    0.757,
+    0.8595
+   ],
+   "precision_counts": [
+    179,
+    220
+   ],
+   "recall": [
+    0.875,
+    0.8148,
+    0.9176
+   ],
+   "recall_counts": [
+    140,
+    160
+   ]
+  },
+  "tolerance_2": {
+   "precision": [
+    0.8591,
+    0.8069,
+    0.8989
+   ],
+   "precision_counts": [
+    189,
+    220
+   ],
+   "recall": [
+    1.0,
+    0.9766,
+    1.0
+   ],
+   "recall_counts": [
+    160,
+    160
+   ]
+  },
+  "exact_fn_nearest_offset_pred_minus_gold": {
+   "-1": 18,
+   "2": 20,
+   "1": 42
+  }
+ },
+ "rq2_llm21_units": {
+  "llama3": {
+   "per_finding": {
+    "tp": 7,
+    "fp": 86,
+    "fn": 7
+   },
+   "per_case_kind": {
+    "tp": 7,
+    "fp": 37,
+    "fn": 7
+   },
+   "precision_per_case_kind": [
+    0.1591,
+    0.0793,
+    0.2937
+   ],
+   "recall": [
+    0.5,
+    0.268,
+    0.732
+   ],
+   "clean_cases_flagged": [
+    7,
+    7
+   ]
+  },
+  "qwen3.6": {
+   "per_finding": {
+    "tp": 6,
+    "fp": 7,
+    "fn": 8
+   },
+   "per_case_kind": {
+    "tp": 6,
+    "fp": 6,
+    "fn": 8
+   },
+   "precision_per_case_kind": [
+    0.5,
+    0.2538,
+    0.7462
+   ],
+   "recall": [
+    0.4286,
+    0.2138,
+    0.6741
+   ],
+   "clean_cases_flagged": [
+    3,
+    7
+   ]
+  }
+ },
+ "api_coverage": {
+  "bkplus_python_prs": {
+   "prs": 16,
+   "checked_calls": 15,
+   "violations": 0,
+   "warnings": 0,
+   "kb_misses": 5,
+   "unresolved": 50
+  },
+  "heldout_seed_coverage": {
+   "in_kb": 51,
+   "stdlib_calls": 68,
+   "ratio": [
+    0.75,
+    0.6356,
+    0.8376
+   ]
+  }
+ }
+}

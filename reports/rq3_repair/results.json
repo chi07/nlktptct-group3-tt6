@@ -1,0 +1,521 @@
+{
+ "tool": "crosshair",
+ "crosshair_version": "0.0.113",
+ "python": "3.14.6",
+ "cases": 10,
+ "runs": 20,
+ "all_same_contract": true,
+ "all_child_linked": true,
+ "all_loosening_refused": true,
+ "summary": {
+  "correct": {
+   "counterexample -> confirmed_all_paths": 10
+  },
+  "wrong": {
+   "counterexample -> counterexample": 10
+  }
+ },
+ "median_recheck_seconds": 0.1525,
+ "rows": [
+  {
+   "id": "pr-006",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 1)",
+   "parent_review": "36f8f985-ff4c-4620-b576-44a2e20e0215",
+   "parent_snapshot": "e9e2a676e9586b2c13e28c0627fe9960f50afdd8feb1b5ded5960189330d4a52",
+   "child_review": "fddf2b0d-d98f-459a-80a9-66698441766f",
+   "child_snapshot": "967d9c70a6f871cb58b853e0a0754085888a37e7cb097ac57abadf7e5b99df9e",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-d298fa17d5266a12",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(1) (which returns False)",
+    "seconds": 0.154
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.152
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 1"
+  },
+  {
+   "id": "pr-006",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 1)",
+   "parent_review": "1d2124c2-f629-4698-849b-74e5f9bf644b",
+   "parent_snapshot": "e9e2a676e9586b2c13e28c0627fe9960f50afdd8feb1b5ded5960189330d4a52",
+   "child_review": "c96b54f5-2101-4912-8e0a-bfe93b784f4d",
+   "child_snapshot": "9f630dd6e233b0624635594c33753007027b8ebcaadb154b0176f3d998b56d42",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-d298fa17d5266a12",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(1) (which returns False)",
+    "seconds": 0.156
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(1) (which returns False)",
+    "seconds": 0.156
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 1"
+  },
+  {
+   "id": "pr-016",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 100)",
+   "parent_review": "d3584143-efb6-4703-9139-a2444be1155f",
+   "parent_snapshot": "fbeaa258ba1aca8f241960e5f0c8b9f97f55e8759e2b2336050441755fc26625",
+   "child_review": "311f9072-60c4-440a-abd9-3a8f3b80c209",
+   "child_snapshot": "55373af9cba822cad244b2ea47b113ca22766dd0cf98957e264bcdf64fe49b0c",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-752e90ac69b1fefb",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(100) (which returns False)",
+    "seconds": 0.154
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.147
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 100"
+  },
+  {
+   "id": "pr-016",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 100)",
+   "parent_review": "66fefac4-33f8-4f50-98b4-d7f24ebab4be",
+   "parent_snapshot": "fbeaa258ba1aca8f241960e5f0c8b9f97f55e8759e2b2336050441755fc26625",
+   "child_review": "521ab92f-6829-43ba-bf18-3e2ac7783c82",
+   "child_snapshot": "2c79e8e5a79353b3cf8c046381fb987f07c592c7b6c142897b5f797ee870b26a",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-752e90ac69b1fefb",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(100) (which returns False)",
+    "seconds": 0.152
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(100) (which returns False)",
+    "seconds": 0.152
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 100"
+  },
+  {
+   "id": "pr-026",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 5)",
+   "parent_review": "3de1b6a9-11e8-4e5c-9cef-feea57f595ec",
+   "parent_snapshot": "04c5cd082bcc9d06006378f0090488afcebebf67df586e6f3149f9988a910d01",
+   "child_review": "0af47415-3b9f-4105-ac49-e627e3294687",
+   "child_snapshot": "c22bbc8bb03f9716db89388c7af76f6297a5d17fdf802232d0df573ff0c0c2de",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-0f851eac47ae2733",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(5) (which returns False)",
+    "seconds": 0.161
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.153
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 5"
+  },
+  {
+   "id": "pr-026",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 5)",
+   "parent_review": "602891fa-d256-4344-86f9-d4394d3cf0ce",
+   "parent_snapshot": "04c5cd082bcc9d06006378f0090488afcebebf67df586e6f3149f9988a910d01",
+   "child_review": "7e49f8d7-382b-4c71-b458-fc3c21e1e0f1",
+   "child_snapshot": "f10fd1bc1ff7486a59afdb981eae739a73c820557dcdae7036beef111533fc22",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-0f851eac47ae2733",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(5) (which returns False)",
+    "seconds": 0.155
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(5) (which returns False)",
+    "seconds": 0.154
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 5"
+  },
+  {
+   "id": "pr-036",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 10)",
+   "parent_review": "b8fe0fec-96c3-4ff1-b705-638042784f87",
+   "parent_snapshot": "d8a376ab31aa8db3273c75ba55599344d0a2fa102f9b9ec0a586d03b1ffd5780",
+   "child_review": "c8ba90d1-a4af-45f5-b336-a531c7a6aa87",
+   "child_snapshot": "2864c1de8a2cb95243f889483bb089942c042a8d2e04b200c7efcf11ecd066e2",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-5fb6ece87da62f4f",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(10) (which returns False)",
+    "seconds": 0.151
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.151
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 10"
+  },
+  {
+   "id": "pr-036",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 10)",
+   "parent_review": "027ca5a2-6eb8-49cc-918c-05c89bad410a",
+   "parent_snapshot": "d8a376ab31aa8db3273c75ba55599344d0a2fa102f9b9ec0a586d03b1ffd5780",
+   "child_review": "39af6227-9bdb-4029-aed9-8be29ff37c1b",
+   "child_snapshot": "79e8169396682d749520ba901cc6dfb8f12736c6b08de6e02aad726b55863563",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-5fb6ece87da62f4f",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(10) (which returns False)",
+    "seconds": 0.152
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(10) (which returns False)",
+    "seconds": 0.152
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 10"
+  },
+  {
+   "id": "pr-046",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 2)",
+   "parent_review": "566fb615-15c5-46b8-a4bd-bc46adafc921",
+   "parent_snapshot": "3282774c0cfeb5f05cfc90d48ad4c14318a93b560f4636b61b6ed879eb0c0c1a",
+   "child_review": "66a68d2d-a56f-4a43-b773-d5a751d9feaa",
+   "child_snapshot": "35a5f2dda595ca43ced91ce1e84fba23f5efff9e5708d2d3bd6cbe5fcbafbdd9",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-e416bca53b540ee1",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(2) (which returns False)",
+    "seconds": 0.155
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.15
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 2"
+  },
+  {
+   "id": "pr-046",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 2)",
+   "parent_review": "ac749adf-81c6-4dfd-a858-967f186d9ad1",
+   "parent_snapshot": "3282774c0cfeb5f05cfc90d48ad4c14318a93b560f4636b61b6ed879eb0c0c1a",
+   "child_review": "7331e1bf-8b66-4ddd-9719-875d83d1d9ce",
+   "child_snapshot": "95ff1114fcf1131af72efdc5e9713dbff914654b8b7966d199a4ae3455674140",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-e416bca53b540ee1",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(2) (which returns False)",
+    "seconds": 0.156
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(2) (which returns False)",
+    "seconds": 0.157
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 2"
+  },
+  {
+   "id": "pr-056",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 3)",
+   "parent_review": "124f946e-0568-44a3-9774-1bb9cb5628ce",
+   "parent_snapshot": "d1bc757d2e2418d8c909d1b19c5510cd5ffd6f002d24a065ee508ff5e685c5c3",
+   "child_review": "c1839e9b-1f7b-496a-b884-dc40d9c0ef1a",
+   "child_snapshot": "46948d63571dad94855dc1d730ffe54304ee3559c37fce3a3b9f76d235da5a35",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-c58213b8d438efb2",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(3) (which returns False)",
+    "seconds": 0.152
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.153
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 3"
+  },
+  {
+   "id": "pr-056",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 3)",
+   "parent_review": "24192b12-0143-4454-b7af-31ca6be38ce2",
+   "parent_snapshot": "d1bc757d2e2418d8c909d1b19c5510cd5ffd6f002d24a065ee508ff5e685c5c3",
+   "child_review": "d093f932-857e-4729-b2fa-112d65104f74",
+   "child_snapshot": "7672c6c3f6adf08e64f159b330f3b4eabeaef985a8a62f5a140280c19c17bbaa",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-c58213b8d438efb2",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(3) (which returns False)",
+    "seconds": 0.158
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(3) (which returns False)",
+    "seconds": 0.156
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 3"
+  },
+  {
+   "id": "pr-066",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 4)",
+   "parent_review": "0c770dbf-1f3f-4c3c-a119-040980fdece0",
+   "parent_snapshot": "d480edf8c3a9d988d757e2d77d872301973938823b5290a07f3eda3225911511",
+   "child_review": "76af8eda-ed0b-4954-abf4-01ff44bb9e62",
+   "child_snapshot": "e6a776262f27988903e1d86d236d2d400403e65006d9c2e56d314a614d7de076",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-acd744f21e94e9fb",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(4) (which returns False)",
+    "seconds": 0.151
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.15
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 4"
+  },
+  {
+   "id": "pr-066",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 4)",
+   "parent_review": "0bf8705d-14a3-4918-9286-34e994eb3b87",
+   "parent_snapshot": "d480edf8c3a9d988d757e2d77d872301973938823b5290a07f3eda3225911511",
+   "child_review": "61d7aff9-953e-4f30-b2c0-16cf29025ca7",
+   "child_snapshot": "a5ea4baf3b8963315f778905070de2fa987279cd22ff505c4af6b1fbab5c6edd",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-acd744f21e94e9fb",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(4) (which returns False)",
+    "seconds": 0.154
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(4) (which returns False)",
+    "seconds": 0.154
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 4"
+  },
+  {
+   "id": "pr-076",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 20)",
+   "parent_review": "490374de-942e-45d5-80cd-e7c9722c9f8c",
+   "parent_snapshot": "2e3b86975a02fc32fa7f573ff739c67697847e9ad49f165e78ba38ef6375270f",
+   "child_review": "a2ccd6f9-82d4-400f-aad3-3b25c0539c1d",
+   "child_snapshot": "36b4e10a255ed67bb003c9d43e0f9043f89def347fbc85c84c269f8eb3395796",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-26481b9847bc6e6b",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(20) (which returns False)",
+    "seconds": 0.15
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.15
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 20"
+  },
+  {
+   "id": "pr-076",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 20)",
+   "parent_review": "4edaf1ec-0d0c-474c-9204-5b8abca3716d",
+   "parent_snapshot": "2e3b86975a02fc32fa7f573ff739c67697847e9ad49f165e78ba38ef6375270f",
+   "child_review": "239a183a-93c2-493f-ac97-67c7091971d4",
+   "child_snapshot": "502a425ce5ab3a03284f15b6b461b98c929bac3e95a4e833c5664bb6bdbfe41c",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-26481b9847bc6e6b",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(20) (which returns False)",
+    "seconds": 0.155
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(20) (which returns False)",
+    "seconds": 0.159
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 20"
+  },
+  {
+   "id": "pr-086",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 6)",
+   "parent_review": "2af32184-0083-40d9-a701-234082682a63",
+   "parent_snapshot": "63a0e417d973eeaa1e688253e354a854e032b1f475f251b4edfdbee3537ec0ed",
+   "child_review": "638dd93a-f56b-401b-a2da-b7e0189354f6",
+   "child_snapshot": "397f44a23dba08ba648c0ff1cdff49d11fedf0fea4881ff2da56e273f6b84e25",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-fe3ec64d63ba57e6",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(6) (which returns False)",
+    "seconds": 0.156
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.149
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 6"
+  },
+  {
+   "id": "pr-086",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 6)",
+   "parent_review": "2c6c9639-0066-4864-8a7a-b8f7267a743b",
+   "parent_snapshot": "63a0e417d973eeaa1e688253e354a854e032b1f475f251b4edfdbee3537ec0ed",
+   "child_review": "a7a75af9-e942-49c3-90ef-232f8ef1a9f5",
+   "child_snapshot": "f670a3f21f883dfabfb9f8756ce9bbdc83815f9b5eceac04428d3097d5a84ae2",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-fe3ec64d63ba57e6",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(6) (which returns False)",
+    "seconds": 0.153
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(6) (which returns False)",
+    "seconds": 0.157
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 6"
+  },
+  {
+   "id": "pr-096",
+   "variant": "correct",
+   "postcondition": "__return__ == (quantity >= 50)",
+   "parent_review": "b49a7fa0-323e-4e4b-9e33-4bccabbb052e",
+   "parent_snapshot": "8708d3453308c366d79b0c08733955ebc7a996e8e0b13476ebb00a90c488d69a",
+   "child_review": "e55222f7-6f51-437c-80a1-f24e7c607d00",
+   "child_snapshot": "3fcdc502f17ab4ecccf2c01b33c97191225ea208bffbea1db8d090bd8b6f0d3a",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-d30e760a7cd5b63a",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(50) (which returns False)",
+    "seconds": 0.152
+   },
+   "after": {
+    "status": "confirmed_all_paths",
+    "call": null,
+    "seconds": 0.152
+   },
+   "repair_verification": "checked_within_bounds",
+   "revised_function": "def apply(quantity: int):\n    return quantity >= 50"
+  },
+  {
+   "id": "pr-096",
+   "variant": "wrong",
+   "postcondition": "__return__ == (quantity >= 50)",
+   "parent_review": "f81797ad-b9f2-4e4a-a777-8cc9639dc2ce",
+   "parent_snapshot": "8708d3453308c366d79b0c08733955ebc7a996e8e0b13476ebb00a90c488d69a",
+   "child_review": "e476f983-8a46-41af-9e64-a91953609055",
+   "child_snapshot": "c8bd776e8c804e56063c3d7712639aa80e0eab1256bc5ff86ac2c6d90223c96c",
+   "child_parent_link": true,
+   "same_contract": true,
+   "loosened_contract_refused": true,
+   "goal_id": "goal-d30e760a7cd5b63a",
+   "before": {
+    "status": "counterexample",
+    "call": "apply(50) (which returns False)",
+    "seconds": 0.155
+   },
+   "after": {
+    "status": "counterexample",
+    "call": "apply(50) (which returns False)",
+    "seconds": 0.157
+   },
+   "repair_verification": "review_required",
+   "revised_function": "def apply(quantity: int):\n    return quantity > 50"
+  }
+ ]
+}
