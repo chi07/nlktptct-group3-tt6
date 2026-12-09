@@ -592,3 +592,16 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Đối chiếu 32 head SHA, mô tả hiện trạng quan sát được và ghi nguồn cần có để xác minh quy trình thường kỳ.
 - [x] Đưa đối chiếu cặp A/B/C* vào báo cáo và slide. Định rõ trường hợp giả thuyết đạt, bị bác bỏ và chưa đủ căn cứ.
 - [ ] Một người sàng lọc độc lập, hướng dẫn IT5440 chính thức, xác nhận AS-IS và dữ liệu cho đợt đánh giá độc lập.
+
+## Hoàn thiện theo phản biện ngày 08/12/2026
+
+- [x] Thêm hai bài phân tích lai vào tài liệu tham khảo, §2.2.2 và bảng khoảng trống; sửa câu Hình 5 VLP ở §4.8, slide 6, Bảng B.2.
+- [x] P08 ghi là hết thời gian (10 s và 60 s); chạy lại bằng `recheck_v2.py`.
+- [x] Phân tích độ nhạy dung sai dòng RQ1 (Bảng 4.3) và hai đơn vị đếm LLM-21 (Bảng 4.5).
+- [x] Đo vế hai RQ3: phiên con chạy lại đúng hợp đồng trên 20 bản sửa PR100 và bản sửa `core.route` BKplusSoft (§4.8).
+- [x] Báo độ phủ API trên mã doanh nghiệp; bỏ 25/29 khỏi vai trò chỉ số hiệu quả; đổi nhãn Agent-A/B/C*; viết lại §4.7 về khả năng khai thác.
+- [x] Đồng bộ gói `bkpussoft-pilot-reports/`; viết bài báo ngắn `output/paper.pdf`; quy cách lề, phương trình, §3.6.
+- [ ] Truy vấn Q10–Q11 về phân tích lai; người thứ hai kiểm 30 tiêu đề.
+- [ ] Phỏng vấn ≥ 3 vai trò, khảo sát n ≥ 8, `asis_metrics.py` trên kho vận hành, sơ đồ AS-IS (cần BKplusSoft).
+- [ ] Pilot 4 reviewer × 12 PR, xác nhận bằng văn bản, xác nhận ngưỡng, hợp đồng mù, oracle người (cần BKplusSoft).
+- [ ] Mở rộng KB sang FastAPI/psycopg/pydantic qua typeshed; `requirements-lock.txt` và `make reproduce`.

@@ -1,6 +1,6 @@
 # Kết quả đối chứng reviewer AI theo từng PR
 
-| PR | Tác giả PR (A) | Reviewer (B) | C nguyên bản | Tech Lead (C*) |
+| PR | Agent-A | Agent-B | Agent-C nguyên bản | Agent-C* |
 |---|---|---|---|---|
 | P01 | Thiếu bằng chứng | Thiếu bằng chứng | Thiếu bằng chứng | Thiếu bằng chứng |
 | P02 | Đạt | Thiếu bằng chứng | Không chạy được | Thiếu bằng chứng |

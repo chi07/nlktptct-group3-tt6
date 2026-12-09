@@ -162,3 +162,10 @@ Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkpussof
 ## Củng cố tiêu chí 1–4
 
 Bản PDF cập nhật có hai ma trận bằng chứng và thêm đối chiếu theo cặp A/B/C* tại BKplusSoft. Script `reports/verify_submission_evidence.py` chạy cục bộ trên JSON/CSV lưu. Không có phản hồi khảo sát hay biên bản AS-IS trong `docs/asis_data/`. Xem kế hoạch phân tích để áp dụng giao thức cho đợt độc lập.
+
+## Hoàn thiện theo phản biện ngày 08/12/2026
+
+- Phép đo mới, chạy cục bộ, không gửi oracle ra ngoài: `reports/stats/sensitivity.py` (dung sai dòng RQ1, hai đơn vị đếm LLM-21, độ phủ API trên 16 PR Python BKplusSoft), `reports/rq3_repair/run_repair_recheck.py` (vế hai RQ3 qua API `server.py`: 20 phiên con, 10/10 bản sửa đúng → `confirmed_all_paths`, 10/10 bản sửa sai giữ phản ví dụ, 20/20 lần nới hợp đồng bị từ chối), `reports/bkplus_crosshair/recheck_v2.py` (`--report_all`, 10 s và 60 s; P08 là hết thời gian chứ không phải "không có phản ví dụ"; sửa `core.route` làm mất 3/3 phản ví dụ).
+- P11/P12 là điểm yếu phòng thủ nhiều lớp phụ thuộc dữ liệu: API công khai chỉ ghi tên permission qua `permissions_crud.name()` với regex `tài_nguyên.hành_động`, nên không tạo được tên `superuser` qua API.
+- Báo cáo, slide, bài báo ngắn (`output/paper.pdf`, IEEEtran, 5 trang) và gói `bkpussoft-pilot-reports/` đã đồng bộ: bỏ chỉ số 25/29 khỏi vai trò số đo hiệu quả, nhãn Agent-A/B/C*, sửa số Hình 5 VLP, hạ tự chấm 9/10 xuống 7/10 và chuyển xuống phụ lục.
+- Còn cần BKplusSoft: phỏng vấn, khảo sát, log GitHub kho vận hành, pilot với reviewer người, xác nhận bằng văn bản, xác nhận ngưỡng, hợp đồng mù, oracle người.

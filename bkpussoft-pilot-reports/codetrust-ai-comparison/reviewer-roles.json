@@ -1,5 +1,6 @@
 {
-  "A": "Tác giả PR",
-  "B": "Reviewer",
-  "C*": "Tech Lead"
+  "A": "Agent-A",
+  "B": "Agent-B",
+  "C*": "Agent-C*",
+  "_note": "Nhãn cấu hình agent, không ứng với vai trò người. Nhãn cũ (Tác giả PR, Reviewer, Tech Lead) bỏ ngày 2026-12-08."
 }

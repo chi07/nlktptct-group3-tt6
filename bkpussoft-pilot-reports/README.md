@@ -1,11 +1,11 @@
 # Hồ sơ bàn giao pilot CodeTrust
 
-Mở [báo cáo tích hợp mới nhất](bkplussoft_codetrust_pilot_report.md) để xem kết luận, rubric 9/10, kết quả A/B/C* và các giới hạn của đợt đo.
+Mở [báo cáo tích hợp mới nhất](bkplussoft_codetrust_pilot_report.md) để xem kết luận, kết quả Agent-A/B/C*, kiểm chứng CrossHair và các giới hạn của đợt đánh giá khả thi kỹ thuật. Bảng tự chấm nằm ở phụ lục và không phải đánh giá độc lập.
 
 | Nội dung | Tệp |
 |---|---|
 | Bằng chứng CodeTrust cục bộ cho 32 PR | [Catalog và SHA](codetrust-pilot-evidence/catalog.json) |
-| Đầu ra theo từng chế độ | [Tác giả PR (A)](codetrust-ai-comparison/review-A.json), [Reviewer (B)](codetrust-ai-comparison/review-B.json), [Tech Lead (C*)](codetrust-ai-comparison/review-C-star.json), [C nguyên bản](codetrust-ai-comparison/review-C.json) |
+| Đầu ra theo từng chế độ | [Agent-A](codetrust-ai-comparison/review-A.json), [Agent-B](codetrust-ai-comparison/review-B.json), [Agent-C*](codetrust-ai-comparison/review-C-star.json), [Agent-C nguyên bản](codetrust-ai-comparison/review-C.json) |
 | Bảng đối chiếu theo PR | [Ma trận](codetrust-ai-comparison/comparison.md) |
 | Oracle | [Nhãn độc lập 1](codetrust-ai-comparison/oracle-r1.json), [nhãn độc lập 2](codetrust-ai-comparison/oracle-r2.json), [phân xử](codetrust-ai-comparison/oracle-adjudication.json), [kết quả chấm](codetrust-ai-comparison/oracle-scores.json) |
 | Theo dõi vận hành | [Đối chiếu sau sàng lọc](operation-evidence/followup-replay.json), [script đo lại](operation-evidence/measure_followup.py) |

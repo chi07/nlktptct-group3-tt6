@@ -414,3 +414,12 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 - Chạy `python3 reports/verify_submission_evidence.py` trên hồ sơ lưu. Tìm kiếm có 2.140 lượt khớp, 354 mục lưu, 305 tiêu đề duy nhất và 23/23 tài liệu chọn từ cơ sở dữ liệu truy ngược được tới mục lưu. Đây là kiểm toán khả năng truy nguyên, chưa phải lượt sàng lọc độc lập.
 - Ghép 32 PR theo head SHA giữa catalog, snapshot, lượt reviewer và bảng phân luồng. Trên 24 tiêu chí oracle đạt, A và B cùng xác nhận ba ca, C* giữ ba ca đó và xác nhận thêm bốn ca.
 - Báo cáo có bảng nghiên cứu liên quan → quyết định → phép đo và bảng hiện trạng → bằng chứng → khoảng trống. Kế hoạch có phân công cân bằng, ba trạng thái diễn giải giả thuyết và quy tắc báo NA.
+
+## Hoàn thiện theo phản biện (08/12/2026, chiều)
+
+- Script mới và kết quả: `reports/stats/sensitivity.py` → `sensitivity.json`; `reports/rq3_repair/run_repair_recheck.py` → `results.json`; `reports/bkplus_crosshair/recheck_v2.py` → `results_v2.json`. Python 3.14.6, `crosshair-tool==0.0.113`. `benchmark.pr_run` cần Git ≥ 2.29 (`git init --object-format`); máy có Git 2.25 nên dựng PR100 bằng `git clone` từ bundle.
+- RQ1: khớp chính xác P 80/220, R 80/160; ±1 dòng P 179/220, R 140/160; ±2 dòng P 189/220, R 160/160. 80 FN lệch +1 (42), +2 (20), −1 (18): CodeTrust neo cả dòng `def` và dòng thân.
+- RQ2 LLM-21: Llama 3 7/86/7 theo phát hiện, 7/37/7 theo (ca, loại), báo nhầm 7/7 ca sạch; Qwen 3.6 6/7/8 và 6/6/8, báo nhầm 3/7 ca sạch.
+- API: held-out nhãn cảnh báo TP 20, FP 4, FN 2. Seed held-out phủ 51/68. 16 PR Python BKplusSoft: 15 lời gọi kiểm được, 5 thiếu KB, 50 không ánh xạ, 0 vi phạm.
+- RQ3 repair: luồng `analyze` → `save_validation` → `add_contract` → `run_checks` → `propose_repair_for` (bản sửa sinh theo quy tắc, thay LLM) → `apply_repair(expected_snapshot_sha256)` → mục tiêu nằm ở `required_checks` của phiên con → hợp đồng `True` bị `ValueError` → chạy lại hợp đồng cũ. Trung vị chạy lại 0,1525 s.
+- LaTeX: lề 3,5/3/2,5/2,5 cm; font dự phòng (`texgyretermes`, `texgyreheros`, DejaVu Sans Mono) khi máy không có Times New Roman/Arial/Menlo; `amsmath`, phương trình (4.1)–(4.3); §3.6.1/§3.6.2; bảng RACI, dung sai, LLM hai đơn vị, tái kiểm bản sửa, khung đo triển khai; bib thêm `toolguided`, `hytri`. Build thử bằng tectonic: báo cáo 36 trang, slide 20 trang, bài báo 5 trang, không lỗi, không tham chiếu treo.
