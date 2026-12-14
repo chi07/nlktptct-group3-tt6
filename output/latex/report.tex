@@ -347,7 +347,7 @@ Quy trình rà soát PR hiện hành gồm 6 bước tuần tự, được Tech 
 \item \textbf{B06. Merge và theo dõi sau merge:} Tech lead bấm Squash \& Merge vào nhánh develop/staging; QA kiểm thử hồi quy trên staging và giám sát ngoại lệ Sentry trong 24--48 giờ (minh chứng EV-06). Nếu có lỗi sẽ mở ticket bug gắn nhãn Regression.
 \end{enumerate}
 
-\paragraph{Điểm nghẽn và ngoại lệ thực tế.} Điểm nghẽn lớn nhất của quy trình nằm ở \textbf{Bước 3}: khi PR có tỷ lệ mã do AI sinh cao hoặc AC cập nhật qua chat chưa đồng bộ lên Jira, reviewer tốn nhiều thời gian dò tìm dòng code thực thi và phải nhắn hỏi lại tác giả, gây độ trễ trung bình \textbf{2--4 giờ chờ phản hồi} qua Slack. Về ngoại lệ, các ca Hotfix khẩn cấp trên Production được phép merge trước nếu Tech lead phê duyệt trên Slack, sau đó mới bổ sung ticket Jira và unit test trong vòng 24 giờ (được ghi nhận ở ca \texttt{PR-104}).
+\paragraph{Điểm nghẽn và ngoại lệ thực tế.} Điểm nghẽn lớn nhất của quy trình nằm ở \textbf{Bước 3}: khi PR có tỷ lệ mã do AI sinh cao hoặc AC cập nhật qua chat chưa đồng bộ lên Jira, reviewer tốn nhiều thời gian dò tìm dòng code thực thi và phải nhắn hỏi lại tác giả, theo PV-01, người tham gia ước tính \textbf{2--4 giờ chờ phản hồi} qua Slack. Về ngoại lệ, các ca Hotfix khẩn cấp trên Production được phép merge trước nếu Tech lead phê duyệt trên Slack, sau đó mới bổ sung ticket Jira và unit test trong vòng 24 giờ (được ghi nhận ở ca \texttt{PR-104}).
 
 \begin{table}[H]\centering\small
 \caption{Bảng tra cứu danh mục minh chứng hiện trạng BKplusSoft (EV-01--EV-07)}\label{tab:evidence-catalog}
@@ -384,12 +384,16 @@ Buổi phỏng vấn xác nhận quy trình (PV-01) diễn ra ngày 24/11/2026 v
 \subsection{Baseline sự kiện thường kỳ và phân định với đợt pilot}\label{sec:asis_baseline}
 Nhóm ưu tiên từng dòng ở trang Phieu của workbook gốc khi đối chiếu trang Tong hop. S05 có 6 thay vì 7 phiếu ở mức 26--50\%, S06 có 9 thay vì 8 phiếu dùng ticket và S11 có 4 thay vì 6 phiếu trả lời cấm hoàn toàn. Khoảng mời là 17--25/11, các phiếu nhận trong 18--24/11. Tứ phân vị dùng phương pháp exclusive của Python, bỏ trống theo từng câu. Có thể tính lại bằng \path{python3 reports/audit_tt6.py}.
 
-BKplusSoft tổng hợp 32 PR GitLab trong cửa sổ 01/10--15/11/2026. Bốn PR trích xuất cho phép kiểm tra phép trừ thời điểm từng ca. Hai trung vị toàn mẫu dưới đây do doanh nghiệp cung cấp, gồm cả thời gian chờ và cần log đầy đủ để tái tính.
-\begin{itemize}
-\item \textbf{Mở PR tới review đầu:} Trung vị \textbf{4,2 giờ} (Q1: 2,5 giờ, Q3: 7,8 giờ; $n=28$; loại 2 ca hotfix merge trực tiếp và 2 ca chưa có review).
-\item \textbf{Mở PR tới approve:} Trung vị \textbf{18,5 giờ} (Q1: 9,0 giờ, Q3: 26,4 giờ; $n=27$; loại thêm 1 ca đang chờ sửa).
-\item \textbf{Bốn PR trích xuất minh họa:} \texttt{PR-101} (38 dòng, review đầu sau 4,42h, approve sau 24,25h); \texttt{PR-102} (review đầu 2,5h, approve 3,75h, lọt lỗi role Viewer); \texttt{PR-103} (review đầu 4,75h, approve 25,0h); và \texttt{PR-104} (hotfix production, merge sau 15 phút, duyệt miệng trên Slack).
-\end{itemize}
+Nhóm tính lại thời gian từ lúc mở PR đến từng sự kiện trong \path{docs/asis_data/gitlab_baseline_prs.csv} bằng \path{python3 reports/audit_gitlab_baseline.py}. Giả định các mốc cùng múi giờ, năm 2026. Khoảng thời gian gồm cả đêm và thời gian chờ. Trong 32 dòng, loại hai hotfix PR-104, PR-112 và hai ca chưa được review PR-120, PR-128. PR-116 còn chờ sửa nên chỉ tham gia phép đo review đầu.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Sự kiện & $n$ & Trung vị (giờ) & $[Q_1,Q_3]$ tính lại & Khoảng được báo cáo\\\midrule
+Review đầu & 28 & 4,2 & $[2{,}725;\ 7{,}975]$ & $[2{,}5;\ 7{,}8]$\\
+Approve & 27 & 18,5 & $[9{,}75;\ 27{,}2]$ & $[9{,}0;\ 26{,}4]$\\\bottomrule
+\end{tabular}
+\end{center}
+Hai trung vị khớp bản tổng hợp. Tứ phân vị nội suy theo vị trí $1+(n-1)p$ cho kết quả khác. Cần xác nhận quy ước tính và bảng ánh xạ bí danh. Chẳng hạn, PR-101 trong workbook có review đầu sau 4,42 giờ và approve sau 24,25 giờ, còn CSV ghi 0,80 và 3,50 giờ. PR-102 và PR-103 cũng khác. Nhóm giữ riêng hai nguồn và dùng CSV để mô tả phân bố. Các mốc này chưa đủ để quy thời gian chờ cho B03 hay ước lượng số giờ tiết kiệm.
 
 \textbf{Phân định ranh giới dữ liệu:} Cần phân biệt rõ ràng giữa \textbf{Quy trình thường kỳ trên GitLab} (28 PR, 4,2h review đầu, 18,5h approve, phản ánh quy trình con người) với \textbf{Đợt pilot kỹ thuật trên GitHub} (32 PR mẫu do Codex sinh trong 7 phút ngày 08/12/2026, thời gian 6,28h và 6,20h là khoảng cách từ lúc tạo PR tới lúc công cụ nộp review COMMENT sàng lọc).
 
@@ -414,7 +418,7 @@ BKplusSoft tổng hợp 32 PR GitLab trong cửa sổ 01/10--15/11/2026. Bốn P
 \textbf{Phạm vi} & \textbf{Dữ liệu thực tế đã xác thực} & \textbf{Ý nghĩa đối với đề tài TT6}\\\midrule
 Khảo sát tự báo cáo & 10 phiếu hợp lệ (S01--S12); trung vị thao tác 22 phút; S07/S08 mức 2; 4 lần hỏi lại/tháng; 7/10 cấm/hạn chế AI ngoài & Xác lập điểm nghẽn định vị dòng mã (RQ1) và rào cản bảo mật on-premise (RQ3).\\
 Quy trình AS-IS & 6 bước B01--B06 được R01 ký xác nhận 26/11/2026; điểm nghẽn Bước 3 chờ 2--4h; ngoại lệ Hotfix 24h & Định vị điểm đưa CodeTrust vào Bước 3 trước khi reviewer phê duyệt (Hình~\ref{fig:tobe}).\\
-Baseline GitLab & 28 PR thường kỳ; trung vị mở $\to$ review đầu 4,2h; mở $\to$ approve 18,5h; 4 PR minh họa & Baseline đối chứng thực tế của con người để so sánh với pilot trong tương lai.\\
+Baseline GitLab & 32 dòng CSV, trung vị mở $\to$ review đầu 4,2h; mở $\to$ approve 18,5h (27 PR) & Baseline đối chứng thực tế của con người để so sánh với pilot trong tương lai.\\
 Pilot kỹ thuật GitHub & 32 PR mẫu do Codex sinh; 33 review COMMENT nộp ngày 08/12/2026; trung vị 6,28h/6,20h & Chứng minh tính khả thi kỹ thuật của luồng nộp bằng chứng tự động qua API.\\\bottomrule
 \end{tabularx}
 \end{table}
@@ -581,7 +585,7 @@ P04 & đăng nhập & trả token $\Leftrightarrow$ active, không ban, mật kh
 \end{tabularx}
 \end{table}
 
-CrossHair tìm cùng một phản ví dụ \texttt{(superuser=False, grants=['superuser'])} cho cả ba hàm của P11 và P12: người dùng không phải superuser nhưng được gán một permission tên \texttt{superuser} vẫn vượt qua kiểm tra. Nguyên nhân nằm ở \texttt{core.route}, nơi \texttt{scope="superuser"} được xử lý như tên một permission thông thường, nên ai có permission trùng tên đều tạo, sửa hoặc xóa được role và permission. Phản ví dụ khớp với nhãn không đạt của oracle ở P11 và P12. Ở P04 và P08, trạng thái thô ghi nhận là \texttt{no\_counterexample} (trong đó P08 chạy 10,22 giây chạm ngưỡng timeout, P04 chạy 0,25 giây). Cần phân biệt rõ trạng thái này với \texttt{confirmed\_all\_paths} vì không gian trạng thái của ứng dụng web có CSDL stub chưa thể duyệt cạn trong giới hạn thời gian. Như vậy phát hiện của oracle có thêm một bằng chứng chạy được, thứ mà cả ba cấu hình reviewer AI ở Bảng~\ref{tab:pilot} đều thiếu.
+CrossHair tìm cùng một phản ví dụ \texttt{(superuser=False, grants=['superuser'])} cho cả ba hàm của P11 và P12: người dùng không phải superuser nhưng được gán một permission tên \texttt{superuser} vẫn vượt qua kiểm tra. Nguyên nhân nằm ở \texttt{core.route}, nơi \texttt{scope="superuser"} được xử lý như tên một permission thông thường, nên ai có permission trùng tên đều tạo, sửa hoặc xóa được role và permission. Phản ví dụ khớp với nhãn không đạt của oracle ở P11 và P12. Ở P04 và P08, trạng thái thô ghi nhận là \texttt{no\_counterexample} (trong đó P08 chạy 10,22 giây với giới hạn 10 giây mỗi điều kiện, P04 chạy 0,25 giây). Cần phân biệt rõ trạng thái này với \texttt{confirmed\_all\_paths} vì không gian trạng thái của ứng dụng web có CSDL stub chưa thể duyệt cạn trong giới hạn thời gian. Như vậy phát hiện của oracle có thêm một bằng chứng chạy được, thứ mà cả ba cấu hình reviewer AI ở Bảng~\ref{tab:pilot} đều thiếu.
 
 Phép đo có ba giới hạn. Thứ nhất, hợp đồng được viết sau khi đã biết kết luận của oracle, nên đây là xác nhận lại một lỗi đã biết, chưa phải phép phát hiện mù. Thứ hai, CSDL và xác thực là stub, nên kết luận chỉ áp dụng cho logic phân quyền trong mã ứng dụng. Thứ ba, T11 và T12 là mã TypeScript, nằm ngoài phạm vi CrossHair. Lượt đo tiếp theo cần người viết hợp đồng không biết kết quả oracle.
 
@@ -609,11 +613,19 @@ Các con số này không so trực tiếp được với kết quả ở trên.
 
 \paragraph{RQ3 — Kiểm chứng.} Trên 20 ca ngưỡng có hợp đồng cho sẵn, CrossHair cho 10 phản ví dụ và 10 lượt xác nhận tất cả đường đi trong phép kiểm đã cấu hình. Trong bộ API held-out, 308/568 trường hợp lỗi được phát hiện và không có báo sai lỗi. Tác dụng thông tin phiên bản được đo riêng trên tập dev, với 19/19 lỗi so với 9/19 khi bỏ dữ kiện phiên bản. Trên mã PR Python của BKplusSoft, 4/16 tiêu chí viết được thành hợp đồng. CrossHair tạo phản ví dụ cho lỗi phân quyền ở P11 và P12, khớp với oracle, và không tìm thấy phản ví dụ trong giới hạn ở P04 và P08 (§\ref{sec:bkcrosshair}). Chưa đo bằng chứng tăng thêm so với reviewer là người. \textit{Kết luận RQ3 (Mẫu số: 20 ca PR100, 568 ca lỗi API, 4 ca pilot Python):} CrossHair tìm được phản ví dụ trên các ca có hợp đồng đã chọn (10/10 ca ngưỡng PR100, 2/2 ca lỗi pilot Python, ca tổng hợp \texttt{clamp} trước sửa). Trên phiên con, phản ví dụ biến mất khi khôi phục giả định $hi\ge0$ của yêu cầu. Điều kiện áp dụng: giới hạn nghiêm ngặt ở mã Python (.py) có thể mock/stub được các phụ thuộc ngoài; mã TypeScript (.ts) hoặc mã phụ thuộc sâu vào schema CSDL/migration nằm ngoài phạm vi công cụ hiện hành.
 
+\subsection*{Từ vị trí đúng đến quyết định đúng}
+Trên 28 tiêu chí có nhãn, đối chiếu theo cặp cho thấy B tăng $2/28=7{,}14$ điểm phần trăm về định vị so với A. Chỉ có hai cặp bất đồng và cả hai nghiêng về B. Nếu tạm coi các PR độc lập, kiểm định McNemar chính xác hai phía cho $p=2(1/2)^2=0{,}50$. Hai cặp cùng thuộc tác vụ cập nhật người dùng. Khi bỏ cả P09 và T09, A và B cùng khớp 15/26. Vì vậy, lợi thế quan sát được phụ thuộc vào một tác vụ. Đây là phân tích thăm dò sau khi xem kết quả.
+
+Panel cho thấy rủi ro khi chuyển gợi ý thành quyết định. Trong mỗi nhánh, agent kết luận đạt ở 17 lượt có nhãn, gồm 9 đúng và 8 sai. Nếu dùng kết luận này để bỏ qua kiểm tra thủ công, 8/17 lượt sẽ bỏ qua một tiêu chí vi phạm. Cả tám lượt tập trung vào bốn PR cùng họ lỗi. Con số này mô tả rủi ro trên mẫu đã chọn. Tần suất lỗi trong PR thường kỳ còn cần đo riêng.
+
 \section{Giả thuyết triển khai và phép đo tiếp theo}
 Theo hướng nghiên cứu thiết kế, prototype cần được đánh giá theo vấn đề quan sát trong quy trình thực tế. Truy vết theo SHA hướng đến giảm thời gian định vị với độ đúng được duy trì. Câu hỏi xác nhận hướng đến tăng phát hiện tiêu chí không đạt ở mức báo nhầm chấp nhận được. Verifier hướng đến bổ sung bằng chứng trên tiêu chí có hợp đồng được duyệt. Mỗi giả thuyết có thể được kiểm tra bằng so sánh quy trình hiện hành với quy trình có CodeTrust. Nhóm cần khóa trước ngưỡng ý nghĩa thực tế, mẫu PR, cách phân công reviewer và quy tắc xử lý phiên thiếu dữ liệu. Giao thức, phiếu khảo sát và biểu mẫu dữ liệu gốc nằm trong thư mục \texttt{docs/}. Đối với reviewer AI, giao thức nối các sự kiện theo PR, tiêu chí và head SHA. Hai khoảng thời gian chính là từ yêu cầu đến khi nhận đủ bằng chứng mới và từ yêu cầu đến quyết định. Tỷ lệ hoàn tất là số yêu cầu có bằng chứng mới hợp lệ chia cho số yêu cầu đã gửi trong cùng cửa sổ quan sát. Ca chờ được báo riêng tại ngày chốt. Mẫu CSV và quy tắc đối chứng nằm ở \path{docs/analysis_plan.md}.
 
 \section{Kế hoạch pilot với reviewer là người}\label{sec:humanpilot}
 Để đo tác động của cả ba RQ tới công việc của reviewer, nhóm cần dữ liệu phiên người thật. Ma trận 192 phiên (6 reviewer × 32 PR) đã lập quá lớn so với thời gian còn lại. Khi mục tiêu là đo hiệu quả với người dùng, nhóm đề xuất pilot gồm 4 reviewer của BKplusSoft và 12 PR thật có tiêu chí lấy từ ticket. Mỗi reviewer xem 6 PR ở chế độ A và 6 PR ở chế độ B theo thứ tự đối xứng, tổng 48 phiên, mỗi phiên tối đa 15 phút. Mỗi PR có bốn lượt độc lập, hai A và hai B, do bốn reviewer khác nhau thực hiện. Hai người gán nhãn độc lập trên mã tại head SHA trước khi mở kết quả phiên. Dữ liệu ghi theo ba biểu mẫu CSV trong \texttt{docs/bkplussoft\_human\_protocol.md}. Phân tích báo trung vị theo reviewer, độ nhạy khi bỏ từng reviewer, và so với ngưỡng ở Bảng~\ref{tab:thresholds}. Với 4 reviewer, kết quả chỉ mang tính thăm dò. Kế hoạch phân tích chi tiết nằm ở \texttt{docs/analysis\_plan.md}. Công cụ \path{reports/prepare_human_pilot.py} tạo ma trận phân công từ 12 PR đã duyệt, cân bằng hai lượt A và hai lượt B theo từng PR. Nhóm khóa ma trận cùng dữ liệu đầu vào trước khi mở phiên. Tiêu chí nghiệm thu và sản phẩm bàn giao của từng bước được ghi trong \texttt{docs/submission\_acceptance.md}.
+
+\paragraph{Quy tắc đề xuất trước khi mở phiên.}
+Khóa phiên bản ticket, base/head SHA và tập vị trí được chấp nhận. A dùng ticket và diff, B có thêm liên kết và câu hỏi. Người chấm giữ nhãn riêng và phân xử bất đồng trước khi đọc kết quả. Với RQ1, báo tỷ lệ tìm đúng trong 15 phút bên cạnh trung vị thời gian của các lượt thành công. Ghi riêng hết giờ, mất kết nối và đổi SHA. Với RQ2, công bố số lần thiếu bằng chứng và tính một lượt bỏ qua tiêu chí vi phạm là bỏ sót. Với RQ3, lưu quyết định ngay trước và sau khi mở kết quả kiểm chứng, đếm riêng đổi đúng, đổi sai và giữ nguyên. Nếu thiếu mẫu số hoặc kết quả rơi giữa ngưỡng đạt và bác bỏ, ghi chưa đủ căn cứ. Bốn mươi tám phiên trên 12 PR có quan sát lặp theo cả PR và reviewer.
 
 \section{Các mối đe dọa đến tính hợp lệ}
 \begin{itemize}
@@ -641,7 +653,7 @@ Trên hai kho pilot, quy tắc sàng lọc ghi nhận 3/32 tiêu chí có bằng
 \toprule
 Nguồn & Bằng chứng hiện có & Điều cần kiểm tra tiếp \\ \midrule
 VLP, Hình 4 & GPT-5.4 đạt 91,9\% trên BCB-Hard với phản hồi mô phỏng. & Pass@1 đo chương trình sinh ra. Không dùng làm baseline thời gian review PR.\\
-Khảo sát & 22 phút tự báo cáo, 9 phiếu có số đo. GitLab ghi nhận 4,2 giờ tới review đầu, gồm cả chờ. & Đối chiếu log đủ 32 PR. Đo thời gian thao tác từ khi mở diff tới lần gửi vị trí đầu tiên.\\
+Khảo sát & 22 phút tự báo cáo, 9 phiếu có số đo. GitLab ghi nhận 4,2 giờ tới review đầu, gồm cả chờ. & Xác minh bí danh với đầu mối GitLab. Đo thời gian thao tác từ khi mở diff tới lần gửi vị trí đầu tiên.\\
 Benchmark nhóm & KB mở rộng tìm thêm 264 lỗi trên 568 cặp mang nhãn lỗi. Bỏ dữ kiện phiên bản vẫn giữ 308 TP. & Đánh giá riêng lỗi phụ thuộc phiên bản. Đo số cảnh báo sai trên mỗi PR thật.\\
 Pilot AI & B thêm hai vị trí đúng so với A. Cả hai bỏ sót bốn ca cùng họ lỗi. & Khóa tiêu chí từ ticket và so sánh A/B trên cùng SHA với reviewer người.\\
 Kiểm chứng & Hợp đồng viết sau khi biết nhãn làm lộ lỗi ở P11 và P12. & Duyệt hợp đồng trước khi mở nhãn. Ghi quyết định trước và sau kiểm chứng.\\
@@ -650,6 +662,19 @@ Kiểm chứng & Hợp đồng viết sau khi biết nhãn làm lộ lỗi ở P
 \end{center}
 
 Chỉ chạy mã đã được duyệt trong môi trường cô lập theo quy định của doanh nghiệp. Cơ chế giới hạn tài nguyên của \path{codetrust/verifier.py} phụ thuộc hệ điều hành. Nếu thiếu thư viện, hết giờ hoặc gặp ngôn ngữ chưa hỗ trợ, reviewer chuyển sang kiểm tra thủ công và ghi lý do. Công cụ không tự động phê duyệt hay chặn merge.
+
+\section{Quyết định triển khai thử và điều kiện dừng}
+Đề xuất thử trên máy nội bộ với một reviewer mỗi phiên. Bộ nhập hiện tại dùng GitHub. Trước khi thử với GitLab, nhóm cần nghiệm thu việc đọc một snapshot được duyệt, so khớp base/head và kiểm tra phạm vi diff. Phân quyền nhiều người dùng và giới hạn bộ nhớ là hai điều kiện còn mở khi chuyển sang dịch vụ dùng chung.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}XX@{}}\toprule
+Tình huống & Hành động của reviewer & Bằng chứng cần lưu\\\midrule
+B03, thiếu ngữ cảnh & Yêu cầu chủ ticket xác nhận tiêu chí và kiểm tra helper ngoài diff. & Phiên bản tiêu chí, SHA và vị trí đã xác nhận.\\
+B04, đổi head & Ngừng dùng kết quả trước, duyệt lại hợp đồng trên phiên con. & SHA cha và con, mã hợp đồng, trạng thái chạy lại.\\
+B05, kết quả mâu thuẫn & Tạm dừng gợi ý liên quan, chuyển Tech lead kiểm tra thủ công theo quy trình hiện hành. & Quyết định trước và sau, lý do bác bỏ, người phụ trách.\\\bottomrule
+\end{tabularx}
+\end{center}
+Nếu có quyết định đổi sai do verifier, dừng mở rộng và phân tích lại hợp đồng. Nếu liên kết trỏ sang SHA khác, tắt hiển thị gợi ý cho phiên đó. Trong cả hai trường hợp, reviewer tiếp tục đối chiếu Jira, diff và CI theo quy trình gốc.
 
 \appendix\titleformat{\chapter}[hang]{\Large\bfseries\color{ink}}{Phụ lục \thechapter.}{0.5em}{}
 \chapter{Hồ sơ tái lập}

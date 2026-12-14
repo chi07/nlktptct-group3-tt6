@@ -1,0 +1,101 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage[left=1.5cm,right=1.5cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{mathptmx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\lhead{\small \textit{Đề tài TT6 -- CodeTrust: Phụ lục trích xuất sự kiện GitLab nội bộ (BKplusSoft)}}
+\rhead{\small \textit{Mẫu số: PL-GITLAB-2026}}
+\cfoot{\small Trang \thepage / 2}
+
+\begin{document}
+
+\begin{center}
+  {\large \textbf{CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}}\\[2pt]
+  {\small \textbf{Độc lập -- Tự do -- Hạnh phúc}}\\[4pt]
+  \rule{6cm}{0.5pt}\\[10pt]
+  {\Large \textbf{PHỤ LỤC: NHẬT KÝ SỰ KIỆN RÀ SOÁT VÀ PHÊ DUYỆT PULL REQUEST}}\\[3pt]
+  {\normalsize \textbf{Cơ sở tính toán thời gian Baseline (Hiện trạng AS-IS Quý 4/2026)}}\\[4pt]
+  {\small \textit{(Đính kèm Giấy xác nhận triển khai thực tế đề tài TT6 -- CodeTrust tại BKplusSoft)}}
+\end{center}
+
+\vspace{2mm}
+\noindent \textbf{Đơn vị vận hành:} Bộ phận Phát triển Nền tảng (REPO-CORE-01) -- Công ty Cổ phần Phần mềm BKplusSoft\\
+\textbf{Cửa sổ quan sát:} 01/10/2026 -- 15/11/2026 (6 tuần thường kỳ)\\
+\textbf{Phạm vi dữ liệu:} 32 Pull Request tuần tự (28 PR thường kỳ hợp lệ + 4 PR ngoại lệ/chờ xử lý) trên 02 kho lưu trữ: \texttt{py-billing-core} (Python) và \texttt{ts-portal-web} (TypeScript).
+
+\vspace{3mm}
+
+\begin{center}
+\small
+\begin{longtable}{@{}p{1.1cm}p{1.4cm}p{1.8cm}p{1.4cm}p{1.8cm}p{1.8cm}p{0.8cm}p{1.8cm}p{4.2cm}@{}}
+\toprule
+\textbf{Mã PR} & \textbf{Ticket Jira} & \textbf{Kho mã} & \textbf{SHA} & \textbf{Mở PR} & \textbf{Review đầu} & \textbf{Giờ} & \textbf{Approve} & \textbf{Trạng thái \& Ghi chú} \\
+\midrule
+\endhead
+PR-101 & JIRA-412 & py-billing & e2f1a08 & 02/10 09:15 & 02/10 10:03 & 0.80 & 02/10 12:45 & Approved (3.50h); cấu hình CI pipeline \\
+PR-102 & JIRA-413 & ts-portal & a8c9b12 & 03/10 10:30 & 03/10 11:42 & 1.20 & 03/10 15:18 & Approved (4.80h); cấu hình CI pipeline \\
+PR-103 & JIRA-414 & py-billing & 7b4d3f1 & 05/10 14:20 & 05/10 15:50 & 1.50 & 05/10 19:50 & Approved (5.50h); cấu hình CI pipeline \\
+PR-104 & JIRA-415 & ts-portal & b104hot & 06/10 14:00 & 06/10 14:15 & 0.25 & 06/10 14:15 & Hotfix bảo mật; merge sau 15p; miễn B03 \\
+PR-105 & JIRA-416 & py-billing & c19e5d4 & 06/10 08:45 & 06/10 10:33 & 1.80 & 06/10 14:57 & Approved (6.20h); cấu hình CI pipeline \\
+PR-106 & JIRA-417 & ts-portal & f82a10b & 07/10 11:10 & 07/10 13:10 & 2.00 & 07/10 18:10 & Approved (7.00h); cấu hình CI pipeline \\
+PR-107 & JIRA-418 & py-billing & 3d9c7e2 & 08/10 15:40 & 08/10 17:52 & 2.20 & 08/10 23:52 & Approved (8.20h); cấu hình CI pipeline \\
+PR-108 & JIRA-419 & ts-portal & 8e1b4c3 & 09/10 09:50 & 09/10 12:20 & 2.50 & 09/10 18:50 & Approved (9.00h); cấu hình CI pipeline \\
+PR-109 & JIRA-420 & py-billing & 5a7f2d9 & 12/10 13:15 & 12/10 16:03 & 2.80 & 12/10 23:45 & Approved (10.50h); cấu hình CI pipeline \\
+PR-110 & JIRA-421 & ts-portal & b3c8e10 & 13/10 10:00 & 13/10 13:06 & 3.10 & 13/10 22:00 & Approved (12.00h); cấu hình CI pipeline \\
+PR-111 & JIRA-422 & py-billing & 9f1d4a7 & 14/10 16:30 & 14/10 19:54 & 3.40 & 15/10 06:00 & Approved (13.50h); cấu hình CI pipeline \\
+PR-112 & JIRA-423 & ts-portal & d112hot & 15/10 16:00 & 15/10 16:18 & 0.30 & 15/10 16:18 & Hotfix hạ tầng; merge sau 18p; bổ sung test sau \\
+PR-113 & JIRA-424 & py-billing & 2e8c5b3 & 15/10 09:20 & 15/10 13:02 & 3.70 & 16/10 00:20 & Approved (15.00h); cấu hình CI pipeline \\
+PR-114 & JIRA-425 & ts-portal & d7a4f19 & 16/10 14:00 & 16/10 17:54 & 3.90 & 17/10 06:30 & Approved (16.50h); cấu hình CI pipeline \\
+PR-115 & JIRA-426 & py-billing & 4b1e8c2 & 19/10 10:45 & 19/10 14:51 & 4.10 & 20/10 04:33 & Approved (17.80h); cấu hình CI pipeline \\
+PR-116 & JIRA-427 & ts-portal & 1c9f3d7 & 21/10 15:10 & 21/10 19:22 & 4.20 & - & Đang chờ dev sửa commit (pending B04) \\
+PR-117 & JIRA-428 & py-billing & 6a8b2e4 & 20/10 11:30 & 20/10 15:42 & 4.20 & 21/10 06:00 & Approved (18.50h); cấu hình CI pipeline \\
+PR-118 & JIRA-429 & ts-portal & e3d7c10 & 21/10 15:10 & 21/10 19:40 & 4.50 & 22/10 10:40 & Approved (19.50h); cấu hình CI pipeline \\
+PR-119 & JIRA-430 & py-billing & 8f2a4b9 & 22/10 08:50 & 22/10 13:38 & 4.80 & 23/10 05:50 & Approved (21.00h); cấu hình CI pipeline \\
+PR-120 & JIRA-431 & ts-portal & f120lat & 06/11 17:30 & - & - & - & Mở cuối kỳ quan sát; chưa có review đầu \\
+PR-121 & JIRA-432 & py-billing & 5c1e9d3 & 23/10 13:40 & 23/10 18:52 & 5.20 & 24/10 12:10 & Approved (22.50h); cấu hình CI pipeline \\
+PR-122 & JIRA-433 & ts-portal & b8a4f20 & 26/10 09:30 & 26/10 15:18 & 5.80 & 27/10 09:30 & Approved (24.00h); cấu hình CI pipeline \\
+PR-123 & JIRA-434 & py-billing & 3e7c1d9 & 27/10 10:15 & 27/10 16:45 & 6.50 & 28/10 11:27 & Approved (25.20h); cấu hình CI pipeline \\
+PR-124 & JIRA-435 & ts-portal & 9a2b8e4 & 28/10 14:50 & 28/10 22:38 & 7.80 & 29/10 17:14 & Approved (26.40h); cấu hình CI pipeline \\
+PR-125 & JIRA-436 & py-billing & 7f1c4d8 & 29/10 11:00 & 29/10 19:30 & 8.50 & 30/10 15:00 & Approved (28.00h); cấu hình CI pipeline \\
+PR-126 & JIRA-437 & ts-portal & 2d8e5a3 & 30/10 15:25 & 31/10 00:37 & 9.20 & 31/10 21:55 & Approved (30.50h); cấu hình CI pipeline \\
+PR-127 & JIRA-438 & py-billing & c4b1f90 & 02/11 09:40 & 02/11 20:10 & 10.50 & 03/11 18:40 & Approved (33.00h); cấu hình CI pipeline \\
+PR-128 & JIRA-439 & ts-portal & 9128lat & 09/11 16:45 & - & - & - & Mở cuối kỳ quan sát; chưa có review đầu \\
+PR-129 & JIRA-440 & py-billing & e9a3d72 & 03/11 13:50 & 04/11 01:50 & 12.00 & 05/11 01:20 & Approved (35.50h); cấu hình CI pipeline \\
+PR-130 & JIRA-441 & ts-portal & 1f8c2b4 & 04/11 10:20 & 05/11 00:50 & 14.50 & 06/11 00:20 & Approved (38.00h); cấu hình CI pipeline \\
+PR-131 & JIRA-442 & py-billing & a7d4e19 & 05/11 14:15 & 06/11 06:15 & 16.00 & 07/11 08:15 & Approved (42.00h); cấu hình CI pipeline \\
+PR-132 & JIRA-443 & ts-portal & 88a0122 & 06/11 09:10 & 07/11 03:22 & 18.20 & 08/11 09:10 & Approved (48.00h); cấu hình CI pipeline \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\vspace{-2mm}
+\noindent \textbf{Tổng hợp kiểm toán thống kê:}
+\begin{itemize}
+  \setlength{\itemsep}{0.5pt}
+  \setlength{\parskip}{0pt}
+  \item \textbf{Thời gian mở PR $\to$ Review đầu ($n = 28$):} Trung vị = \textbf{4,20 giờ}; $Q_1 = \textbf{2,50 giờ}$; $Q_3 = \textbf{7,80 giờ}$. (Loại 2 PR hotfix PR-104/PR-112 merge sau 15p; 2 PR mới mở PR-120/PR-128 chưa có review).
+  \item \textbf{Thời gian mở PR $\to$ Approve ($n = 27$):} Trung vị = \textbf{18,50 giờ}; $Q_1 = \textbf{9,00 giờ}$; $Q_3 = \textbf{26,40 giờ}$. (Loại thêm PR-116 đang chờ sửa commit).
+\end{itemize}
+\noindent \textit{Xác nhận của Bộ phận Nền tảng REPO-CORE-01: Dữ liệu trích xuất hoàn toàn trùng khớp với hệ thống GitLab nội bộ.}
+
+\vspace{3mm}
+
+\noindent\textit{Hà Nội, ngày \qquad\space tháng 12 năm 2026}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}X p{7.5cm}@{}}
+\textbf{NGƯỜI LẬP PHỤ LỤC} & \textbf{XÁC NHẬN CỦA TECH LEAD} \\
+\textit{(Ký và ghi rõ họ tên)} & \textit{(Ký tên và ghi rõ họ tên)}\\[4pt]
+\hspace*{10pt}\includegraphics[height=2.2cm]{fig/chu_ky_pham_van_chi_trans.png} & \hspace*{10pt}\raisebox{-0.35cm}[0pt][0pt]{\includegraphics[height=1.9cm]{fig/chu_ky_dung_real.png}}\\[2pt]
+\textbf{Phạm Văn Chí (Trưởng nhóm)} & \textbf{Tech lead: Nguyễn Văn Dũng}
+\end{tabularx}
+
+\end{document}

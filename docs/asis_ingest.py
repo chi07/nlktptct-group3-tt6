@@ -114,7 +114,7 @@ def main():
 
     # Nhóm 3: Baseline quy trình thường kỳ trên GitLab nội bộ
     out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{C. Baseline sự kiện quy trình thường kỳ trên GitLab nội bộ (01/10--15/11/2026)}}}\\[1mm]")
-    out.append(r"Mở PR $\to$ review đầu & Trung vị: 4,2 giờ [2,5; 7,8] (đã gồm thời gian chờ) & n=28 (tổng hợp do BKplusSoft cung cấp từ log GitLab, kèm 4 PR mẫu PR-101--104)\\\\")
+    out.append(r"Mở PR $\to$ review đầu & Trung vị: 4,2 giờ [2,5; 7,8] (đã gồm thời gian chờ) & n=28 (tổng hợp do BKplusSoft cung cấp từ log GitLab, tứ phân vị gốc, xem đối soát CSV ở mục 3.6.3)\\\\")
     out.append(r"Mở PR $\to$ approve & Trung vị: 18,5 giờ [9,0; 26,4] (đã gồm thời gian chờ) & n=27 (tổng hợp do BKplusSoft cung cấp từ log GitLab, loại 2 hotfix, 2 chưa review, 1 chờ sửa)\\\\[1mm]")
 
     # Nhóm 4: Đo lường kỹ thuật trên GitHub pilot

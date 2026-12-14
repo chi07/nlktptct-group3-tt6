@@ -507,3 +507,7 @@ VLP §IV-D yêu cầu xác nhận thuộc tính, §V và Hình 4 đo chương tr
 Kiểm tra từ thư mục gốc bằng `python3 -m unittest discover -s reports -p test_score_human_pilot.py` (12 đạt), chạy hai CLI tạo lịch và chấm qua CSV tạm (48 phiên dựng, 12 tiêu chí). Không dùng các số này làm kết quả thực nghiệm. make test đạt 160 và bỏ qua 1 ngoài sandbox, node --check codetrust/static/app.js, audit_tt6.py và verify_submission_evidence.py thành công. Biên dịch XeLaTeX từ bản sao nguồn sạch, kiểm tra trang kết luận và slide 21, không phục hồi tệp trung gian đã dọn.
 
 Ngày 14/12/2026, cập nhật bìa và phân công bảy thành viên. XeLaTeX biên dịch thành công 36 trang báo cáo và 22 slide. Đã kiểm tra trực quan hai trang bìa và trang PDF 32.
+
+## Đối soát triển khai 14/12/2026
+
+Chạy python3 reports/audit_gitlab_baseline.py với CSV cục bộ (năm 2026, cùng múi giờ, inclusive). Trung vị khớp, tứ phân vị khác tổng hợp. Giữ riêng workbook. VLP Hình 4 đo sinh mã. Phân tích bổ sung về định vị PR ở §4.11. make test đạt 160, bỏ qua 1. node --check đạt. latexmk tạo 37 trang và 22 slide.

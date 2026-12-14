@@ -206,3 +206,7 @@ Bản nộp duy nhất ở output/report.pdf và output/slides.pdf. Giữ nguồ
 Bản chính thức ở output/report.pdf (mục 5.1) và output/slides.pdf (slide 21). Giao thức tại docs/bkplussoft_human_protocol.md và mẫu trống tại docs/pilot_templates/. Lệnh chấm nhận lịch, phiên, oracle riêng và danh sách tiêu chí. Không đưa dữ liệu thật vào Git. 48 phiên trong báo cáo hiện là agent. Chưa thu dữ liệu người, chưa nhận đủ log GitLab hoặc hướng dẫn học phần gốc.
 
 Ngày 14/12/2026, Phạm Văn Chí được xác nhận là trưởng nhóm. Phân công tại Phụ lục A theo plan.md, không quy đổi thành tỷ lệ đóng góp thực tế.
+
+## Đối soát triển khai 14/12/2026
+
+CSV GitLab cục bộ có 32 dòng, tái tính 4,2 giờ (28) và 18,5 giờ (27). Mốc PR-101–103 khác workbook. Cần xác minh ánh xạ. Báo cáo §4.11 phân tích cặp, §5.2 nêu điều kiện dừng pilot.

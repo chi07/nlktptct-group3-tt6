@@ -215,7 +215,7 @@ Truyền đạt & đã có\\\bottomrule
 \item RQ2: recall tiêu chí không đạt tăng ít nhất 0,15, precision từ 0,7. Lớp dương là tiêu chí không đạt.
 \item RQ3: verifier đổi đúng ít nhất 1/10 quyết định, không đổi sai.
 \end{itemize}
-{\scriptsize\color{gray}Chờ BKplusSoft xác nhận trước pilot.}
+{\scriptsize\color{gray}Khóa giao thức và lịch trước phiên người đầu tiên.}
 \end{columns}
 \end{frame}
 
@@ -223,7 +223,7 @@ Truyền đạt & đã có\\\bottomrule
 \scriptsize
 \begin{itemize}
 \item \textbf{Khảo sát (10 phiếu S01--S12, n=10/12):} S04 tự báo cáo 22 phút (n=9); S07 định vị khó (trung vị 2, 6/10); S08 tin cậy test (n=9) (trung vị 2); S09 hỏi lại 4 lần/4 tuần (nhóm duyệt 5, tác giả 2,5); S11 cấm/hạn chế AI ngoài 7/10.
-\item \textbf{Baseline GitLab nội bộ (01/10--15/11):} mở $\to$ review đầu 4,2 giờ (n=28); mở $\to$ approve 18,5 giờ (n=27) do BKplusSoft tổng hợp (4 PR mẫu PR-101--104). Tách riêng đợt pilot GitHub (32 PR Codex, 6,2h tới comment).
+\item \textbf{Baseline GitLab nội bộ (01/10--15/11):} mở $\to$ review đầu 4,2 giờ (n=28); mở $\to$ approve 18,5 giờ (n=27) tính lại từ CSV 32 PR, gồm thời gian chờ. Tách riêng đợt pilot GitHub (32 PR Codex, 6,2h tới comment).
 \end{itemize}
 \vspace{0.5mm}
 \textbf{\tiny Quy trình hiện tại (AS-IS 6 bước, Tech lead R01 xác nhận 26/11, EV-01--EV-06):}
@@ -252,7 +252,7 @@ Truyền đạt & đã có\\\bottomrule
 \node[b,right=of t4](t5){B06. Merge};
 \draw[arr](t1)--(t2);\draw[arr](t2)--(t3);\draw[arr](t3)--(t4);\draw[arr](t4)--(t5);
 \end{tikzpicture}
-\src{RQ3 trên dữ liệu DN: 4 tiêu chí Python hình thức hóa CrossHair; EV-01--EV-07; R01 xác nhận 26/11}
+\src{CSV và workbook khác mốc PR-101--103, cần xác minh bí danh; EV-01--EV-07; R01 xác nhận 26/11}
 \end{frame}
 
 \begin{frame}{Câu hỏi nghiên cứu và tập đánh giá}
@@ -347,8 +347,8 @@ Tiêu chí không đạt & 0/0/4 & 0\% & --\\\bottomrule
 PR & Hậu điều kiện & Kết quả\\\midrule
 P11 role & được phép $\Rightarrow$ superuser & phản ví dụ\\
 P12 permission & được phép $\Rightarrow$ superuser & phản ví dụ\\
-P08 xóa user & được phép $\Rightarrow$ superuser hoặc \texttt{users.delete} & không có\\
-P04 đăng nhập & token $\Leftrightarrow$ active, không ban, mật khẩu đúng & không có\\\bottomrule
+P08 xóa user & được phép $\Rightarrow$ superuser hoặc \texttt{users.delete} & chưa thấy\\
+P04 đăng nhập & token $\Leftrightarrow$ active, không ban, mật khẩu đúng & chưa thấy\\\bottomrule
 \end{tabular}
 \vspace{2mm}
 
@@ -356,7 +356,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \column{0.38\textwidth}
 \footnotesize
 \begin{itemize}
-\item Khớp 2/2 nhãn không đạt Python của oracle, không báo nhầm ở 2 PR đạt.
+\item P11, P12 khớp oracle. P08 chạy 10,22 giây. Chưa tìm thấy phản ví dụ ở P08 và P04.
 \item 4/16 tiêu chí được chọn và hình thức hóa trong đợt này (12 tiêu chí còn lại phụ thuộc CSDL/migration/session, cần kiểm thử tích hợp).
 \item Giới hạn: hợp đồng viết sau khi biết oracle; CSDL là stub; T11, T12 là TypeScript.
 \end{itemize}
@@ -367,7 +367,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \begin{frame}{Đọc kết quả BKplusSoft thế nào}
 \begin{itemize}
 \item Ba cấu hình bỏ sót 4/4 tiêu chí không đạt. Trong 3, 3 và 7 kết luận đạt, không có dương tính giả.
-\item B giữ 15 vị trí đúng của A và thêm P09, T09. A và B xác nhận cùng 3/24 tiêu chí đạt. C* xác nhận thêm 4 tiêu chí.
+\item B thêm P09, T09. Bỏ hai biến thể này, A và B cùng đúng 15/26. A và B xác nhận cùng 3/24 tiêu chí đạt. C* xác nhận thêm 4 tiêu chí.
 \item Bốn tiêu chí không đạt ở P11, P12, T11, T12 là cùng một vấn đề: điều kiện chỉ superuser chưa được bảo đảm ở mọi trạng thái schema cho phép. Cả A, B và C* đều bỏ sót.
 \item Reviewer cùng họ mô hình, mỗi cấu hình một agent. Chưa thể quy toàn bộ chênh lệch A, B, C* cho thông tin bổ sung.
 \item C* được chọn làm nhánh chính sau lượt chạy thăm dò. Chưa có số đo với reviewer là người.
@@ -428,7 +428,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \textbf{Đề xuất tại BKplusSoft}
 \begin{itemize}\small
 \item B03--B05: gợi ý bằng chứng. Reviewer quyết định, công cụ không tự chặn merge.
-\item Đối chiếu log GitLab đủ 32 PR và khóa tiêu chí từ ticket.
+\item Xác minh bí danh GitLab và khóa tiêu chí từ ticket.
 \item Dự kiến 4 người × 12 PR, mỗi PR có 2 lượt A và 2 lượt B.
 \item Đo thời gian định vị đúng, lỗi phát hiện và quyết định đổi đúng hoặc sai sau kiểm chứng.
 \end{itemize}

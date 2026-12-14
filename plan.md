@@ -632,3 +632,8 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [ ] Mẫn và Phương tổ chức sàng lọc độc lập. Chí đối chiếu log GitLab và xác nhận giao thức với BKplusSoft trước khi thu dữ liệu người.
 
 - [x] Đồng bộ vai trò trưởng nhóm Phạm Văn Chí trên bìa, Phụ lục A và slide 1. Chí chủ trì từ thiết kế nghiên cứu đến nghiệm thu và bảo vệ.
+
+## Đối soát triển khai 14/12/2026
+
+- [x] Tái tính trung vị từ CSV, kiểm tra độ nhạy P09/T09 và biên dịch 37 trang, 22 slide.
+- [ ] Đối soát bí danh PR-101–103, cách tính tứ phân vị và thu phiên người sau khi được duyệt.

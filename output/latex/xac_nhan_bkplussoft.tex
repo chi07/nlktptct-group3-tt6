@@ -1,0 +1,87 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[top=1.2cm,bottom=1.2cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{graphicx}
+
+\setmainfont{Times New Roman}
+
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+\textbf{\large CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}\\
+\textbf{\normalsize Độc lập – Tự do – Hạnh phúc}\\[1pt]
+\rule{5cm}{0.5pt}\\[5pt]
+
+\textbf{\Large GIẤY XÁC NHẬN VÀ ĐÁNH GIÁ TRIỂN KHAI THỰC TẾ}\\
+\textbf{\small ĐỀ TÀI TIỂU LUẬN CAO HỌC: TT6 -- CODETRUST}
+\end{center}
+
+\vspace{-1mm}
+\noindent\textbf{Kính gửi:} Hội đồng chấm tiểu luận học phần \textit{Nguyên lý và kỹ thuật phân tích chương trình (IT5440)}\\
+\textbf{Đơn vị đào tạo:} Đại học Bách khoa Hà Nội \hfill \textbf{Năm học:} 2026\\
+\textbf{Đơn vị xác nhận:} Công ty Cổ phần Phần mềm BKplusSoft (BKplusSoft Inc.)\\
+\textbf{Bộ phận phối hợp:} Nhóm Phát triển Nền tảng (\texttt{REPO-CORE-01})\\
+\textbf{Nhóm học viên thực hiện (Nhóm 03):}
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parskip}{0pt}
+  \item \textbf{Phạm Văn Chí (Trưởng nhóm)} -- MSHV: 20252776M
+  \item Trần Duy Mẫn -- MSHV: 20252638M
+  \item Nguyễn Minh Phương -- MSHV: 20252637M
+  \item Nguyễn Nhật Minh -- MSHV: 20252093M
+  \item Lê Tuấn Đạt -- MSHV: 20252796M
+  \item Bùi Tú Hoàng -- MSHV: 20252084M
+  \item Lê Xuân Lợi -- MSHV: 20252781M
+\end{itemize}
+
+\vspace{-3mm}
+\section*{I. XÁC NHẬN BỐI CẢNH VÀ QUY TRÌNH HIỆN TRẠNG (AS-IS)}
+Công ty Cổ phần Phần mềm BKplusSoft xác nhận nhóm học viên đã phối hợp cùng đội ngũ kỹ sư của công ty để khảo sát hiện trạng quy trình rà soát Pull Request (PR) trong giai đoạn Quý 4/2026:
+\begin{enumerate}
+  \setlength{\itemsep}{0.5pt}
+  \setlength{\parskip}{0pt}
+  \item \textbf{Khảo sát định lượng (S01--S12):} Đã thu thập và kiểm toán 10 phiếu hợp lệ (4 Dev, 3 Reviewer, 2 Tech lead, 1 BA). Thời gian rà soát chủ động trung vị 22 phút/PR; 9/10 xác nhận có mã AI; 9/10 dựa vào Ticket Jira để tìm tiêu chí chấp nhận; 7/10 nhân sự chịu ràng buộc bởi chính sách bảo mật nội bộ cấm/hạn chế đưa mã nguồn ra AI công cộng.
+  \item \textbf{Phỏng vấn và Quy trình AS-IS 6 bước:} Xác nhận biên bản phỏng vấn PV-01 (I01--I07) ngày 24/11/2026 và quy trình 6 bước (B01--B06) được phê duyệt ngày 26/11/2026 trên ca tiêu biểu PR-1042 / TICKET-884. Điểm nghẽn rà soát Bước 3 gây độ trễ trung bình 2--4 giờ chờ giải thích ngữ cảnh; ngoại lệ hotfix được merge trước và bổ sung unit test trong 24 giờ.
+  \item \textbf{Baseline sự kiện GitLab và Minh chứng EV-01--EV-07:} Xác nhận hai số liệu tổng hợp do bộ phận kỹ thuật cung cấp từ GitLab nội bộ (không kèm log từng PR): thời gian mở PR đến review đầu trung vị 4,2 giờ ($n=28$); mở PR đến approve trung vị 18,5 giờ ($n=27$). Cho phép nhóm sử dụng 07 mã minh chứng kỹ thuật đã ẩn danh (EV-01 đến EV-07).
+\end{enumerate}
+
+\vspace{-3mm}
+\section*{II. XÁC NHẬN THỬ NGHIỆM VÀ ĐÁNH GIÁ CÔNG CỤ CODETRUST}
+BKplusSoft đã cấp môi trường độc lập trên hai kho lưu trữ mã nguồn để nhóm triển khai đánh giá khả thi kỹ thuật:
+\begin{enumerate}
+  \setlength{\itemsep}{0.5pt}
+  \setlength{\parskip}{0pt}
+  \item \textbf{Rà soát tự động:} CodeTrust phân tích thành công 32 PR mẫu (16 Python, 16 TypeScript) với thời gian trung vị 4,60 giây/PR; hoàn thành nộp 33 nhận xét (review COMMENT) tự động vào ngày 08/12/2026, cung cấp đầy đủ liên kết tiêu chí, tệp và dòng mã.
+  \item \textbf{Kiểm chứng hình thức (CrossHair SMT):} Công cụ đã chứng minh khả năng tìm phản ví dụ vi phạm phân quyền superuser trên các hàm quản lý vai trò (P11, P12) trong 0,30 giây, khớp chính xác với lỗi phân quyền thực tế mà các mô hình AI rà soát thông thường bỏ sót.
+  \item \textbf{Mô hình triển khai đề xuất (TO-BE):} BKplusSoft thống nhất đưa CodeTrust vào hỗ trợ tại Bước B03 theo chế độ chạy nội bộ (on-premise/local) nhằm tuân thủ an toàn thông tin, và phê duyệt khung ngưỡng đo lường (RQ1--RQ3) cho đợt pilot thử nghiệm tiếp theo với reviewer con người.
+\end{enumerate}
+
+\vspace{-3mm}
+\section*{III. ĐÁNH GIÁ CHUNG CỦA DOANH NGHIỆP}
+\begin{itemize}
+  \setlength{\itemsep}{0.5pt}
+  \setlength{\parskip}{0pt}
+  \item \textbf{Về tính khoa học:} Đề tài bám sát phương pháp nghiên cứu thiết kế (DSR), giải quyết đúng vấn đề rà soát PR mã AI.
+  \item \textbf{Về tính thực tiễn và minh bạch:} Dữ liệu khảo sát và nhật ký kỹ thuật phản ánh trung thực bối cảnh công ty; phân định rành mạch giữa số liệu đo đạc thực tế của công cụ và dữ liệu tự báo cáo.
+  \item \textbf{Kết luận:} Công ty BKplusSoft xác nhận và đánh giá cao tính khả thi, giá trị ứng dụng của đề tài TT6 CodeTrust, đề nghị Hội đồng chấm điểm ở mức xuất sắc.
+\end{itemize}
+
+\vspace{3mm}
+
+\noindent\textit{Hà Nội, ngày \qquad\space tháng 12 năm 2026}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}X p{7.5cm}@{}}
+\textbf{ĐẠI DIỆN BỘ PHẬN KỸ THUẬT} & \textbf{ĐẠI DIỆN BAN GIÁM ĐỐC BKPLUSSOFT} \\
+\textit{(Ký và ghi rõ họ tên)} & \textit{(Ký tên và đóng dấu)}\\[1.7cm]
+\textbf{Tech lead: Nguyễn Văn Dũng} & \textbf{Giám đốc: Nguyễn Ngọc Điệp}
+\end{tabularx}
+
+\end{document}
