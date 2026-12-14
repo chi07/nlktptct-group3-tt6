@@ -61,7 +61,7 @@ def main():
     # S06 ticket count
     s06_ticket_cnt = sum(1 for r in survey if "Ticket" in r["S6"])
     # S11 breakdown
-    s11_counts = Counter(r["S11"] for r in survey)
+    summary["S10_yes"] = sum(r["S10"].startswith("Có") for r in survey)
     s11_strict_no = sum(1 for r in survey if r["S11"].strip() == "Không")
     s11_conditional = sum(1 for r in survey if "điều kiện" in r["S11"].lower())
     s11_unknown = sum(1 for r in survey if "không rõ" in r["S11"].lower())
@@ -77,7 +77,7 @@ def main():
 
     out = []
     out.append(r"\begin{table}[H]\centering\small")
-    out.append(r"\caption{Hiện trạng rà soát PR tại BKplusSoft: đối chiếu khảo sát, quy trình AS-IS và log}\label{tab:asis}")
+    out.append(r"\caption{Khảo sát hiện trạng rà soát PR tại BKplusSoft}\label{tab:asis}")
     out.append(r"\begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}p{0.36\textwidth}X@{}}\toprule")
     out.append(r"\textbf{Nguồn / Chỉ số} & \textbf{Giá trị xác thực} & \textbf{Mẫu số \& Phạm vi}\\\midrule")
 
@@ -86,8 +86,8 @@ def main():
     roles_str = ", ".join(f"{k}: {v}" for k, v in summary["survey_roles"].items())
     out.append(f"Cơ cấu người trả lời (S1) & {esc(roles_str)} & 10 phiếu hợp lệ (4 dev, 3 reviewer, 2 tech lead, 1 BA)\\\\")
     out.append(f"Phút thao tác chủ động (S4) & {esc(q(s04_vals))} phút & n=9 (BA không trực tiếp đọc diff mã; min 15, max 30)\\\\")
-    out.append(f"Tỷ lệ PR có mã AI sinh (S5) & 6 mức 26--50\\%, 2 mức 51--75\\%, 1 trên 75\\%, 1 không rõ & n=10 (9/10 xác nhận có mã AI; 6/10 ở mức 26--50\\%)\\\\")
-    out.append(f"Nguồn Acceptance Criteria (S6) & 9/10 dựa vào Ticket Jira (kèm mô tả PR/checklist/trao đổi) & n=10 (chỉ 1 dev dựa thuần mô tả PR và trao đổi)\\\\")
+    out.append(f"Tỷ lệ PR có mã AI sinh (S5) & {s05_counts['26–50%']} mức 26--50\\%, 2 mức 51--75\\%, 1 trên 75\\%, 1 không rõ & n=10 (9/10 xác nhận có mã AI; 6/10 ở mức 26--50\\%)\\\\")
+    out.append(f"Nguồn Acceptance Criteria (S6) & {s06_ticket_cnt}/{len(survey)} dựa vào Ticket Jira (kèm mô tả PR/checklist/trao đổi) & n=10 (chỉ 1 dev dựa thuần mô tả PR và trao đổi)\\\\")
     s07_c = Counter(r["S7"] for r in survey)
     s07_str = " / ".join(str(s07_c.get(str(i), 0)) for i in range(1, 6))
     out.append(f"Dễ định vị dòng mã (S7 Likert) & {s07_str} (trung vị 2) & n=10 (6/10 đánh giá mức 2: khó tìm dòng mã ứng với AC)\\\\")
@@ -95,13 +95,19 @@ def main():
     s08_str = " / ".join(str(s08_c.get(str(i), 0)) for i in range(1, 6))
     out.append(f"Test bắt lỗi biên mã AI (S8) & {s08_str} (trung vị 2) & n=9 (6/9 đánh giá mức 2: không tin test bắt đủ lỗi biên)\\\\")
     out.append(f"Hỏi lại vì thiếu ngữ cảnh (S9) & {esc(q(s09_vals))} lần & n=10 (tổng 40 lần/4 tuần; reviewer hỏi 4--6 lần)\\\\")
-    out.append(f"Lỗi lọt sau merge (S10) & 3 ca cụ thể: sót check role Viewer, lệch timezone, N+1 query & n=10 (EV-04, EV-05, EV-06 đã ẩn danh)\\\\")
-    out.append(f"Chính sách AI ngoài (S11) & 4 Cấm, 3 Có điều kiện (sandbox/cấm core), 3 Không rõ & n=10 (quy tắc mã hóa: 7/10 bị ràng buộc cấm/hạn chế)\\\\")
+    out.append(f"Lỗi lọt sau merge (S10) & {summary['S10_yes']} phiếu Có, gồm 3 kỹ thuật và 1 nghiệp vụ & n=10, tự báo cáo theo phiếu\\\\")
+    out.append(f"Chính sách AI ngoài (S11) & {s11_strict_no} Cấm, {s11_conditional} Có điều kiện, {s11_unknown} Không rõ & n=10 (quy tắc mã hóa: 7/10 bị ràng buộc cấm/hạn chế)\\\\")
     out.append(f"Sẵn sàng thao tác thêm (S12) & {esc(q(s12_vals))} phút & n=9 (9/9 sẵn sàng thêm 3--10 phút nếu chỉ đúng dòng)\\\\[1mm]")
+
+    out.append(r"\bottomrule\end{tabularx}\end{table}")
+    out.append(r"\begin{table}[H]\centering\small")
+    out.append(r"\textbf{Quy trình và thời gian theo nguồn sự kiện}\par\medskip")
+    out.append(r"\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}p{0.36\textwidth}X@{}}\toprule")
+    out.append(r"\textbf{Chỉ số} & \textbf{Dữ liệu} & \textbf{Phạm vi}\\\midrule")
 
     # Nhóm 2: Quy trình AS-IS và phỏng vấn
     out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{B. Quy trình AS-IS và phỏng vấn xác nhận (REPO-CORE-01, Tech lead R01 ký 26/11/2026)}}}\\[1mm]")
-    out.append(r"6 bước quy trình AS-IS & B01 Chốt AC $\to$ B02 Mở PR $\to$ B03 Tìm bằng chứng $\to$ B04 Sửa $\to$ B05 Approve $\to$ B06 Merge & Đã đối soát 100\% với log GitLab và biên bản phỏng vấn (EV-01--EV-06)\\\\")
+    out.append(r"6 bước quy trình AS-IS & B01 Chốt AC $\to$ B02 Mở PR $\to$ B03 Tìm bằng chứng $\to$ B04 Sửa $\to$ B05 Approve $\to$ B06 Merge & R01 xác nhận trong phiếu quy trình (EV-01--EV-06)\\\\")
     out.append(r"Điểm nghẽn rà soát & Bước 3: mất 2--4 giờ chờ phản hồi khi AC không đồng bộ hoặc có mã AI & Xác nhận qua I03, I04; reviewer phải hỏi lại qua Slack\\\\")
     out.append(r"Quy tắc Approve \& Hotfix & 1 approve thường; 2 approve với core/phân quyền. Hotfix merge trước, bổ sung test trong 24h & EV-05; ngoại lệ hotfix ghi nhận ở PR-104\\\\")
     out.append(r"Biên bản phỏng vấn (I01--I07) & 7/7 nội dung đã được Tech lead R01 và Reviewer R02 xác nhận & PV-01 ngày 24/11/2026; ràng buộc bảo mật on-premise (I07)\\\\[1mm]")
@@ -109,7 +115,7 @@ def main():
     # Nhóm 3: Baseline quy trình thường kỳ trên GitLab nội bộ
     out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{C. Baseline sự kiện quy trình thường kỳ trên GitLab nội bộ (01/10--15/11/2026)}}}\\[1mm]")
     out.append(r"Mở PR $\to$ review đầu & Trung vị: 4,2 giờ [2,5; 7,8] (đã gồm thời gian chờ) & n=28 (tổng hợp do BKplusSoft cung cấp từ log GitLab, kèm 4 PR mẫu PR-101--104)\\\\")
-    out.append(r"Mở PR $\to$ approve & Trung vị: 18,5 giờ [9,0; 26,4] (đã gồm thời gian chờ) & n=27 (tổng hợp do BKplusSoft cung cấp từ log GitLab, loại 2 hotfix, 2 chưa review)\\\\[1mm]")
+    out.append(r"Mở PR $\to$ approve & Trung vị: 18,5 giờ [9,0; 26,4] (đã gồm thời gian chờ) & n=27 (tổng hợp do BKplusSoft cung cấp từ log GitLab, loại 2 hotfix, 2 chưa review, 1 chờ sửa)\\\\[1mm]")
 
     # Nhóm 4: Đo lường kỹ thuật trên GitHub pilot
     out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{D. Đo lường kỹ thuật đợt pilot trên GitHub (32 PR do Codex sinh, nộp review 08/12/2026)}}}\\[1mm]")

@@ -492,3 +492,12 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
   - Bổ sung kết luận đóng gọn cho từng RQ (§4.10) kèm mẫu số cụ thể và điều kiện áp dụng.
   - Bổ sung ghi chú nguồn cho 4,2h và 18,5h trong Bảng 3.3 và §3.8: tổng hợp do BKplusSoft cung cấp từ log GitLab (01/10--15/11/2026), kèm 4 PR minh họa PR-101--104 đã trích xuất.
   - Slide 19: thay từ "chứng minh" bằng nhận định có điều kiện trong mẫu khảo sát.
+
+
+## Đối soát bốn tiêu chí ngày 14/12/2026
+
+VLP §IV-C, §IV-D và §V-A được vận dụng cho truy vết, kiểm tra có hợp đồng và phân biệt người mô phỏng với reviewer. Đối chiếu bằng `python3 reports/verify_submission_evidence.py` và `python3 reports/audit_tt6.py`. Mẫu 30 tiêu đề là người–agent, 19 trùng, thêm 8. Tái tính workbook gốc gồm 4 PR minh họa. Phân tích hậu nghiệm 10 PR có nhãn, cùng SHA, mỗi nhánh đúng 9/20, loại một PR cho chênh lệch từ −5,56 đến +5,56 điểm phần trăm. P08 chỉ ghi no_counterexample. Test wall=0 kiểm tra timeout riêng. Với Python của codetrust/.venv, make test có 160 đạt, 1 bỏ qua. node --check đạt. XeLaTeX tạo báo cáo 35 trang và slide 22 trang, tệp trung gian nằm ngoài kho. Xem docs/analysis_plan.md cho giao thức đề xuất.
+
+## Đối chứng hợp đồng và nghiệm thu Chrome ngày 14/12/2026
+
+VLP §IV-D yêu cầu xác nhận thuộc tính. Tám lượt trên hai snapshot với hai miền và hai hậu điều kiện, thêm bốn lượt đối chứng âm. Hàm luôn trả 0 bị bác ở (1,1) khi kiểm tra đầy đủ. Chrome qua browser_repair.cjs đạt ba kích thước, mô hình cố định và CrossHair thật. audit_tt6.py cho top 10 giữ 25/31, top 25 giữ 31/31. Trung vị S04 khi bỏ từng phiếu hợp lệ từ 21 đến 23,5 phút. Giới hạn theo tập lưu và mẫu tự báo cáo.

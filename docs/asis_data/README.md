@@ -9,9 +9,11 @@ Sinh `output/latex/asis_results.tex` (đã \input trong report.tex) và `summary
 | Tệp | Nguồn | Trạng thái |
 |---|---|---|
 | `metrics_api-*.json` | `python3 docs/asis_metrics.py BKplusSoftInc/<repo>` | **đã có** — hai kho pilot, 10/12/2026 |
-| `survey.csv` | Xuất Forms, tên cột S1..S12 theo `docs/asis_survey.md` | chờ BKplusSoft phát phiếu |
-| `interviews.csv` | Biên bản theo `docs/asis_interviews.md` | chờ 3 cuộc phỏng vấn + xác nhận đầu mối |
+| `survey.csv` | Workbook, trang Phieu, tên cột S1..S12 theo `docs/asis_survey.md` | 10 phiếu hợp lệ, 12 lời mời |
+| `interviews.csv` | Biên bản theo `docs/asis_interviews.md` | PV-01, 7 mục |
 
 Lưu ý về metrics hiện có: hai kho là kho pilot tạo theo yêu cầu (32 PR sinh
 trong 7 phút). Các chỉ số thời gian review phản ánh đợt sàng lọc nộp review
-ngày 10/12, không phải quy trình review thường kỳ của doanh nghiệp.
+ngày 08/12, không phải quy trình review thường kỳ của doanh nghiệp.
+
+Đối chiếu workbook nguồn bằng `python3 reports/audit_tt6.py`. Giữ nguyên bản nhận từ doanh nghiệp. Ưu tiên tab Phieu cho S05 (6/10 mức 26–50%), S06 (9/10 dùng ticket), S10 (4 phiếu Có gồm 1 nghiệp vụ), S11 (4 cấm, 3 có điều kiện, 3 không rõ). Tab Tong hop và ghi chú phỏng vấn có số sơ bộ khác. Tứ phân vị S09 dùng phương pháp exclusive. Chỉ có 4 PR trích xuất để kiểm tra mốc thời gian.

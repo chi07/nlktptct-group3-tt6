@@ -618,3 +618,14 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Đã tiếp nhận và đối soát đầy đủ dữ liệu từ doanh nghiệp: phiếu quy trình 6 bước có chữ ký xác nhận của Tech lead R01 (26/11/2026, EV-01--EV-07) và workbook 10 phiếu khảo sát (R01--R10, 7 mục phỏng vấn, 28/27 PR baseline GitLab).
 - [x] Xuất `docs/asis_data/survey.csv`, `interviews.csv`, `process_steps.csv`, lập `docs/evidence_catalog.md` và cập nhật `docs/asis_ingest.py`.
 - [x] Cập nhật toàn bộ báo cáo §3.6--3.8, Bảng 3.2, Bảng 3.3, Hình 3.1 và các Slide 9, 10, 11, 16, 18, 19, 20. Biên dịch XeLaTeX thành công không lỗi (report 35 trang, slides 22 trang).
+
+
+## Đối soát bốn tiêu chí ngày 14/12/2026
+
+- [x] TC1–4 đối soát người–agent, workbook nguồn, timeout worker và độ nhạy theo PR. Đã đồng bộ PDF chính thức.
+- [ ] Xin log GitLab đủ 32 PR và xác nhận giao thức trước khi đo người. Bổ sung lượt người sàng lọc độc lập nếu được bố trí.
+
+## Đối chứng hợp đồng và nghiệm thu Chrome ngày 14/12/2026
+
+- [x] Kiểm tra độ sâu tìm kiếm, độ nhạy khảo sát, vòng sửa qua Chrome và 12 lượt đối chứng hợp đồng.
+- [ ] Đối chiếu toàn bộ baseline khi có log 32 PR. Giao thức đo người vẫn là dự thảo.
