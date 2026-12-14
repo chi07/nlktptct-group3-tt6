@@ -9,10 +9,10 @@ Mở [báo cáo tích hợp mới nhất](bkplussoft_codetrust_pilot_report.md) 
 | Bảng đối chiếu theo PR | [Ma trận](codetrust-ai-comparison/comparison.md) |
 | Oracle | [Nhãn độc lập 1](codetrust-ai-comparison/oracle-r1.json), [nhãn độc lập 2](codetrust-ai-comparison/oracle-r2.json), [phân xử](codetrust-ai-comparison/oracle-adjudication.json), [kết quả chấm](codetrust-ai-comparison/oracle-scores.json) |
 | Theo dõi vận hành | [Đối chiếu sau sàng lọc](operation-evidence/followup-replay.json), [script đo lại](operation-evidence/measure_followup.py) |
-| Nộp review sàng lọc (10/12) | [Kết quả 33 review COMMENT trên 32 PR](operation-evidence/review-submit.json), [script nộp](operation-evidence/submit_reviews.py) |
+| Nộp review sàng lọc (08/12) | [Kết quả 33 review COMMENT trên 32 PR](operation-evidence/review-submit.json), [script nộp](operation-evidence/submit_reviews.py) (rà soát tổng hợp 10/12) |
 | Chuỗi quyết định từng PR | [decision-log.csv](operation-evidence/decision-log.csv) — head SHA, oracle, sàng lọc, ms xác minh, mã review |
 | Log nghiệm thu qua API | [reports/acceptance/](../reports/acceptance/README.md) — luồng đầy đủ trên PR #11 và PR mẫu |
-| Panel agent 48 phiên (10/12) | [Thiết kế và kết quả](../reports/agent_panel/README.md) |
+| Panel agent 48 phiên (08/12) | [Thiết kế và kết quả](../reports/agent_panel/README.md) (rà soát tổng hợp 10/12) |
 | Giao thức đo | [Protocol](codetrust-ai-comparison/protocol.md) |
 | Script | [Chấm oracle](codetrust-ai-comparison/score_oracle.py), [chạy CodeTrust](codetrust/run_bkplus_pilot.py), [chạy VLP](codetrust/run_ai_comparison_vlp.py), [tạo ca tổng hợp](codetrust/ai_pilot_controls.py) |
 

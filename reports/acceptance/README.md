@@ -8,7 +8,7 @@ Ba kịch bản đã chạy (10/12/2026), mỗi log ghi phiên bản môi trư�
 
 | Log | Đối tượng | Kết quả |
 |---|---|---|
-| `acceptance-log-sample.*` | PR mẫu `clamp.py` (`GET /api/sample/repair`), hợp đồng `post: __return__ <= hi` | `counterexample` (230 ms), rồi đi tiếp **vòng sửa đầy đủ**: `repair/propose` (LLM cục bộ qwen3.6) → `repair/apply` → phiên con → xác nhận lại → chạy lại kiểm tra. Kiểm tra lại trên snapshot mới **vẫn `counterexample`** — phiên con bắt được bản sửa chưa đủ |
+| `acceptance-log-sample.*` | PR mẫu `clamp.py` (`GET /api/sample/repair`), hợp đồng `post: __return__ <= hi` | `counterexample` (159,6 ms), rồi đi tiếp **vòng sửa đầy đủ**: `repair/propose` (LLM cục bộ qwen3.6) → `repair/apply` → phiên con → xác nhận lại → chạy lại kiểm tra. Kiểm tra lại trên snapshot mới **vẫn `counterexample`** (352,9 ms) — phiên con bắt được bản sửa chưa đủ |
 | `acceptance-log-github-pr11.*` | PR #11 `BKplusSoftInc/api-python-codebase` (P11, nhập từ GitHub, 64 mệnh đề), hợp đồng trên `name()` | `error` — CrossHair kết thúc bất thường vì `name()` phụ thuộc `core`, `endpoints.user_crud` không có trong snapshot 2 tệp |
 | `acceptance-log-ts-pr11.*` | PR #11 `BKplusSoftInc/api-typescript-codebase` (T11) | Nhập + phân tích chạy được; gắn hợp đồng vào mệnh đề `.ts` bị từ chối ("phải nằm trong hàm cấp module") — kiểm chứng CrossHair chỉ hỗ trợ Python |
 

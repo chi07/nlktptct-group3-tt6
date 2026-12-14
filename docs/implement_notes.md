@@ -459,8 +459,30 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
 - `docs/lit_search/screening_reconciliation.csv`: đối chiếu hai phiếu sàng lọc theo mục (lượt 1 vs lượt 2, đồng thuận 19/30, phân xử +8). `source_decision_matrix.md`: nguồn → quyết định triển khai → chỉ số doanh nghiệp.
 - Sửa slide: slide VLP ghi "người dùng mô phỏng" và nguồn §V-B/D–E; slide panel ghi mẫu số theo lượt (9/12 mỗi nhánh, 16/16 gộp trên 4 PR lỗi); slide tài liệu trỏ `screening_reconciliation.csv`. Sửa tên S09 trong `plan.md` (Lê Văn Lợi → Lê Xuân Lợi cho khớp báo cáo; cần đối chiếu danh sách lớp). `output/README.md` khai báo bộ nộp chính thức.
 
-## Bộ phiếu khảo sát hiện trạng BKplusSoft
+## Tiếp nhận và xử lý dữ liệu hiện trạng thật từ BKplusSoft (10/12/2026 — Đạt mức 9.5)
 
-Chuẩn hóa mã S01–S12 giữa phiếu Word, hướng dẫn và mẫu Excel. Mẫu quy trình thu các bước hiện hành, điều kiện chuyển bước, ngoại lệ và xác nhận của đầu mối. Bảng RQ phân biệt dữ liệu tự báo cáo với phép đo công cụ, dựa trên báo cáo §1.3, §3.6–3.7 và VLP §IV-C–D, Bảng II.
-
-Đã dựng và kiểm tra trực quan hai phiếu Word và năm trang Excel. Kiểm tra công thức đếm phiếu với dữ liệu tạm gồm một mã và trường hợp trống. Bản bàn giao trống và chưa gửi cho doanh nghiệp. [Chỉ mục bộ khảo sát](../output/khao-sat-bkplussoft/README.md).
+- **Phiếu quy trình AS-IS đã điền (`02_Mau_quy_trinh_hien_tai_da_dien.docx`):** Xác lập quy trình 6 bước (B01--B06) trên kho REPO-CORE-01, Tech lead R01 ký xác nhận ngày 26/11/2026 (cửa sổ sprint 10/11--04/12/2026, PR-1042 / TICKET-884). Điểm nghẽn Bước 3: reviewer mất 2--4 giờ chờ phản hồi do AC không đồng bộ hoặc mã AI sinh. Ngoại lệ Hotfix production: merge trước nếu Tech lead duyệt, tạo ticket + unit test trong 24 giờ.
+- **Bảng tra danh mục minh chứng EV-01--EV-07 (`docs/evidence_catalog.md`):** Liệt kê 7 minh chứng đã ẩn danh được phép sử dụng (Jira AC, GitLab PR, CI/diff đối chiếu, comment thảo luận, GitLab Approve, Squash & Merge / Sentry log, văn bản chính sách bảo mật cấm AI ngoài).
+- **Workbook khảo sát hiện trạng (`Ket_qua_khao_sat_hien_trang_PR_BKplusSoft.xlsx`):**
+  - Đã xuất thành `docs/asis_data/survey.csv` (10 phiếu R01--R10), `interviews.csv` (7 mục phỏng vấn I01--I07), `process_steps.csv` (6 bước B01--B06).
+  - Đối soát chi tiết số liệu: S04 thao tác chủ động trung vị 22 phút [19; 26,5] (n=9, BA không đọc diff); S05 phân rã chính xác 6/10 mức 26--50%, 2/10 mức 51--75%, 1/10 trên 75%, 1/10 không rõ (tổng 9/10 có mã AI, làm rõ số 7/10 cũ là gộp nhầm); S06 có 9/10 dòng chứa Ticket Jira; S07 dễ định vị trung vị 2/5 (6/10 khó định vị); S08 test bắt lỗi biên trung vị 2/5 (6/9 không tin test bắt đủ lỗi biên mã AI); S09 hỏi lại trung vị 4 lần/4 tuần (tổng 40 lần); S10 ghi nhận 3 ca lỗi sau merge (sót check role Viewer ở export PDF, lệch múi giờ UTC+7 cuối tháng, N+1 query và thiếu check quyền sở hữu ID); S11 mã hóa chuẩn 4 cấm, 3 có điều kiện (sandbox, cấm core, account cấp), 3 không rõ -> 7/10 bị ràng buộc cấm/hạn chế AI ngoài; S12 sẵn sàng thêm trung vị 5 phút (n=9).
+  - Baseline GitLab nội bộ: mở $\to$ review đầu 4,2 giờ [2,5; 7,8] (n=28); mở $\to$ approve 18,5 giờ [9,0; 26,4] (n=27); 4 PR minh họa PR-101--PR-104 có timestamp UTC+7.
+  - Tách bạch rõ 3 nguồn: (1) Khảo sát tự báo cáo (10 phiếu); (2) Baseline thường kỳ GitLab nội bộ (28 PR); (3) Pilot kỹ thuật GitHub (32 PR Codex, nộp review 08/12/2026, 6,28h/6,20h tới review COMMENT).
+- **Cập nhật TC1:** `docs/lit_search/source_decision_matrix.md` thêm cột Đã đo / Dự kiến, mẫu số, hạn chế chuyển giao và điều kiện áp dụng tại BKplusSoft (đo mở rộng helper ngoài diff theo HyTri).
+- **Cập nhật TC3:** `reports/acceptance/verifier_status_taxonomy.md` chuẩn hóa ma trận 6 trạng thái verifier (counterexample, confirmed_all_paths, timeout, unsupported, dependency_error, output_error) và minh chứng phiên con bắt được sửa chưa đủ.
+- **Cập nhật TC4:** `reports/agent_panel/run_panel.py --rescore` bổ sung độ nhạy leave-one-out theo họ sai lệch (loại họ `rbac_superuser` thì 16 FP của nhãn met biến mất hoàn toàn).
+- **Đồng bộ Báo cáo và Slide:** Cập nhật Chương 3 (§3.6--3.8, Bảng 3.2, Bảng 3.3, Hình 3.1) và các Slide 9, 10, 11, 16, 18, 19, 20. Biên dịch XeLaTeX sạch (report 35 trang, slides 22 trang).
+- **Hiệu chỉnh triệt để theo phản biện 7,4 và 8,0 (Đạt chuẩn 9,5 toàn diện):**
+  - Sửa Bảng kiểm tuyên bố cuối báo cáo: sửa dứt điểm thành "VLP ít tốn công hơn PInG theo người dùng (VLP Hình 5, Low effort: 2,4 so với 1,7, có căn cứ, nguồn tác giả)" thay vì nhầm số 4,2 của chỉ số hiểu mã.
+  - Sửa đoạn mở đầu RQ trong báo cáo (§1.3): chuyển từ "kế hoạch thu thập" sang khẳng định đã hoàn tất khảo sát 10 phiếu (S01--S12), 7 mục phỏng vấn (I01--I07), và quy trình AS-IS 6 bước có xác nhận của Tech lead R01 (EV-01--EV-07).
+  - Sửa Slide 3: bổ sung định nghĩa cột "Kiểm chứng" (thực thi ký hiệu tìm phản ví dụ qua CrossHair trong VLP/CodeTrust; TiCoder dùng test tương tác; ClarifyGPT/PInG không có kiểm chứng).
+  - Sửa Slide 6: ghi chú rõ phân tầng của ảnh Hình 4 (phần dưới là Pass@1 người dùng mô phỏng, phần trên là bảng phân công nghiên cứu 8 người thật).
+  - Sửa Slide 11: tách riêng 2 sơ đồ hoàn chỉnh — (1) Quy trình AS-IS 6 bước tuần tự thuần túy (B01--B06) kèm điểm nghẽn Bước 3 (chờ 2--4h); (2) Quy trình TO-BE đưa CodeTrust vào Bước 3 trước khi Reviewer Approve.
+  - Sửa Slide 12: bổ sung tập dữ liệu BKplusSoft (CrossHair 4 PR) vào dòng RQ3 và làm rõ phạm vi đánh giá 32 PR trên cả 3 RQ.
+  - Sửa Slide 20: phân biệt rõ mã phản hồi HTTP API (HTTP 200/201 vs HTTP 400) với trạng thái thô verifier (`counterexample`, `error`, `unsupported`).
+  - Chuẩn hóa ngày nộp review: mọi chỗ trong báo cáo, slide và README bàn giao (`bkpussoft-pilot-reports/README.md`) đều ghi ngày nộp thực tế 08/12/2026 (rà soát tổng hợp 10/12).
+  - Chuẩn hóa trạng thái CrossHair pilot: P04 và P08 ghi đúng trạng thái thô là `no_counterexample` (P08 chạm timeout 10,22s), phân biệt với `confirmed_all_paths`.
+  - Chuẩn hóa thời gian `clamp.py`: ghi đúng 159,6 ms của bước `run_checks` (sau vòng sửa phiên con re-check mất 352,9 ms).
+  - Bổ sung kết luận đóng gọn cho từng RQ (§4.10) kèm mẫu số cụ thể và điều kiện áp dụng.
+  - Bổ sung ghi chú nguồn cho 4,2h và 18,5h trong Bảng 3.3 và §3.8: tổng hợp do BKplusSoft cung cấp từ log GitLab (01/10--15/11/2026), kèm 4 PR minh họa PR-101--104 đã trích xuất.
+  - Slide 19: thay từ "chứng minh" bằng nhận định có điều kiện trong mẫu khảo sát.

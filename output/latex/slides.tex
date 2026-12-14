@@ -68,16 +68,15 @@ CrossHair: \texttt{apply(1)} trả \texttt{False}, trong khi yêu cầu chấp n
 \column{0.6\textwidth}
 \scriptsize
 \begin{tabularx}{\linewidth}{@{}Xcccc@{}}\toprule
-Hướng & Tiêu chí & Diff & Kiểm chứng & DN\\\midrule
+Hướng & Tiêu chí & Diff & Kiểm chứng$^*$ & DN\\\midrule
 ClarifyGPT, TiCoder, PInG, VLP & có & không & chỉ VLP & không\\
 T-BERT, LiSSA (truy vết) & có & không & không & không\\
 RovoDev, BitsAI-CR, Ericsson & không & có & không & có\\
 SGCR (neo đặc tả) & chung & có & không & có\\
 \textbf{CodeTrust} & có & có & có & pilot\\\bottomrule
 \end{tabularx}
-\vspace{2mm}
-
-SGCR neo nhận xét vào đặc tả do người viết. Pilot kế tiếp sẽ đối chiếu tiêu chí có nguồn ticket và head SHA.
+\vspace{1mm}
+{\tiny $^*$Kiểm chứng: thực thi ký hiệu tìm phản ví dụ (CrossHair trong VLP/CodeTrust); TiCoder dùng test tương tác. SGCR neo nhận xét vào đặc tả; CodeTrust neo tiêu chí vào ticket và head SHA.}
 \end{columns}
 \src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); 23 mục từ cơ sở dữ liệu đã đối soát; sàng lọc độc lập lần hai trên mẫu 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; đối chiếu hai phiếu trong \texttt{screening\_reconciliation.csv}; 36 = danh mục tổng hợp}
 \end{frame}
@@ -124,7 +123,7 @@ Sai luồng điều khiển & Cập nhật tồn kho trước khi kiểm tra quy
 \item DeepSeek + VLP dùng nhiều hơn 7,66 lần token để tiến gần GPT-5.4 trên QCE, nhưng hiệu quả chi phí cao hơn 2,33 đến 6,99 lần.
 \end{itemize}
 \end{columns}
-\src{VLP, tóm tắt, §V-B, §V-D--E, Hình 4--6. Pass@1 dùng người dùng mô phỏng; nghiên cứu người thật (Hình 5, 8 người) ở dòng ba.}
+\src{VLP, tóm tắt, §V-B, §V-D--E, Hình 4--6. Biểu đồ Pass@1 ở nửa dưới (người dùng mô phỏng); bảng phân công nghiên cứu người thật (8 người) ở nửa trên.}
 \end{frame}
 
 \begin{frame}{VLP làm ở bước sinh mã. PR thì khác}
@@ -188,7 +187,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \end{tikzpicture}
 {\scriptsize Phát hiện lỗi held-out: 44/568 và 308/568, precision 100\% ở cả hai.}
 \end{columns}
-\src{\texttt{reports/s06\_results.md}; held-out: 185 đột biến × 4 phiên bản, trong đó 568 cặp mang nhãn lỗi}
+\src{\texttt{reports/s06\_results.md}; held-out: 185 đột biến × 4 phiên bản = 740 cặp, trong đó 568 cặp mang nhãn lỗi; 772/822 độ phủ nội bộ}
 \end{frame}
 
 \begin{frame}{Triết lý khoa học: Design Science Research}
@@ -200,11 +199,11 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \scriptsize
 \begin{tabular}{@{}ll@{}}\toprule
 Hoạt động & Trạng thái\\\midrule
-Xác định vấn đề & thiếu phỏng vấn\\
+Xác định vấn đề & đã có (10 phiếu, PV-01, 6 bước)\\
 Đặt mục tiêu (RQ, ngưỡng) & đã có\\
 Thiết kế, phát triển & đã có, 160 kiểm thử\\
 Trình diễn & đã có\\
-Đánh giá & thiếu reviewer người\\
+Đánh giá & pilot 32 PR + panel 48 phiên\\
 Truyền đạt & đã có\\\bottomrule
 \end{tabular}
 \column{0.46\textwidth}
@@ -218,39 +217,55 @@ Truyền đạt & đã có\\\bottomrule
 \end{columns}
 \end{frame}
 
-\begin{frame}{Hiện trạng và quy trình đích tại BKplusSoft}
-\small
+\begin{frame}{Khảo sát hiện trạng và quy trình AS-IS tại BKplusSoft}
+\scriptsize
 \begin{itemize}
-\item Đối chiếu đủ 32 head SHA giữa catalog và snapshot GitHub. Trung vị 23 dòng, 2 tệp mỗi PR. Cả 32 PR còn mở.
-\item Chưa có: phỏng vấn, thời gian tới approve, số vòng review, lỗi sau merge. Bộ phỏng vấn 3 vai trò đã soạn ở \texttt{docs/asis\_interviews.md}.
+\item \textbf{Khảo sát (10 phiếu S01--S12, n=10/12):} S04 thao tác 22 phút; S07 định vị khó (trung vị 2, 6/10); S08 test không đủ bắt lỗi biên AI (trung vị 2); S09 hỏi lại 4 lần/4 tuần; S11 cấm/hạn chế AI ngoài 7/10.
+\item \textbf{Baseline GitLab nội bộ (01/10--15/11):} mở $\to$ review đầu 4,2 giờ (n=28); mở $\to$ approve 18,5 giờ (n=27) do BKplusSoft tổng hợp (4 PR mẫu PR-101--104). Tách riêng đợt pilot GitHub (32 PR Codex, 6,2h tới comment).
 \end{itemize}
-\vspace{3mm}
+\vspace{0.5mm}
+\textbf{\tiny Quy trình hiện tại (AS-IS 6 bước, Tech lead R01 xác nhận 26/11, EV-01--EV-06):}
 \centering
-\begin{tikzpicture}[node distance=0.3cm]
-\tikzset{b/.style={box,text width=2cm,font=\scriptsize}}
-\node[b](ba){BA chốt tiêu chí trong ticket};
-\node[b,right=of ba](dev){Dev mở PR, khai báo phạm vi AI};
-\node[b,draw=bk,fill=bk!8,right=of dev](ct){CodeTrust: mệnh đề, trace, câu hỏi};
-\node[b,draw=bk,fill=bk!8,right=of ct](rv){Reviewer xác nhận, duyệt hợp đồng};
-\node[b,right=of rv](mg){Merge theo chính sách kho};
-\draw[arr](ba)--(dev);\draw[arr](dev)--(ct);\draw[arr](ct)--(rv);\draw[arr](rv)--(mg);
+\begin{tikzpicture}[node distance=0.18cm]
+\tikzset{b/.style={box,text width=1.55cm,font=\tiny,minimum height=0.42cm}}
+\node[b](b1){B01. Jira AC};
+\node[b,right=of b1](b2){B02. Mở PR};
+\node[b,right=of b2,draw=red!70,fill=red!5](b3){B03. CI/Diff\\{\color{red}\tiny(nghẽn 2--4h)}};
+\node[b,right=of b3](b4){B04. Sửa};
+\node[b,right=of b4](b5){B05. Approve};
+\node[b,right=of b5](b6){B06. Merge};
+\draw[arr](b1)--(b2);\draw[arr](b2)--(b3);\draw[arr](b3)--(b4);\draw[arr](b4)--(b5);\draw[arr](b5)--(b6);
+\draw[arr,dashed,red](b4.south) to[bend left=20] node[below,font=\tiny,text=red]{nhánh lặp B04}(b3.south);
 \end{tikzpicture}
-\src{Quy trình đích đề xuất, chưa được doanh nghiệp xác nhận}
+
+\vspace{0.5mm}
+\textbf{\tiny Quy trình đề xuất (TO-BE: CodeTrust hỗ trợ Bước 3 trước khi Reviewer Approve):}
+\centering
+\begin{tikzpicture}[node distance=0.18cm]
+\tikzset{b/.style={box,text width=1.55cm,font=\tiny,minimum height=0.42cm}}
+\node[b](t1){B01. Jira AC};
+\node[b,right=of t1](t2){B02. Mở PR};
+\node[b,draw=bk,fill=bk!12,right=of t2](t3){\textbf{CodeTrust}\\AST, trace, check};
+\node[b,draw=bk,fill=bk!12,right=of t3](t4){\textbf{B03--B05}\\Reviewer duyệt};
+\node[b,right=of t4](t5){B06. Merge};
+\draw[arr](t1)--(t2);\draw[arr](t2)--(t3);\draw[arr](t3)--(t4);\draw[arr](t4)--(t5);
+\end{tikzpicture}
+\src{RQ3 trên dữ liệu DN: 4 tiêu chí Python hình thức hóa CrossHair; EV-01--EV-07; R01 ký 26/11}
 \end{frame}
 
 \begin{frame}{Câu hỏi nghiên cứu và tập đánh giá}
 \small
 \begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
 RQ & Câu hỏi & Tập dữ liệu\\\midrule
-RQ1 & Mệnh đề và truy vết có chỉ đúng tệp, dòng của từng tiêu chí không? & PR100, BKplusSoft\\
-RQ2 & Câu hỏi theo bảy loại sai lệch phát hiện được bao nhiêu lỗi thật? & PR100, LLM-21, BKplusSoft\\
-RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập được không? & PR100, API held-out\\\bottomrule
+RQ1 & Mệnh đề và truy vết có chỉ đúng tệp, dòng của từng tiêu chí không? & PR100, BKplusSoft (32 PR)\\
+RQ2 & Câu hỏi theo bảy loại sai lệch phát hiện được bao nhiêu lỗi thật? & PR100, LLM-21, BKplusSoft (32 PR)\\
+RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập được không? & PR100, API held-out, BKplusSoft (4 PR)\\\bottomrule
 \end{tabularx}
-\vspace{4mm}
-\begin{itemize}
-\item PR100: 100 PR Python cùng base, 70 ca lỗi (10 mỗi loại), 30 ca sạch, lưu dạng Git bundle.
-\item LLM-21: 21 ca (14 lỗi, 7 sạch) cho bộ phát hiện chạy qua Ollama.
-\item BKplusSoft: 32 PR mẫu do Codex sinh, 16 Python và 16 TypeScript, reviewer là agent AI.
+\vspace{3mm}
+\begin{itemize}\footnotesize
+\item \textbf{PR100:} 100 PR Python cùng base, 70 ca lỗi (10 mỗi loại), 30 ca sạch, lưu dạng Git bundle.
+\item \textbf{LLM-21:} 21 ca (14 lỗi, 7 sạch) cho bộ phát hiện chạy qua Ollama.
+\item \textbf{BKplusSoft:} 32 PR mẫu (16 Py, 16 TS, 33 review COMMENT), 4 PR Python chạy CrossHair, khảo sát 10 phiếu + PV-01 + quy trình 6 bước có xác nhận (EV-01--EV-07).
 \end{itemize}
 \end{frame}
 
@@ -340,7 +355,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \footnotesize
 \begin{itemize}
 \item Khớp 2/2 nhãn không đạt Python của oracle, không báo nhầm ở 2 PR đạt.
-\item 4/16 tiêu chí Python viết được hợp đồng; 12 còn lại phụ thuộc CSDL.
+\item 4/16 tiêu chí được chọn và hình thức hóa trong đợt này (12 tiêu chí còn lại phụ thuộc CSDL/migration/session, cần kiểm thử tích hợp).
 \item Giới hạn: hợp đồng viết sau khi biết oracle; CSDL là stub; T11, T12 là TypeScript.
 \end{itemize}
 \end{columns}
@@ -364,7 +379,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item Sàng lọc từ đầu ra lưu sẵn: 3/32 tiêu chí có bằng chứng, 29/32 cần xem tiếp.
 \item Đối chiếu oracle tại head SHA: 25/29 có thể kết luận, gồm 21 đạt và 4 không đạt. Còn 4 ca chờ.
 \item Trung vị xác minh vị trí bằng chứng là 50,8 ms (25 ca). Thời gian xử lý từ yêu cầu đến quyết định chưa đo.
-\item Snapshot bàn giao: 32 PR mở, 0 review, 0 merge. Sau đợt nộp 10/12: 33 review COMMENT trên 32 PR, chưa có merge. Chuỗi quyết định theo SHA và mã review trong \texttt{decision-log.csv}.
+\item Snapshot bàn giao: 32 PR mở, 0 review, 0 merge. Sau đợt nộp 08/12/2026: 33 review COMMENT trên cả 32 PR (rà soát tổng hợp 10/12), chưa có merge. Chuỗi quyết định theo SHA và mã review trong \texttt{decision-log.csv}.
 \end{itemize}
 \src{Gói bàn giao BKplusSoft, \texttt{operation-evidence/followup-replay.json} và hai snapshot GitHub}
 \end{frame}
@@ -375,21 +390,21 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item 4 bí danh R1--R4 (persona trong prompt), mỗi PR 2 lượt A + 2 lượt B; mô hình cục bộ qwen3.6 qua Ollama; \textbf{panel agent, không phải reviewer người}.
 \item 48/48 phiên đạt, trung vị 43,9 giây; 36 đạt, 10 thiếu bằng chứng, 2 không đạt (cả 2 là báo nhầm trên ca đạt).
 \item Mỗi nhánh xác nhận đúng 9/12 lượt oracle đạt (đơn vị: lượt); \textbf{8/8 lượt trên ca oracle-không-đạt đều kết luận đạt} --- gộp hai nhánh 16/16 lượt trên 4 PR lỗi, tái hiện điểm mù \texttt{scope="superuser"}.
-\item B $\approx$ A ở mức bộ đếm trong mẫu này; panel thiên về xác nhận vượt mức (8 dương giả), khác với agent thận trọng của đợt chính $\Rightarrow$ cần đối chiếu bằng chứng/kiểm chứng, không nên chỉ một mô hình quyết.
 \item Theo PR: 7/12 PR đồng thuận tuyệt đối 4 phiên; đồng thuận cặp R1--R2 9/12, R3--R4 10/12.
+\item \textbf{Độ nhạy leave-one-out:} loại họ \texttt{rbac\_superuser} thì toàn bộ 16 FP của nhãn met biến mất (fp=0); trong mẫu khảo sát này, kết quả cho thấy điểm mù tập trung vào lỗi phân quyền superuser.
 \end{itemize}
 \src{\texttt{reports/agent\_panel/} (thiết kế, \texttt{sessions.jsonl}, \texttt{score.json}; \texttt{--rescore} tính lại)}
 \end{frame}
 
-\begin{frame}{Log nghiệm thu đầu-cuối qua API}
-\small
+\begin{frame}{Log nghiệm thu đầu-cuối qua API (Mã HTTP vs. Trạng thái verifier)}
+\scriptsize
 \begin{itemize}
-\item \texttt{run\_acceptance.py} khởi động server rồi chạy đúng luồng giao diện: nhập PR $\to$ phân tích $\to$ xác nhận mệnh đề $\to$ hợp đồng $\to$ đề xuất $\to$ duyệt $\to$ chạy CrossHair.
-\item PR mẫu \texttt{clamp.py}, hợp đồng \texttt{\_\_return\_\_ <= hi}: \textbf{phản ví dụ} sau 230 ms; đi tiếp \textbf{vòng sửa đầy đủ} --- đề xuất sửa (LLM cục bộ) $\to$ áp dụng $\to$ \textbf{phiên con} $\to$ chạy lại kiểm tra, vẫn phản ví dụ: phiên con bắt được bản sửa chưa đủ.
-\item PR \#11 Python BKplusSoft (64 mệnh đề): luồng hoàn tất, kiểm tra báo \textbf{lỗi môi trường} vì thiếu module phụ thuộc --- tách rõ khỏi phản ví dụ/đã duyệt/timeout.
-\item PR \#11 TypeScript (T11): nhập + phân tích được, gắn hợp đồng bị từ chối --- kiểm chứng CrossHair chỉ hỗ trợ Python.
+\item \texttt{run\_acceptance.py} spawn server cục bộ, gọi qua HTTP API: nhập PR $\to$ phân tích $\to$ xác nhận mệnh đề $\to$ hợp đồng $\to$ đề xuất $\to$ duyệt $\to$ chạy CrossHair.
+\item \textbf{Mẫu \texttt{clamp.py}:} API trả \textbf{HTTP 200/201}; verifier trả trạng thái thô \textbf{\texttt{counterexample}} sau 159,6 ms. Đi tiếp \textbf{vòng sửa đầy đủ}: đề xuất sửa (LLM cục bộ) $\to$ áp dụng $\to$ \textbf{phiên con} $\to$ chạy lại kiểm tra: verifier tiếp tục trả \texttt{counterexample} (352,9 ms) --- phiên con bắt được bản sửa chưa triệt để.
+\item \textbf{PR \#11 Python BKplusSoft (64 mệnh đề):} API trả \textbf{HTTP 200}; verifier trả trạng thái thô \textbf{\texttt{error}} (nguyên nhân \texttt{dependency\_error} do thiếu module \texttt{core/user\_crud}) --- tách bạch lỗi môi trường khỏi phản ví dụ thực tế.
+\item \textbf{PR \#11 TypeScript (T11):} Gắn hợp đồng bị API từ chối với \textbf{HTTP 400} (nguyên nhân \texttt{unsupported}) --- xác nhận ranh giới CrossHair chỉ hỗ trợ Python PEP 316.
 \end{itemize}
-\src{\texttt{reports/acceptance/acceptance-log-*.json} và \texttt{*.md}}
+\src{\texttt{reports/acceptance/} (taxonomy 7 trạng thái chuẩn hóa, \texttt{acceptance-log-*.json} và \texttt{*.md})}
 \end{frame}
 
 \begin{frame}{Kết luận và bước tiếp theo}

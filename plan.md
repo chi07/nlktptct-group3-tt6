@@ -606,4 +606,6 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 ## Bộ khảo sát hiện trạng BKplusSoft
 
 - [x] Chuẩn bị [bộ phiếu và mẫu tổng hợp](output/khao-sat-bkplussoft/README.md) cho ba câu hỏi nghiên cứu. Có phiếu Word cho từng người, mẫu Word cho đầu mối xác nhận quy trình, hướng dẫn phỏng vấn và workbook tổng hợp.
-- [ ] Phát phiếu, thu phản hồi và đối chiếu từng bước quy trình với đầu mối. Ghi số phản hồi hợp lệ, cửa sổ quan sát và trạng thái xác nhận trước khi cập nhật báo cáo.
+- [x] Đã tiếp nhận và đối soát đầy đủ dữ liệu từ doanh nghiệp: phiếu quy trình 6 bước có chữ ký xác nhận của Tech lead R01 (26/11/2026, EV-01--EV-07) và workbook 10 phiếu khảo sát (R01--R10, 7 mục phỏng vấn, 28/27 PR baseline GitLab).
+- [x] Xuất `docs/asis_data/survey.csv`, `interviews.csv`, `process_steps.csv`, lập `docs/evidence_catalog.md` và cập nhật `docs/asis_ingest.py`.
+- [x] Cập nhật toàn bộ báo cáo §3.6--3.8, Bảng 3.2, Bảng 3.3, Hình 3.1 và các Slide 9, 10, 11, 16, 18, 19, 20. Biên dịch XeLaTeX thành công không lỗi (report 35 trang, slides 22 trang).

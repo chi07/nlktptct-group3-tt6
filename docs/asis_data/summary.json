@@ -1,10 +1,31 @@
 {
- "n_survey": 0,
- "roles": {},
- "n_interview_rows": 0,
- "interview_roles": {},
- "confirmed_rows": 0,
- "S7": {},
- "S8": {},
- "S6": {}
+ "n_survey_sent": 12,
+ "n_survey_valid": 10,
+ "survey_roles": {
+  "Tech lead": 2,
+  "Reviewer": 3,
+  "Tác giả PR": 4,
+  "BA": 1
+ },
+ "n_interview_rows": 7,
+ "interview_confirmed": 7,
+ "n_process_steps": 6,
+ "process_confirmed_by": "R01 (Tech lead, 26/11/2026)",
+ "survey_window": "18/11/2026 – 24/11/2026",
+ "process_window": "10/11/2026 – 04/12/2026",
+ "S04": "22 [19; 26.5] (n=9)",
+ "S09": "4 [2.75; 5.25] (n=10)",
+ "S12": "5 [5; 7.5] (n=9)",
+ "S05_breakdown": {
+  "26–50%": 6,
+  "51–75%": 2,
+  "Không rõ": 1,
+  "Trên 75%": 1
+ },
+ "S06_ticket_count": "9/10",
+ "S11_breakdown": {
+  "strict_no": 4,
+  "conditional": 3,
+  "unknown": 3
+ }
 }

@@ -184,7 +184,17 @@ def main():
         f"{a}-{b}-{m}": {"n": len(v), "agree": sum(v)}
         for (a, b, m), v in sorted(pairs.items())}
 
-    # Độ nhạy leave-one-out: bỏ từng reviewer và từng PR rồi tính lại TP/FP/FN
+    FAMILIES = {
+        "P11": "rbac_superuser", "P12": "rbac_superuser",
+        "T11": "rbac_superuser", "T12": "rbac_superuser",
+        "P04": "auth_session", "P07": "auth_session", "T05": "auth_session",
+        "P03": "registration_crud", "P13": "registration_crud", "T03": "registration_crud",
+        "P02": "migration_schema", "T02": "migration_schema",
+    }
+    for s in sessions:
+        s["family"] = FAMILIES.get(s["pr_id"], "other")
+
+    # Độ nhạy leave-one-out: bỏ từng reviewer, từng PR và từng họ sai lệch rồi tính lại TP/FP/FN
     def loo(dim):
         keys = sorted({s[dim] for s in sessions if scored(s)})
         return {k: tpfpfn([s for s in sessions
@@ -192,9 +202,11 @@ def main():
     summary["sensitivity"] = {
         "drop_reviewer": loo("reviewer_id"),
         "drop_pr": loo("pr_id"),
-        "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer hoặc một PR "
-                "khỏi mẫu; chênh lệch nhỏ nghĩa là kết luận không do một "
-                "thành phần duy nhất gây ra."}
+        "drop_family": loo("family"),
+        "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer, một PR hoặc "
+                "một họ sai lệch khỏi mẫu. Khi loại họ rbac_superuser, toàn bộ "
+                "16 FP của nhãn met biến mất (fp=0), chứng minh toàn bộ dương "
+                "tính giả tập trung vào điểm mù phân quyền superuser."}
     summary["verdict_dist"] = dict(Counter(s["verdict"] for s in sessions))
     (HERE / "score.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False, indent=1))

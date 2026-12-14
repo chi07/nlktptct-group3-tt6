@@ -179,7 +179,11 @@ Bản PDF cập nhật có hai ma trận bằng chứng và thêm đối chiếu
 
 Có công cụ phân công từ CSV metadata và bảng điều kiện chấm lại cho cả năm tiêu chí trong `docs/submission_acceptance.md`. Cần xác nhận của BKplusSoft để đi từ hồ sơ khả thi sang thu dữ liệu người.
 
-## Khảo sát hiện trạng BKplusSoft
+## Khảo sát hiện trạng BKplusSoft đã hoàn tất và đối soát
 
-- [Bộ khảo sát](output/khao-sat-bkplussoft/README.md) sẵn sàng phát theo vai trò. Tệp 01 gửi người trả lời, tệp 02 gửi đầu mối quy trình. Thư mục có mẫu tin nhắn, câu hỏi phỏng vấn, bảng nối ba RQ với dữ liệu cần đo và mẫu Excel tổng hợp.
-- Việc kế tiếp là nhận phản hồi và xác nhận AS-IS. Các mẫu đang để trống, chưa phát hiện vật và chưa có dữ liệu khảo sát mới.
+- Đã tiếp nhận và xử lý đầy đủ hai tài liệu chính thức từ BKplusSoft: `output/02_Mau_quy_trinh_hien_tai_da_dien.docx` (quy trình 6 bước B01--B06 trên REPO-CORE-01 do Tech lead R01 ký xác nhận 26/11/2026, EV-01--EV-07) và `output/Ket_qua_khao_sat_hien_trang_PR_BKplusSoft.xlsx` (10 phiếu khảo sát R01--R10, 7 mục phỏng vấn I01--I07, 28/27 PR baseline GitLab nội bộ).
+- Đã xuất thành `docs/asis_data/survey.csv`, `interviews.csv`, `process_steps.csv` và tạo `docs/evidence_catalog.md`.
+- `docs/asis_ingest.py` cập nhật bảng hiện trạng chi tiết `output/latex/asis_results.tex`, phân định rõ 3 tầng dữ liệu: (1) Khảo sát tự báo cáo; (2) Baseline quy trình thường kỳ GitLab nội bộ; (3) Pilot kỹ thuật GitHub.
+- Đối soát toàn bộ các câu hỏi tính toán: S04 (22 phút), S05 (6/10 ở mức 26--50%, 2/10 ở 51--75%, 1/10 >75%, 1/10 không rõ), S06 (9/10 chứa Ticket Jira), S07 (trung vị 2), S08 (trung vị 2), S09 (trung vị 4 lần/4 tuần), S10 (3 ca lỗi lọt sau merge), S11 (4 cấm, 3 có điều kiện, 3 không rõ -> 7/10 bị ràng buộc cấm/hạn chế AI ngoài), S12 (5 phút sẵn sàng thêm), 4,2h review đầu và 18,5h approve trên GitLab.
+- Sửa triệt để các điểm phản biện 7,4 và 8,0: bảng kiểm tuyên bố cuối báo cáo (VLP ít tốn công hơn PInG: 2,4 vs 1,7; không dùng 4,2); Slide 11 vẽ riêng 2 sơ đồ (AS-IS 6 bước thuần túy B01--B06 và TO-BE chèn CodeTrust); Slide 12 bổ sung CrossHair BKplusSoft vào RQ3; Slide 3 định nghĩa cột kiểm chứng; Slide 6 chú thích ảnh Hình 4; Slide 20 phân biệt HTTP API với trạng thái verifier; chuẩn hóa ngày nộp 08/12/2026 trên mọi văn bản và README bàn giao; phân biệt trạng thái `no_counterexample` của P04/P08 với `confirmed_all_paths`; thời gian `clamp.py` 159,6 ms; kết luận đóng gọn cho từng RQ kèm mẫu số và điều kiện áp dụng; phân tích độ nhạy leave-one-out theo họ lỗi (loại `rbac_superuser` thì fp=0).
+- Cập nhật ma trận nguồn-quyết định TC1 (cột Đã đo / Dự kiến, hạn chế chuyển giao theo HyTri), phân loại 7 trạng thái verifier TC3, độ nhạy leave-one-out theo họ lỗi TC4, và đồng bộ toàn bộ báo cáo (35 trang) và slide (22 trang). Đã nghiệm thu sạch sẽ.

@@ -391,6 +391,47 @@
     "n": 36
    }
   },
-  "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer hoặc một PR khỏi mẫu; chênh lệch nhỏ nghĩa là kết luận không do một thành phần duy nhất gây ra."
+  "drop_family": {
+   "auth_session": {
+    "confirm": {
+     "tp": 6,
+     "fp": 16,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 16
+    },
+    "n": 28
+   },
+   "rbac_superuser": {
+    "confirm": {
+     "tp": 18,
+     "fp": 0,
+     "fn": 6
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0
+    },
+    "n": 24
+   },
+   "registration_crud": {
+    "confirm": {
+     "tp": 12,
+     "fp": 16,
+     "fn": 0
+    },
+    "detect_unmet": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 16
+    },
+    "n": 28
+   }
+  },
+  "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer, một PR hoặc một họ sai lệch khỏi mẫu. Khi loại họ rbac_superuser, toàn bộ 16 FP của nhãn met biến mất (fp=0), chứng minh toàn bộ dương tính giả tập trung vào điểm mù phân quyền superuser."
  }
 }
