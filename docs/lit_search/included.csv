@@ -35,3 +35,8 @@ linkshare,Understanding shared links and their intentions to meet information ne
 agenticsymex,Bug Finding with Agentic Symbolic Execution,Kiểm chứng agentic,second-screen
 clarifyseek,Can Code Language Models Learn Clarification-Seeking Behaviors?,Làm rõ yêu cầu,second-screen
 mudetect,Investigating Next Steps in Static API-Misuse Detection,Phát hiện dùng sai API,second-screen
+llmpa,A Contemporary Survey of Large Language Model Assisted Program Analysis,Tổng quan LLM trong phân tích chương trình,database-q10q11
+sdhd,Advancing LLM-Generated Code Reliability: A Hybrid Approach for Hallucination Detection,Phân tích lai phát hiện lỗi mã LLM sinh,database-q10q11
+soliditymig,Don’t Just Translate: Verify - LLM-Guided Solidity Migration with Semantic Guarantees,LLM sinh mã + kiểm chứng phản ví dụ,database-q10q11
+hytri,HyTri: Hybrid Triage of CI Failures via LLM Guided Semantic Reasoning and Change Attribution,"Phân tích lai, lỗi CI (giảng viên giao, tìm lại qua Q11)",database-q10q11
+toolguided,Tool-Guided Retrieval-Augmented Repair for Securing LLM-Generated C Code,"Phân tích lai, sửa mã (giảng viên giao, tìm lại qua Q11)",database-q10q11

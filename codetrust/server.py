@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 
 import apikb
 import github_pr
+import gitlab_pr
 import repair as repair_tools
 import snapshot
 import verifier
@@ -376,7 +377,7 @@ def resolve_call_edges(parsed: list[tuple[str, str, ast.Module, "LiterateVisitor
 
 
 def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) -> dict[str, Any]:
-    """FR-02 metadata. Verified commits come from GitHub PRs. Internal callers may supply unverified SHAs."""
+    """FR-02 metadata. Verified commits come from GitHub PRs or GitLab MRs. Internal callers may supply unverified SHAs."""
     values = {key: payload.get(key, "") for key in ("repository", "base_commit", "head_commit", "acceptance_criteria")}
     if not all(isinstance(v, str) for v in values.values()):
         raise ValueError("Thông tin nguồn (repository, commit, tiêu chí) phải là chuỗi.")
@@ -387,7 +388,7 @@ def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) ->
     if imported:
         info = {**imported["source"]}
         for key in ("repository", "base_commit", "head_commit"):
-            if values[key] and imported["kind"] == "github_pr" and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
+            if values[key] and imported["kind"] in IMPORTED_KINDS and key != "repository" and values[key] != info[key] and not info[key].startswith(values[key].lower()):
                 raise ValueError(f"{key} không khớp snapshot đã nhập.")
         return {**info, "acceptance_criteria": values["acceptance_criteria"], "manual_repository": values["repository"] or None}
     for key in ("base_commit", "head_commit"):
@@ -395,6 +396,9 @@ def describe_source(payload: dict[str, Any], imported: dict[str, Any] | None) ->
             raise ValueError(f"{key} thủ công phải là mã băm commit 7–40 ký tự hex.")
     return {"repository": values["repository"] or None, "base_commit": values["base_commit"] or None, "head_commit": values["head_commit"] or None,
             "snapshot_kind": "manual_upload", "commit_verified": False, "acceptance_criteria": values["acceptance_criteria"]}
+
+
+IMPORTED_KINDS = frozenset({"github_pr", "gitlab_mr"})
 
 
 def store_snapshot(result: dict[str, Any]) -> dict[str, Any]:
@@ -412,8 +416,8 @@ def analyze_pr(payload: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("Hãy phân tích snapshot PR đã tải từ server.")
     with LOCK:
         imported = SNAPSHOTS.get(str(payload.get("snapshot_id", "")))
-    if not imported or imported["kind"] not in {"github_pr", "sample_pr"}:
-        raise ValueError("Cần tải pull request GitHub hoặc PR mẫu trước khi phân tích.")
+    if not imported or imported["kind"] not in IMPORTED_KINDS | {"sample_pr"}:
+        raise ValueError("Cần tải pull request GitHub, merge request GitLab hoặc PR mẫu trước khi phân tích.")
     inputs = {key: payload[key] for key in (
         "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria", "allow_external_ai", "target_pythons",
     ) if key in payload}
@@ -717,6 +721,10 @@ class Handler(BaseHTTPRequestHandler):
             payload = self.read_json()
             if route == "/api/snapshots/github-pr":
                 result = github_pr.import_pr(str(payload.get("pr", "")).strip(), str(payload.get("repository", "")).strip())
+                self.respond(201, store_snapshot(result))
+                return
+            if route == "/api/snapshots/gitlab-mr":
+                result = gitlab_pr.import_mr(str(payload.get("mr", "")).strip(), str(payload.get("project", "")).strip())
                 self.respond(201, store_snapshot(result))
                 return
             if route == "/api/reviews/analyze":

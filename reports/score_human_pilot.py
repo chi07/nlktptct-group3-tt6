@@ -47,17 +47,18 @@ def score(schedule, sessions, oracle, criteria):
                 f"Missing source or error family for {key}")
     reviewers = sorted({r["reviewer_id"] for r in schedule})
     prs = {(r["pr_id"], r["head_sha"]) for r in schedule}
-    require(len(reviewers) == 4 and len(prs) == len({p for p, _ in prs}) == 12,
-            "Expected 4 reviewers and 12 distinct PRs at fixed SHAs")
+    require(len(reviewers) in (2, 4) and len(prs) == len({p for p, _ in prs}) == 12,
+            "Expected 2 or 4 reviewers and 12 distinct PRs at fixed SHAs")
+    n = len(reviewers)
     require({k[:2] for k in truth} == prs, "Oracle and schedule PR/SHA sets differ")
     require(Counter((r["reviewer_id"], r["mode"]) for r in schedule)
             == Counter({(r, m): 6 for r in reviewers for m in "AB"}), "Unbalanced reviewers")
-    require(len({(r["reviewer_id"], r["pr_id"]) for r in schedule}) == 48,
+    require(len({(r["reviewer_id"], r["pr_id"]) for r in schedule}) == 12 * n,
             "Repeated reviewer on a PR")
     require(len({(r["reviewer_id"], int(r["order"])) for r in schedule
-                 if 1 <= int(r["order"]) <= 12}) == 48, "Invalid session order")
+                 if 1 <= int(r["order"]) <= 12}) == 12 * n, "Invalid session order")
     require(Counter((r["pr_id"], r["mode"]) for r in schedule)
-            == Counter({(p, m): 2 for p, _ in prs for m in "AB"}), "Unbalanced PRs")
+            == Counter({(p, m): n // 2 for p, _ in prs for m in "AB"}), "Unbalanced PRs")
     for ref in plan.values():
         require(all(ref["base_sha"] == c["base_sha"] for k, c in catalog.items()
                     if k[0] == ref["pr_id"]), "Wrong base SHA")

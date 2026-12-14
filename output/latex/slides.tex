@@ -27,7 +27,8 @@
 \includegraphics[height=0.9cm]{fig/hust.png}\par\vspace{1.2cm}
 {\color{bk}\LARGE\bfseries CodeTrust\par}\vspace{2mm}
 {\Large Rà soát mã do AI tạo trên pull request\\dựa trên Verifiable Literate Programming\par}
-\vspace{6mm}
+\vspace{2mm}{\normalsize Đánh giá khả thi kỹ thuật tại BKplusSoft\par}
+\vspace{4mm}
 {\small IT5440 Nguyên lý và kỹ thuật phân tích chương trình · GVHD: GVCC.PGS.TS. Huỳnh Quyết Thắng\par}
 \vspace{3mm}
 {\small\textbf{Nhóm 03 \quad · \quad Trưởng nhóm: Phạm Văn Chí}\par}
@@ -60,11 +61,11 @@ CrossHair: \texttt{apply(1)} trả \texttt{False}, trong khi yêu cầu chấp n
 \scriptsize
 \begin{tikzpicture}[node distance=0.18cm]
 \tikzset{p/.style={box,text width=3.9cm,minimum height=0.55cm,font=\scriptsize}}
-\node[p](a){2.140 lượt khớp truy vấn};
-\node[p,below=of a](b){Top 25 mỗi truy vấn/nguồn: 354};
-\node[p,below=of b](c){Bỏ trùng: 305};
-\node[p,below=of c](d){Giữ sau sàng lọc tiêu đề: 23};
-\node[p,draw=bk,fill=bk!8,below=of d](e){+5 trích dẫn ngược, +8 sàng lọc hai = 36; +2 phân tích lai (GV giao)};
+\node[p](a){11 truy vấn: 2.249 lượt khớp};
+\node[p,below=of a](b){Top 25 mỗi truy vấn/nguồn: 417};
+\node[p,below=of b](c){Bỏ trùng: 352};
+\node[p,below=of c](d){Giữ sau sàng lọc tiêu đề: 28 (5 từ Q10--Q11)};
+\node[p,draw=bk,fill=bk!8,below=of d](e){+5 trích dẫn ngược, +8 sàng lọc hai = 41; Q11 tìm lại 2 bài GV giao};
 \draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);
 \end{tikzpicture}
 \column{0.65\textwidth}
@@ -83,7 +84,7 @@ HyTri (triage CI) & không & commit & không & không\\
 \vspace{1mm}
 {\tiny $^*$Kiểm chứng: thực thi ký hiệu tìm phản ví dụ (CrossHair trong VLP/CodeTrust); TiCoder dùng test tương tác. SGCR neo nhận xét vào đặc tả; Pilot dùng tên PR và head SHA, đợt tới dùng ticket. Phân tích lai: tĩnh chỉ \emph{nơi} cần xem, động cho \emph{bằng chứng}, LLM chỉ \emph{gợi ý}; Tool-Guided Repair giảm lỗi bảo mật CodeLlama 7B từ 49\% xuống 19\% (5.000 tác vụ C).}
 \end{columns}
-\src{\texttt{docs/lit\_search/} (9 truy vấn); agent Devin rà 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; top 25 tìm lại 31/31 bài; Sriram và cs., arXiv:2607.21641; Broide và cs., ASE '26}
+\src{\texttt{docs/lit\_search/} (11 truy vấn; Q10--Q11 do agent Claude lọc); agent Devin rà 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; top 25 tìm lại 31/31 bài; Sriram và cs., arXiv:2607.21641; Broide và cs., ASE '26}
 \end{frame}
 
 \begin{frame}{VLP: diễn giải, truy vết, kiểm chứng}
@@ -120,12 +121,13 @@ Sai luồng điều khiển & Cập nhật tồn kho trước khi kiểm tra quy
 \column{0.5\textwidth}
 \includegraphics[width=\linewidth]{fig/vlp_pass1.png}
 \column{0.47\textwidth}
-\footnotesize
+\scriptsize
 \begin{itemize}
 \item Pass@1 tăng từ 28,7--73,2\% lên 65,4--93,5\% (vòng phản hồi từ \textbf{người dùng mô phỏng}, Hình 4). Với GPT-5.4: 93,5\% BCB-All, 91,9\% BCB-Hard (PInG 47,3\%), 92,1\% QCE-Full.
 \item DeepSeek V4 Flash, BCB-Hard: 66,2\% so với 30,4\% của Default Code.
 \item 8 người dùng thật: VLP 4,6/5 tìm lỗi, 4,1/5 hiểu mã (PInG 4,2), ít tốn công 2,4 (PInG 1,7; ClarifyGPT 2,7).
 \item DeepSeek + VLP dùng nhiều hơn 7,66 lần token để tiến gần GPT-5.4 trên QCE, nhưng hiệu quả chi phí cao hơn 2,33 đến 6,99 lần.
+\item VLP làm người dùng chậm hơn rõ ở tác vụ ngắn (§V-E). PR mẫu BKplusSoft trung vị 23 dòng: chỉ bật câu hỏi và kiểm chứng khi PR chạm tiêu chí rủi ro.
 \end{itemize}
 \end{columns}
 \src{VLP, tóm tắt, §V-B, §V-D--E, Hình 4--6. Biểu đồ Pass@1 ở nửa dưới (người dùng mô phỏng); bảng phân công nghiên cứu người thật (8 người) ở nửa trên.}
@@ -206,7 +208,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 Hoạt động & Trạng thái\\\midrule
 Xác định vấn đề & 10 phiếu, PV-01\\
 Đặt mục tiêu & đã có\\
-Thiết kế, phát triển & đã có, 157 đạt, 6 bỏ qua\\
+Thiết kế, phát triển & đã có, 175 đạt, 6 bỏ qua\\
 Trình diễn & đã có\\
 Đánh giá & 32 PR, 48 phiên AI\\
 Truyền đạt & đã có\\\bottomrule
@@ -227,9 +229,10 @@ Truyền đạt & đã có\\\bottomrule
 \begin{itemize}
 \item \textbf{Khảo sát (10 phiếu S01--S12, n=10/12):} S04 tự báo cáo 22 phút (n=9); S07 định vị khó (trung vị 2, 6/10); S08 tin cậy test (n=9) (trung vị 2); S09 hỏi lại 4 lần/4 tuần (nhóm duyệt 5, tác giả 2,5); S11 cấm/hạn chế AI ngoài 7/10.
 \item \textbf{Baseline GitLab nội bộ (01/10--15/11):} mở $\to$ review đầu 4,2 giờ (n=28); mở $\to$ approve 18,5 giờ (n=27) do BKplusSoft tổng hợp (4 PR mẫu PR-101--104). Tách riêng đợt pilot GitHub (32 PR Codex, 6,2h tới comment).
+\item \textbf{Ràng buộc EV-07 (cấm gửi mã ra AI ngoài):} dùng được ngay AST, truy vết cục bộ, kiểm tra API, CrossHair. Phần LLM cần mô hình chạy nội bộ; mọi kết quả LLM trong báo cáo chạy qua API ngoài, chưa đo dưới EV-07.
 \end{itemize}
 \vspace{0.5mm}
-\textbf{\tiny Quy trình hiện tại (AS-IS 6 bước, Tech lead R01 xác nhận 26/11, EV-01--EV-06):}
+\textbf{\tiny Quy trình hiện tại (AS-IS 6 bước, Tech lead R01 xác nhận 26/11, EV-01--EV-07):}
 \centering
 \begin{tikzpicture}[node distance=0.18cm]
 \tikzset{b/.style={box,text width=1.55cm,font=\tiny,minimum height=0.42cm}}
@@ -255,7 +258,7 @@ Truyền đạt & đã có\\\bottomrule
 \node[b,right=of t4](t5){B06. Merge};
 \draw[arr](t1)--(t2);\draw[arr](t2)--(t3);\draw[arr](t3)--(t4);\draw[arr](t4)--(t5);
 \end{tikzpicture}
-\src{RQ3 trên dữ liệu DN: 4 tiêu chí Python hình thức hóa CrossHair; EV-01--EV-07; R01 xác nhận 26/11}
+\src{Workbook khảo sát và phiếu quy trình do BKplusSoft giao 08/12/2026; nguồn gốc ở \texttt{docs/asis\_data/provenance.md}; chưa có xác nhận bằng văn bản}
 \end{frame}
 
 \begin{frame}{Câu hỏi nghiên cứu và tập đánh giá}
@@ -263,13 +266,13 @@ Truyền đạt & đã có\\\bottomrule
 \begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
 RQ & Câu hỏi & Tập dữ liệu\\\midrule
 RQ1 & Mệnh đề và truy vết có chỉ đúng tệp, dòng của từng tiêu chí không? & PR100, BKplusSoft (32 PR)\\
-RQ2 & Câu hỏi theo bảy loại sai lệch phát hiện được bao nhiêu lỗi thật? & PR100, LLM-21, BKplusSoft (32 PR)\\
+RQ2 & Câu hỏi theo bảy loại sai lệch phát hiện được bao nhiêu lỗi thật? & PR100, LLM-21/S03x, BKplusSoft (32 PR)\\
 RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập được trên bản sửa không? & PR100, API held-out, BKplusSoft (4 PR)\\\bottomrule
 \end{tabularx}
 \vspace{3mm}
 \begin{itemize}\footnotesize
 \item \textbf{PR100:} 100 PR Python cùng base, 70 ca lỗi (10 mỗi loại), 30 ca sạch, lưu dạng Git bundle.
-\item \textbf{LLM-21:} 21 ca (14 lỗi, 7 sạch) cho bộ phát hiện chạy bằng GLM 5.3 (GreenNode, reasoning low).
+\item \textbf{LLM-21, S03x:} 21 ca, mở rộng thành 63 ca (42 lỗi, 21 sạch), oracle khóa trước; GLM 5.3.
 \item \textbf{BKplusSoft:} 32 PR mẫu do Codex sinh trên kho thử nghiệm (16 Py, 16 TS, 33 review COMMENT), reviewer là Agent-A/B/C*; 4 PR Python chạy CrossHair; khảo sát 10 phiếu + PV-01 + quy trình 6 bước có xác nhận (EV-01--EV-07).
 \end{itemize}
 \end{frame}
@@ -291,28 +294,33 @@ RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tin
 \src{\texttt{reports/pr100/}; oracle do tác giả tập viết. Khoảng Wilson mô tả tập có biến thể tương quan.}
 \end{frame}
 
-\begin{frame}{Bộ phát hiện sai lệch dùng GLM 5.3 (RQ2)}
+\begin{frame}{Bộ phát hiện sai lệch dùng LLM (RQ2): LLM-21 và S03x}
 \begin{columns}[c]
-\column{0.55\textwidth}
+\column{0.50\textwidth}
 \begin{tikzpicture}
-\begin{axis}[ybar,bar width=14pt,width=\linewidth,height=5.5cm,ymin=0,ymax=100,
- symbolic x coords={Precision,Recall},xtick=data,ylabel={\%},nodes near coords,
- nodes near coords style={font=\scriptsize},legend style={at={(0.5,1.03)},anchor=south,legend columns=-1,draw=none,font=\scriptsize},enlarge x limits=0.5]
-\addplot[fill=gray!50,draw=gray] coordinates {(Precision,40.0) (Recall,71.4)};
-\addplot[fill=bk!70,draw=bk] coordinates {(Precision,52.2) (Recall,85.7)};
-\legend{GLM 5.3,GLM 5.3 + add-on S05}
+\begin{axis}[ybar,bar width=9pt,width=\linewidth,height=5.3cm,ymin=0,ymax=100,
+ symbolic x coords={Precision,Recall,Sạch bị báo},xtick=data,ylabel={\%},nodes near coords,
+ nodes near coords style={font=\tiny},legend style={at={(0.5,1.03)},anchor=south,legend columns=-1,draw=none,font=\tiny},enlarge x limits=0.25,tick label style={font=\scriptsize}]
+\addplot[fill=gray!50,draw=gray] coordinates {(Precision,55.0) (Recall,78.6) (Sạch bị báo,38.1)};
+\addplot[fill=bk!35,draw=bk] coordinates {(Precision,53.3) (Recall,76.2) (Sạch bị báo,19.0)};
+\addplot[fill=bk!80,draw=bk] coordinates {(Precision,50.8) (Recall,71.4) (Sạch bị báo,23.8)};
+\legend{pipeline chung,add-on trừ judge,add-on đủ}
 \end{axis}
 \end{tikzpicture}
-\column{0.42\textwidth}
-\small
+
+{\scriptsize GLM 5.3 trên S03x: 63 ca (42 lỗi, 21 sạch), oracle khóa trước lượt chạy đầu.}
+\column{0.48\textwidth}
+\scriptsize
 \begin{itemize}
-\item Pipeline chung: 10 TP, 15 FP, 4 FN; báo nhầm ở 5/7 ca sạch.
-\item Thêm add-on S05: 12 TP, 11 FP, 2 FN; báo nhầm ở 2/7 ca sạch.
-\item Khoảng Wilson chồng lấn nhiều; báo nhầm nhiều nhất ở loại thiếu đặc tả (5; còn 3 với add-on).
-\item Với 14 ca lỗi, một ca đổi recall khoảng 7 điểm. Cần thử lại trên PR độc lập trước khi chọn mô hình.
+\item LLM-21 (sáng 14/12): pipeline chung 10/15/4, add-on 12/11/2 (TP/FP/FN).
+\item Chạy lại 21 ca đó: 12/11/2 và 11/14/3. Cùng cấu hình, hai lượt lệch tới 2 TP, 4 FP: \textbf{lợi thế add-on không lặp lại}.
+\item Judge quan hệ S05 không tăng phát hiện: 1 ca so với 3 ca ($p=0{,}63$, McNemar).
+\item Ca sạch bị báo: 8/21, giảm còn 4--5/21 nhờ phân rã và gộp trùng ($p=0{,}25$).
+\item Khó nhất: thiếu kiến thức miền (2/6 ca lỗi).
+\item DeepSeek V4.1 Flash: 27/63 ca rồi OpenRouter trả HTTP 402; chưa so mô hình.
 \end{itemize}
 \end{columns}
-\src{\texttt{reports/benchmark\_llm\_glm-5.3.json}, \texttt{benchmark\_llm\_glm-5.3\_addons.json}, \texttt{reports/stats/sensitivity.json}; embedding lexical}
+\src{\texttt{reports/s03x/results.json}, \texttt{reports/benchmark\_llm\_glm-5.3*.json}; embedding lexical}
 \end{frame}
 
 \begin{frame}{Đánh giá khả thi kỹ thuật trên kho thử nghiệm BKplusSoft}

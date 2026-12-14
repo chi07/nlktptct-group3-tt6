@@ -1,0 +1,1699 @@
+{
+ "oracle_locked_at": "2026-12-14 14:26:31 +0700",
+ "runs": {
+  "glm-5.3_none": {
+   "complete": true,
+   "completed": 63,
+   "errors": 0,
+   "total": 63,
+   "run": {
+    "date": "2026-12-14 14:27:50",
+    "provider": {
+     "api": "chat_completions",
+     "base_url": "https://tokenplan.api.greennode.ai/v1",
+     "model": "z-ai/glm-5.3",
+     "embedding": "lexical-hash-v1",
+     "reasoning_effort": "low"
+    },
+    "extras": [],
+    "code_sha256": "fa17c7eb78cdc250",
+    "corpus": "all",
+    "oracle_lock": {
+     "locked_at": "2026-12-14 14:26:31 +0700",
+     "lock_sha256": "651d46f6134924b83a300ab45f0f993a3218c9ecd2d7dcd11ec26c29901184e9"
+    }
+   },
+   "subsets": {
+    "s03_goc_21": {
+     "cases_scored": 21,
+     "positives": 14,
+     "negatives": 7,
+     "per_finding": {
+      "tp": 12,
+      "fp": 11,
+      "fn": 2,
+      "localized": 10
+     },
+     "precision_per_finding": [
+      0.5217,
+      0.3296,
+      0.7076
+     ],
+     "recall": [
+      0.8571,
+      0.6006,
+      0.9599
+     ],
+     "per_case_kind": {
+      "tp": 12,
+      "fp": 11,
+      "fn": 2
+     },
+     "precision_per_case_kind": [
+      0.5217,
+      0.3296,
+      0.7076
+     ],
+     "clean_cases_flagged": [
+      4,
+      7
+     ],
+     "localized_of_tp": [
+      10,
+      12
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 2,
+       "fp": 0,
+       "fn": 0
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 2,
+       "fp": 3,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 4,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 1,
+       "fp": 1,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 2,
+       "fp": 1,
+       "fn": 0
+      }
+     }
+    },
+    "s03x_moi_42": {
+     "cases_scored": 42,
+     "positives": 28,
+     "negatives": 14,
+     "per_finding": {
+      "tp": 21,
+      "fp": 16,
+      "fn": 7,
+      "localized": 19
+     },
+     "precision_per_finding": [
+      0.5676,
+      0.4091,
+      0.7133
+     ],
+     "recall": [
+      0.75,
+      0.5664,
+      0.8732
+     ],
+     "per_case_kind": {
+      "tp": 21,
+      "fp": 16,
+      "fn": 7
+     },
+     "precision_per_case_kind": [
+      0.5676,
+      0.4091,
+      0.7133
+     ],
+     "clean_cases_flagged": [
+      4,
+      14
+     ],
+     "localized_of_tp": [
+      19,
+      21
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 2,
+       "fn": 4
+      },
+      "missing_steps": {
+       "tp": 4,
+       "fp": 6,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 4,
+       "fp": 1,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 3,
+       "fp": 3,
+       "fn": 1
+      },
+      "wrong_action_operation": {
+       "tp": 3,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 3,
+       "fp": 1,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 4,
+       "fp": 3,
+       "fn": 0
+      }
+     }
+    },
+    "tong_63": {
+     "cases_scored": 63,
+     "positives": 42,
+     "negatives": 21,
+     "per_finding": {
+      "tp": 33,
+      "fp": 27,
+      "fn": 9,
+      "localized": 29
+     },
+     "precision_per_finding": [
+      0.55,
+      0.4249,
+      0.6691
+     ],
+     "recall": [
+      0.7857,
+      0.6406,
+      0.8829
+     ],
+     "per_case_kind": {
+      "tp": 33,
+      "fp": 27,
+      "fn": 9
+     },
+     "precision_per_case_kind": [
+      0.55,
+      0.4249,
+      0.6691
+     ],
+     "clean_cases_flagged": [
+      8,
+      21
+     ],
+     "localized_of_tp": [
+      29,
+      33
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 4
+      },
+      "missing_steps": {
+       "tp": 6,
+       "fp": 8,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 6,
+       "fp": 4,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 5,
+       "fp": 7,
+       "fn": 1
+      },
+      "wrong_action_operation": {
+       "tp": 4,
+       "fp": 0,
+       "fn": 2
+      },
+      "wrong_execution_flow": {
+       "tp": 4,
+       "fp": 2,
+       "fn": 2
+      },
+      "wrong_operand_value": {
+       "tp": 6,
+       "fp": 4,
+       "fn": 0
+      }
+     }
+    }
+   }
+  },
+  "glm-5.3_nojudge": {
+   "complete": true,
+   "completed": 63,
+   "errors": 0,
+   "total": 63,
+   "run": {
+    "date": "2026-12-14 14:27:50",
+    "provider": {
+     "api": "chat_completions",
+     "base_url": "https://tokenplan.api.greennode.ai/v1",
+     "model": "z-ai/glm-5.3",
+     "embedding": "lexical-hash-v1",
+     "reasoning_effort": "low"
+    },
+    "extras": [
+     "decomposition",
+     "dedupe",
+     "trace"
+    ],
+    "code_sha256": "fa17c7eb78cdc250",
+    "corpus": "all",
+    "oracle_lock": {
+     "locked_at": "2026-12-14 14:26:31 +0700",
+     "lock_sha256": "651d46f6134924b83a300ab45f0f993a3218c9ecd2d7dcd11ec26c29901184e9"
+    }
+   },
+   "subsets": {
+    "s03_goc_21": {
+     "cases_scored": 21,
+     "positives": 14,
+     "negatives": 7,
+     "per_finding": {
+      "tp": 11,
+      "fp": 15,
+      "fn": 3,
+      "localized": 9
+     },
+     "precision_per_finding": [
+      0.4231,
+      0.2554,
+      0.6105
+     ],
+     "recall": [
+      0.7857,
+      0.5241,
+      0.9243
+     ],
+     "per_case_kind": {
+      "tp": 11,
+      "fp": 13,
+      "fn": 3
+     },
+     "precision_per_case_kind": [
+      0.4583,
+      0.2789,
+      0.6493
+     ],
+     "clean_cases_flagged": [
+      2,
+      7
+     ],
+     "localized_of_tp": [
+      9,
+      11
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 1,
+       "fp": 1,
+       "fn": 1
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 6,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 2,
+       "fp": 4,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 0
+      }
+     }
+    },
+    "s03x_moi_42": {
+     "cases_scored": 42,
+     "positives": 28,
+     "negatives": 14,
+     "per_finding": {
+      "tp": 21,
+      "fp": 13,
+      "fn": 7,
+      "localized": 18
+     },
+     "precision_per_finding": [
+      0.6176,
+      0.4504,
+      0.761
+     ],
+     "recall": [
+      0.75,
+      0.5664,
+      0.8732
+     ],
+     "per_case_kind": {
+      "tp": 21,
+      "fp": 13,
+      "fn": 7
+     },
+     "precision_per_case_kind": [
+      0.6176,
+      0.4504,
+      0.761
+     ],
+     "clean_cases_flagged": [
+      2,
+      14
+     ],
+     "localized_of_tp": [
+      18,
+      21
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 3
+      },
+      "missing_steps": {
+       "tp": 4,
+       "fp": 8,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 4,
+       "fp": 0,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 0,
+       "fn": 2
+      },
+      "wrong_action_operation": {
+       "tp": 3,
+       "fp": 2,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 3,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 4,
+       "fp": 3,
+       "fn": 0
+      }
+     }
+    },
+    "tong_63": {
+     "cases_scored": 63,
+     "positives": 42,
+     "negatives": 21,
+     "per_finding": {
+      "tp": 32,
+      "fp": 28,
+      "fn": 10,
+      "localized": 27
+     },
+     "precision_per_finding": [
+      0.5333,
+      0.4089,
+      0.6537
+     ],
+     "recall": [
+      0.7619,
+      0.6147,
+      0.8652
+     ],
+     "per_case_kind": {
+      "tp": 32,
+      "fp": 26,
+      "fn": 10
+     },
+     "precision_per_case_kind": [
+      0.5517,
+      0.4245,
+      0.6725
+     ],
+     "clean_cases_flagged": [
+      4,
+      21
+     ],
+     "localized_of_tp": [
+      27,
+      32
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 2,
+       "fp": 1,
+       "fn": 4
+      },
+      "missing_steps": {
+       "tp": 6,
+       "fp": 14,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 6,
+       "fp": 4,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 4,
+       "fp": 2,
+       "fn": 2
+      },
+      "wrong_action_operation": {
+       "tp": 4,
+       "fp": 2,
+       "fn": 2
+      },
+      "wrong_execution_flow": {
+       "tp": 4,
+       "fp": 0,
+       "fn": 2
+      },
+      "wrong_operand_value": {
+       "tp": 6,
+       "fp": 5,
+       "fn": 0
+      }
+     }
+    }
+   }
+  },
+  "glm-5.3_all": {
+   "complete": true,
+   "completed": 63,
+   "errors": 0,
+   "total": 63,
+   "run": {
+    "date": "2026-12-14 14:27:50",
+    "provider": {
+     "api": "chat_completions",
+     "base_url": "https://tokenplan.api.greennode.ai/v1",
+     "model": "z-ai/glm-5.3",
+     "embedding": "lexical-hash-v1",
+     "reasoning_effort": "low"
+    },
+    "extras": [
+     "judge",
+     "decomposition",
+     "dedupe",
+     "trace"
+    ],
+    "code_sha256": "fa17c7eb78cdc250",
+    "corpus": "all",
+    "oracle_lock": {
+     "locked_at": "2026-12-14 14:26:31 +0700",
+     "lock_sha256": "651d46f6134924b83a300ab45f0f993a3218c9ecd2d7dcd11ec26c29901184e9"
+    }
+   },
+   "subsets": {
+    "s03_goc_21": {
+     "cases_scored": 21,
+     "positives": 14,
+     "negatives": 7,
+     "per_finding": {
+      "tp": 11,
+      "fp": 14,
+      "fn": 3,
+      "localized": 9
+     },
+     "precision_per_finding": [
+      0.44,
+      0.2667,
+      0.6293
+     ],
+     "recall": [
+      0.7857,
+      0.5241,
+      0.9243
+     ],
+     "per_case_kind": {
+      "tp": 11,
+      "fp": 13,
+      "fn": 3
+     },
+     "precision_per_case_kind": [
+      0.4583,
+      0.2789,
+      0.6493
+     ],
+     "clean_cases_flagged": [
+      2,
+      7
+     ],
+     "localized_of_tp": [
+      9,
+      11
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 3,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 2,
+       "fp": 7,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 2,
+       "fp": 3,
+       "fn": 0
+      }
+     }
+    },
+    "s03x_moi_42": {
+     "cases_scored": 42,
+     "positives": 28,
+     "negatives": 14,
+     "per_finding": {
+      "tp": 19,
+      "fp": 15,
+      "fn": 9,
+      "localized": 17
+     },
+     "precision_per_finding": [
+      0.5588,
+      0.3945,
+      0.7112
+     ],
+     "recall": [
+      0.6786,
+      0.4934,
+      0.8207
+     ],
+     "per_case_kind": {
+      "tp": 19,
+      "fp": 15,
+      "fn": 9
+     },
+     "precision_per_case_kind": [
+      0.5588,
+      0.3945,
+      0.7112
+     ],
+     "clean_cases_flagged": [
+      3,
+      14
+     ],
+     "localized_of_tp": [
+      17,
+      19
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 4
+      },
+      "missing_steps": {
+       "tp": 3,
+       "fp": 4,
+       "fn": 1
+      },
+      "redundant_steps": {
+       "tp": 4,
+       "fp": 1,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 2
+      },
+      "wrong_action_operation": {
+       "tp": 3,
+       "fp": 3,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 3,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 4,
+       "fp": 5,
+       "fn": 0
+      }
+     }
+    },
+    "tong_63": {
+     "cases_scored": 63,
+     "positives": 42,
+     "negatives": 21,
+     "per_finding": {
+      "tp": 30,
+      "fp": 29,
+      "fn": 12,
+      "localized": 26
+     },
+     "precision_per_finding": [
+      0.5085,
+      0.3844,
+      0.6316
+     ],
+     "recall": [
+      0.7143,
+      0.5643,
+      0.8283
+     ],
+     "per_case_kind": {
+      "tp": 30,
+      "fp": 28,
+      "fn": 12
+     },
+     "precision_per_case_kind": [
+      0.5172,
+      0.3916,
+      0.6407
+     ],
+     "clean_cases_flagged": [
+      5,
+      21
+     ],
+     "localized_of_tp": [
+      26,
+      30
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 5
+      },
+      "missing_steps": {
+       "tp": 5,
+       "fp": 7,
+       "fn": 1
+      },
+      "redundant_steps": {
+       "tp": 6,
+       "fp": 8,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 4,
+       "fp": 3,
+       "fn": 2
+      },
+      "wrong_action_operation": {
+       "tp": 4,
+       "fp": 3,
+       "fn": 2
+      },
+      "wrong_execution_flow": {
+       "tp": 4,
+       "fp": 0,
+       "fn": 2
+      },
+      "wrong_operand_value": {
+       "tp": 6,
+       "fp": 8,
+       "fn": 0
+      }
+     }
+    }
+   }
+  },
+  "deepseek-v4.1-flash_none": {
+   "complete": false,
+   "completed": 27,
+   "errors": 36,
+   "total": 63,
+   "run": {
+    "date": "2026-12-14 14:26:51",
+    "provider": {
+     "api": "chat_completions",
+     "base_url": "https://openrouter.ai/api/v1",
+     "model": "deepseek/deepseek-v4.1-flash",
+     "embedding": "lexical-hash-v1",
+     "reasoning_effort": "low"
+    },
+    "extras": [],
+    "code_sha256": "fa17c7eb78cdc250",
+    "corpus": "all",
+    "oracle_lock": {
+     "locked_at": "2026-12-14 14:26:31 +0700",
+     "lock_sha256": "651d46f6134924b83a300ab45f0f993a3218c9ecd2d7dcd11ec26c29901184e9"
+    },
+    "resumed_at": [
+     "2026-12-14 14:35:23"
+    ]
+   },
+   "subsets": {
+    "s03_goc_21": {
+     "cases_scored": 20,
+     "positives": 14,
+     "negatives": 6,
+     "per_finding": {
+      "tp": 11,
+      "fp": 14,
+      "fn": 3,
+      "localized": 8
+     },
+     "precision_per_finding": [
+      0.44,
+      0.2667,
+      0.6293
+     ],
+     "recall": [
+      0.7857,
+      0.5241,
+      0.9243
+     ],
+     "per_case_kind": {
+      "tp": 11,
+      "fp": 14,
+      "fn": 3
+     },
+     "precision_per_case_kind": [
+      0.44,
+      0.2667,
+      0.6293
+     ],
+     "clean_cases_flagged": [
+      3,
+      6
+     ],
+     "localized_of_tp": [
+      8,
+      11
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 3,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 2,
+       "fp": 5,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 4,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 0
+      }
+     }
+    },
+    "s03x_moi_42": {
+     "cases_scored": 7,
+     "positives": 6,
+     "negatives": 1,
+     "per_finding": {
+      "tp": 3,
+      "fp": 5,
+      "fn": 3,
+      "localized": 3
+     },
+     "precision_per_finding": [
+      0.375,
+      0.1368,
+      0.6943
+     ],
+     "recall": [
+      0.5,
+      0.1876,
+      0.8124
+     ],
+     "per_case_kind": {
+      "tp": 3,
+      "fp": 5,
+      "fn": 3
+     },
+     "precision_per_case_kind": [
+      0.375,
+      0.1368,
+      0.6943
+     ],
+     "clean_cases_flagged": [
+      1,
+      1
+     ],
+     "localized_of_tp": [
+      3,
+      3
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 3
+      },
+      "missing_steps": {
+       "tp": 0,
+       "fp": 3,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 1,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_execution_flow": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_operand_value": {
+       "tp": 1,
+       "fp": 1,
+       "fn": 0
+      }
+     }
+    },
+    "tong_63": {
+     "cases_scored": 27,
+     "positives": 20,
+     "negatives": 7,
+     "per_finding": {
+      "tp": 14,
+      "fp": 19,
+      "fn": 6,
+      "localized": 11
+     },
+     "precision_per_finding": [
+      0.4242,
+      0.2724,
+      0.5919
+     ],
+     "recall": [
+      0.7,
+      0.481,
+      0.8545
+     ],
+     "per_case_kind": {
+      "tp": 14,
+      "fp": 19,
+      "fn": 6
+     },
+     "precision_per_case_kind": [
+      0.4242,
+      0.2724,
+      0.5919
+     ],
+     "clean_cases_flagged": [
+      4,
+      7
+     ],
+     "localized_of_tp": [
+      11,
+      14
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 4
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 6,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 2,
+       "fp": 5,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 3,
+       "fp": 4,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 2,
+       "fp": 1,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 1,
+       "fp": 0,
+       "fn": 1
+      },
+      "wrong_operand_value": {
+       "tp": 3,
+       "fp": 3,
+       "fn": 0
+      }
+     }
+    }
+   }
+  },
+  "deepseek-v4.1-flash_nojudge": {
+   "complete": false,
+   "completed": 12,
+   "errors": 30,
+   "total": 63,
+   "run": {
+    "date": "2026-12-14 14:27:50",
+    "provider": {
+     "api": "chat_completions",
+     "base_url": "https://openrouter.ai/api/v1",
+     "model": "deepseek/deepseek-v4.1-flash",
+     "embedding": "lexical-hash-v1",
+     "reasoning_effort": "low"
+    },
+    "extras": [
+     "decomposition",
+     "dedupe",
+     "trace"
+    ],
+    "code_sha256": "fa17c7eb78cdc250",
+    "corpus": "all",
+    "oracle_lock": {
+     "locked_at": "2026-12-14 14:26:31 +0700",
+     "lock_sha256": "651d46f6134924b83a300ab45f0f993a3218c9ecd2d7dcd11ec26c29901184e9"
+    },
+    "resumed_at": [
+     "2026-12-14 14:43:44"
+    ]
+   },
+   "subsets": {
+    "s03_goc_21": {
+     "cases_scored": 11,
+     "positives": 7,
+     "negatives": 4,
+     "per_finding": {
+      "tp": 6,
+      "fp": 12,
+      "fn": 1,
+      "localized": 3
+     },
+     "precision_per_finding": [
+      0.3333,
+      0.1628,
+      0.5625
+     ],
+     "recall": [
+      0.8571,
+      0.4869,
+      0.9743
+     ],
+     "per_case_kind": {
+      "tp": 6,
+      "fp": 10,
+      "fn": 1
+     },
+     "precision_per_case_kind": [
+      0.375,
+      0.1848,
+      0.6136
+     ],
+     "clean_cases_flagged": [
+      2,
+      4
+     ],
+     "localized_of_tp": [
+      3,
+      6
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 1,
+       "fp": 4,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 3,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 1,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_operand_value": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      }
+     }
+    },
+    "s03x_moi_42": {
+     "cases_scored": 1,
+     "positives": 1,
+     "negatives": 0,
+     "per_finding": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "localized": 0
+     },
+     "precision_per_finding": [
+      0.0,
+      0.0,
+      0.7935
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.7935
+     ],
+     "per_case_kind": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1
+     },
+     "precision_per_case_kind": [
+      0.0,
+      0.0,
+      0.7935
+     ],
+     "clean_cases_flagged": [
+      0,
+      0
+     ],
+     "localized_of_tp": [
+      0,
+      0
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "missing_steps": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 1
+      },
+      "redundant_steps": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_execution_flow": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_operand_value": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      }
+     }
+    },
+    "tong_63": {
+     "cases_scored": 12,
+     "positives": 8,
+     "negatives": 4,
+     "per_finding": {
+      "tp": 6,
+      "fp": 13,
+      "fn": 2,
+      "localized": 3
+     },
+     "precision_per_finding": [
+      0.3158,
+      0.1536,
+      0.5399
+     ],
+     "recall": [
+      0.75,
+      0.4093,
+      0.9285
+     ],
+     "per_case_kind": {
+      "tp": 6,
+      "fp": 11,
+      "fn": 2
+     },
+     "precision_per_case_kind": [
+      0.3529,
+      0.1731,
+      0.587
+     ],
+     "clean_cases_flagged": [
+      2,
+      4
+     ],
+     "localized_of_tp": [
+      3,
+      6
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 2,
+       "fn": 1
+      },
+      "redundant_steps": {
+       "tp": 1,
+       "fp": 4,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 2,
+       "fp": 3,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 1
+      },
+      "wrong_execution_flow": {
+       "tp": 1,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_operand_value": {
+       "tp": 0,
+       "fp": 2,
+       "fn": 0
+      }
+     }
+    }
+   }
+  },
+  "deepseek-v4.1-flash_all": {
+   "complete": false,
+   "completed": 5,
+   "errors": 58,
+   "total": 63,
+   "run": {
+    "date": "2026-12-14 14:27:50",
+    "provider": {
+     "api": "chat_completions",
+     "base_url": "https://openrouter.ai/api/v1",
+     "model": "deepseek/deepseek-v4.1-flash",
+     "embedding": "lexical-hash-v1",
+     "reasoning_effort": "low"
+    },
+    "extras": [
+     "judge",
+     "decomposition",
+     "dedupe",
+     "trace"
+    ],
+    "code_sha256": "fa17c7eb78cdc250",
+    "corpus": "all",
+    "oracle_lock": {
+     "locked_at": "2026-12-14 14:26:31 +0700",
+     "lock_sha256": "651d46f6134924b83a300ab45f0f993a3218c9ecd2d7dcd11ec26c29901184e9"
+    }
+   },
+   "subsets": {
+    "s03_goc_21": {
+     "cases_scored": 3,
+     "positives": 2,
+     "negatives": 1,
+     "per_finding": {
+      "tp": 2,
+      "fp": 5,
+      "fn": 0,
+      "localized": 0
+     },
+     "precision_per_finding": [
+      0.2857,
+      0.0822,
+      0.6411
+     ],
+     "recall": [
+      1.0,
+      0.3424,
+      1.0
+     ],
+     "per_case_kind": {
+      "tp": 2,
+      "fp": 5,
+      "fn": 0
+     },
+     "precision_per_case_kind": [
+      0.2857,
+      0.0822,
+      0.6411
+     ],
+     "clean_cases_flagged": [
+      1,
+      1
+     ],
+     "localized_of_tp": [
+      0,
+      2
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 0,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 0,
+       "fp": 2,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 0,
+       "fp": 2,
+       "fn": 0
+      },
+      "wrong_execution_flow": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_operand_value": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      }
+     }
+    },
+    "s03x_moi_42": {
+     "cases_scored": 2,
+     "positives": 2,
+     "negatives": 0,
+     "per_finding": {
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "localized": 1
+     },
+     "precision_per_finding": [
+      0.5,
+      0.15,
+      0.85
+     ],
+     "recall": [
+      1.0,
+      0.3424,
+      1.0
+     ],
+     "per_case_kind": {
+      "tp": 2,
+      "fp": 2,
+      "fn": 0
+     },
+     "precision_per_case_kind": [
+      0.5,
+      0.15,
+      0.85
+     ],
+     "clean_cases_flagged": [
+      0,
+      0
+     ],
+     "localized_of_tp": [
+      1,
+      2
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "missing_steps": {
+       "tp": 2,
+       "fp": 0,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "wrong_execution_flow": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_operand_value": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      }
+     }
+    },
+    "tong_63": {
+     "cases_scored": 5,
+     "positives": 4,
+     "negatives": 1,
+     "per_finding": {
+      "tp": 4,
+      "fp": 7,
+      "fn": 0,
+      "localized": 1
+     },
+     "precision_per_finding": [
+      0.3636,
+      0.1517,
+      0.6462
+     ],
+     "recall": [
+      1.0,
+      0.5101,
+      1.0
+     ],
+     "per_case_kind": {
+      "tp": 4,
+      "fp": 7,
+      "fn": 0
+     },
+     "precision_per_case_kind": [
+      0.3636,
+      0.1517,
+      0.6462
+     ],
+     "clean_cases_flagged": [
+      1,
+      1
+     ],
+     "localized_of_tp": [
+      1,
+      4
+     ],
+     "per_kind": {
+      "lacking_domain_knowledge": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      },
+      "missing_steps": {
+       "tp": 4,
+       "fp": 0,
+       "fn": 0
+      },
+      "redundant_steps": {
+       "tp": 0,
+       "fp": 3,
+       "fn": 0
+      },
+      "underspecification": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_action_operation": {
+       "tp": 0,
+       "fp": 2,
+       "fn": 0
+      },
+      "wrong_execution_flow": {
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      },
+      "wrong_operand_value": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "glm-5.3: judge (all vs nojudge)": {
+   "positive": {
+    "n": 42,
+    "chi_all": [
+     "case_46"
+    ],
+    "chi_nojudge": [
+     "case_22",
+     "case_42",
+     "case_48"
+    ],
+    "both": 29,
+    "mcnemar_exact_p": 0.625
+   },
+   "negative": {
+    "n": 21,
+    "chi_all": [
+     "case_44",
+     "case_45"
+    ],
+    "chi_nojudge": [
+     "case_62"
+    ],
+    "both": 3,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "glm-5.3: add-on (all vs none)": {
+   "positive": {
+    "n": 42,
+    "chi_all": [
+     "case_46"
+    ],
+    "chi_none": [
+     "case_10",
+     "case_22",
+     "case_35",
+     "case_48"
+    ],
+    "both": 29,
+    "mcnemar_exact_p": 0.375
+   },
+   "negative": {
+    "n": 21,
+    "chi_all": [],
+    "chi_none": [
+     "case_12",
+     "case_15",
+     "case_50"
+    ],
+    "both": 5,
+    "mcnemar_exact_p": 0.25
+   }
+  },
+  "deepseek-v4.1-flash: judge (all vs nojudge)": {
+   "positive": {
+    "n": 3,
+    "chi_all": [
+     "case_22"
+    ],
+    "chi_nojudge": [],
+    "both": 2,
+    "mcnemar_exact_p": 1.0
+   },
+   "negative": {
+    "n": 1,
+    "chi_all": [],
+    "chi_nojudge": [],
+    "both": 1,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "deepseek-v4.1-flash: add-on (all vs none)": {
+   "positive": {
+    "n": 2,
+    "chi_all": [],
+    "chi_none": [],
+    "both": 2,
+    "mcnemar_exact_p": 1.0
+   },
+   "negative": {
+    "n": 1,
+    "chi_all": [],
+    "chi_none": [],
+    "both": 1,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "none: glm vs deepseek": {
+   "positive": {
+    "n": 20,
+    "chi_glm": [
+     "case_11"
+    ],
+    "chi_deepseek": [
+     "case_46"
+    ],
+    "both": 13,
+    "mcnemar_exact_p": 1.0
+   },
+   "negative": {
+    "n": 7,
+    "chi_glm": [
+     "case_15"
+    ],
+    "chi_deepseek": [
+     "case_09"
+    ],
+    "both": 3,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "nojudge: glm vs deepseek": {
+   "positive": {
+    "n": 8,
+    "chi_glm": [
+     "case_22"
+    ],
+    "chi_deepseek": [
+     "case_20"
+    ],
+    "both": 5,
+    "mcnemar_exact_p": 1.0
+   },
+   "negative": {
+    "n": 4,
+    "chi_glm": [],
+    "chi_deepseek": [],
+    "both": 2,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "all: glm vs deepseek": {
+   "positive": {
+    "n": 4,
+    "chi_glm": [],
+    "chi_deepseek": [
+     "case_22"
+    ],
+    "both": 3,
+    "mcnemar_exact_p": 1.0
+   },
+   "negative": {
+    "n": 1,
+    "chi_glm": [],
+    "chi_deepseek": [],
+    "both": 1,
+    "mcnemar_exact_p": 1.0
+   }
+  }
+ }
+}

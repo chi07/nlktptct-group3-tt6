@@ -1,0 +1,10 @@
+% Sinh bởi reports/s03x/analyze.py từ reports/s03x/*.json. Không sửa tay.
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Mô hình & Cấu hình & Ca chấm & TP/FP/FN & Precision \% & Recall \% & R 21 gốc & R 42 mới & Sạch bị báo\\\midrule
+GLM 5.3 & pipeline chung & 63/63 & 33/27/9 & 55,0 [42,5; 66,9] & 78,6 [64,1; 88,3] & 85,7 & 75,0 & 8/21\\
+GLM 5.3 & add-on trừ judge & 63/63 & 32/28/10 & 53,3 [40,9; 65,4] & 76,2 [61,5; 86,5] & 78,6 & 75,0 & 4/21\\
+GLM 5.3 & add-on đủ & 63/63 & 30/29/12 & 50,8 [38,4; 63,2] & 71,4 [56,4; 82,8] & 78,6 & 67,9 & 5/21\\
+DeepSeek V4.1 Flash & pipeline chung & 27/63 & 14/19/6 & 42,4 [27,2; 59,2] & 70,0 [48,1; 85,5] & 78,6 & 50,0 & 4/7\\
+\midrule\multicolumn{9}{@{}l}{\footnotesize DeepSeek chưa đủ ca để báo (OpenRouter trả HTTP 402): add-on trừ judge 12/63, add-on đủ 5/63.}\\
+\bottomrule
+\end{tabular}

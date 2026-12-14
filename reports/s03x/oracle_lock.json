@@ -1,0 +1,27 @@
+{
+  "locked_at": "2026-12-14 14:26:31 +0700",
+  "note": "Locked before any model saw cases_s03x.py. Prompts unchanged afterwards.",
+  "cases": 42,
+  "per_kind": {
+    "lacking_domain_knowledge/negative": 2,
+    "lacking_domain_knowledge/positive": 4,
+    "missing_steps/negative": 2,
+    "missing_steps/positive": 4,
+    "redundant_steps/negative": 2,
+    "redundant_steps/positive": 4,
+    "underspecification/negative": 2,
+    "underspecification/positive": 4,
+    "wrong_action_operation/negative": 2,
+    "wrong_action_operation/positive": 4,
+    "wrong_execution_flow/negative": 2,
+    "wrong_execution_flow/positive": 4,
+    "wrong_operand_value/negative": 2,
+    "wrong_operand_value/positive": 4
+  },
+  "sha256": {
+    "benchmark/cases_s03x.py": "549bd3d3a63ca998ea898051d231137866034c15650b1be90bca27215407b676",
+    "benchmark/oracle_s03x.py": "2344d7d959592e85f5b3bb26d0247733da345a3bad4e24cf3722da61bfe09eb2",
+    "benchmark/cases.py": "f5253dcdb122bd98604f478d2d9f00acc138c08583f7c57902ef7f404184de11",
+    "benchmark/oracle.py": "a6ce84826400b613f5d4c76272b8597336dac265102fd108b3a1474b58961ed3"
+  }
+}

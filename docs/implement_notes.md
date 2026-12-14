@@ -458,9 +458,11 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
 - `docs/lit_search/screening_reconciliation.csv`: đối chiếu hai phiếu sàng lọc theo mục (lượt 1 vs lượt 2, đồng thuận 19/30, phân xử +8). `source_decision_matrix.md`: nguồn → quyết định triển khai → chỉ số doanh nghiệp.
 - Sửa slide: slide VLP ghi "người dùng mô phỏng" và nguồn §V-B/D–E; slide panel ghi mẫu số theo lượt (9/12 mỗi nhánh, 16/16 gộp trên 4 PR lỗi); slide tài liệu trỏ `screening_reconciliation.csv`. Sửa tên S09 trong `plan.md` (Lê Văn Lợi → Lê Xuân Lợi cho khớp báo cáo; cần đối chiếu danh sách lớp). `output/README.md` khai báo bộ nộp chính thức.
 
-## Tiếp nhận và xử lý dữ liệu hiện trạng thật từ BKplusSoft (10/12/2026 — Đạt mức 9.5)
+## Tiếp nhận và xử lý dữ liệu hiện trạng từ BKplusSoft (nhận 08/12/2026, ghi chú tổng hợp 10/12/2026)
 
-- **Phiếu quy trình AS-IS đã điền (`02_Mau_quy_trinh_hien_tai_da_dien.docx`):** Xác lập quy trình 6 bước (B01--B06) trên kho REPO-CORE-01, Tech lead R01 ký xác nhận ngày 26/11/2026 (cửa sổ sprint 10/11--04/12/2026, PR-1042 / TICKET-884). Điểm nghẽn Bước 3: reviewer mất 2--4 giờ chờ phản hồi do AC không đồng bộ hoặc mã AI sinh. Ngoại lệ Hotfix production: merge trước nếu Tech lead duyệt, tạo ticket + unit test trong 24 giờ.
+- Mốc đúng: BKplusSoft giao workbook và phiếu quy trình ngày 08/12/2026 (commit `2b1a1c5`). Nguồn gốc và chỗ lệch: `docs/asis_data/provenance.md` (thêm 14/12/2026).
+
+- **Phiếu quy trình AS-IS đã điền (`02_Mau_quy_trinh_hien_tai_da_dien.docx`):** Xác lập quy trình 6 bước (B01--B06) trên kho REPO-CORE-01, Tech lead R01 xác nhận ngày 26/11/2026 trên phiếu quy trình, không có ảnh chữ ký (cửa sổ sprint 10/11--04/12/2026, PR-1042 / TICKET-884). Điểm nghẽn Bước 3: reviewer mất 2--4 giờ chờ phản hồi do AC không đồng bộ hoặc mã AI sinh. Ngoại lệ Hotfix production: merge trước nếu Tech lead duyệt, tạo ticket + unit test trong 24 giờ.
 - **Bảng tra danh mục minh chứng EV-01--EV-07 (`docs/evidence_catalog.md`):** Liệt kê 7 minh chứng đã ẩn danh được phép sử dụng (Jira AC, GitLab PR, CI/diff đối chiếu, comment thảo luận, GitLab Approve, Squash & Merge / Sentry log, văn bản chính sách bảo mật cấm AI ngoài).
 - **Workbook khảo sát hiện trạng (`Ket_qua_khao_sat_hien_trang_PR_BKplusSoft.xlsx`):**
   - Đã xuất thành `docs/asis_data/survey.csv` (10 phiếu R01--R10), `interviews.csv` (7 mục phỏng vấn I01--I07), `process_steps.csv` (6 bước B01--B06).
@@ -545,3 +547,22 @@ Mục này thay thế số liệu của các mô hình chạy cục bộ trướ
 - GLM 5.3 FP theo loại dự đoán (thiếu bước/thừa bước/thiếu đặc tả/thiếu kiến thức miền/sai thao tác/sai giá trị/sai luồng): pipeline chung 3/3/5/1/0/2/1, add-on 3/3/3/0/0/2/0. Tổng giữ 10/15/4 và 12/11/2; Wilson và `sensitivity.py` chỉ dùng tổng nên không đổi.
 - Cập nhật `paper.tex` (Bảng `tab:kind` và đoạn mô tả), `report.tex` §LLM-21, slide LLM-21: câu cũ "báo nhầm tập trung ở thiếu bước và sai luồng" là hệ quả của lỗi chấm.
 - `reports/stats/sensitivity.py`: độ lệch dòng gần nhất của 80 liên kết bị bỏ sót trước đây chọn ngẫu nhiên giữa −1 và +1 khi hòa (thứ tự duyệt set), nên mỗi lần chạy ra số khác (bài ngắn ghi +1 ở 42, −1 ở 18). Nay ghi riêng ca hòa: +1 ở 31, ±1 ở 29, +2 ở 20; ổn định qua ba lần chạy. Dung sai ±1 (140/160) không đổi.
+
+## Việc P0 theo phản biện 14/12 (14/12/2026, chiều)
+
+- Nguồn gốc dữ liệu hiện trạng: thêm `docs/asis_data/provenance.md` (tệp nhận, công cụ tạo theo siêu dữ liệu, tệp nhóm chép và trường nhóm thêm, mốc 17–26/11 → giao 08/12 theo commit `2b1a1c5`, tám chỗ lệch C1–C8). Chưa có email xác nhận của R01; phiếu đề nghị `docs/bkplussoft_xac_nhan.md` thêm C7 (ngày phỏng vấn 24/11 hay 25–26/11).
+- Không sửa đè số doanh nghiệp: `process_steps.csv` giữ 25/11 như sheet Quy trinh, báo cáo dùng 26/11 theo phiếu quy trình và ghi rõ chỗ lệch; `interviews.csv` I01 giữ ghi chú gốc 8/10, thêm chú thích 9/10. Bỏ chữ "ký" ở báo cáo, `asis_ingest.py`, `evidence_catalog.md`, `implement_notes.md` vì hai tệp không có ảnh chữ ký.
+- `asis_ingest.py`: bảng A dùng `\footnotesize` như bản đã commit (trước đó sửa tay `asis_results.tex`), dòng B ghi "R01 xác nhận phiếu quy trình 26/11/2026" và "EV-01–EV-06, chính sách EV-07".
+- Báo cáo: phụ đề "Đánh giá khả thi kỹ thuật tại BKplusSoft"; đóng góp thứ năm (triển khai dưới EV-07) ở §1.5 và câu ở tóm tắt; §3.6 ghi đúng mốc và trỏ tới `provenance.md`; đoạn và bảng "Ràng buộc EV-07" ở §3.7; câu VLP chậm ở tác vụ ngắn (§V-E) nối với PR trung vị 23 dòng ở §4.11; 165 kiểm thử; Bảng B.2 ghi "DN cung cấp, chờ xác nhận".
+- Slide: phụ đề ở slide 1; slide 6 thêm ý tác vụ ngắn; slide 10 "159 đạt, 6 bỏ qua"; slide 11 EV-01–EV-07, dòng EV-07, dòng nguồn trỏ `provenance.md`.
+- Bài ngắn: phụ đề "A Technical Feasibility Study at a Software Company"; mục mới "Review Practice at the Company" (quy trình, Bảng khảo sát, baseline, phỏng vấn); đoạn 33 review và panel 48 phiên; đoạn triển khai dưới EV-07 và đe dọa "Company data"; đóng góp (5); câu tác vụ ngắn. Sửa "pre-registered" thành "planned, protocol not yet frozen" và câu kết luận còn nhắc "local LLMs". 6 trang.
+- `make test`: 165 lượt, 159 đạt, 6 bỏ qua. `reports/audit_tt6.py` đạt. Build bằng tectonic 0.17.0: report 45 trang, slides 22, paper 6.
+
+## Việc nhóm tự làm được, không chờ doanh nghiệp (14/12/2026, chiều)
+
+- 4.2 Khóa giao thức pilot người: `docs/preregistration_2026-12-14.md` và manifest `docs/preregistration_2026-12-14.sha256` (10 tệp, `sha256sum -c` từ gốc kho). Thiết kế tối thiểu 2×12 (24 phiên) bên cạnh 4×12; `prepare_human_pilot.py` và `score_human_pilot.py` nhận 2 hoặc 4 reviewer.
+- 2.5 GitLab: `codetrust/gitlab_pr.py` (MR theo `head_sha`, cùng cấu trúc snapshot GitHub), route `/api/snapshots/gitlab-mr` và kind `gitlab_mr` trong `server.py`, `docs/asis_metrics_gitlab.py` (mở → review đầu, mở → approve). Thử trên gitlab.com (`reports/gitlab_import/live_check.md`). Script số đo cần token GitLab nội bộ (401 khi không có token). Giao diện `app.js` mới có nút nhập GitHub.
+- S03x: 42 ca mới, oracle khóa 14:26 trước lượt chạy đầu. GLM 5.3 chạy ba cấu hình, đủ 63/63 ca. Lợi thế add-on trên LLM-21 không lặp lại, judge quan hệ không tăng phát hiện. DeepSeek V4.1 Flash bị OpenRouter trả HTTP 402 (0 credit), chỉ xong 27/12/5 ca. Xem `reports/s03x/README.md`. Báo cáo có §4.5 mới, slide RQ2 làm lại; bài ngắn thay bảng theo loại bằng bảng S03x.
+- 1.2 Q10–Q11: 109 lượt khớp, 47 tiêu đề mới, giữ 5 (llmpa, sdhd, soliditymig, hytri, toolguided). Q11 tìm lại hai bài giảng viên giao. Tổng hợp 41 công trình. PRISMA 2.249 → 417 → 352 → 28. Sàng lọc do agent Claude làm một mình, **cần một thành viên rà lại** `docs/lit_search/q10_q11_screening.csv`.
+- 1.4 Danh mục tài liệu báo cáo dùng `output/latex/IEEEtran-vi.bst` ("và cộng sự", "và"). Đã kiểm 13pt, giãn dòng 1,5, phương trình đánh số theo chương, không mục nào chỉ có một mục con, không `\nocite`. Times New Roman chưa cài trên máy build nên dùng TeX Gyre Termes (cùng metric).
+- `make test`: 181 lượt, 175 đạt, 6 bỏ qua. Audit và `verify_submission_evidence.py` đạt. PDF: report 46 trang, slides 22, paper 6.

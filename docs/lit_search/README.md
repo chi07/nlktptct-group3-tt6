@@ -69,3 +69,19 @@ Phân xử bằng tóm tắt truy xuất từ OpenAlex (và arXiv cho S23):
 ## Phiếu sàng lọc độc lập
 
 [Phiếu trống 30 tiêu đề](human_screening_blank.csv) lấy mã và tiêu đề từ cùng mẫu đối soát, ẩn các quyết định trước. Mỗi người nhận một bản riêng. Ghi bí danh, ngày, lý do và một trong ba nhãn `include`, `exclude`, `uncertain`. Khóa từng phiếu trước khi ghép theo record_id. Báo tỷ lệ trùng nhãn trước phân xử trên 30 dòng, giữ riêng các dòng chưa chắc chắn và ghi căn cứ phân xử. Chưa có kết quả từ người đọc bổ sung. Mẫu này chỉ kiểm tra lại 30 tiêu đề đã chọn.
+
+## Lượt hai: phân tích lai, Q10–Q11 (14/12/2026)
+
+Chạy: `python3 search.py Q10 Q11`. Lệnh chỉ thay dòng Q10, Q11 trong `counts.csv`; Q1–Q9 giữ số ngày 08/12.
+
+| Mã | Chủ đề | Truy vấn | arXiv | OpenAlex |
+|---|---|---|---:|---:|
+| Q10 | Phân tích lai có LLM | `("hybrid program analysis" OR "static and dynamic analysis") AND (LLM OR "large language model")` | 22 | 71 |
+| Q11 | LLM dẫn bởi công cụ | `("LLM-guided" OR "tool-guided") AND ("symbolic execution" OR "CI failure" OR "code review")` | 4 | 12 |
+
+- Nhận diện 109 bản ghi; lấy 25 đầu mỗi truy vấn và nguồn: 63; bỏ trùng: 47, không trùng tiêu đề nào của lượt một.
+- Sàng lọc tiêu đề (phiếu `q10_q11_screening.csv`) theo tiêu chí (a)–(f) cộng tiêu chí (g): kết hợp LLM với phân tích tĩnh hoặc động để kiểm tra hay xác nhận mã, không chuyên về phát hiện mã độc hoặc lỗ hổng. Giữ 5, loại 42 (phần lớn là phát hiện lỗ hổng, mã độc, fuzzing).
+- Giữ: `llmpa` (tổng quan LLM trong phân tích tĩnh, động, lai), `sdhd` (phân tích tĩnh + động phát hiện lỗi trong mã LLM sinh), `soliditymig` (LLM sinh mã + kiểm tra tương đương bằng thực thi ký hiệu), và hai bài giảng viên giao `hytri`, `toolguided`. Hai bài này nay được truy vết qua Q11, không chỉ qua tài liệu giảng viên.
+- Tổng hợp cuối: 36 công trình lượt một + 5 = **41 công trình**.
+- Người sàng lọc: agent Claude, đọc tiêu đề rồi tóm tắt của 3 bài mới để xác nhận. Chưa có lượt người thứ hai cho Q10–Q11.
+- Kiểm toán: `python3 reports/verify_submission_evidence.py` (khóa `round2_q10_q11`).

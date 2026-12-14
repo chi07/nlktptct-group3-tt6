@@ -36,11 +36,25 @@ def literature_counts():
     for row in database:
         assert normalized_title(row["title"]) in deduplicated, row["key"]
     assert len({normalized_title(row["title"]) for row in included}) == len(included)
+    # Round 2 (14/12/2026): Q10-Q11 on hybrid analysis, screened separately.
+    second = [read(LITERATURE / "raw" / f"Q{number}.json") for number in (10, 11)]
+    second_hits = [item for record in second for source in ("arxiv_top", "openalex_top")
+                   for item in record[source]]
+    second_titles = {normalized_title(item[1]) for item in second_hits}
+    for row in included:
+        if row["source"] == "database-q10q11":
+            assert normalized_title(row["title"]) in second_titles, row["key"]
     return {
         "reported_hits_by_query": sum(row["openalex_total"] + row["arxiv_total"] for row in files),
         "saved_hits": len(hits),
         "unique_normalized_titles": len(deduplicated),
         "included_sources": dict(Counter(row["source"] for row in included)),
+        "round2_q10_q11": {
+            "reported_hits_by_query": sum(row["openalex_total"] + row["arxiv_total"] for row in second),
+            "saved_hits": len(second_hits),
+            "unique_normalized_titles": len(second_titles),
+            "new_vs_round1": len(second_titles - deduplicated),
+        },
     }
 
 

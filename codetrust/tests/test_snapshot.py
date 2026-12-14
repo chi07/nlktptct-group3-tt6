@@ -155,5 +155,32 @@ class SnapshotHttpTests(unittest.TestCase):
         self.assertTrue(review["statements"][0]["in_diff"])
 
 
+    def test_http_imports_and_analyzes_gitlab_mr_by_snapshot_id(self):
+        file = {"path": "total.py", "content": "x = 2\n"}
+        imported = {
+            "kind": "gitlab_mr", "title": "MR !7 · Total", "files": [file],
+            "manifest": [{"path": file["path"], "status": "accepted"}],
+            "diff": {file["path"]: "@@ -1 +1 @@\n-x = 1\n+x = 2"},
+            "changed_lines": {file["path"]: [[1, 1]]}, "changed_files": [file["path"]],
+            "source": {"pr_url": "https://gitlab.com/team/demo/-/merge_requests/7", "repository": "team/demo",
+                       "base_commit": "c" * 40, "head_commit": "d" * 40,
+                       "snapshot_kind": "gitlab_mr", "commit_verified": True},
+        }
+        with patch("gitlab_pr.import_mr", return_value=imported) as import_mr:
+            with self.post("/api/snapshots/gitlab-mr", {"mr": "7", "project": "team/demo"}) as response:
+                self.assertEqual(response.status, 201)
+                snap = json.load(response)
+        import_mr.assert_called_once_with("7", "team/demo")
+        with self.assertRaises(ValueError):
+            server.describe_source({"head_commit": "e" * 40}, imported)
+        with self.post("/api/reviews/analyze", {
+            "snapshot_id": snap["id"], "prompt_source": "unavailable", "ai_generated_files": snap["changed_files"],
+        }) as response:
+            self.assertEqual(response.status, 201)
+            review = json.load(response)
+        self.assertEqual(review["source"]["snapshot_kind"], "gitlab_mr")
+        self.assertEqual(review["source"]["head_commit"], "d" * 40)
+        self.assertTrue(review["statements"][0]["in_diff"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -28,6 +28,33 @@ class PilotTest(unittest.TestCase):
     def scored(self):
         return score(self.plan, self.rows, self.truth, self.criteria)
 
+    def test_minimum_design_two_reviewers(self):
+        prs = [dict(pr_id=str(i), base_sha="0"*40, head_sha=f"{i+1:040x}",
+                    language="Python", ticket_ref=str(i), difficulty="low") for i in range(12)]
+        plan = assignments(prs, ["X", "Y"])
+        self.assertEqual(len(plan), 24)
+        per_pr = {}
+        for r in plan:
+            per_pr.setdefault(r["pr_id"], []).append(r["mode"])
+        self.assertTrue(all(sorted(m) == ["A", "B"] for m in per_pr.values()))
+        self.assertEqual([r["mode"] for r in plan if r["reviewer_id"] == "X"][0], "A")
+        self.assertEqual([r["mode"] for r in plan if r["reviewer_id"] == "Y"][0], "B")
+        rows = [dict(r, criterion_id="c", session_status="complete",
+                     locate_seconds="60" if r["mode"] == "B" else "80", evidence_path="m.py",
+                     evidence_line="4", verdict="unmet" if r["mode"] == "B" else "abstain",
+                     decision_before_check="met" if r["mode"] == "B" else "",
+                     decision_after_check="unmet" if r["mode"] == "B" else "",
+                     verifier_status="counterexample" if r["mode"] == "B" else "") for r in plan]
+        result = score(plan, rows, self.truth, self.criteria)
+        self.assertEqual(result["rq1_reduction"]["median"], .25)
+        self.assertEqual(result["rq3_distinct"]["corrected"], 12)
+
+    def test_three_reviewers_rejected(self):
+        prs = [dict(pr_id=str(i), base_sha="0"*40, head_sha=f"{i+1:040x}",
+                    language="Python", ticket_ref=str(i), difficulty="low") for i in range(12)]
+        with self.assertRaises(ValueError):
+            assignments(prs, ["X", "Y", "Z"])
+
     def test_paired(self):
         result = self.scored()
         self.assertEqual(result["rq1_reduction"]["median"], .25)

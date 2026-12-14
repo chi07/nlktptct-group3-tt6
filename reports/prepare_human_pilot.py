@@ -1,4 +1,9 @@
-"""Generate the locked 4-reviewer A/B assignment from approved PR metadata."""
+"""Generate the locked A/B assignment from approved PR metadata.
+
+Full design: 4 reviewers x 12 PRs (48 sessions, each PR twice in A and twice in B).
+Minimum design: 2 reviewers x 12 PRs (24 sessions, each PR once in A and once in B).
+No reviewer sees a PR twice; block order is counterbalanced (AB/BA).
+"""
 
 import argparse
 import csv
@@ -9,8 +14,8 @@ from pathlib import Path
 
 
 def assignments(rows, reviewers):
-    if len(reviewers) != 4 or len(set(reviewers)) != 4 or not all(reviewers):
-        raise ValueError("Provide four distinct reviewer aliases.")
+    if len(reviewers) not in (2, 4) or len(set(reviewers)) != len(reviewers) or not all(reviewers):
+        raise ValueError("Provide two or four distinct reviewer aliases.")
     if len(rows) != 12 or len({row["pr_id"] for row in rows}) != 12:
         raise ValueError("Provide exactly 12 distinct PR IDs.")
     strata = defaultdict(list)
@@ -28,6 +33,8 @@ def assignments(rows, reviewers):
     blocks = (ordered[::2], ordered[1::2])
     designs = (((0, "A"), (1, "B")), ((1, "B"), (0, "A")),
                ((1, "A"), (0, "B")), ((0, "B"), (1, "A")))
+    if len(reviewers) == 2:  # one A and one B per PR, orders AB and BA
+        designs = (designs[0], designs[3])
     result = []
     for reviewer, design in zip(reviewers, designs):
         order = 0
@@ -47,7 +54,7 @@ def assignments(rows, reviewers):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pr_csv", type=Path)
-    parser.add_argument("reviewers", nargs=4)
+    parser.add_argument("reviewers", nargs="+", help="two or four reviewer aliases")
     args = parser.parse_args()
     try:
         with args.pr_csv.open(encoding="utf-8-sig", newline="") as source:
@@ -55,7 +62,7 @@ def main():
     except (OSError, ValueError, KeyError, AttributeError) as error:
         parser.error(str(error))
     pairing = Counter((row["pr_id"], row["mode"]) for row in rows)
-    if len(pairing) != 24 or set(pairing.values()) != {2}:
+    if len(pairing) != 24 or set(pairing.values()) != {len(args.reviewers) // 2}:
         raise RuntimeError("Assignment failed the per-PR balance check.")
     writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()

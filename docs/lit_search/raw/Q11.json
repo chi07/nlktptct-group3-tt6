@@ -1,0 +1,98 @@
+{
+ "arxiv_query": "(\"LLM-guided\" OR \"tool-guided\") AND (\"symbolic execution\" OR \"CI failure\" OR \"code review\")",
+ "arxiv_total": 4,
+ "arxiv_top": [
+  [
+   "http://arxiv.org/abs/2607.21676v2",
+   "Directed Symbolic Execution for Vulnerability Discovery: An LLM-Guided Approach in KLEE"
+  ],
+  [
+   "http://arxiv.org/abs/2608.07947v1",
+   "Directed Neuro-Symbolic Stochastic Execution for Verification of Distributed Parallel AI Programs"
+  ],
+  [
+   "http://arxiv.org/abs/2608.04217v1",
+   "Neuro-Symbolic Proof-of-Vulnerability Generation with Open-Weight Models"
+  ],
+  [
+   "http://arxiv.org/abs/2603.09044v1",
+   "Synergistic Directed Execution and LLM-Driven Analysis for Zero-Day AI-Generated Malware Detection"
+  ]
+ ],
+ "openalex_query": "title_and_abstract.search:(\"LLM-guided\" OR \"tool-guided\") AND (\"symbolic execution\" OR \"CI failure\" OR \"code review\")",
+ "openalex_total": 12,
+ "openalex_top": [
+  [
+   "https://doi.org/10.1109/tifs.2026.3666859",
+   "LLAMA: Multi-Feedback Smart Contract Fuzzing Framework With LLM-Guided Seed Generation",
+   2026,
+   11
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2608.04217",
+   "Neuro-Symbolic Proof-of-Vulnerability Generation with Open-Weight Models",
+   2026,
+   4
+  ],
+  [
+   "https://doi.org/10.5121/csit.2026.160902",
+   "CogniCrypt: Synergistic Directed Execution and LLM-Driven Analysis for Zero-Day AI-Generated Malware Detection",
+   2026,
+   3
+  ],
+  [
+   "https://doi.org/10.1117/12.3103304",
+   "SmartAudiTor: a hybrid smart contract vulnerability auditing framework based on LLM-guided and symbolic execution verification",
+   2026,
+   2
+  ],
+  [
+   "https://doi.org/10.3390/software3040028",
+   "A Fuzzing Tool Based on Automated Grammar Detection",
+   2024,
+   2
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2607.21676",
+   "Directed Symbolic Execution for Vulnerability Discovery: An LLM-Guided Approach in KLEE",
+   2026,
+   1
+  ],
+  [
+   "https://doi.org/10.5281/zenodo.19249540",
+   "Replication package for \"Directed Symbolic Execution for Vulnerability Discovery: An LLM-Guided Approach in KLEE\"",
+   2026,
+   1
+  ],
+  [
+   "https://doi.org/10.1109/fit67061.2025.11333630",
+   "An LLM-based Neuro-symbolic Approach for Designing Fuzzy Logic Controllers",
+   2025,
+   1
+  ],
+  [
+   "https://doi.org/10.1145/3832783.3837467",
+   "HyTri: Hybrid Triage of CI Failures via LLM Guided Semantic Reasoning and Change Attribution",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2608.07947",
+   "Directed Neuro-Symbolic Stochastic Execution for Verification of Distributed Parallel AI Programs",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.48550/arxiv.2607.21641",
+   "Tool-Guided Retrieval-Augmented Repair for Securing LLM-Generated C Code",
+   2026,
+   0
+  ],
+  [
+   "https://doi.org/10.5220/0015195600004088",
+   "Don’t Just Translate: Verify - LLM-Guided Solidity Migration with Semantic Guarantees",
+   2026,
+   0
+  ]
+ ]
+}

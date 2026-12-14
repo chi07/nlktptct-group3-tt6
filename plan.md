@@ -643,3 +643,10 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [ ] Sau khi PR được duyệt, xóa nhánh `review/p0-fixes-2026-12-08`.
 - [x] Gộp origin/main 8d15781 vào `feat/glm-5.3`: giữ số GLM 5.3 và phần đối chứng hợp đồng, nghiệm thu Chrome, bộ chấm pilot người của main; sửa chỗ lệch (163 kiểm thử, 7 trạng thái, giới hạn bộ nhớ, 33 review trong script).
 - [x] Sửa bộ chấm S03 (FP theo loại dự đoán), chấm lại `per_kind` của LLM-21 từ đầu ra đã lưu, cập nhật bảng theo loại ở bài ngắn, báo cáo và slide.
+- [x] P0 phản biện 14/12: `provenance.md`, mốc thời gian và chỗ lệch (C1–C8), đoạn EV-07, đóng góp thứ năm, câu tác vụ ngắn VLP, phụ đề "Đánh giá khả thi kỹ thuật", mục hiện trạng, panel và EV-07 trong bài ngắn; build lại ba PDF.
+- [ ] P0 còn chờ doanh nghiệp: gửi `docs/bkplussoft_xac_nhan.md` cho R01, lưu email xác nhận (2.1) và văn bản đồng ý (5.2) vào `docs/asis_data/`, rồi sửa số theo lựa chọn C1–C8.
+- [x] Việc nhóm tự làm (14/12 chiều): khóa giao thức pilot người (4.2), bộ nhập và route GitLab (2.5), S03x 63 ca GLM 5.3 ba cấu hình, Q10–Q11 và PRISMA (1.2), "và cộng sự" và kiểm quy cách (1.4).
+- [ ] Thành viên nhóm rà lại sàng lọc Q10–Q11 (`docs/lit_search/q10_q11_screening.csv`), vì agent làm một mình.
+- [ ] Nạp credit OpenRouter rồi resume ba lượt DeepSeek S03x (lệnh trong `reports/s03x/README.md`), chạy lại `analyze.py` và build PDF.
+- [ ] Chạy lặp GLM 5.3 S03x (≥ 3 lượt mỗi cấu hình) để tách dao động giữa lượt khỏi tác động add-on.
+- [ ] Nút nhập GitLab MR trong `app.js`; chạy `asis_metrics_gitlab.py` khi BKplusSoft cấp token `read_api`.

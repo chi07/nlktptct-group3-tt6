@@ -1,6 +1,6 @@
 # Giao thức pilot reviewer người tại BKplusSoft
 
-**Trạng thái:** Dự thảo để BKplusSoft xác nhận trước khi thu dữ liệu. Chưa có kết quả reviewer người. Điều phối: Phạm Văn Chí. Người giữ oracle: Nguyễn Minh Phương hoặc người được phân công khi khóa giao thức.
+**Trạng thái:** Nhóm khóa ngày 14/12/2026 trong [`preregistration_2026-12-14.md`](preregistration_2026-12-14.md); chờ BKplusSoft xác nhận trước khi thu dữ liệu. Chưa có kết quả reviewer người. Điều phối: Phạm Văn Chí. Người giữ oracle: Nguyễn Minh Phương hoặc người được phân công khi khóa giao thức.
 
 ## Cổng 1 — Xác nhận và khảo sát hiện trạng
 

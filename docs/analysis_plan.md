@@ -1,11 +1,12 @@
 # Kế hoạch phân tích pilot reviewer người
 
-**Trạng thái:** Dự thảo ngày 08/12/2026. Khóa trước phiên chính thức đầu tiên; mọi thay đổi sau khi khóa ghi ngày và báo là sai lệch giao thức.
+**Trạng thái:** Nhóm khóa ngày 14/12/2026 trong [`preregistration_2026-12-14.md`](preregistration_2026-12-14.md), kèm mã băm SHA-256. Ngưỡng còn chờ BKplusSoft xác nhận; thay đổi trước phiên đầu tiên được ghi là sửa đổi trước thu thập, thay đổi sau đó là sai lệch giao thức.
 
 ## Thiết kế
 
-- 4 reviewer của BKplusSoft × 12 PR thật có tiêu chí lấy từ ticket. Mỗi reviewer xem 6 PR ở chế độ A (quy trình hiện hành) và 6 PR ở chế độ B (thêm CodeTrust cục bộ), thứ tự đối xứng AB/BA. Tổng 48 phiên, tối đa 15 phút mỗi phiên.
-- Mỗi PR có bốn lượt, hai A và hai B, do bốn reviewer khác nhau thực hiện. Không ai xem lại một PR.
+- Thiết kế chính: 4 reviewer của BKplusSoft × 12 PR thật có tiêu chí lấy từ ticket. Thiết kế tối thiểu nếu doanh nghiệp chỉ bố trí được hai người: 2 reviewer × 12 PR, 24 phiên, mỗi PR một lượt A và một lượt B.
+- Mỗi reviewer xem 6 PR ở chế độ A (quy trình hiện hành) và 6 PR ở chế độ B (thêm CodeTrust cục bộ), thứ tự đối xứng AB/BA. Tổng 48 phiên ở thiết kế chính, 24 phiên ở thiết kế tối thiểu, tối đa 15 phút mỗi phiên.
+- Ở thiết kế chính, mỗi PR có bốn lượt, hai A và hai B, do bốn reviewer khác nhau thực hiện. Ở thiết kế tối thiểu, mỗi PR có một lượt A và một lượt B. Không ai xem lại một PR.
 - Một lượt diễn tập trên PR ngoài mẫu trước phiên chính thức.
 - Oracle: hai người gán nhãn độc lập trên mã tại head SHA, ghi đồng thuận trước phân xử (Cohen's kappa), người thứ ba phân xử. Reviewer và công cụ không thấy oracle.
 
