@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "head": "37c76adcb45cf870f937059732247f2ec3cfa7d0",
+  "python": "Python 3.10.18",
+  "git": "git version 2.25.1",
+  "node": "v23.11.0",
+  "platform": "Linux-5.16.0-051600-generic-x86_64-with-glibc2.31",
+  "input_sha256": {
+    "audit/DanhGia_Nhom3_TT6_CodeTrust.docx": "4a788c0b4b2d448fda862be0f0c3b9577459a1b9a82e322a8d39f97cc7c3ddce",
+    "papers/2607.02333v1.pdf": "d760e10fe8c6746ff2d0bd4318223be31bcedd6db206b7bb9d5209333a9607b5",
+    "output/latex/report.pdf": "49c7fe0789b0a7a6e74e8055c717521613db1c10de94367cec2e8253314bc8b4",
+    "output/latex/slides.pdf": "c009dc4a48f56ed1d9d5f1640356ed9c13af9d7ee86c1e7aeecb17e885839426",
+    "output/02_Mau_quy_trinh_hien_tai_da_dien.docx": "78cf1f20e565f679583aec96b72c34f0fda2f1cf5cbfc910da27d4f2221bb27d",
+    "output/Ket_qua_khao_sat_hien_trang_PR_BKplusSoft.xlsx": "2f7809934b0ea0651cc6d8c96b870d440c9619abc058434bfabea1785989f79e"
+  },
+  "tests": {
+    "total": 160,
+    "passed": 157,
+    "skipped": 3,
+    "failed": 0
+  },
+  "external_ai_called": false,
+  "latex_rebuild": "not_available: latexmk and xelatex not installed",
+  "pr100_generation": "fails on Git 2.25.1: git init --object-format/--initial-branch; evaluated saved bundle instead",
+  "http": {
+    "/": 200,
+    "/api/health": 200,
+    "/api/sample": 200,
+    "/api/sample/figure3": 200,
+    "/api/sample/repair": 200
+  }
+}

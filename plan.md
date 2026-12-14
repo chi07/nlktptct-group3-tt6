@@ -1,5 +1,14 @@
 # Checklist nghiệm thu đến 100%
 
+## Đối chiếu phiếu giảng viên ngày 14/12/2026
+
+- [x] Đọc DOCX đánh giá, đối chiếu source/artifact và chạy lại kiểm thử; kết quả tại [ma trận chi tiết](docs/lecturer_review_2026-12-14.md), bằng chứng `reports/lecturer_audit_2026-12-14/`.
+- [ ] Sửa FP theo loại dự đoán trong `benchmark/run.py` và `run_resumable.py`, chấm lại bảng S03/LLM-21.
+- [ ] Hoàn tất corpus LLM ≥60 ca, ≥6 dương/loại, ≥2 mô hình trên bản khóa; đối chứng hai prompt judge và xác định tích hợp add-on trong UI.
+- [ ] Đồng bộ hồ sơ AS-IS với workbook đã có; bổ sung vai trò phỏng vấn, nguồn tái tính baseline GitLab hoặc nêu giới hạn thống kê được cung cấp.
+- [ ] Pilot reviewer người có thời gian/Likert và nhãn độc lập, hoặc giảng viên xác nhận thay phạm vi; panel agent hiện tại chưa đáp ứng mục này.
+- [ ] Bản article IEEE/ACM 8–12 trang, kiểm tra lại môi trường Git/LaTeX/isolation và bản khóa. Chưa công bố hoàn tất 100% hay tự xác nhận điểm 9,5.
+
 - [x] Tổng quát hóa gợi ý trên form khi bật mô hình và khi chạy cục bộ.
 
 - [x] Tổng hợp đóng góp và hướng đánh giá trong [codetrust.md](codetrust.md).

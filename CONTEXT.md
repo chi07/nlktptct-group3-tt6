@@ -1,5 +1,13 @@
 # Bàn giao CodeTrust
 
+## Kiểm tra theo phiếu giảng viên — 14/12/2026
+
+- Kết luận hiện hành: **chưa đáp ứng toàn bộ**, xem [ma trận đối chiếu](docs/lecturer_review_2026-12-14.md). Có hiện vật AS-IS/10 phiếu khảo sát nhưng nhiều tài liệu còn ghi chờ; chưa tái tính được baseline GitLab 28/27 PR từ log đầy đủ.
+- Chạy lại: `make test` 157 đạt/160, 3 skip; HTTP trang chính/health/ba sample 200; JS syntax đạt. PR100 từ bundle khớp 80/140/80 trace, 0/20/70 mismatch; CrossHair 10 counterexample + 10 confirmed_all_paths; API held-out 308/0/260. Artifact mới: `reports/lecturer_audit_2026-12-14/`.
+- Phát hiện cần sửa: FP theo loại ở cả hai runner S03 gán vào nhãn oracle thay vì nhãn dự đoán; judge/trace add-on chưa mặc định qua UI. S03 LLM vẫn 21 ca; pilot người chưa chạy; thiếu article IEEE/ACM 8–12 trang (`paper/main.pdf` không tồn tại).
+- Giới hạn môi trường: Git 2.25.1 không chạy được lệnh sinh mới PR100, đã đánh giá bundle lưu; thiếu latexmk/xelatex; isolation mạng/filesystem không có. Không gọi dịch vụ AI ngoài. Lần này chỉ bổ sung hồ sơ đánh giá, không sửa mã ứng dụng; giữ thay đổi `.gitignore` có sẵn.
+- Bước tiếp theo: sửa/chấm lại S03 trước, rồi khóa corpus/model và xác nhận phạm vi pilot với giảng viên. Các ghi chú điểm số/nghiệm thu lịch sử bên dưới không thay thế kết luận lần này.
+
 ## S05 — truy vết lưu ứng viên bị bác bỏ, unit chưa liên kết, provider chat-completions tùy chọn (nhánh `feat/s05`, 2026-11-26)
 
 - Thiết kế add-on, không sửa `vlp.py`, `server.py`, `benchmark/run.py`: `vlp_patch.py` (vá hàm có hoàn tác), `llm_provider.py` (OpenRouter/Groq/Qwen/DeepSeek/Ollama qua `/chat/completions`), `vlp_extras.py` (add-on `judge`, `decomposition`, `dedupe`, `trace`), `benchmark/run_resumable.py`. Không gọi `install()` thì luồng chung giữ nguyên. Hướng dẫn và giới hạn: `docs/optional_llm_provider.md`.

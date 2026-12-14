@@ -1,0 +1,85 @@
+{
+  "case": "case_01",
+  "truth": "missing_steps",
+  "prediction": "wrong_operand_value",
+  "actual": {
+    "per_kind": {
+      "lacking_domain_knowledge": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "localized": 0,
+        "precision": null,
+        "recall": null
+      },
+      "missing_steps": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "localized": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "redundant_steps": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "localized": 0,
+        "precision": null,
+        "recall": null
+      },
+      "underspecification": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "localized": 0,
+        "precision": null,
+        "recall": null
+      },
+      "wrong_action_operation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "localized": 0,
+        "precision": null,
+        "recall": null
+      },
+      "wrong_execution_flow": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "localized": 0,
+        "precision": null,
+        "recall": null
+      },
+      "wrong_operand_value": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "localized": 0,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "cases": [
+      {
+        "id": "case_01",
+        "label": "positive",
+        "kind": "missing_steps",
+        "found": [
+          "wrong_operand_value"
+        ]
+      }
+    ],
+    "errors": 0
+  },
+  "expected": {
+    "missing_steps": {
+      "fp": 0,
+      "fn": 1
+    },
+    "wrong_operand_value": {
+      "fp": 1
+    }
+  }
+}

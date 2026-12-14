@@ -1,0 +1,469 @@
+{
+  "baseline_kb_v1": {
+    "all": {
+      "errors": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 524,
+        "precision": 1.0,
+        "recall": 0.0775,
+        "f1": 0.1439
+      },
+      "warnings": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      }
+    },
+    "clean_seeds": {
+      "violations": 0,
+      "warnings": 0,
+      "details": []
+    },
+    "coverage": {
+      "seeds": {
+        "stdlib_calls": 68,
+        "in_kb": 8,
+        "ratio": 0.1176,
+        "top_misses": [
+          [
+            "os.path.join",
+            6
+          ],
+          [
+            "datetime.date",
+            4
+          ],
+          [
+            "sorted",
+            4
+          ],
+          [
+            "dict",
+            3
+          ],
+          [
+            "any",
+            2
+          ],
+          [
+            "datetime.datetime.fromisoformat",
+            2
+          ],
+          [
+            "datetime.timedelta",
+            2
+          ],
+          [
+            "list",
+            2
+          ],
+          [
+            "operator.itemgetter",
+            2
+          ],
+          [
+            "os.makedirs",
+            2
+          ],
+          [
+            "pathlib.Path",
+            2
+          ],
+          [
+            "sum",
+            2
+          ],
+          [
+            "tarfile.open",
+            2
+          ],
+          [
+            "calendar.monthrange",
+            1
+          ],
+          [
+            "collections.Counter",
+            1
+          ]
+        ]
+      },
+      "codetrust_source": {
+        "stdlib_calls": 979,
+        "in_kb": 45,
+        "ratio": 0.046,
+        "top_misses": [
+          [
+            "isinstance",
+            165
+          ],
+          [
+            "len",
+            122
+          ],
+          [
+            "str",
+            70
+          ],
+          [
+            "next",
+            39
+          ],
+          [
+            "any",
+            38
+          ],
+          [
+            "sorted",
+            34
+          ],
+          [
+            "pathlib.Path",
+            32
+          ],
+          [
+            "json.dumps",
+            21
+          ],
+          [
+            "copy.deepcopy",
+            20
+          ],
+          [
+            "all",
+            18
+          ],
+          [
+            "sum",
+            18
+          ],
+          [
+            "ast.walk",
+            17
+          ],
+          [
+            "getattr",
+            15
+          ],
+          [
+            "ast.parse",
+            14
+          ],
+          [
+            "enumerate",
+            14
+          ]
+        ]
+      }
+    }
+  },
+  "kb_v2_no_version_facts": {
+    "all": {
+      "errors": {
+        "tp": 308,
+        "fp": 0,
+        "fn": 260,
+        "precision": 1.0,
+        "recall": 0.5423,
+        "f1": 0.7032
+      },
+      "warnings": {
+        "tp": 20,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696
+      }
+    },
+    "clean_seeds": {
+      "violations": 0,
+      "warnings": 0,
+      "details": []
+    },
+    "coverage": {
+      "seeds": {
+        "stdlib_calls": 68,
+        "in_kb": 51,
+        "ratio": 0.75,
+        "top_misses": [
+          [
+            "datetime.date",
+            4
+          ],
+          [
+            "operator.itemgetter",
+            2
+          ],
+          [
+            "calendar.monthrange",
+            1
+          ],
+          [
+            "collections.OrderedDict",
+            1
+          ],
+          [
+            "email.utils.parseaddr",
+            1
+          ],
+          [
+            "hashlib.sha1",
+            1
+          ],
+          [
+            "math.fsum",
+            1
+          ],
+          [
+            "os.path.getsize",
+            1
+          ],
+          [
+            "os.path.relpath",
+            1
+          ],
+          [
+            "secrets.choice",
+            1
+          ],
+          [
+            "shlex.quote",
+            1
+          ],
+          [
+            "shlex.split",
+            1
+          ],
+          [
+            "statistics.pstdev",
+            1
+          ]
+        ]
+      },
+      "codetrust_source": {
+        "stdlib_calls": 979,
+        "in_kb": 920,
+        "ratio": 0.9397,
+        "top_misses": [
+          [
+            "argparse.ArgumentParser",
+            6
+          ],
+          [
+            "ast.Constant",
+            4
+          ],
+          [
+            "importlib.import_module",
+            3
+          ],
+          [
+            "resource.setrlimit",
+            3
+          ],
+          [
+            "sys.path.insert",
+            3
+          ],
+          [
+            "sys.platform.startswith",
+            3
+          ],
+          [
+            "warnings.catch_warnings",
+            3
+          ],
+          [
+            "warnings.simplefilter",
+            3
+          ],
+          [
+            "ast.Name",
+            2
+          ],
+          [
+            "id",
+            2
+          ],
+          [
+            "issubclass",
+            2
+          ],
+          [
+            "os.chdir",
+            2
+          ],
+          [
+            "ast.Call",
+            1
+          ],
+          [
+            "ast.FunctionDef",
+            1
+          ],
+          [
+            "ast.Load",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "kb_v2_full": {
+    "all": {
+      "errors": {
+        "tp": 308,
+        "fp": 0,
+        "fn": 260,
+        "precision": 1.0,
+        "recall": 0.5423,
+        "f1": 0.7032
+      },
+      "warnings": {
+        "tp": 20,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696
+      }
+    },
+    "clean_seeds": {
+      "violations": 0,
+      "warnings": 0,
+      "details": []
+    },
+    "coverage": {
+      "seeds": {
+        "stdlib_calls": 68,
+        "in_kb": 51,
+        "ratio": 0.75,
+        "top_misses": [
+          [
+            "datetime.date",
+            4
+          ],
+          [
+            "operator.itemgetter",
+            2
+          ],
+          [
+            "calendar.monthrange",
+            1
+          ],
+          [
+            "collections.OrderedDict",
+            1
+          ],
+          [
+            "email.utils.parseaddr",
+            1
+          ],
+          [
+            "hashlib.sha1",
+            1
+          ],
+          [
+            "math.fsum",
+            1
+          ],
+          [
+            "os.path.getsize",
+            1
+          ],
+          [
+            "os.path.relpath",
+            1
+          ],
+          [
+            "secrets.choice",
+            1
+          ],
+          [
+            "shlex.quote",
+            1
+          ],
+          [
+            "shlex.split",
+            1
+          ],
+          [
+            "statistics.pstdev",
+            1
+          ]
+        ]
+      },
+      "codetrust_source": {
+        "stdlib_calls": 979,
+        "in_kb": 920,
+        "ratio": 0.9397,
+        "top_misses": [
+          [
+            "argparse.ArgumentParser",
+            6
+          ],
+          [
+            "ast.Constant",
+            4
+          ],
+          [
+            "importlib.import_module",
+            3
+          ],
+          [
+            "resource.setrlimit",
+            3
+          ],
+          [
+            "sys.path.insert",
+            3
+          ],
+          [
+            "sys.platform.startswith",
+            3
+          ],
+          [
+            "warnings.catch_warnings",
+            3
+          ],
+          [
+            "warnings.simplefilter",
+            3
+          ],
+          [
+            "ast.Name",
+            2
+          ],
+          [
+            "id",
+            2
+          ],
+          [
+            "issubclass",
+            2
+          ],
+          [
+            "os.chdir",
+            2
+          ],
+          [
+            "ast.Call",
+            1
+          ],
+          [
+            "ast.FunctionDef",
+            1
+          ],
+          [
+            "ast.Load",
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

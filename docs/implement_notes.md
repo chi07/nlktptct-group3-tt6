@@ -1,5 +1,11 @@
 # S06 — API knowledge base, đối chiếu phiên bản và đo verifier
 
+## Mốc kiểm tra theo nhận xét giảng viên — 14/12/2026
+
+Đã lập [ma trận yêu cầu sửa → source → bằng chứng → trạng thái](lecturer_review_2026-12-14.md). Kết luận chưa hoàn tất: thiếu pilot người, S03 mở rộng chạy hai mô hình và article 8–12 trang; dữ liệu AS-IS đã có nhưng trạng thái tài liệu chưa đồng bộ. Phép thử tối thiểu xác nhận hai runner S03 phân bổ FP sai loại (nhãn oracle thay nhãn dự đoán); mới ghi nhận, chưa sửa source. Judge relation-only/trace vẫn là add-on chưa bật mặc định trên web.
+
+Kiểm chứng: `make test` 157 đạt, 3 skip/160; HTTP `/`, health và ba sample 200; `node --check` đạt. Đánh giá lại bundle PR100 cho trace 80/140/80 và mismatch 0/20/70; CrossHair 10 phản ví dụ, 10 confirmed_all_paths; API held-out 308/0/260. Giữ oracle ngoài detector, không gọi AI ngoài. Lưu log và môi trường tại `reports/lecturer_audit_2026-12-14/`. Git 2.25.1 không hỗ trợ lệnh tạo corpus hiện tại; thiếu LaTeX nên chưa build lại PDF; isolation mạng/ghi file không có. Chỉ thêm hồ sơ đánh giá và checklist, bảo toàn `.gitignore` có sẵn. Các nhận định điểm số ở nhật ký lịch sử chưa phải kết quả chấm lại của giảng viên.
+
 - Căn cứ bài VLP: §IV-C (với cặp có API, truy hồi docstring và 3 API tương tự từ KB mở rộng dần), §IV-D (API verifier cho API có trạng thái, ràng buộc đối số/giá trị trả về, khởi tạo/dọn dẹp), §V-F (bỏ KB làm pass@1 giảm 91,9→85,1% với GPT-5.4). Bài không mô tả cấu trúc KB, không nói về phiên bản Python và không đo riêng verifier; S06 bổ sung ba điểm này.
 - Thiết kế: dữ kiện do người soạn từ tài liệu (added/deprecated/removed, quy tắc, raises, pitfalls, probe); trường suy ra (`params`, `shapes`, `signature`, `min_args`/`max_args`/`keywords`, `verified`) do `apikb_versions.py` ghi sau khi khảo sát từng trình thông dịch. `-S` để shim setuptools không che việc distutils bị xóa. Khi gộp tham số theo tên không tái tạo đúng một phiên bản (hashlib.sha256 đổi `string`→`data` ở 3.13), lưu nguyên chữ ký từng phiên bản.
 - Giả định: phiên bản đích mặc định 3.10–3.13 theo README "Python 3.10 trở lên"; 3.9 chỉ dùng làm mốc trước khi khảo sát. Lời gọi hàm tạo ngoại lệ builtin không tính là KB miss vì nhận tham số tùy ý. Cảnh báo tài nguyên dựa trên phân tích trong một phạm vi hàm, có thể bỏ sót khi tài nguyên được chuyển qua hàm khác.

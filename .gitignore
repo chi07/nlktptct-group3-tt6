@@ -17,3 +17,4 @@ htmlcov/
 .codex-build/
 .codex-finalizer/
 .devin/*.local.*
+audit/
