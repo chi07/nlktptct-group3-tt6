@@ -55,8 +55,8 @@
 \begin{tabular}{ll}
 Giảng viên hướng dẫn: & GVCC.PGS.TS. Huỳnh Quyết Thắng\\[4pt]
 Nhóm học viên: & Nhóm 03\\
-& Phạm Văn Chí -- 20252776M\\
-& Trần Duy Mẫn -- 20252638M\\
+Trưởng nhóm: & \textbf{Phạm Văn Chí -- 20252776M}\\
+Thành viên: & Trần Duy Mẫn -- 20252638M\\
 & Nguyễn Minh Phương -- 20252637M\\
 & Nguyễn Nhật Minh -- 20252093M\\
 & Lê Tuấn Đạt -- 20252796M\\
@@ -613,7 +613,7 @@ Các con số này không so trực tiếp được với kết quả ở trên.
 Theo hướng nghiên cứu thiết kế, prototype cần được đánh giá theo vấn đề quan sát trong quy trình thực tế. Truy vết theo SHA hướng đến giảm thời gian định vị với độ đúng được duy trì. Câu hỏi xác nhận hướng đến tăng phát hiện tiêu chí không đạt ở mức báo nhầm chấp nhận được. Verifier hướng đến bổ sung bằng chứng trên tiêu chí có hợp đồng được duyệt. Mỗi giả thuyết có thể được kiểm tra bằng so sánh quy trình hiện hành với quy trình có CodeTrust. Nhóm cần khóa trước ngưỡng ý nghĩa thực tế, mẫu PR, cách phân công reviewer và quy tắc xử lý phiên thiếu dữ liệu. Giao thức, phiếu khảo sát và biểu mẫu dữ liệu gốc nằm trong thư mục \texttt{docs/}. Đối với reviewer AI, giao thức nối các sự kiện theo PR, tiêu chí và head SHA. Hai khoảng thời gian chính là từ yêu cầu đến khi nhận đủ bằng chứng mới và từ yêu cầu đến quyết định. Tỷ lệ hoàn tất là số yêu cầu có bằng chứng mới hợp lệ chia cho số yêu cầu đã gửi trong cùng cửa sổ quan sát. Ca chờ được báo riêng tại ngày chốt. Mẫu CSV và quy tắc đối chứng nằm ở \path{docs/analysis_plan.md}.
 
 \section{Kế hoạch pilot với reviewer là người}\label{sec:humanpilot}
-Để trả lời trực tiếp RQ1 và RQ2 vẫn cần dữ liệu từ reviewer là người. Ma trận 192 phiên (6 reviewer × 32 PR) đã lập quá lớn so với thời gian còn lại. Khi mục tiêu là đo hiệu quả với người dùng, nhóm đề xuất pilot gồm 4 reviewer của BKplusSoft và 12 PR thật có tiêu chí lấy từ ticket. Mỗi reviewer xem 6 PR ở chế độ A và 6 PR ở chế độ B theo thứ tự đối xứng, tổng 48 phiên, mỗi phiên tối đa 15 phút. Mỗi PR có bốn lượt độc lập, hai A và hai B, do bốn reviewer khác nhau thực hiện. Hai người gán nhãn độc lập trên mã tại head SHA trước khi mở kết quả phiên. Dữ liệu ghi theo ba biểu mẫu CSV trong \texttt{docs/bkplussoft\_human\_protocol.md}. Phân tích báo trung vị theo reviewer, độ nhạy khi bỏ từng reviewer, và so với ngưỡng ở Bảng~\ref{tab:thresholds}. Với 4 reviewer, kết quả chỉ mang tính thăm dò. Kế hoạch phân tích chi tiết nằm ở \texttt{docs/analysis\_plan.md}. Công cụ \path{reports/prepare_human_pilot.py} tạo ma trận phân công từ 12 PR đã duyệt, cân bằng hai lượt A và hai lượt B theo từng PR. Nhóm khóa ma trận cùng dữ liệu đầu vào trước khi mở phiên. Tiêu chí nghiệm thu và sản phẩm bàn giao của từng bước được ghi trong \texttt{docs/submission\_acceptance.md}.
+Để đo tác động của cả ba RQ tới công việc của reviewer, nhóm cần dữ liệu phiên người thật. Ma trận 192 phiên (6 reviewer × 32 PR) đã lập quá lớn so với thời gian còn lại. Khi mục tiêu là đo hiệu quả với người dùng, nhóm đề xuất pilot gồm 4 reviewer của BKplusSoft và 12 PR thật có tiêu chí lấy từ ticket. Mỗi reviewer xem 6 PR ở chế độ A và 6 PR ở chế độ B theo thứ tự đối xứng, tổng 48 phiên, mỗi phiên tối đa 15 phút. Mỗi PR có bốn lượt độc lập, hai A và hai B, do bốn reviewer khác nhau thực hiện. Hai người gán nhãn độc lập trên mã tại head SHA trước khi mở kết quả phiên. Dữ liệu ghi theo ba biểu mẫu CSV trong \texttt{docs/bkplussoft\_human\_protocol.md}. Phân tích báo trung vị theo reviewer, độ nhạy khi bỏ từng reviewer, và so với ngưỡng ở Bảng~\ref{tab:thresholds}. Với 4 reviewer, kết quả chỉ mang tính thăm dò. Kế hoạch phân tích chi tiết nằm ở \texttt{docs/analysis\_plan.md}. Công cụ \path{reports/prepare_human_pilot.py} tạo ma trận phân công từ 12 PR đã duyệt, cân bằng hai lượt A và hai lượt B theo từng PR. Nhóm khóa ma trận cùng dữ liệu đầu vào trước khi mở phiên. Tiêu chí nghiệm thu và sản phẩm bàn giao của từng bước được ghi trong \texttt{docs/submission\_acceptance.md}.
 
 \section{Các mối đe dọa đến tính hợp lệ}
 \begin{itemize}
@@ -632,9 +632,29 @@ CodeTrust cố định commit, gắn tiêu chí với tệp và dòng, rồi lư
 Trên hai kho pilot, quy tắc sàng lọc ghi nhận 3/32 tiêu chí có bằng chứng và yêu cầu xem tiếp 29 PR. Đối chiếu oracle cho phép kết luận ở 25/29 ca chuyển tiếp. Phạm vi sử dụng hiện có thể bảo vệ bằng hồ sơ là gợi ý vị trí và tổ chức bằng chứng phục vụ review. Đợt đánh giá tiếp theo cần lấy tiêu chí từ ticket, khóa mẫu trước khi đo và theo dõi từng yêu cầu bổ sung tới quyết định. Trạng thái merge dùng để mô tả tiến trình PR theo chính sách kho.
 
 %======================================================
+\section{Điều kiện áp dụng tại BKplusSoft}
+Ở bước B03, reviewer mở tiêu chí trên Jira và đối chiếu dòng gợi ý với diff tại đúng head SHA. Khi tác giả cập nhật mã ở B04, reviewer kiểm tra lại tiêu chí trên SHA mới. Ở B05, reviewer chịu trách nhiệm phê duyệt. Với 140 liên kết sai trong 220 dự đoán trên PR100, nhóm đề xuất chỉ hiển thị gợi ý theo yêu cầu. Cần đo cả thời gian loại cảnh báo sai trước khi mở rộng sử dụng.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.45cm}XX@{}}
+\toprule
+Nguồn & Bằng chứng hiện có & Điều cần kiểm tra tiếp \\ \midrule
+VLP, Hình 4 & GPT-5.4 đạt 91,9\% trên BCB-Hard với phản hồi mô phỏng. & Pass@1 đo chương trình sinh ra. Không dùng làm baseline thời gian review PR.\\
+Khảo sát & 22 phút tự báo cáo, 9 phiếu có số đo. GitLab ghi nhận 4,2 giờ tới review đầu, gồm cả chờ. & Đối chiếu log đủ 32 PR. Đo thời gian thao tác từ khi mở diff tới lần gửi vị trí đầu tiên.\\
+Benchmark nhóm & KB mở rộng tìm thêm 264 lỗi trên 568 cặp mang nhãn lỗi. Bỏ dữ kiện phiên bản vẫn giữ 308 TP. & Đánh giá riêng lỗi phụ thuộc phiên bản. Đo số cảnh báo sai trên mỗi PR thật.\\
+Pilot AI & B thêm hai vị trí đúng so với A. Cả hai bỏ sót bốn ca cùng họ lỗi. & Khóa tiêu chí từ ticket và so sánh A/B trên cùng SHA với reviewer người.\\
+Kiểm chứng & Hợp đồng viết sau khi biết nhãn làm lộ lỗi ở P11 và P12. & Duyệt hợp đồng trước khi mở nhãn. Ghi quyết định trước và sau kiểm chứng.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Chỉ chạy mã đã được duyệt trong môi trường cô lập theo quy định của doanh nghiệp. Cơ chế giới hạn tài nguyên của \path{codetrust/verifier.py} phụ thuộc hệ điều hành. Nếu thiếu thư viện, hết giờ hoặc gặp ngôn ngữ chưa hỗ trợ, reviewer chuyển sang kiểm tra thủ công và ghi lý do. Công cụ không tự động phê duyệt hay chặn merge.
+
 \appendix\titleformat{\chapter}[hang]{\Large\bfseries\color{ink}}{Phụ lục \thechapter.}{0.5em}{}
 \chapter{Hồ sơ tái lập}
-Từ thư mục gốc của kho mã, chạy \texttt{make run} để mở ứng dụng và \texttt{make test} để chạy bộ kiểm thử (160 lượt theo hồ sơ nghiệm thu ngày 07/12, gồm một lượt bỏ qua). Phép thử HTTP cần quyền bind loopback và phép thử CrossHair cần môi trường hỗ trợ cô lập. Chạy \texttt{node --check codetrust/static/app.js} để kiểm tra cú pháp giao diện. Lượt nghiệm thu lại với Python 3.14.7 và CrossHair 0.0.113 có 160 lượt đạt, một lượt bỏ qua vì dải khảo sát API. Trang chính và API mẫu trả HTTP 200. PR100, bộ chấm API held-out và 20 ca CrossHair cho cùng số đếm với hồ sơ gốc. Mẫu số độ phủ khi quét lại mã hiện hành là 920/979. Mẫu số 772/822 trong chương kết quả thuộc JSON lưu lịch sử. Các lệnh tái lập từng tập:
+Bộ chấm ngoại tuyến \path{reports/score_human_pilot.py} đối chiếu lịch, phiên và oracle theo PR, SHA và tiêu chí. Quy ước CSV ở \path{docs/bkplussoft_human_protocol.md}. Hiện chỉ có kiểm thử bằng dữ liệu dựng cho bộ chấm này.
+Từ thư mục gốc của kho mã, chạy \texttt{make run} để mở ứng dụng và \texttt{make test} để chạy bộ kiểm thử. Phép thử HTTP cần quyền bind loopback và phép thử CrossHair cần môi trường hỗ trợ cô lập. Chạy \texttt{node --check codetrust/static/app.js} để kiểm tra cú pháp giao diện. Lượt nghiệm thu lại với Python 3.14.7 và CrossHair 0.0.113 có 160 lượt đạt, một lượt bỏ qua vì dải khảo sát API. Trang chính và API mẫu trả HTTP 200. PR100, bộ chấm API held-out và 20 ca CrossHair cho cùng số đếm với hồ sơ gốc. Mẫu số độ phủ khi quét lại mã hiện hành là 920/979. Mẫu số 772/822 trong chương kết quả thuộc JSON lưu lịch sử. Các lệnh tái lập từng tập:
 
 \begin{small}\begin{verbatim}
 PYTHONPATH=codetrust python3 -m benchmark.pr_run /tmp/codetrust-pr100
@@ -644,6 +664,23 @@ python3 reports/verify_submission_evidence.py
 \end{verbatim}\end{small}
 
 Mỗi lượt đánh giá lưu mã tập nhiệm vụ, SHA hoặc mã băm snapshot, phiên bản mô hình, cấu hình kiểm tra, trạng thái kết thúc và thời gian. Hồ sơ một phiên rà soát gồm định danh PR, SHA base/head, phạm vi tệp, nguồn và nội dung tiêu chí, danh sách mệnh đề kèm vị trí, quyết định của người rà soát, hợp đồng đã duyệt, cấu hình checker và trạng thái từng lượt chạy. Phiên sau sửa dẫn chiếu phiên trước. Đầu ra thô của đợt BKplusSoft nằm trong \path{bkpussoft-pilot-reports/}, kèm giao thức và script chấm oracle trong bộ bàn giao. Kiểm tra đầy đủ vị trí oracle bằng script cần checkout hai kho tại các commit tương ứng.
+
+\section*{Phân công trách nhiệm của Nhóm 03}
+\begingroup\small\setstretch{1.12}
+\noindent\textbf{Phạm Văn Chí (trưởng nhóm)} chủ trì thiết kế nghiên cứu và làm đầu mối với BKplusSoft. Trưởng nhóm phụ trách đối chiếu quy trình review với ba câu hỏi nghiên cứu, điều phối tích hợp mã nguồn, rà soát PR và chốt phạm vi nghiệm thu. Khi tổng hợp kết quả, trưởng nhóm kiểm tra từng kết luận theo dữ liệu gốc, biên tập báo cáo, thống nhất số liệu trên slide và điều phối bảo vệ.\par
+\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Thành viên & Phần việc chuyên môn và sản phẩm bàn giao \\ \midrule
+Trần Duy Mẫn & Phân rã yêu cầu, truy vết ngữ nghĩa và đánh giá mô hình.\\
+Nguyễn Minh Phương & Xây dựng tập đánh giá, quản lý nhãn chuẩn và tính các chỉ số.\\
+Nguyễn Nhật Minh & Đối chiếu tri thức API theo phiên bản Python và đánh giá trên tập giữ riêng.\\
+Lê Tuấn Đạt & Kiểm chứng hợp đồng với CrossHair, kiểm tra cô lập và phân loại lỗi.\\
+Bùi Tú Hoàng & Xây dựng vòng duyệt bản sửa, tạo phiên con và kiểm tra lại hợp đồng.\\
+Lê Xuân Lợi & Phát triển giao diện, điều hướng tới bằng chứng và kiểm thử trình duyệt.\\
+\bottomrule
+\end{tabularx}
+\endgroup
 
 \chapter{Tự rà soát theo năm tiêu chí}
 Các bảng dưới đây đối chiếu câu hỏi thẩm định với bằng chứng hiện có và các phép đo còn mở.

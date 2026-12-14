@@ -495,3 +495,15 @@ VLP §IV-C, §IV-D và §V-A được vận dụng cho truy vết, kiểm tra c�
 ## Đối chứng hợp đồng và nghiệm thu Chrome ngày 14/12/2026
 
 VLP §IV-D yêu cầu xác nhận thuộc tính. Tám lượt trên hai snapshot với hai miền và hai hậu điều kiện, thêm bốn lượt đối chứng âm. Hàm luôn trả 0 bị bác ở (1,1) khi kiểm tra đầy đủ. Chrome qua browser_repair.cjs đạt ba kích thước, mô hình cố định và CrossHair thật. audit_tt6.py cho top 10 giữ 25/31, top 25 giữ 31/31. Trung vị S04 khi bỏ từng phiếu hợp lệ từ 21 đến 23,5 phút. Giới hạn theo tập lưu và mẫu tự báo cáo.
+
+## Dọn kho ngày 14/12/2026
+
+Bỏ 5 import thừa và 24 tệp Git gồm bản nháp, ảnh dư và sản phẩm biên dịch. XeLaTeX chạy từ thư mục đầu ra rỗng, pdftotext -layout khớp bản chính thức 36 và 22 trang. make test với codetrust/.venv, node --check, audit_tt6.py và verify_submission_evidence.py đều chạy thành công.
+
+## Kiểm tra bộ chấm và hồ sơ ngày 14/12/2026
+
+VLP §IV-D yêu cầu xác nhận thuộc tính, §V và Hình 4 đo chương trình sinh với phản hồi mô phỏng. Mục 5.1 phân biệt các số này với đo review PR. Giả định của pilot người là 4 reviewer, 12 PR, 2 lượt mỗi nhánh trên từng SHA. RQ3 chọn trước phiên B theo thứ tự rồi bí danh, không thay thế khi mất dữ liệu. Giữ oracle ngoài pipeline mô hình. Mẫu sàng lọc tại docs/lit_search/human_screening_blank.csv chưa có quyết định mới.
+
+Kiểm tra từ thư mục gốc bằng `python3 -m unittest discover -s reports -p test_score_human_pilot.py` (12 đạt), chạy hai CLI tạo lịch và chấm qua CSV tạm (48 phiên dựng, 12 tiêu chí). Không dùng các số này làm kết quả thực nghiệm. make test đạt 160 và bỏ qua 1 ngoài sandbox, node --check codetrust/static/app.js, audit_tt6.py và verify_submission_evidence.py thành công. Biên dịch XeLaTeX từ bản sao nguồn sạch, kiểm tra trang kết luận và slide 21, không phục hồi tệp trung gian đã dọn.
+
+Ngày 14/12/2026, cập nhật bìa và phân công bảy thành viên. XeLaTeX biên dịch thành công 36 trang báo cáo và 22 slide. Đã kiểm tra trực quan hai trang bìa và trang PDF 32.

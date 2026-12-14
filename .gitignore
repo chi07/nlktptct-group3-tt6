@@ -17,3 +17,9 @@ htmlcov/
 .codex-build/
 .codex-finalizer/
 .devin/*.local.*
+
+# XeLaTeX intermediates and local copies of the submission PDFs
+/output/latex/report.*
+/output/latex/slides.*
+!/output/latex/report.tex
+!/output/latex/slides.tex

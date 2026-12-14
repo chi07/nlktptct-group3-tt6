@@ -476,7 +476,7 @@ Phân công dựa trên việc còn mở theo checklist; chưa dựa trên năng
 
 | Thành viên | MSHV | Phụ trách chính | Bước | Sản phẩm bàn giao | Phụ thuộc |
 |---|---|---|---|---|---|
-| Phạm Văn Chí | 20252776M | Điều phối, tích hợp, review PR, S11 phần SRS/README, chốt phạm vi nghiệm thu | S11 | Ma trận yêu cầu → bài báo → thành phần → bằng chứng; SRS/README khớp mã | Cần kết quả của mọi người |
+| Phạm Văn Chí | 20252776M | Trưởng nhóm, chủ trì thiết kế nghiên cứu, làm việc với BKplusSoft, tích hợp và review PR, nghiệm thu, tổng hợp báo cáo và điều phối bảo vệ | S10 (tổng hợp), S11 (chủ trì) | Ma trận truy nguyên, SRS/README, biên bản chốt phạm vi, bảng đối chiếu RQ1–RQ3 và bộ nộp | Cần kết quả của mọi người |
 | Trần Duy Mẫn | 20252638M | Prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, ca unit không liên kết; chạy benchmark LLM khi API khả dụng | S05, S03 (phần chạy LLM) | Test có mô hình giả lập và có mô hình thật; `reports/s03_llm.json` | Quota OpenAI hết lỗi 429 |
 | Nguyễn Minh Phương | 20252637M | Mở rộng corpus S03 (thêm ca, ca nhiều file), kiểm tra không rò oracle, chấm điểm | S03 | Corpus lớn hơn, báo cáo precision/recall theo nhóm Bảng II | Không |
 | Nguyễn Nhật Minh | 20252093M | API knowledge base: mở rộng mục, đối chiếu từng mục theo phiên bản Python đích, đo precision/recall verifier API | S06 | KB có nguồn/phiên bản đã kiểm chứng, test mở rộng | Không |
@@ -620,3 +620,15 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 
 - [x] Kiểm tra độ sâu tìm kiếm, độ nhạy khảo sát, vòng sửa qua Chrome và 12 lượt đối chứng hợp đồng.
 - [ ] Đối chiếu toàn bộ baseline khi có log 32 PR. Giao thức đo người vẫn là dự thảo.
+
+## Dọn kho ngày 14/12/2026
+
+- [x] Dọn bản nháp, ảnh không dùng, bản PDF trùng và tệp biên dịch. Kiểm tra biên dịch sạch và tái tính bằng chứng.
+
+## Hoàn thiện hồ sơ triển khai 14/12/2026
+
+- [x] Thêm mục 5.1 về B03–B05, sửa slide kết luận và kiểm tra PDF 36 trang, 22 slide.
+- [x] Tạo phiếu sàng lọc trống 30 tiêu đề, mẫu CSV và bộ chấm thử nghiệm người. 12 kiểm thử riêng và một lượt chạy CLI bằng dữ liệu dựng đạt.
+- [ ] Mẫn và Phương tổ chức sàng lọc độc lập. Chí đối chiếu log GitLab và xác nhận giao thức với BKplusSoft trước khi thu dữ liệu người.
+
+- [x] Đồng bộ vai trò trưởng nhóm Phạm Văn Chí trên bìa, Phụ lục A và slide 1. Chí chủ trì từ thiết kế nghiên cứu đến nghiệm thu và bảo vệ.

@@ -196,3 +196,13 @@ Mốc này cập nhật các ghi chú cũ về AS-IS. Có 10 phiếu, PV-01 và 
 ## Đối chứng hợp đồng và nghiệm thu Chrome ngày 14/12/2026
 
 Bản nộp 36 trang, 22 slide. Đính chính kết luận clamp cũ. Phản ví dụ sau sửa chỉ xuất hiện khi bỏ giả định hi >= 0. Xem reports/acceptance/clamp-contracts.json và browser/evidence.json.
+
+## Dọn kho ngày 14/12/2026
+
+Bản nộp duy nhất ở output/report.pdf và output/slides.pdf. Giữ nguồn trong output/latex và xem output/README.md để biên dịch lại.
+
+## Bàn giao bộ chấm ngày 14/12/2026
+
+Bản chính thức ở output/report.pdf (mục 5.1) và output/slides.pdf (slide 21). Giao thức tại docs/bkplussoft_human_protocol.md và mẫu trống tại docs/pilot_templates/. Lệnh chấm nhận lịch, phiên, oracle riêng và danh sách tiêu chí. Không đưa dữ liệu thật vào Git. 48 phiên trong báo cáo hiện là agent. Chưa thu dữ liệu người, chưa nhận đủ log GitLab hoặc hướng dẫn học phần gốc.
+
+Ngày 14/12/2026, Phạm Văn Chí được xác nhận là trưởng nhóm. Phân công tại Phụ lục A theo plan.md, không quy đổi thành tỷ lệ đóng góp thực tế.

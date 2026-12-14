@@ -65,3 +65,7 @@ Phân xử bằng tóm tắt truy xuất từ OpenAlex (và arXiv cho S23):
 | S24 | loại | include | **giữ** | Phát hiện dùng sai API tĩnh, MSR 2019 (d) |
 
 Đồng thuận sau phân xử: 11 mục đổi trạng thái, trong đó 8 công trình được đưa vào tổng hợp (S02, S04, S08, S10, S13, S15, S23, S24). Tổng cộng **36 công trình** (23 + 5 trích dẫn ngược + 8 phân xử). Lỗi của lượt một chủ yếu là loại quá chặt ở tiêu đề có thuật ngữ khó nhận diện (S02, S08, S24) và nhóm công nghiệp (S04, S10, S13).
+
+## Phiếu sàng lọc độc lập
+
+[Phiếu trống 30 tiêu đề](human_screening_blank.csv) lấy mã và tiêu đề từ cùng mẫu đối soát, ẩn các quyết định trước. Mỗi người nhận một bản riêng. Ghi bí danh, ngày, lý do và một trong ba nhãn `include`, `exclude`, `uncertain`. Khóa từng phiếu trước khi ghép theo record_id. Báo tỷ lệ trùng nhãn trước phân xử trên 30 dòng, giữ riêng các dòng chưa chắc chắn và ghi căn cứ phân xử. Chưa có kết quả từ người đọc bổ sung. Mẫu này chỉ kiểm tra lại 30 tiêu đề đã chọn.

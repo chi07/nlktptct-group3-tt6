@@ -9,7 +9,6 @@ from unittest.mock import patch
 
 import llm_provider
 import vlp
-import vlp_extras
 import vlp_patch
 from benchmark import run_resumable as rr
 from benchmark.cases import CASES

@@ -1,5 +1,4 @@
 """S08 lifecycle tests. Model output is mocked; no oracle is sent to a real service."""
-import ast
 import copy
 import json
 import unittest
@@ -7,7 +6,6 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event, Thread
 from http.server import ThreadingHTTPServer
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
 from unittest.mock import patch
 
 import repair
