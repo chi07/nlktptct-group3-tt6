@@ -1,0 +1,9 @@
+order,pr,repo,url,head,arm,start,end,verdict,location,evidence,confidence_1_5,tool_helpful,tool_comment
+1,T15,api-typescript-codebase,https://github.com/BKplusSoftInc/api-typescript-codebase/pull/15,96f14fa5b3e8deec70bb85173b2056e22a541d76,B,,,,,,,,
+2,T06,api-typescript-codebase,https://github.com/BKplusSoftInc/api-typescript-codebase/pull/6,bafc644891e030a8aefe6cf03052d0f56849497d,A,,,,,,,,
+3,T09,api-typescript-codebase,https://github.com/BKplusSoftInc/api-typescript-codebase/pull/9,2be3b2d5d6651da7a61d0542c65d97a0f7f5123f,B,,,,,,,,
+4,T12,api-typescript-codebase,https://github.com/BKplusSoftInc/api-typescript-codebase/pull/12,d40e62ef76639feb027d9df92df3e382d0282c64,A,,,,,,,,
+5,P05,api-python-codebase,https://github.com/BKplusSoftInc/api-python-codebase/pull/5,21d75817d439c1128c7c95d7240e69c3eb344890,B,,,,,,,,
+6,P07,api-python-codebase,https://github.com/BKplusSoftInc/api-python-codebase/pull/7,adfe20b0caf4e5e70d7e53fa41ef869d751a592e,A,,,,,,,,
+7,P08,api-python-codebase,https://github.com/BKplusSoftInc/api-python-codebase/pull/8,bdee4f1d67305c42e70c07c631ab2c87bd462fac,A,,,,,,,,
+8,P12,api-python-codebase,https://github.com/BKplusSoftInc/api-python-codebase/pull/12,186a5132f93c1ce6bd2d6a81d0a9c2e1345f1e9e,B,,,,,,,,

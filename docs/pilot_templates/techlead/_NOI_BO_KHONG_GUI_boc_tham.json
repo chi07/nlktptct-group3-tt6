@@ -1,0 +1,223 @@
+{
+ "seed": 2245044598,
+ "per_lang": 4,
+ "unmet_per_lang": 1,
+ "picks": [
+  {
+   "order": 1,
+   "pr": "T15",
+   "arm": "B",
+   "oracle": "met",
+   "oracle_locations": [
+    [
+     "src/core.ts",
+     16
+    ],
+    [
+     "src/core.ts",
+     17
+    ],
+    [
+     "src/endpoints/effective-permissions.ts",
+     5
+    ],
+    [
+     "src/endpoints/effective-permissions.ts",
+     6
+    ]
+   ]
+  },
+  {
+   "order": 2,
+   "pr": "T06",
+   "arm": "A",
+   "oracle": "met",
+   "oracle_locations": [
+    [
+     "src/core.ts",
+     15
+    ],
+    [
+     "src/core.ts",
+     89
+    ],
+    [
+     "src/core.ts",
+     90
+    ],
+    [
+     "src/endpoints/profile.ts",
+     5
+    ],
+    [
+     "src/endpoints/profile.ts",
+     6
+    ]
+   ]
+  },
+  {
+   "order": 3,
+   "pr": "T09",
+   "arm": "B",
+   "oracle": "met",
+   "oracle_locations": [
+    [
+     "src/core.ts",
+     89
+    ],
+    [
+     "src/core.ts",
+     95
+    ],
+    [
+     "src/endpoints/activation.ts",
+     6
+    ],
+    [
+     "src/endpoints/activation.ts",
+     10
+    ],
+    [
+     "src/endpoints/activation.ts",
+     15
+    ]
+   ]
+  },
+  {
+   "order": 4,
+   "pr": "T12",
+   "arm": "A",
+   "oracle": "unmet",
+   "oracle_locations": [
+    [
+     "migrations/001_identity.sql",
+     24
+    ],
+    [
+     "src/core.ts",
+     109
+    ],
+    [
+     "src/endpoints/permissions-crud.ts",
+     13
+    ]
+   ]
+  },
+  {
+   "order": 5,
+   "pr": "P05",
+   "arm": "B",
+   "oracle": "met",
+   "oracle_locations": [
+    [
+     "core.py",
+     90
+    ],
+    [
+     "core.py",
+     95
+    ],
+    [
+     "core.py",
+     108
+    ],
+    [
+     "endpoints/logout.py",
+     4
+    ],
+    [
+     "endpoints/logout.py",
+     5
+    ]
+   ]
+  },
+  {
+   "order": 6,
+   "pr": "P07",
+   "arm": "A",
+   "oracle": "met",
+   "oracle_locations": [
+    [
+     "core.py",
+     95
+    ],
+    [
+     "core.py",
+     105
+    ],
+    [
+     "core.py",
+     108
+    ],
+    [
+     "endpoints/change_password.py",
+     7
+    ],
+    [
+     "endpoints/change_password.py",
+     8
+    ],
+    [
+     "endpoints/change_password.py",
+     12
+    ]
+   ]
+  },
+  {
+   "order": 7,
+   "pr": "P08",
+   "arm": "A",
+   "oracle": "met",
+   "oracle_locations": [
+    [
+     "core.py",
+     109
+    ],
+    [
+     "core.py",
+     110
+    ],
+    [
+     "endpoints/user_crud.py",
+     24
+    ],
+    [
+     "endpoints/user_crud.py",
+     25
+    ],
+    [
+     "endpoints/user_crud.py",
+     30
+    ],
+    [
+     "endpoints/user_crud.py",
+     33
+    ],
+    [
+     "endpoints/user_crud.py",
+     34
+    ]
+   ]
+  },
+  {
+   "order": 8,
+   "pr": "P12",
+   "arm": "B",
+   "oracle": "unmet",
+   "oracle_locations": [
+    [
+     "core.py",
+     110
+    ],
+    [
+     "endpoints/permissions_crud.py",
+     35
+    ],
+    [
+     "migrations/001_identity.sql",
+     24
+    ]
+   ]
+  }
+ ]
+}

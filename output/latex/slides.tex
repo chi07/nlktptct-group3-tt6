@@ -119,8 +119,8 @@ Sai luồng điều khiển & Cập nhật tồn kho trước khi kiểm tra quy
 \column{0.47\textwidth}
 \footnotesize
 \begin{itemize}
-\item Pass@1 tăng từ 28,7--73,2\% lên 65,4--93,5\% (vòng phản hồi từ \textbf{người dùng mô phỏng}, Hình 4). Với GPT-5.4: 93,5\% BCB-All, 91,9\% BCB-Hard (PInG 47,3\%), 92,1\% QCE-Full.
-\item DeepSeek V4 Flash, BCB-Hard: 66,2\% so với 30,4\% của Default Code.
+\item Pass@1 tăng từ 28,7--73,2\% lên 65,4--93,5\% (vòng phản hồi từ \textbf{người dùng mô phỏng}, Hình 4). Với GPT-5.4 (đọc từ cột Hình 4): 93,5\% BCB-All, 91,9\% BCB-Hard (PInG 47,3\%), 92,1\% QCE-Full.
+\item DeepSeek V4 Flash, BCB-Hard: 66,2\% so với 30,4\% của Default Code (đọc từ cột Hình 4, không có trong văn bản).
 \item 8 người dùng thật: VLP 4,6/5 về hỗ trợ tìm lỗi (cao nhất), 4,1/5 về hiểu mã (PInG 4,2), 2,4/5 về ít tốn công (PInG 1,7).
 \item DeepSeek + VLP dùng nhiều hơn 7,66 lần token để tiến gần GPT-5.4 trên QCE, nhưng hiệu quả chi phí cao hơn 2,33 đến 6,99 lần.
 \end{itemize}
@@ -177,7 +177,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \item Cơ sở tri thức 186 mục, đối chiếu bằng probe CPython 3.9--3.13 và tài liệu.
 \item Lượt khảo sát bác bỏ 6 dữ kiện soạn từ tài liệu, ví dụ \texttt{logging.warn} vẫn còn ở 3.13.
 \item Python 3.13 đổi tham số đầu của \texttt{hashlib.sha256}, nên nhóm lưu chữ ký riêng cho từng phiên bản.
-\item Phủ 93,9\% lời gọi thư viện chuẩn trong chính mã CodeTrust (772/822 trong lượt quét lưu).
+\item Phủ 94,0\% lời gọi thư viện chuẩn trong chính mã CodeTrust (920/979, quét lại 08/12; lượt lưu trước: 772/822).
 \end{itemize}
 \column{0.46\textwidth}
 \begin{tikzpicture}
@@ -205,7 +205,7 @@ Xác định vấn đề & 10 phiếu, PV-01\\
 Đặt mục tiêu & đã có\\
 Thiết kế, phát triển & đã có, 160 đạt, 1 bỏ qua\\
 Trình diễn & đã có\\
-Đánh giá & 32 PR, 48 phiên AI\\
+Đánh giá & 32 PR Codex sinh, 48 phiên agent; chưa có reviewer người\\
 Truyền đạt & đã có\\\bottomrule
 \end{tabular}
 \column{0.46\textwidth}
@@ -267,7 +267,7 @@ RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập đư
 \begin{itemize}\footnotesize
 \item \textbf{PR100:} 100 PR Python cùng base, 70 ca lỗi (10 mỗi loại), 30 ca sạch, lưu dạng Git bundle.
 \item \textbf{LLM-21:} 21 ca (14 lỗi, 7 sạch) cho bộ phát hiện chạy qua Ollama.
-\item \textbf{BKplusSoft:} 32 PR mẫu (16 Py, 16 TS, 33 review COMMENT), 4 PR Python chạy CrossHair, khảo sát 10 phiếu + PV-01 + quy trình 6 bước có xác nhận (EV-01--EV-07).
+\item \textbf{BKplusSoft:} 32 PR mẫu \textbf{do Codex sinh, reviewer là agent AI} (16 Py, 16 TS, 33 review COMMENT), 4 PR Python chạy CrossHair, khảo sát 10 phiếu + PV-01 + quy trình 6 bước có xác nhận (EV-01--EV-07).
 \end{itemize}
 \end{frame}
 

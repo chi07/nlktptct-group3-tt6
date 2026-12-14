@@ -511,3 +511,10 @@ Ngày 14/12/2026, cập nhật bìa và phân công bảy thành viên. XeLaTeX 
 ## Đối soát triển khai 14/12/2026
 
 Chạy python3 reports/audit_gitlab_baseline.py với CSV cục bộ (năm 2026, cùng múi giờ, inclusive). Trung vị khớp, tứ phân vị khác tổng hợp. Giữ riêng workbook. VLP Hình 4 đo sinh mã. Phân tích bổ sung về định vị PR ở §4.11. make test đạt 160, bỏ qua 1. node --check đạt. latexmk tạo 37 trang và 22 slide.
+
+## Rà soát trước nộp (14/12/2026)
+
+- Slide: ghi các số 47,3%, 30,4%, 92,1% là đọc từ cột Hình 4 của VLP (không có trong văn bản); độ phủ API cập nhật 920/979 (94,0%); ghi rõ pilot dùng PR do Codex sinh, reviewer là agent, chưa có reviewer người.
+- Report: thêm Bảng `tab:rqanswer`, gắn loại nguồn và mức tin cậy cho từng kết luận; bỏ khái quát quá mức ở RQ2 (4 ca cùng họ lỗi superuser).
+- `asis_results.tex`: báo cả tứ phân vị theo bản tổng hợp và tứ phân vị tính lại từ CSV (`reports/audit_gitlab_baseline.py`).
+- Còn mở: pilot với reviewer người, chứng từ xác nhận doanh nghiệp kiểm chứng độc lập, đối soát bí danh PR-101–103 giữa CSV và workbook.
