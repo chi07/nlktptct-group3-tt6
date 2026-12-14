@@ -6,8 +6,11 @@ Chạy luồng reviewer thật trên một PR thật của BKplusSoft:
   đề xuất kiểm tra -> phê duyệt -> chạy CrossHair -> ghi log.
 
 Cần CODETRUST_GITHUB_TOKEN (hoặc GITHUB_TOKEN) có quyền đọc kho.
-Không dùng AI ngoài; prompt_source=unavailable vì prompt gốc của PR
-Codex không lưu trong snapshot.
+prompt_source=unavailable vì prompt gốc của PR Codex không lưu trong snapshot.
+Bước đề xuất sửa gọi GLM 5.3 qua GreenNode (OPENAI_BASE_URL/OPENAI_MODEL/
+OPENAI_API_KEY trong codetrust/.env, reasoning effort low). Ở chế độ github,
+mã PR chỉ được gửi tới mô hình ngoài khi đặt ACCEPT_ALLOW_EXTERNAL_AI=1
+(chính sách EV-07 của BKplusSoft); mặc định bỏ qua vòng sửa.
 
 Ghi: acceptance-log.json (máy đọc) và acceptance-log.md (người đọc).
 """
@@ -26,6 +29,9 @@ BASE = f"http://127.0.0.1:{PORT}"
 PR = os.environ.get("ACCEPT_PR", "11")
 REPO = os.environ.get("ACCEPT_REPO", "BKplusSoftInc/api-python-codebase")
 MODE = os.environ.get("ACCEPT_MODE", "github")  # github | sample
+ALLOW_EXTERNAL_AI = MODE == "sample" or os.environ.get("ACCEPT_ALLOW_EXTERNAL_AI") == "1"
+LLM_BASE_URL = os.environ.get("ACCEPT_LLM_BASE_URL", "https://tokenplan.api.greennode.ai/v1")
+LLM_MODEL = os.environ.get("ACCEPT_LLM_MODEL", "z-ai/glm-5.3")
 CRITERION = os.environ.get(
     "ACCEPT_CRITERION",
     "Role endpoints must enforce permission checks for superuser scope"
@@ -37,7 +43,9 @@ CONTRACT = ({"statement_id": "endpoints/roles_crud.py:8:5" if not TARGET
             if MODE == "github" else
             {"statement_id": None,  # chọn động: mệnh đề đầu trong hàm clamp
              "target_path": "clamp.py",
-             "pre": "", "post": "__return__ <= hi", "raises": []})
+             # pre hi >= 0 theo đặc tả clamp (plan.md); thiếu nó thì bản sửa
+             # đúng vẫn có phản ví dụ clamp(-1, -1) -> 0.
+             "pre": "hi >= 0", "post": "__return__ <= hi", "raises": []})
 
 
 def call(method, path, payload=None):
@@ -98,11 +106,13 @@ def main():
              or os.environ.get("GITHUB_TOKEN", "")).strip()
     env = {**os.environ, "CODETRUST_GITHUB_TOKEN": token,
            "CODETRUST_PORT": str(PORT),
-           # Trỏ LLM về Ollama cục bộ cho bước đề xuất sửa.
-           "OPENAI_BASE_URL": os.environ.get(
-               "VLP_LOCAL_BASE_URL", "http://localhost:11434/v1"),
-           "OPENAI_MODEL": os.environ.get("VLP_LOCAL_MODEL",
-                                          "qwen3.6:latest")}
+           # Bước đề xuất sửa: GLM 5.3 qua GreenNode, reasoning effort low.
+           # OPENAI_API_KEY lấy từ codetrust/.env (server tự đọc).
+           "OPENAI_BASE_URL": LLM_BASE_URL,
+           "OPENAI_MODEL": LLM_MODEL,
+           "OPENAI_REASONING_EFFORT": os.environ.get(
+               "OPENAI_REASONING_EFFORT", "low"),
+           "OPENAI_STRUCTURED_API": "chat_completions"}
     proc = subprocess.Popen(
         [sys.executable, "-u", "server.py"], cwd=ROOT / "codetrust",
         env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -116,7 +126,10 @@ def main():
                               else "not-on-PATH")}
     log = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "repo": REPO, "pr": PR, "criterion": CRITERION, "env": env_info,
-           "note": "Luồng nghiệm thu thật qua API cục bộ; không dùng AI ngoài.",
+           "llm": {"base_url": LLM_BASE_URL, "model": LLM_MODEL,
+                   "reasoning_effort": env["OPENAI_REASONING_EFFORT"],
+                   "external_ai_allowed": ALLOW_EXTERNAL_AI},
+           "note": "Luồng nghiệm thu thật qua API cục bộ; chỉ bước đề xuất sửa gọi mô hình.",
            "steps": []}
     try:
         for _ in range(60):
@@ -204,7 +217,10 @@ def main():
         # 6. Vòng sửa: đề xuất -> áp dụng -> phiên con -> kiểm tra lại
         ce = [c["id"] for c in (s["response"].get("checks") or [])
               if (c.get("result") or {}).get("status") == "counterexample"]
-        if ce:
+        if ce and not ALLOW_EXTERNAL_AI:
+            log["steps"].append({"step": "repair_skipped", "http": "-", "ms": 0,
+                                 "response": {"status": "bỏ qua: không gửi mã PR tới AI ngoài (EV-07)"}})
+        if ce and ALLOW_EXTERNAL_AI:
             s = call("POST", f"/api/reviews/{rid}/repair/propose", {
                 "check_id": ce[0], "allow_external_ai": True,
                 "reviewer_note": "fix per counterexample"})
@@ -264,7 +280,8 @@ def main():
     lines = ["# Log nghiệm thu đầu-cuối CodeTrust", "",
              f"- Thời điểm: {log['at']}",
              f"- Đối tượng: {'PR mẫu `/api/sample/repair` (`clamp.py`)' if MODE == 'sample' else f'PR #{PR} kho `{REPO}`'}, tiêu chí: “{CRITERION}”",
-             "- Môi trường: server cục bộ `make run`, không AI ngoài.", "",
+             f"- Môi trường: server cục bộ `make run`; đề xuất sửa: {LLM_MODEL} (reasoning low), "
+             f"{'được phép' if ALLOW_EXTERNAL_AI else 'không gọi'} mô hình ngoài.", "",
              "| Bước | HTTP | ms | Kết quả |", "|---|---:|---:|---|"]
     for s in log["steps"]:
         res = s["response"]

@@ -42,11 +42,14 @@ class EndpointTests(unittest.TestCase):
 
     def test_reasoning_parameter_is_only_sent_to_remote_endpoints(self):
         for url, expected in [("http://127.0.0.1:1234/v1", False), ("https://api.openai.com/v1", True)]:
-            with patch.dict("os.environ", {"OPENAI_BASE_URL": url, "OPENAI_API_KEY": "k"}), patch.object(vlp, "load_local_env"), \
+            with patch.dict("os.environ", {"OPENAI_BASE_URL": url, "OPENAI_API_KEY": "k", "OPENAI_STRUCTURED_API": "",
+                                           "OPENAI_REASONING_EFFORT": ""}), patch.object(vlp, "load_local_env"), \
                     patch.object(vlp, "_post_json", return_value={"output": []}) as post:
                 with self.assertRaises(vlp.VLPError):
                     vlp._structured_response("n", "i", {}, {})
             self.assertEqual("reasoning" in post.call_args.args[1], expected, url)
+            if expected:
+                self.assertEqual(post.call_args.args[1]["reasoning"], {"effort": "low"})
 
 
 class BenchmarkResilienceTests(unittest.TestCase):

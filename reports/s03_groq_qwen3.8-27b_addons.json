@@ -2,10 +2,10 @@
   "per_kind": {
     "lacking_domain_knowledge": {
       "tp": 0,
-      "fp": 1,
+      "fp": 0,
       "fn": 2,
       "localized": 0,
-      "precision": 0.0,
+      "precision": null,
       "recall": 0.0
     },
     "missing_steps": {
@@ -18,42 +18,42 @@
     },
     "redundant_steps": {
       "tp": 2,
-      "fp": 0,
+      "fp": 1,
       "fn": 0,
       "localized": 1,
-      "precision": 1.0,
+      "precision": 0.6666666666666666,
       "recall": 1.0
     },
     "underspecification": {
       "tp": 0,
-      "fp": 0,
+      "fp": 1,
       "fn": 2,
       "localized": 0,
-      "precision": null,
+      "precision": 0.0,
       "recall": 0.0
     },
     "wrong_action_operation": {
       "tp": 1,
-      "fp": 2,
+      "fp": 0,
       "fn": 1,
       "localized": 1,
-      "precision": 0.3333333333333333,
+      "precision": 1.0,
       "recall": 0.5
     },
     "wrong_execution_flow": {
       "tp": 1,
-      "fp": 2,
+      "fp": 0,
       "fn": 1,
       "localized": 1,
-      "precision": 0.3333333333333333,
+      "precision": 1.0,
       "recall": 0.5
     },
     "wrong_operand_value": {
       "tp": 2,
-      "fp": 0,
+      "fp": 3,
       "fn": 0,
       "localized": 2,
-      "precision": 1.0,
+      "precision": 0.4,
       "recall": 1.0
     }
   },
@@ -322,5 +322,6 @@
     "resumed_at": [
       "2026-11-18 09:35:57"
     ]
-  }
+  },
+  "scoring": "fp_by_predicted_kind (rescored 2026-12-14, reports/stats/rescore_s03.py)"
 }

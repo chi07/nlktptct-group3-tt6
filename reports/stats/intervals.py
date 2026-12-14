@@ -12,7 +12,7 @@ pr = json.load(open(ROOT / "reports/pr100/local.json"))
 t, m = pr["trace"], pr["mismatch"]
 def sums(f):
     pk = json.load(open(ROOT / f))["per_kind"]; return [sum(v[x] for v in pk.values()) for x in ("tp", "fp", "fn")]
-ll, qw = sums("reports/benchmark_llm_llama3_local.json"), sums("reports/benchmark_llm_qwen3.6_local.json")
+gl, ga = sums("reports/benchmark_llm_glm-5.3.json"), sums("reports/benchmark_llm_glm-5.3_addons.json")
 o = json.load(open(ROOT / "bkpussoft-pilot-reports/codetrust-ai-comparison/oracle-scores.json"))["modes"]
 H = ROOT / "bkpussoft-pilot-reports/codetrust-ai-comparison"
 r1 = {x["pr"]: x["status"] for x in json.load(open(H / "oracle-r1.json"))}
@@ -27,8 +27,8 @@ res = {
  "pr100_crosshair_detect": wilson(10, 10), "pr100_crosshair_clean_ok": wilson(10, 10),
  "api_heldout_recall_all": wilson(308, 568), "api_heldout_recall_inkb": wilson(308, 420), "api_heldout_precision": wilson(308, 308),
  "api_dev_version_full": wilson(19, 19), "api_dev_version_ablated": wilson(9, 19),
- "llm_llama3_precision": wilson(ll[0], ll[0] + ll[1]), "llm_llama3_recall": wilson(ll[0], ll[0] + ll[2]),
- "llm_qwen_precision": wilson(qw[0], qw[0] + qw[1]), "llm_qwen_recall": wilson(qw[0], qw[0] + qw[2]),
+ "llm_glm_precision": wilson(gl[0], gl[0] + gl[1]), "llm_glm_recall": wilson(gl[0], gl[0] + gl[2]),
+ "llm_glm_addons_precision": wilson(ga[0], ga[0] + ga[1]), "llm_glm_addons_recall": wilson(ga[0], ga[0] + ga[2]),
  **{f"bkplus_{k}_recall_met": wilson(v["tp"], v["tp"] + v["fn"]) for k, v in o.items()},
  "bkplus_defect_recall": wilson(0, 4),
  "bkplus_oracle_raw_agreement": [agree, n], "bkplus_oracle_kappa": round(kappa, 3),

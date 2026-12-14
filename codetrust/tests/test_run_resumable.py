@@ -87,6 +87,13 @@ class ResumeLogicTests(unittest.TestCase):
                              "found": ["missing_steps"], "findings": [{"kind": "missing_steps", "line": None}]}}
         self.assertEqual(rr.evaluate(lambda p: [], cache=cache)["per_kind"]["missing_steps"]["tp"], 1)
 
+    def test_cached_false_positive_goes_to_predicted_kind(self):
+        cache = {"case_01": {"id": "case_01", "label": "positive", "kind": "missing_steps",
+                             "found": ["redundant_steps"], "findings": [{"kind": "redundant_steps", "line": 5}]}}
+        stats = rr.summarize(list(cache.values()))["per_kind"]
+        self.assertEqual((stats["missing_steps"]["fn"], stats["missing_steps"]["fp"]), (1, 0))
+        self.assertEqual(stats["redundant_steps"]["fp"], 1)
+
     def test_progress_callback_sees_each_case(self):
         sizes = []
         rr.evaluate(lambda p: [], on_progress=lambda rows: sizes.append(len(rows)))

@@ -20,9 +20,32 @@ def marker_line(case, marker):
     raise ValueError(marker)
 
 
+def _empty():
+    return {"tp": 0, "fp": 0, "fn": 0, "localized": 0}
+
+
+def tally(stats, case, truth, found):
+    """Add one case to per-kind counts. TP/FN go to the oracle kind; every finding
+    whose kind differs from the oracle kind (or any finding on a clean case) is a
+    false positive of the kind the detector predicted, not of the oracle kind."""
+    kind = truth["kind"]
+    positive = truth["label"] == "positive"
+    hits = [f for f in found if f["kind"] == kind] if positive else []
+    if positive:
+        if hits:
+            stats[kind]["tp"] += 1
+            target = marker_line(case, truth["marker"])
+            stats[kind]["localized"] += any(f.get("line") == target for f in hits)
+        else:
+            stats[kind]["fn"] += 1
+    for finding in found:
+        if not (positive and finding["kind"] == kind):
+            stats.setdefault(finding["kind"], _empty())["fp"] += 1
+
+
 def evaluate(detector, cases=CASES):
     """detector(payload) -> [{'kind': str, 'line': int | None}]. Payload is a deep copy without labels."""
-    stats = {kind: {"tp": 0, "fp": 0, "fn": 0, "localized": 0} for kind in KINDS}
+    stats = {kind: _empty() for kind in KINDS}
     rows = []
     for case in cases:
         truth = ORACLE[case["id"]]
@@ -31,17 +54,7 @@ def evaluate(detector, cases=CASES):
         except (VLPError, ValueError) as exc:
             found, error = [], str(exc)
         kind = truth["kind"]
-        hits = [f for f in found if f["kind"] == kind]
-        if truth["label"] == "positive":
-            if hits:
-                stats[kind]["tp"] += 1
-                target = marker_line(case, truth["marker"])
-                stats[kind]["localized"] += any(f.get("line") == target for f in hits)
-            else:
-                stats[kind]["fn"] += 1
-            stats[kind]["fp"] += sum(1 for f in found if f["kind"] != kind)
-        else:
-            stats[kind]["fp"] += len(found)
+        tally(stats, case, truth, found)
         rows.append({"id": case["id"], "label": truth["label"], "kind": kind, "found": [f["kind"] for f in found], **({"error": error} if error else {})})
     for item in stats.values():
         item["precision"] = item["tp"] / (item["tp"] + item["fp"]) if item["tp"] + item["fp"] else None

@@ -46,3 +46,12 @@ class CorpusTests(unittest.TestCase):
         noisy = evaluate(lambda p: [{"kind": "wrong_action_operation", "line": 1}])["per_kind"]
         self.assertEqual(noisy["wrong_action_operation"]["tp"], 2)
         self.assertEqual(sum(v["fp"] for v in noisy.values()), len(CASES) - 2)
+        # Every false alarm is of the predicted kind, not the oracle kind of the case.
+        self.assertEqual(noisy["wrong_action_operation"]["fp"], len(CASES) - 2)
+
+    def test_false_positive_goes_to_predicted_kind(self):
+        case = next(c for c in CASES if c["id"] == "case_01")
+        self.assertEqual(ORACLE["case_01"]["kind"], "missing_steps")
+        result = evaluate(lambda p: [{"kind": "wrong_operand_value", "line": None}], cases=[case])["per_kind"]
+        self.assertEqual((result["missing_steps"]["fn"], result["missing_steps"]["fp"]), (1, 0))
+        self.assertEqual(result["wrong_operand_value"]["fp"], 1)

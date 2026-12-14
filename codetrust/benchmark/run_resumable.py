@@ -26,7 +26,7 @@ import vlp_extras  # noqa: E402
 import vlp_patch  # noqa: E402
 from benchmark.cases import CASES  # noqa: E402
 from benchmark.oracle import ORACLE  # noqa: E402
-from benchmark.run import DETECTORS, KINDS, marker_line  # noqa: E402
+from benchmark.run import DETECTORS, KINDS, _empty, tally  # noqa: E402
 
 
 def usable(row):
@@ -66,23 +66,12 @@ def evaluate(detector, cases=CASES, cache=None, on_progress=None):
 
 
 def summarize(rows, cases=CASES):
-    stats = {kind: {"tp": 0, "fp": 0, "fn": 0, "localized": 0} for kind in KINDS}
+    stats = {kind: _empty() for kind in KINDS}
     by_id = {case["id"]: case for case in cases}
     for row in rows:
         if "findings" not in row:
             continue
-        truth, kind, found = ORACLE[row["id"]], row["kind"], row["findings"]
-        hits = [f for f in found if f["kind"] == kind]
-        if truth["label"] == "positive":
-            if hits:
-                stats[kind]["tp"] += 1
-                target = marker_line(by_id[row["id"]], truth["marker"])
-                stats[kind]["localized"] += any(f.get("line") == target for f in hits)
-            else:
-                stats[kind]["fn"] += 1
-            stats[kind]["fp"] += sum(1 for f in found if f["kind"] != kind)
-        else:
-            stats[kind]["fp"] += len(found)
+        tally(stats, by_id[row["id"]], ORACLE[row["id"]], row["findings"])
     for item in stats.values():
         item["precision"] = item["tp"] / (item["tp"] + item["fp"]) if item["tp"] + item["fp"] else None
         item["recall"] = item["tp"] / (item["tp"] + item["fn"]) if item["tp"] + item["fn"] else None

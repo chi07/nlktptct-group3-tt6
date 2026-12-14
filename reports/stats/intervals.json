@@ -49,25 +49,25 @@
   0.2733,
   0.6829
  ],
- "llm_llama3_precision": [
-  0.0753,
-  0.0369,
-  0.1473
+ "llm_glm_precision": [
+  0.4,
+  0.234,
+  0.5926
  ],
- "llm_llama3_recall": [
-  0.5,
-  0.268,
-  0.732
+ "llm_glm_recall": [
+  0.7143,
+  0.4535,
+  0.8828
  ],
- "llm_qwen_precision": [
-  0.4615,
-  0.2321,
-  0.7086
+ "llm_glm_addons_precision": [
+  0.5217,
+  0.3296,
+  0.7076
  ],
- "llm_qwen_recall": [
-  0.4286,
-  0.2138,
-  0.6741
+ "llm_glm_addons_recall": [
+  0.8571,
+  0.6006,
+  0.9599
  ],
  "bkplus_A_recall_met": [
   0.125,

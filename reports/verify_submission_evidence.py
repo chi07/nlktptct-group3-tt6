@@ -113,10 +113,25 @@ def pilot_counts():
         }
         for mode in ("B", "C*")
     }
+    # The pinned GitHub snapshot predates the 08/12 submission round, so reviews
+    # are counted from the decision log and cross-checked with the submit log.
+    with (OPERATION / "decision-log.csv").open(newline="") as handle:
+        decisions = list(csv.DictReader(handle))
+    submit_log = read(OPERATION / "review-submit.json")
+    assert {row["pr"] for row in decisions} == set(triage)
+    assert all(row["head_sha"] == triage[row["pr"]]["head"] for row in decisions)
+    review_ids = [rid for row in decisions for rid in row["review_ids"].split(";") if rid]
+    assert len(review_ids) == len(set(review_ids))
+    assert len(review_ids) == sum(int(row["n_reviews"]) for row in decisions)
+    assert all(entry["http"] == 200 and entry["error"] is None for entry in submit_log.values())
+    assert {str(entry["review_id"]) for entry in submit_log.values()} <= set(review_ids)
     return {
         "pinned_prs": len(github),
         "github_states": dict(Counter(row["state"] for row in github.values())),
-        "submitted_reviews": sum(len(row["reviews"]) for row in github.values()),
+        "reviews_in_pinned_snapshot": sum(len(row["reviews"]) for row in github.values()),
+        "submitted_reviews": len(review_ids),
+        "submitted_review_events": dict(Counter(row["review_event"] for row in decisions)),
+        "submitted_via_submit_log": len(submit_log),
         "merged": sum(row["mergedAt"] is not None for row in github.values()),
         "followup": followup["followup"],
         "confirmed_oracle_met": len(met),

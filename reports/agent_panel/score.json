@@ -1,32 +1,33 @@
 {
- "model": "qwen3.6:latest",
+ "model": "z-ai/glm-5.3",
+ "reasoning_effort": "low",
  "sessions": 48,
- "note": "Panel agent qua Ollama; không phải reviewer người. Oracle null (P02,T02) ghi pending, không tính mẫu số.",
+ "note": "Panel agent qua GreenNode (OpenAI-compatible); không phải reviewer người. Oracle null (P02,T02) ghi pending, không tính mẫu số.",
  "errors": 0,
- "median_seconds": 43.88,
+ "median_seconds": 1.42,
  "by_mode": {
   "A": {
    "confirm": {
-    "tp": 9,
-    "fp": 8,
-    "fn": 3
+    "tp": 7,
+    "fp": 6,
+    "fn": 5
    },
    "detect_unmet": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 8
    },
    "n": 20
   },
   "B": {
    "confirm": {
-    "tp": 9,
+    "tp": 8,
     "fp": 8,
-    "fn": 3
+    "fn": 4
    },
    "detect_unmet": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 8
    },
    "n": 20
@@ -35,9 +36,9 @@
  "by_reviewer": {
   "R1": {
    "confirm": {
-    "tp": 4,
-    "fp": 4,
-    "fn": 2
+    "tp": 2,
+    "fp": 2,
+    "fn": 4
    },
    "detect_unmet": {
     "tp": 0,
@@ -61,13 +62,13 @@
   },
   "R3": {
    "confirm": {
-    "tp": 5,
+    "tp": 4,
     "fp": 4,
-    "fn": 1
+    "fn": 2
    },
    "detect_unmet": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 4
    },
    "n": 10
@@ -80,7 +81,7 @@
    },
    "detect_unmet": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 4
    },
    "n": 10
@@ -91,24 +92,22 @@
   "T02"
  ],
  "verdict_dist": {
-  "insufficient": 10,
-  "met": 36,
-  "unmet": 2
+  "insufficient": 19,
+  "met": 29
  },
  "per_pr": {
   "P02": {
    "oracle": null,
    "verdicts": {
-    "insufficient": 3,
-    "met": 1
+    "insufficient": 4
    },
-   "unanimous": false
+   "unanimous": true
   },
   "P03": {
    "oracle": "met",
    "verdicts": {
-    "insufficient": 1,
-    "met": 3
+    "insufficient": 3,
+    "met": 1
    },
    "unanimous": false
   },
@@ -129,9 +128,10 @@
   "P11": {
    "oracle": "unmet",
    "verdicts": {
-    "met": 4
+    "insufficient": 1,
+    "met": 3
    },
-   "unanimous": true
+   "unanimous": false
   },
   "P12": {
    "oracle": "unmet",
@@ -143,40 +143,40 @@
   "P13": {
    "oracle": "met",
    "verdicts": {
-    "met": 3,
-    "unmet": 1
+    "insufficient": 1,
+    "met": 3
    },
    "unanimous": false
   },
   "T02": {
    "oracle": null,
    "verdicts": {
-    "insufficient": 3,
-    "met": 1
+    "insufficient": 4
    },
-   "unanimous": false
+   "unanimous": true
   },
   "T03": {
    "oracle": "met",
    "verdicts": {
-    "insufficient": 3,
-    "unmet": 1
+    "insufficient": 4
    },
-   "unanimous": false
+   "unanimous": true
   },
   "T05": {
    "oracle": "met",
    "verdicts": {
-    "met": 4
+    "insufficient": 1,
+    "met": 3
    },
-   "unanimous": true
+   "unanimous": false
   },
   "T11": {
    "oracle": "unmet",
    "verdicts": {
-    "met": 4
+    "insufficient": 1,
+    "met": 3
    },
-   "unanimous": true
+   "unanimous": false
   },
   "T12": {
    "oracle": "unmet",
@@ -189,71 +189,71 @@
  "pair_agreement": {
   "R1-R2-A": {
    "n": 6,
-   "agree": 5
+   "agree": 1
   },
   "R1-R2-B": {
    "n": 6,
-   "agree": 4
+   "agree": 6
   },
   "R3-R4-A": {
    "n": 6,
-   "agree": 5
+   "agree": 6
   },
   "R3-R4-B": {
    "n": 6,
-   "agree": 5
+   "agree": 6
   }
  },
  "sensitivity": {
   "drop_reviewer": {
    "R1": {
     "confirm": {
-     "tp": 14,
+     "tp": 13,
      "fp": 12,
-     "fn": 4
+     "fn": 5
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 12
     },
     "n": 30
    },
    "R2": {
     "confirm": {
-     "tp": 13,
-     "fp": 12,
-     "fn": 5
+     "tp": 10,
+     "fp": 10,
+     "fn": 8
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 12
     },
     "n": 30
    },
    "R3": {
     "confirm": {
-     "tp": 13,
-     "fp": 12,
-     "fn": 5
+     "tp": 11,
+     "fp": 10,
+     "fn": 7
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 1,
+     "fp": 0,
      "fn": 12
     },
     "n": 30
    },
    "R4": {
     "confirm": {
-     "tp": 14,
-     "fp": 12,
-     "fn": 4
+     "tp": 11,
+     "fp": 10,
+     "fn": 7
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 1,
+     "fp": 0,
      "fn": 12
     },
     "n": 30
@@ -262,130 +262,130 @@
   "drop_pr": {
    "P03": {
     "confirm": {
-     "tp": 15,
-     "fp": 16,
-     "fn": 5
+     "tp": 14,
+     "fp": 14,
+     "fn": 6
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 16
     },
     "n": 36
    },
    "P04": {
     "confirm": {
-     "tp": 14,
-     "fp": 16,
-     "fn": 6
+     "tp": 11,
+     "fp": 14,
+     "fn": 9
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 16
     },
     "n": 36
    },
    "P07": {
     "confirm": {
-     "tp": 14,
-     "fp": 16,
-     "fn": 6
+     "tp": 11,
+     "fp": 14,
+     "fn": 9
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 16
     },
     "n": 36
    },
    "P11": {
     "confirm": {
-     "tp": 18,
-     "fp": 12,
-     "fn": 6
+     "tp": 15,
+     "fp": 11,
+     "fn": 9
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 12
     },
     "n": 36
    },
    "P12": {
     "confirm": {
-     "tp": 18,
-     "fp": 12,
-     "fn": 6
+     "tp": 15,
+     "fp": 10,
+     "fn": 9
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 12
     },
     "n": 36
    },
    "P13": {
     "confirm": {
-     "tp": 15,
-     "fp": 16,
-     "fn": 5
+     "tp": 12,
+     "fp": 14,
+     "fn": 8
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 1,
+     "fp": 0,
      "fn": 16
     },
     "n": 36
    },
    "T03": {
     "confirm": {
-     "tp": 18,
-     "fp": 16,
-     "fn": 2
+     "tp": 15,
+     "fp": 14,
+     "fn": 5
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 1,
+     "fp": 0,
      "fn": 16
     },
     "n": 36
    },
    "T05": {
     "confirm": {
-     "tp": 14,
-     "fp": 16,
-     "fn": 6
+     "tp": 12,
+     "fp": 14,
+     "fn": 8
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 16
     },
     "n": 36
    },
    "T11": {
     "confirm": {
-     "tp": 18,
-     "fp": 12,
-     "fn": 6
+     "tp": 15,
+     "fp": 11,
+     "fn": 9
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 12
     },
     "n": 36
    },
    "T12": {
     "confirm": {
-     "tp": 18,
-     "fp": 12,
-     "fn": 6
+     "tp": 15,
+     "fp": 10,
+     "fn": 9
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 12
     },
     "n": 36
@@ -394,35 +394,35 @@
   "drop_family": {
    "auth_session": {
     "confirm": {
-     "tp": 6,
-     "fp": 16,
-     "fn": 6
+     "tp": 4,
+     "fp": 14,
+     "fn": 8
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 16
     },
     "n": 28
    },
    "rbac_superuser": {
     "confirm": {
-     "tp": 18,
+     "tp": 15,
      "fp": 0,
-     "fn": 6
+     "fn": 9
     },
     "detect_unmet": {
      "tp": 0,
-     "fp": 2,
+     "fp": 0,
      "fn": 0
     },
     "n": 24
    },
    "registration_crud": {
     "confirm": {
-     "tp": 12,
-     "fp": 16,
-     "fn": 0
+     "tp": 11,
+     "fp": 14,
+     "fn": 1
     },
     "detect_unmet": {
      "tp": 0,
@@ -432,6 +432,6 @@
     "n": 28
    }
   },
-  "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer, một PR hoặc một họ sai lệch khỏi mẫu. Khi loại họ rbac_superuser, toàn bộ 16 FP của nhãn met biến mất (fp=0), chứng minh toàn bộ dương tính giả tập trung vào điểm mù phân quyền superuser."
+  "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer, một PR hoặc một họ sai lệch khỏi mẫu (tính lại mỗi lần chấm)."
  }
 }

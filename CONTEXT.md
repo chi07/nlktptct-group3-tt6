@@ -2,7 +2,7 @@
 
 ## S05 — truy vết lưu ứng viên bị bác bỏ, unit chưa liên kết, provider chat-completions tùy chọn (nhánh `feat/s05`, 2026-11-26)
 
-- Thiết kế add-on, không sửa `vlp.py`, `server.py`, `benchmark/run.py`: `vlp_patch.py` (vá hàm có hoàn tác), `llm_provider.py` (OpenRouter/Groq/Qwen/DeepSeek/Ollama qua `/chat/completions`), `vlp_extras.py` (add-on `judge`, `decomposition`, `dedupe`, `trace`), `benchmark/run_resumable.py`. Không gọi `install()` thì luồng chung giữ nguyên. Hướng dẫn và giới hạn: `docs/optional_llm_provider.md`.
+- Thiết kế add-on, không sửa `vlp.py`, `server.py`, `benchmark/run.py`: `vlp_patch.py` (vá hàm có hoàn tác), `llm_provider.py` (GreenNode/OpenRouter/Groq/DeepSeek qua `/chat/completions`), `vlp_extras.py` (add-on `judge`, `decomposition`, `dedupe`, `trace`), `benchmark/run_resumable.py`. Không gọi `install()` thì luồng chung giữ nguyên. Hướng dẫn và giới hạn: `docs/optional_llm_provider.md`.
 - Add-on `trace` ghi mọi ứng viên top-3 với trạng thái `rejected` (kèm lý do) hoặc `no_judgment` vào `review.rejected_candidates`, tính unit prompt/tài liệu chưa liên kết bằng mã vào `review.unlinked` (bỏ `kind=context`, cờ `had_candidates`) và đưa cho bước mismatch.
 - Phát hiện lỗi thiết kế ở judge chung: prompt hỏi mã có *triển khai đúng* yêu cầu không, nên mã sai bị loại khỏi liên kết và bước mismatch không thấy (`price * 0.15` cho "giảm 15%" không ra finding). Add-on `judge` chỉ xét tương ứng. Nên cân nhắc đưa vào `vlp.py` chung.
 - `run_resumable.py`: lưu sau từng ca, dừng khi hết quota (cả provider add-on lẫn đường OpenAI gốc), `--resume` từ chối trộn cấu hình (provider, model, embedding, add-on, hash mã đường chấm điểm), ca lỗi nhà cung cấp bị loại khỏi điểm thay vì tính là "không phát hiện".
@@ -65,7 +65,7 @@
 - Mục tiêu kiểm chứng được giữ qua các vòng, map assertion bằng AST và ngữ cảnh thực thi. Xóa/đổi/assert bị bỏ qua bởi nhánh/return mới cần formalize lại; contract thay thế được đánh dấu reformulated. UI có bản nháp contract, mở sẵn mô tả thay đổi, điều hướng cha–con, mẫu clamp và xuất JSON đầy đủ.
 - Nghiệm thu: `make test` dùng root `.venv` tự động: **91 ca, 88 đạt, 3 skipped** (2 TypeAlias cần Python 3.12, 1 OS isolation không có). CrossHair 0.0.113 đã cài vào root `.venv`; test cú pháp JS đạt. Log `reports/s08-tests.txt`; test fixture Git đã tương thích Git 2.25.1.
 - Playwright + Chrome chạy toàn bộ UI/HTTP/CrossHair thật, không có page errors hoặc overflow ở 1440/768/390. Trước sửa: `clamp(1, 0)` là counterexample; sau xác nhận lại cùng contract: confirmed_all_paths trong bound. Evidence `reports/s08_browser_evidence.json`, ảnh `reports/s08-ui/`. Bộ sinh patch trong lượt này là mô hình giả xác định ở test-only `browser_server.py`, không đánh giá chất lượng LLM thật.
-- Còn kiểm chứng: đề xuất với endpoint LLM thật được phép; không có Ollama ở loopback 11434 trong lần thử, không gửi mã tới dịch vụ ngoài. S08.6 chưa đóng hoàn toàn theo kế hoạch. Isolation công cụ trên máy này không chặn network/filesystem; chỉ chạy fixture tin cậy. Các cảnh báo thẩm mỹ/contrast có sẵn ngoài khu vực mới chưa xử lý trong S08.
+- Còn kiểm chứng: đề xuất với endpoint LLM thật được phép. S08.6 chưa đóng hoàn toàn theo kế hoạch. Isolation công cụ trên máy này không chặn network/filesystem; chỉ chạy fixture tin cậy. Các cảnh báo thẩm mỹ/contrast có sẵn ngoài khu vực mới chưa xử lý trong S08.
 - Chạy `make run` (cổng 8000) hoặc `CODETRUST_PORT=8011 make run`; chọn **Tải mẫu vòng sửa**. Phiên lưu trong RAM. Có README/API/test instructions mới. Bước tiếp: chạy một lượt LLM thật được phép với cùng kịch bản rồi cập nhật trạng thái nghiệm thu S08, tiếp tục các mục nghiên cứu khác của nhóm.
 - Nhánh bàn giao là `s08`, commit và push được người dùng yêu cầu; bảo toàn các sửa tài liệu đang có. Chi tiết triển khai và lệnh tái lập ở đầu `docs/implement_notes.md`.
 
@@ -83,7 +83,7 @@
 - Môi trường rà soát: Python 3.10.18, Git 2.25.1, chưa cài CrossHair. `make test PYTHON="$PWD/.venv/bin/python"`: 75 test, 56 đạt, 6 lỗi, 13 skipped. Hai lỗi dùng cú pháp `type` của Python 3.12; bốn lỗi fixture dùng `git init -b`. Test HTTP chạy được khi có quyền socket loopback; `node --check codetrust/static/app.js` đạt.
 - `make run` gặp cổng 8000 đã được dùng; chạy riêng bản kiểm tra tại 8011, health và luồng HTTP Hình 3 → analyze thành công (local_heuristic, 6 mệnh đề, 3 liên kết, 2 câu hỏi). Đã dừng bản kiểm tra; chưa kiểm tra hiển thị bằng trình duyệt.
 - Đã tái hiện: `apply_repair` mất acceptance_criteria/repository/base/head; hash phiên không phân biệt tiêu chí chấp nhận khác nhau; benchmark phân bổ FP vào nhóm oracle thay vì nhóm dự đoán. Cần sửa trước khi dùng kết quả để nghiệm thu S08/S10. Bằng chứng và cách tái hiện tại đầu `docs/implement_notes.md`.
-- Baseline local mới: `reports/benchmark_local_2026-11-18.json`, 21 ca, 0 lỗi thực thi, recall 0 cả 7 nhóm. Đã tìm thấy hai artifact LLM cũ (`benchmark_llm_llama3_local.json`, `benchmark_llm_qwen3.6_local.json`), trái ghi chú cũ “chưa có số liệu”; chúng thiếu metadata cấu hình/thời điểm và có precision theo nhóm chịu lỗi scorer. Không gọi mô hình hoặc dịch vụ ngoài trong lần rà soát này.
+- Baseline local mới: `reports/benchmark_local_2026-11-18.json`, 21 ca, 0 lỗi thực thi, recall 0 cả 7 nhóm. Không gọi mô hình hoặc dịch vụ ngoài trong lần rà soát này.
 - Bước tiếp: xử lý tương thích môi trường → bảo toàn dữ liệu qua vòng sửa và định danh yêu cầu → sửa scorer → chạy lại detector với provenance, rồi nghiệm thu UI và thực nghiệm. Phạm vi doanh nghiệp/cloud vẫn chưa nghiệm thu.
 - Thay đổi chưa commit của lần rà soát: tài liệu bàn giao/kế hoạch/ghi chú/ma trận và artifact baseline; không commit/push. IDE đã tạo `.venv` để kiểm thử; đã bỏ `pyproject.toml` phụ sinh vì dự án không yêu cầu thay đổi đóng gói.
 
@@ -159,9 +159,9 @@ Báo cáo nhóm trên Google Docs đã lưu. Báo cáo mô tả CodeTrust trong 
 
 Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkpussoft-pilot-reports/`. Phân biệt phân tích cục bộ 32/32, sàng lọc 3/32 đủ bằng chứng, replay oracle 25/29 ca chuyển tiếp và trạng thái GitHub 32 mở, 0 review, 0 merge ở snapshot bàn giao (đợt nộp review 10/12/2026 thêm 33 review COMMENT, chưa có merge). Trung vị 50,816 ms là phép xác minh vị trí trong replay. Giao thức đo thời gian từ yêu cầu đến quyết định nằm trong `docs/analysis_plan.md`. Bản DOCX/PPTX cũ chưa đồng bộ và không dùng làm bản nộp. Xem `docs/implement_notes.md` để đối chiếu build và kiểm thử.
 
-Đợt 10/12/2026: sàng lọc độc lập lần hai trên mẫu 30 tiêu đề (đồng thuận 19/30, phân xử +8 → tổng 36 công trình); nộp 33 review COMMENT lên 32 PR của hai kho pilot qua API (script `submit_reviews.py`, kết quả `review-submit.json`); chạy panel agent 48 phiên (4 persona, qwen3.6 qua Ollama) trên 12 PR trong `reports/agent_panel/` — tái hiện điểm mù superuser 0/8 phát hiện mỗi chế độ. Đã xóa tham chiếu `docs/course/` và `HuongDanTieuLuan` theo yêu cầu. Còn chờ dữ liệu AS-IS và đợt đối chứng reviewer người từ BKplusSoft.
+Đợt 10/12/2026: sàng lọc độc lập lần hai trên mẫu 30 tiêu đề (đồng thuận 19/30, phân xử +8 → tổng 36 công trình); nộp 33 review COMMENT lên 32 PR của hai kho pilot qua API (script `submit_reviews.py`, kết quả `review-submit.json`); chạy panel agent 48 phiên (4 persona) trên 12 PR trong `reports/agent_panel/` — tái hiện điểm mù superuser 0/8 phát hiện mỗi chế độ. Đã xóa tham chiếu `docs/course/` và `HuongDanTieuLuan` theo yêu cầu. Còn chờ dữ liệu AS-IS và đợt đối chứng reviewer người từ BKplusSoft.
 
-Bổ sung cuối 10/12 (sau phản biện 8,5/6,5/8,0/8,0/6,5): `operation-evidence/decision-log.csv` (chuỗi quyết định theo SHA và review_id cho 32 PR); `reports/acceptance/` (log nghiệm thu đầu-cuối qua API — mẫu clamp.py cho phản ví dụ, PR #11 cho lỗi môi trường); `run_panel.py --rescore` thêm phân tích per_pr và pair_agreement (7/12 PR đồng thuận 4 phiên; R1–R2 9/12, R3–R4 10/12) và sensitivity leave-one-out.
+Bổ sung cuối 10/12 (sau phản biện 8,5/6,5/8,0/8,0/6,5): `operation-evidence/decision-log.csv` (chuỗi quyết định theo SHA và review_id cho 32 PR); `reports/acceptance/` (log nghiệm thu đầu-cuối qua API — mẫu clamp.py cho phản ví dụ, PR #11 cho lỗi môi trường); `run_panel.py --rescore` thêm phân tích per_pr và pair_agreement và sensitivity leave-one-out (số liệu hiện hành ở mục 14/12).
 
 Sau phản biện lần 3 (7,6): `decision-log.csv` dựng lại từ GitHub trực tiếp với `submitted_at` gốc (33 review trên đủ 32 PR); `run_acceptance.py` thêm vòng sửa đầy đủ (đề xuất → áp dụng → phiên con → kiểm tra lại, LLM cục bộ) và kịch bản TypeScript; `docs/lit_search/` thêm `screening_reconciliation.csv` + `source_decision_matrix.md`; `output/README.md` khai báo bộ nộp chính thức; sửa tên S09 trong plan.md.
 
@@ -185,7 +185,7 @@ Có công cụ phân công từ CSV metadata và bảng điều kiện chấm l�
 - Đã xuất thành `docs/asis_data/survey.csv`, `interviews.csv`, `process_steps.csv` và tạo `docs/evidence_catalog.md`.
 - `docs/asis_ingest.py` cập nhật bảng hiện trạng chi tiết `output/latex/asis_results.tex`, phân định rõ 3 tầng dữ liệu: (1) Khảo sát tự báo cáo; (2) Baseline quy trình thường kỳ GitLab nội bộ; (3) Pilot kỹ thuật GitHub.
 - Đối soát toàn bộ các câu hỏi tính toán: S04 (22 phút), S05 (6/10 ở mức 26--50%, 2/10 ở 51--75%, 1/10 >75%, 1/10 không rõ), S06 (9/10 chứa Ticket Jira), S07 (trung vị 2), S08 (trung vị 2), S09 (trung vị 4 lần/4 tuần), S10 (3 ca lỗi lọt sau merge), S11 (4 cấm, 3 có điều kiện, 3 không rõ -> 7/10 bị ràng buộc cấm/hạn chế AI ngoài), S12 (5 phút sẵn sàng thêm), 4,2h review đầu và 18,5h approve trên GitLab.
-- Sửa triệt để các điểm phản biện 7,4 và 8,0: bảng kiểm tuyên bố cuối báo cáo (VLP ít tốn công hơn PInG: 2,4 vs 1,7; không dùng 4,2); Slide 11 vẽ riêng 2 sơ đồ (AS-IS 6 bước thuần túy B01--B06 và TO-BE chèn CodeTrust); Slide 12 bổ sung CrossHair BKplusSoft vào RQ3; Slide 3 định nghĩa cột kiểm chứng; Slide 6 chú thích ảnh Hình 4; Slide 20 phân biệt HTTP API với trạng thái verifier; chuẩn hóa ngày nộp 08/12/2026 trên mọi văn bản và README bàn giao; phân biệt trạng thái `no_counterexample` của P04/P08 với `confirmed_all_paths`; thời gian `clamp.py` 159,6 ms; kết luận đóng gọn cho từng RQ kèm mẫu số và điều kiện áp dụng; phân tích độ nhạy leave-one-out theo họ lỗi (loại `rbac_superuser` thì fp=0).
+- Sửa triệt để các điểm phản biện 7,4 và 8,0: bảng kiểm tuyên bố cuối báo cáo (VLP ít tốn công hơn PInG: 2,4 vs 1,7; không dùng 4,2); Slide 11 vẽ riêng 2 sơ đồ (AS-IS 6 bước thuần túy B01--B06 và TO-BE chèn CodeTrust); Slide 12 bổ sung CrossHair BKplusSoft vào RQ3; Slide 3 định nghĩa cột kiểm chứng; Slide 6 chú thích ảnh Hình 4; Slide 20 phân biệt HTTP API với trạng thái verifier; chuẩn hóa ngày nộp 08/12/2026 trên mọi văn bản và README bàn giao; phân biệt trạng thái `no_counterexample` của P04/P08 với `confirmed_all_paths`; kết luận đóng gọn cho từng RQ kèm mẫu số và điều kiện áp dụng; phân tích độ nhạy leave-one-out theo họ lỗi (loại `rbac_superuser` thì fp=0).
 - Cập nhật ma trận nguồn-quyết định TC1 (cột Đã đo / Dự kiến, hạn chế chuyển giao theo HyTri), phân loại 7 trạng thái verifier TC3, độ nhạy leave-one-out theo họ lỗi TC4, và đồng bộ toàn bộ báo cáo (35 trang) và slide (22 trang). Đã nghiệm thu sạch sẽ.
 
 
@@ -206,3 +206,43 @@ Bản nộp duy nhất ở output/report.pdf và output/slides.pdf. Giữ nguồ
 Bản chính thức ở output/report.pdf (mục 5.1) và output/slides.pdf (slide 21). Giao thức tại docs/bkplussoft_human_protocol.md và mẫu trống tại docs/pilot_templates/. Lệnh chấm nhận lịch, phiên, oracle riêng và danh sách tiêu chí. Không đưa dữ liệu thật vào Git. 48 phiên trong báo cáo hiện là agent. Chưa thu dữ liệu người, chưa nhận đủ log GitLab hoặc hướng dẫn học phần gốc.
 
 Ngày 14/12/2026, Phạm Văn Chí được xác nhận là trưởng nhóm. Phân công tại Phụ lục A theo plan.md, không quy đổi thành tỷ lệ đóng góp thực tế.
+
+## Chuyển sang GLM 5.3 qua GreenNode (14/12/2026)
+
+Mục này thay thế số liệu của các mô hình chạy cục bộ trước đây; các tệp kết quả cũ đã xóa khỏi repo. Kết quả Qwen3.8-27B/Groq (`s03_groq_qwen3.8-27b_addons.json`) giữ nguyên.
+
+- Cấu hình: `z-ai/glm-5.3` qua `https://tokenplan.api.greennode.ai/v1`, reasoning effort **low** (`OPENAI_REASONING_EFFORT`, `LLM_REASONING_EFFORT`, mặc định low). Khóa chỉ nằm trong `codetrust/.env` (gitignore). GreenNode `/responses` bỏ qua `text.format` json_schema nên đặt `OPENAI_STRUCTURED_API=chat_completions` (lời gọi có cấu trúc của `vlp` đi qua `llm_provider.structured_response`). Endpoint không có mô hình embedding nên dùng `EMBEDDING_PROVIDER=lexical`.
+- LLM-21: pipeline chung TP 10/FP 15/FN 4 (P 40,0%, R 71,4%); có 4 add-on S05 TP 12/FP 11/FN 2 (P 52,2%, R 85,7%); 21/21 ca, 0 lỗi. Wilson trong `reports/stats/intervals.json`.
+- Panel agent 48 phiên (`run_panel.py` gọi GreenNode): 0 lỗi, trung vị 1,42 s; 29 đạt/19 thiếu bằng chứng/0 không đạt; A TP7/FP6/FN5, B TP8/FP8/FN4; phát hiện không đạt 0/8 mỗi chế độ; đồng thuận tuyệt đối 7/12 PR; cặp R1–R2 7/12, R3–R4 12/12. Cả 4 ca không đạt thuộc `rbac_superuser`, nên "bỏ họ này thì fp=0" đúng theo cấu tạo; đã bỏ diễn giải "chứng minh điểm mù tập trung duy nhất vào superuser" ở báo cáo và slide.
+- Nghiệm thu `clamp.py`: hợp đồng cũ thiếu `pre: hi >= 0` khiến cả bản sửa đúng có phản ví dụ `clamp(-1, -1)`; kết luận "phiên con bắt được bản sửa chưa đủ" không còn dùng. Lượt mới: `counterexample` 155,3 ms → GLM 5.3 đề xuất sửa 1,4 s → phiên con `confirmed_all_paths` 164,2 ms. Chế độ `github` không gửi mã PR tới AI ngoài trừ khi `ACCEPT_ALLOW_EXTERNAL_AI=1` (EV-07).
+- Gói bàn giao: xóa nhánh C nguyên bản (`native-C/`, `native-c-probe.json`, `review-C.json`, `run_ai_comparison_vlp.py`) và các đoạn nhắc tới nó; doanh nghiệp không dùng kết quả này. Mode C của thiết kế nghiên cứu người (`codetrust-pilot-study/`) giữ nguyên.
+- Taxonomy verifier: `counterexample` 14 lượt, `confirmed_all_paths` 11 ca (thêm phiên con `clamp.py`), `output_error` 0 ca với GLM 5.3.
+- Kiểm thử: `make test` 160 lượt, 18 skip. CrossHair 0.0.113 cài trong `.venv` của repo.
+
+## Gộp sửa P0 từ nhánh review/p0-fixes-2026-12-08 (14/12/2026)
+
+- Nhánh review tách từ main trước khi main có khảo sát AS-IS, 33 review COMMENT và panel agent, nên không merge thẳng. Nội dung riêng của nhánh được chuyển sang `feat/glm-5.3` bằng gộp ba chiều; phần AS-IS, review đã nộp và panel giữ theo main.
+- Thêm script và kết quả: `reports/rq3_repair/` (tái kiểm bản sửa: 10/10 bản đúng sang `confirmed_all_paths`, 10/10 bản sai vẫn `counterexample`, từ chối 20/20 lần nới hợp đồng), `reports/bkplus_crosshair/recheck_v2.py` + `results_v2.json` (P11/P12 phản ví dụ, P04 duyệt hết đường đi, P08 hết thời gian ở 10 s và 60 s; sửa `core.route` làm 3 phản ví dụ biến mất), `reports/stats/sensitivity.py` + `.json`. Chạy lại cả hai script CrossHair ngày 14/12 cho cùng trạng thái.
+- `sensitivity.py` đọc kết quả GLM 5.3: hai đơn vị đếm trùng nhau (10/15/4 và 12/11/2); ca sạch bị báo 5/7 và 2/7. Dung sai ±1 dòng PR100: P 81,4%, R 87,5%. API trên 16 PR Python BKplusSoft: 15 lời gọi được kiểm, 5 thiếu KB, 50 không ánh xạ.
+- Báo cáo: lề 3,5/3/2,5/2,5 cm (trên/dưới/trái/phải, theo mục III.1.2 hướng dẫn), phương trình P/R/F1, bảng dung sai, bảng hai đơn vị LLM, §Tái kiểm trên bản sửa, độ phủ API, RACI, khung đo triển khai, đoạn phân tích lai (toolguided, hytri), nhãn Agent-A/B/C*, P08 là hết thời gian. Bảng AS-IS thu cỡ chữ cho vừa lề mới.
+- Thêm bài ngắn `output/latex/paper.tex` (5 trang, tiếng Anh) với số GLM 5.3.
+- Gói bàn giao BKplusSoft: nhãn Agent-A/B/C*, mục CrossHair, phụ lục tự chấm 7/10 (không phải đánh giá độc lập).
+- Taxonomy verifier: `confirmed_all_paths` 12 ca (thêm P04), `no_counterexample` 0 ca, `timeout` 1 ca (P08).
+
+## Gộp origin/main 8d15781 vào feat/glm-5.3 (14/12/2026)
+
+- Main có hai commit của Chí (a72e1b5, 8d15781) viết trên số liệu trước GLM. Khi gộp: giữ số liệu GLM 5.3 và kết quả chạy lại (`recheck_v2.py`, `rq3_repair/`), giữ toàn bộ phần mới của main (đối chứng hợp đồng `clamp`, đối chứng âm, nghiệm thu Chrome, bộ chấm pilot người, bìa trưởng nhóm, dọn kho, `.gitignore` cho tệp biên dịch).
+- Sàng lọc lần hai ghi đúng là agent Devin (theo `docs/lit_search/README.md`), không phải "người đọc thứ hai".
+- "Đối chiếu theo PR" (`reports/audit_tt6.py`) tính lại trên phiên GLM: A 7/20, B 8/20 lượt đúng; B trừ A +5 điểm phần trăm, bỏ một PR cho [0; +11,11].
+- Taxonomy: dòng `unsupported`, `dependency_error` theo cách đếm của main; P08 là `timeout` ở 10 s và 60 s theo `recheck_v2.py`.
+- Báo cáo: thống nhất 7 trạng thái chuẩn hóa (6 trạng thái thô); mô tả giới hạn tài nguyên đúng với `verifier.py` (CPU 60 s, tệp 1 MB, `RLIMIT_AS` 4 GiB trên Linux, `unshare -n` nếu có, `sandbox-exec` trên macOS).
+- `verify_submission_evidence.py`: `submitted_reviews` đếm từ `decision-log.csv` (33), đối chiếu `review-submit.json` (29); snapshot ghim giữ ở `reviews_in_pinned_snapshot` (0).
+- Kiểm thử: `make test` 163 lượt, 6 bỏ qua (4 thiếu npm cho TypeScript, 1 thiếu công cụ cô lập mạng, 1 Python 3.14 ngoài dải khảo sát API); `reports/test_score_human_pilot.py` 12 đạt.
+
+## Sửa bộ chấm S03: FP theo loại dự đoán (14/12/2026)
+
+- Lỗi do Hoàng nêu lại trong `review/2026-12-14` (mục 2.1), đã ghi từ 18/11 ở "Phát hiện đã tái hiện" mục 3: `benchmark/run.py` và `run_resumable.py` cộng mọi báo nhầm vào loại oracle của ca. Hai runner nay dùng chung `run.tally`: TP/FN theo loại oracle, mỗi phát hiện khác loại oracle (hoặc trên ca sạch) là FP của loại mô hình dự đoán. Thêm hai test hồi quy (`test_benchmark`, `test_run_resumable`).
+- `reports/stats/rescore_s03.py` chấm lại `per_kind` từ phát hiện đã lưu, không gọi mô hình, kiểm tổng TP/FP/FN và TP/FN theo loại không đổi. Áp dụng cho `benchmark_llm_glm-5.3*.json` và `s03_groq_qwen3.8-27b_addons.json`.
+- GLM 5.3 FP theo loại dự đoán (thiếu bước/thừa bước/thiếu đặc tả/thiếu kiến thức miền/sai thao tác/sai giá trị/sai luồng): pipeline chung 3/3/5/1/0/2/1, add-on 3/3/3/0/0/2/0. Tổng giữ 10/15/4 và 12/11/2; Wilson và `sensitivity.py` chỉ dùng tổng nên không đổi.
+- Cập nhật `paper.tex` (Bảng `tab:kind` và đoạn mô tả), `report.tex` §LLM-21, slide LLM-21: câu cũ "báo nhầm tập trung ở thiếu bước và sai luồng" là hệ quả của lỗi chấm.
+- `sensitivity.py`: độ lệch dòng gần nhất ghi riêng ca hòa (+1: 31, ±1: 29, +2: 20) thay cho chọn ngẫu nhiên; sửa câu tương ứng trong `paper.tex`.

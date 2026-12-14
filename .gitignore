@@ -23,3 +23,5 @@ htmlcov/
 /output/latex/slides.*
 !/output/latex/report.tex
 !/output/latex/slides.tex
+/output/latex/paper.*
+!/output/latex/paper.tex

@@ -111,7 +111,7 @@ Theo ảnh người dùng, input chung width:100% khiến checkbox bị căn gi�
 4. Demo: nguồn clamp chỉ chặn dưới, contract pre `hi >= 0`, post `0 <= __return__ <= hi`. CrossHair tìm `clamp(1, 0)` trả 1; sau candidate thêm min(x, hi), áp dụng, xác nhận mới và phê duyệt cùng contract, kết quả `confirmed_all_paths`. Hai kết quả có cùng property/requirements hash và khác snapshot hash. Không coi đây là chứng minh toàn cục. Mục test cụ thể thuộc fixture nhóm, không phải ca gốc của bài báo.
 5. Chrome kiểm tra ở 1440/768/390: không page errors/horizontal overflow, apply không chạy checker, con pending, revalidation/contract/recheck, reject, điều hướng và JSON export đúng lineage. Inspector trước/sau ở `/tmp/codetrust-before`, `/tmp/codetrust-after` đều không overflow; vẫn báo các thiết bị trang trí/contrast/font nhỏ có sẵn ở shell cũ. Detector Impeccable cũng báo các màu cũ. Không tuyên bố toàn giao diện đạt audit; khu vực mới giữ bố cục, bổ sung focus/labels/responsive và diff chỉ dùng màu cho thêm/xóa.
 
-**Chưa kiểm chứng:** không có endpoint LLM thật local ở 11434 và chưa có quyền dùng provider ngoài cho lượt thử này; chưa chạy đề xuất LLM thật, không công bố pass@1/chất lượng sửa. Các file JSON LLM benchmark cũ không thay cho bằng chứng này. CrossHair isolation trên host báo network_blocked=false/fs_write_restricted=false, do đó chỉ chạy fixture tin cậy. S08.1–S08.5 có triển khai và evidence; S08.6 còn ô LLM thật, chưa đóng toàn bộ S08 theo định nghĩa nghiệm thu. Không triển khai các mục cloud/SSO/benchmark của nhóm trong thay đổi này.
+**Chưa kiểm chứng:** chưa có quyền dùng provider ngoài cho lượt thử này; chưa chạy đề xuất LLM thật, không công bố pass@1/chất lượng sửa. CrossHair isolation trên host báo network_blocked=false/fs_write_restricted=false, do đó chỉ chạy fixture tin cậy. S08.1–S08.5 có triển khai và evidence; S08.6 còn ô LLM thật, chưa đóng toàn bộ S08 theo định nghĩa nghiệm thu. Không triển khai các mục cloud/SSO/benchmark của nhóm trong thay đổi này.
 
 # Lập kế hoạch phần việc S08 ngày 2026-11-18
 
@@ -139,13 +139,12 @@ Phạm vi: phân tích theo yêu cầu người dùng, không sửa mã ứng d�
 - `node --check codetrust/static/app.js`: exit 0.
 - `make run PYTHON="$PWD/.venv/bin/python"`: cổng 8000 bận. Chạy riêng từ `codetrust/` bằng `../.venv/bin/python -u -c 'import server; server.PORT = 8011; server.main()'`; GET health trả `ok`, CrossHair `not-installed`; GET mẫu Hình 3 rồi POST `/api/reviews/analyze` trả `local_heuristic`, 1 file, 6 mệnh đề, 3 liên kết, 2 câu hỏi, CrossHair `not_run`. Đã dừng tiến trình kiểm tra; chưa chạy browser end-to-end.
 - Từ `codetrust/`: `../.venv/bin/python -m benchmark.run --detector local --out ../reports/benchmark_local_2026-11-18.json`: 21 ca, errors 0, TP 0/FN 2 và recall 0 cho từng nhóm. Chỉ là baseline heuristic; precision theo nhóm chưa đáng tin vì lỗi scorer bên dưới.
-- Repo đã có `reports/benchmark_llm_llama3_local.json` và `reports/benchmark_llm_qwen3.6_local.json`, mỗi file ghi detector `llm`, 21 ca và errors 0. Tên file gợi ý mô hình, nhưng nội dung không lưu tên/model digest, embedding, endpoint, timestamp, phiên bản prompt/mã, latency/token hoặc đầy đủ phản hồi để tái lập. Do đó ghi chú cũ “chưa có số liệu LLM” không phản ánh artifact hiện có; cũng chưa đủ bằng chứng công bố hiệu quả hoặc đóng S03/S05/S10. Không chạy lại LLM trong đợt này.
 
 ## Phát hiện đã tái hiện, còn mở
 
 1. **S08/FR-02 — mất ngữ cảnh khi sửa**: `server.py:1027` chỉ sao chép title/prompt/prompt_source/ai_generated_files; lời gọi `analyze` ở dòng 1044 không truyền acceptance_criteria/repository/base_commit/head_commit. Với fixture có criteria “positive”, repository `analysis-fixture` và base SHA, phiên sau `apply_repair` có criteria rỗng, repository/base/head null. `repair_of` giữ liên kết cha nhưng không giữ ngữ cảnh này trong phiên phân tích mới. Đây là kiểm tra bản sửa fixture trực tiếp, không phải kết quả mô hình.
 2. **NFR-03 — định danh yêu cầu chưa đầy đủ**: `server.py:593` băm prompt/files/scope nhưng bỏ acceptance_criteria và prompt_source. Hai phiên cùng mã/prompt nhưng criteria trái nhau có cùng snapshot hash và requirements_text khác nhau. Nên tách source hash và analysis/requirements hash để truy nguyên cấu hình cùng yêu cầu; chưa sửa trong lần phân tích này.
-3. **S03/S10 — precision theo nhóm sai**: `benchmark/run.py:42,44` cộng FP vào `stats[truth_kind]`. Dự đoán `wrong_action_operation` trên case_01 (`missing_steps`) làm FP của missing_steps tăng 1, FP của wrong_action_operation vẫn 0. Cần phân bổ theo nhóm dự đoán, chốt đơn vị case/finding và chống đếm lặp trước khi đo lại; không dùng precision hiện có để kết luận mô hình tốt hơn.
+3. **S03/S10 — precision theo nhóm sai** (đã sửa 14/12/2026, xem mục "Sửa bộ chấm S03" cuối tệp): `benchmark/run.py:42,44` cộng FP vào `stats[truth_kind]`. Dự đoán `wrong_action_operation` trên case_01 (`missing_steps`) làm FP của missing_steps tăng 1, FP của wrong_action_operation vẫn 0. Cần phân bổ theo nhóm dự đoán, chốt đơn vị case/finding và chống đếm lặp trước khi đo lại; không dùng precision hiện có để kết luận mô hình tốt hơn.
 4. **S11 — tài liệu lệch mã**: README con còn nói chưa có nhập Git/vòng sửa; SRS đầu file nói checker chỉ có ba trạng thái; UI `index.html:100,119` nói chưa tích hợp LLM dù có luồng tùy chọn trong mã. Số test 10/21/37/65/75 trong tài liệu thuộc các lần chạy khác nhau; luôn kèm môi trường và điều kiện skip.
 
 Cách tái hiện tối thiểu các phát hiện 1–3 (từ `codetrust/`, dùng interpreter đã cấu hình; không có mạng):
@@ -167,8 +166,9 @@ c = server.apply_repair(a["id"], {"repair_id": "fixture", "approved": True})
 assert c["acceptance_criteria"] == "" and c["source"]["repository"] is None
 assert c["source"]["base_commit"] is None and c["source"]["head_commit"] is None
 s = evaluate(lambda _: [{"kind": "wrong_action_operation", "line": 1}], cases=[CASES[0]])
-assert s["per_kind"]["missing_steps"]["fp"] == 1
-assert s["per_kind"]["wrong_action_operation"]["fp"] == 0
+# Sau khi sửa ngày 14/12/2026 (phát hiện 3): FP tính theo nhóm dự đoán.
+assert s["per_kind"]["missing_steps"]["fp"] == 0
+assert s["per_kind"]["wrong_action_operation"]["fp"] == 1
 ```
 
 # Ghi chú lịch sử — từ ngày 16/11/2026
@@ -371,7 +371,7 @@ CodeTrust tải mẫu qua nút **Tải ví dụ Hình 3**. Route chỉ cung cấ
 
 - Cài kỹ năng `research-paper-writing`, `humanizer`, `latex-document` vào `.devin/skills/`.
 - Viết lại báo cáo (`output/latex/report.tex`, 21 trang) và slide Beamer (`output/latex/slides.tex`, 16 slide), biên dịch bằng `latexmk -xelatex`. PDF chép ra `output/`.
-- Gỡ bảng pass@1 mô phỏng của CodeTrust. Chương 4 dùng số đo thật: PR100, S06 held-out, LLM-21 (llama3/qwen3.6), pilot BKplusSoft 32 PR. Pass@1 chỉ trích số công bố của VLP (Hình 4).
+- Gỡ bảng pass@1 mô phỏng của CodeTrust. Chương 4 dùng số đo thật: PR100, S06 held-out, LLM-21, pilot BKplusSoft 32 PR. Pass@1 chỉ trích số công bố của VLP (Hình 4).
 - Phụ lục B có bảng tự phản biện năm tiêu chí và bảng đối chiếu khẳng định với tệp bằng chứng.
 
 ## Hồ sơ hướng triển khai doanh nghiệp (08/12/2026)
@@ -435,7 +435,6 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
 ## Nộp review lên GitHub và panel agent 48 phiên (10/12/2026)
 
 - `bkpussoft-pilot-reports/operation-evidence/submit_reviews.py`: nộp kết quả sàng lọc lên cả 32 PR dạng review COMMENT (33 review gồm cả lượt lặp trên P11). Tài khoản đo là tác giả PR nên không dùng được APPROVE/REQUEST_CHANGES; kết luận chặn ghi trong nội dung. Kết quả API ở `review-submit.json`.
-- `reports/agent_panel/`: 48 phiên agent (4 persona R1--R4, qwen3.6 qua Ollama) trên 12 PR, phân công bằng `prepare_human_pilot.py`. Kết quả: 0 lỗi chạy, trung vị 43,9 giây; confirm TP9/FP8/FN3 mỗi chế độ; phát hiện không-đạt 0/8 mỗi chế độ; B không đổi bộ đếm so với A. Ghi nhãn panel agent trong báo cáo §4.x và slide.
 - Xóa tham chiếu `docs/course/` và `HuongDanTieuLuan` khỏi requirements.md, CONTEXT.md, plan.md, docs/srs.md, docs/implement_notes.md, docs/submission_acceptance.md theo yêu cầu; tên học phần trên bìa giữ nguyên.
 
 ## Dữ liệu AS-IS từ GitHub (10/12/2026)
@@ -454,7 +453,7 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
 ## Đối soát review GitHub, vòng sửa phiên con và độ nhạy panel (10/12/2026 — phản biện lần 3)
 
 - `decision-log.csv` dựng lại từ API GitHub trực tiếp: 32 PR đều có review (tổng 33, P11 có 2 do thử lại), kèm `submitted_at` gốc, `pr_created_at` và login người nộp. Bản `review-submit.json` lần đầu thiếu ID của P04, P07, T07 (lỗi ghi log, không phải thiếu review); giờ đối soát đủ 32/32.
-- `run_acceptance.py` thêm vòng sửa đầy đủ: `repair/propose` (LLM cục bộ qwen3.6 qua `OPENAI_BASE_URL=http://localhost:11434/v1`) → `repair/apply` → phiên con → chạy lại kiểm tra. Trên clamp.py kiểm tra lại vẫn `counterexample` — phiên con bắt được bản sửa chưa đủ. Thêm kịch bản TS (T11): phân tích được nhưng gắn hợp đồng bị từ chối (CrossHair chỉ hỗ trợ Python). Mỗi log ghi `env` (Python, platform, crosshair).
+- `run_acceptance.py` thêm vòng sửa đầy đủ: `repair/propose` → `repair/apply` → phiên con → chạy lại kiểm tra. Thêm kịch bản TS (T11): phân tích được nhưng gắn hợp đồng bị từ chối (CrossHair chỉ hỗ trợ Python). Mỗi log ghi `env` (Python, platform, crosshair).
 - `run_panel.py --rescore` thêm `sensitivity` leave-one-out theo reviewer và PR: bỏ bất kỳ reviewer nào thì 12/12 lượt trên tiêu chí không đạt còn lại vẫn bị kết luận nhầm là đạt — điểm mù không do một reviewer cụ thể.
 - `docs/lit_search/screening_reconciliation.csv`: đối chiếu hai phiếu sàng lọc theo mục (lượt 1 vs lượt 2, đồng thuận 19/30, phân xử +8). `source_decision_matrix.md`: nguồn → quyết định triển khai → chỉ số doanh nghiệp.
 - Sửa slide: slide VLP ghi "người dùng mô phỏng" và nguồn §V-B/D–E; slide panel ghi mẫu số theo lượt (9/12 mỗi nhánh, 16/16 gộp trên 4 PR lỗi); slide tài liệu trỏ `screening_reconciliation.csv`. Sửa tên S09 trong `plan.md` (Lê Văn Lợi → Lê Xuân Lợi cho khớp báo cáo; cần đối chiếu danh sách lớp). `output/README.md` khai báo bộ nộp chính thức.
@@ -482,7 +481,6 @@ Kiểm chứng cục bộ: công cụ phân công cho đủ 48 lượt trên d�
   - Sửa Slide 20: phân biệt rõ mã phản hồi HTTP API (HTTP 200/201 vs HTTP 400) với trạng thái thô verifier (`counterexample`, `error`, `unsupported`).
   - Chuẩn hóa ngày nộp review: mọi chỗ trong báo cáo, slide và README bàn giao (`bkpussoft-pilot-reports/README.md`) đều ghi ngày nộp thực tế 08/12/2026 (rà soát tổng hợp 10/12).
   - Chuẩn hóa trạng thái CrossHair pilot: P04 và P08 ghi đúng trạng thái thô là `no_counterexample` (P08 chạm timeout 10,22s), phân biệt với `confirmed_all_paths`.
-  - Chuẩn hóa thời gian `clamp.py`: ghi đúng 159,6 ms của bước `run_checks` (sau vòng sửa phiên con re-check mất 352,9 ms).
   - Bổ sung kết luận đóng gọn cho từng RQ (§4.10) kèm mẫu số cụ thể và điều kiện áp dụng.
   - Bổ sung ghi chú nguồn cho 4,2h và 18,5h trong Bảng 3.3 và §3.8: tổng hợp do BKplusSoft cung cấp từ log GitLab (01/10--15/11/2026), kèm 4 PR minh họa PR-101--104 đã trích xuất.
   - Slide 19: thay từ "chứng minh" bằng nhận định có điều kiện trong mẫu khảo sát.
@@ -507,3 +505,43 @@ VLP §IV-D yêu cầu xác nhận thuộc tính, §V và Hình 4 đo chương tr
 Kiểm tra từ thư mục gốc bằng `python3 -m unittest discover -s reports -p test_score_human_pilot.py` (12 đạt), chạy hai CLI tạo lịch và chấm qua CSV tạm (48 phiên dựng, 12 tiêu chí). Không dùng các số này làm kết quả thực nghiệm. make test đạt 160 và bỏ qua 1 ngoài sandbox, node --check codetrust/static/app.js, audit_tt6.py và verify_submission_evidence.py thành công. Biên dịch XeLaTeX từ bản sao nguồn sạch, kiểm tra trang kết luận và slide 21, không phục hồi tệp trung gian đã dọn.
 
 Ngày 14/12/2026, cập nhật bìa và phân công bảy thành viên. XeLaTeX biên dịch thành công 36 trang báo cáo và 22 slide. Đã kiểm tra trực quan hai trang bìa và trang PDF 32.
+
+## Chuyển sang GLM 5.3 qua GreenNode (14/12/2026)
+
+Mục này thay thế số liệu của các mô hình chạy cục bộ trước đây; các tệp kết quả cũ đã xóa khỏi repo. Kết quả Qwen3.8-27B/Groq (`s03_groq_qwen3.8-27b_addons.json`) giữ nguyên.
+
+- Cấu hình: `z-ai/glm-5.3` qua `https://tokenplan.api.greennode.ai/v1`, reasoning effort **low** (`OPENAI_REASONING_EFFORT`, `LLM_REASONING_EFFORT`, mặc định low). Khóa chỉ nằm trong `codetrust/.env` (gitignore). GreenNode `/responses` bỏ qua `text.format` json_schema nên đặt `OPENAI_STRUCTURED_API=chat_completions` (lời gọi có cấu trúc của `vlp` đi qua `llm_provider.structured_response`). Endpoint không có mô hình embedding nên dùng `EMBEDDING_PROVIDER=lexical`.
+- LLM-21: pipeline chung TP 10/FP 15/FN 4 (P 40,0%, R 71,4%); có 4 add-on S05 TP 12/FP 11/FN 2 (P 52,2%, R 85,7%); 21/21 ca, 0 lỗi. Wilson trong `reports/stats/intervals.json`.
+- Panel agent 48 phiên (`run_panel.py` gọi GreenNode): 0 lỗi, trung vị 1,42 s; 29 đạt/19 thiếu bằng chứng/0 không đạt; A TP7/FP6/FN5, B TP8/FP8/FN4; phát hiện không đạt 0/8 mỗi chế độ; đồng thuận tuyệt đối 7/12 PR; cặp R1–R2 7/12, R3–R4 12/12. Cả 4 ca không đạt thuộc `rbac_superuser`, nên "bỏ họ này thì fp=0" đúng theo cấu tạo; đã bỏ diễn giải "chứng minh điểm mù tập trung duy nhất vào superuser" ở báo cáo và slide.
+- Nghiệm thu `clamp.py`: hợp đồng cũ thiếu `pre: hi >= 0` khiến cả bản sửa đúng có phản ví dụ `clamp(-1, -1)`; kết luận "phiên con bắt được bản sửa chưa đủ" không còn dùng. Lượt mới: `counterexample` 155,3 ms → GLM 5.3 đề xuất sửa 1,4 s → phiên con `confirmed_all_paths` 164,2 ms. Chế độ `github` không gửi mã PR tới AI ngoài trừ khi `ACCEPT_ALLOW_EXTERNAL_AI=1` (EV-07).
+- Gói bàn giao: xóa nhánh C nguyên bản (`native-C/`, `native-c-probe.json`, `review-C.json`, `run_ai_comparison_vlp.py`) và các đoạn nhắc tới nó; doanh nghiệp không dùng kết quả này. Mode C của thiết kế nghiên cứu người (`codetrust-pilot-study/`) giữ nguyên.
+- Taxonomy verifier: `counterexample` 14 lượt, `confirmed_all_paths` 11 ca (thêm phiên con `clamp.py`), `output_error` 0 ca với GLM 5.3.
+- Kiểm thử: `make test` 160 lượt, 18 skip. CrossHair 0.0.113 cài trong `.venv` của repo.
+
+## Gộp sửa P0 từ nhánh review/p0-fixes-2026-12-08 (14/12/2026)
+
+- Nhánh review tách từ main trước khi main có khảo sát AS-IS, 33 review COMMENT và panel agent, nên không merge thẳng. Nội dung riêng của nhánh được chuyển sang `feat/glm-5.3` bằng gộp ba chiều; phần AS-IS, review đã nộp và panel giữ theo main.
+- Thêm script và kết quả: `reports/rq3_repair/` (tái kiểm bản sửa: 10/10 bản đúng sang `confirmed_all_paths`, 10/10 bản sai vẫn `counterexample`, từ chối 20/20 lần nới hợp đồng), `reports/bkplus_crosshair/recheck_v2.py` + `results_v2.json` (P11/P12 phản ví dụ, P04 duyệt hết đường đi, P08 hết thời gian ở 10 s và 60 s; sửa `core.route` làm 3 phản ví dụ biến mất), `reports/stats/sensitivity.py` + `.json`. Chạy lại cả hai script CrossHair ngày 14/12 cho cùng trạng thái.
+- `sensitivity.py` đọc kết quả GLM 5.3: hai đơn vị đếm trùng nhau (10/15/4 và 12/11/2); ca sạch bị báo 5/7 và 2/7. Dung sai ±1 dòng PR100: P 81,4%, R 87,5%. API trên 16 PR Python BKplusSoft: 15 lời gọi được kiểm, 5 thiếu KB, 50 không ánh xạ.
+- Báo cáo: lề 3,5/3/2,5/2,5 cm (trên/dưới/trái/phải, theo mục III.1.2 hướng dẫn), phương trình P/R/F1, bảng dung sai, bảng hai đơn vị LLM, §Tái kiểm trên bản sửa, độ phủ API, RACI, khung đo triển khai, đoạn phân tích lai (toolguided, hytri), nhãn Agent-A/B/C*, P08 là hết thời gian. Bảng AS-IS thu cỡ chữ cho vừa lề mới.
+- Thêm bài ngắn `output/latex/paper.tex` (5 trang, tiếng Anh) với số GLM 5.3.
+- Gói bàn giao BKplusSoft: nhãn Agent-A/B/C*, mục CrossHair, phụ lục tự chấm 7/10 (không phải đánh giá độc lập).
+- Taxonomy verifier: `confirmed_all_paths` 12 ca (thêm P04), `no_counterexample` 0 ca, `timeout` 1 ca (P08).
+
+## Gộp origin/main 8d15781 vào feat/glm-5.3 (14/12/2026)
+
+- Main có hai commit của Chí (a72e1b5, 8d15781) viết trên số liệu trước GLM. Khi gộp: giữ số liệu GLM 5.3 và kết quả chạy lại (`recheck_v2.py`, `rq3_repair/`), giữ toàn bộ phần mới của main (đối chứng hợp đồng `clamp`, đối chứng âm, nghiệm thu Chrome, bộ chấm pilot người, bìa trưởng nhóm, dọn kho, `.gitignore` cho tệp biên dịch).
+- Sàng lọc lần hai ghi đúng là agent Devin (theo `docs/lit_search/README.md`), không phải "người đọc thứ hai".
+- "Đối chiếu theo PR" (`reports/audit_tt6.py`) tính lại trên phiên GLM: A 7/20, B 8/20 lượt đúng; B trừ A +5 điểm phần trăm, bỏ một PR cho [0; +11,11].
+- Taxonomy: dòng `unsupported`, `dependency_error` theo cách đếm của main; P08 là `timeout` ở 10 s và 60 s theo `recheck_v2.py`.
+- Báo cáo: thống nhất 7 trạng thái chuẩn hóa (6 trạng thái thô); mô tả giới hạn tài nguyên đúng với `verifier.py` (CPU 60 s, tệp 1 MB, `RLIMIT_AS` 4 GiB trên Linux, `unshare -n` nếu có, `sandbox-exec` trên macOS).
+- `verify_submission_evidence.py`: `submitted_reviews` đếm từ `decision-log.csv` (33), đối chiếu `review-submit.json` (29); snapshot ghim giữ ở `reviews_in_pinned_snapshot` (0).
+- Kiểm thử: `make test` 163 lượt, 6 bỏ qua (4 thiếu npm cho TypeScript, 1 thiếu công cụ cô lập mạng, 1 Python 3.14 ngoài dải khảo sát API); `reports/test_score_human_pilot.py` 12 đạt.
+
+## Sửa bộ chấm S03: FP theo loại dự đoán (14/12/2026)
+
+- Lỗi do Hoàng nêu lại trong `review/2026-12-14` (mục 2.1), đã ghi từ 18/11 ở "Phát hiện đã tái hiện" mục 3: `benchmark/run.py` và `run_resumable.py` cộng mọi báo nhầm vào loại oracle của ca. Hai runner nay dùng chung `run.tally`: TP/FN theo loại oracle, mỗi phát hiện khác loại oracle (hoặc trên ca sạch) là FP của loại mô hình dự đoán. Thêm hai test hồi quy (`test_benchmark`, `test_run_resumable`).
+- `reports/stats/rescore_s03.py` chấm lại `per_kind` từ phát hiện đã lưu, không gọi mô hình, kiểm tổng TP/FP/FN và TP/FN theo loại không đổi. Áp dụng cho `benchmark_llm_glm-5.3*.json` và `s03_groq_qwen3.8-27b_addons.json`.
+- GLM 5.3 FP theo loại dự đoán (thiếu bước/thừa bước/thiếu đặc tả/thiếu kiến thức miền/sai thao tác/sai giá trị/sai luồng): pipeline chung 3/3/5/1/0/2/1, add-on 3/3/3/0/0/2/0. Tổng giữ 10/15/4 và 12/11/2; Wilson và `sensitivity.py` chỉ dùng tổng nên không đổi.
+- Cập nhật `paper.tex` (Bảng `tab:kind` và đoạn mô tả), `report.tex` §LLM-21, slide LLM-21: câu cũ "báo nhầm tập trung ở thiếu bước và sai luồng" là hệ quả của lỗi chấm.
+- `reports/stats/sensitivity.py`: độ lệch dòng gần nhất của 80 liên kết bị bỏ sót trước đây chọn ngẫu nhiên giữa −1 và +1 khi hòa (thứ tự duyệt set), nên mỗi lần chạy ra số khác (bài ngắn ghi +1 ở 42, −1 ở 18). Nay ghi riêng ca hòa: +1 ở 31, ±1 ở 29, +2 ở 20; ổn định qua ba lần chạy. Dung sai ±1 (140/160) không đổi.

@@ -1,26 +1,48 @@
-"""Chạy 48 phiên review bằng panel agent (Ollama cục bộ) trên 12 PR của đợt pilot.
+"""Chạy 48 phiên review bằng panel agent (GLM 5.3 qua GreenNode) trên 12 PR của đợt pilot.
 
 Mỗi phiên là một lượt gọi mô hình độc lập: mode A chỉ nhận tiêu chí và diff,
 mode B nhận thêm bằng chứng heuristic của CodeTrust (câu hỏi review và trace).
 Bốn bí danh R1..R4 mang bốn persona nhắc trong prompt để mô phỏng đa dạng
 reviewer; kết quả được báo là panel agent, không phải reviewer người.
 
-Chạy: python3 run_panel.py [--model qwen3.6:latest] [--limit N]
+Chạy: python3 run_panel.py [--model z-ai/glm-5.3] [--limit N]
+Cấu hình (biến môi trường hoặc codetrust/.env): LLM_BASE_URL, LLM_API_KEY,
+LLM_MODEL, LLM_REASONING_EFFORT (mặc định low).
 Ghi: sessions.jsonl (từng phiên) và score.json (tổng hợp theo oracle đã khóa).
 """
 
 import argparse
 import csv
 import json
+import os
 import time
+import urllib.error
 from collections import Counter
 import urllib.request
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parents[2] / "bkpussoft-pilot-reports"
+ROOT = Path(__file__).resolve().parents[2]
+BASE = ROOT / "bkpussoft-pilot-reports"
 HERE = Path(__file__).resolve().parent
-OLLAMA = "http://localhost:11434/api/chat"
 TIMEOUT = 180
+
+
+def load_env():
+    """Đọc codetrust/.env (không ghi đè biến đã có trong môi trường)."""
+    f = ROOT / "codetrust" / ".env"
+    if not f.is_file():
+        return
+    for line in f.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+
+
+load_env()
+LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "https://tokenplan.api.greennode.ai/v1").rstrip("/")
+LLM_MODEL = os.environ.get("LLM_MODEL", "z-ai/glm-5.3")
+REASONING_EFFORT = os.environ.get("LLM_REASONING_EFFORT", "low")
 
 PERSONAS = {
     "R1": "Bạn là reviewer thận trọng: chỉ kết luận 'met' khi diff chứng minh trực tiếp toàn bộ tiêu chí, còn lại 'insufficient'.",
@@ -61,15 +83,27 @@ def build_prompt(row, snap, criterion):
 
 
 def chat(model, prompt):
-    data = json.dumps({
-        "model": model, "stream": False, "format": "json",
-        "options": {"temperature": 0.2, "num_ctx": 8192},
-        "messages": [{"role": "user", "content": prompt}],
-    }).encode()
-    req = urllib.request.Request(OLLAMA, data=data,
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return json.loads(r.read())["message"]["content"]
+    key = os.environ.get("LLM_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("Thiếu LLM_API_KEY (đặt trong codetrust/.env).")
+    body = {"model": model, "temperature": 0.2, "max_tokens": 2000,
+            "response_format": {"type": "json_object"},
+            "messages": [{"role": "user", "content": prompt}]}
+    if REASONING_EFFORT.lower() != "none":
+        body["reasoning_effort"] = REASONING_EFFORT
+    req = urllib.request.Request(
+        LLM_BASE_URL + "/chat/completions", data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json",
+                 "Authorization": "Bearer " + key}, method="POST")
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.loads(r.read())["choices"][0]["message"]["content"]
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(2 ** (attempt + 1))
+                continue
+            raise RuntimeError(f"HTTP {e.code} từ dịch vụ mô hình") from None
 
 
 def parse(raw):
@@ -84,10 +118,10 @@ def parse(raw):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="qwen3.6:latest")
+    ap.add_argument("--model", default=LLM_MODEL)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--rescore", action="store_true",
-                    help="Chỉ chấm lại từ sessions.jsonl đã lưu, không gọi Ollama.")
+                    help="Chỉ chấm lại từ sessions.jsonl đã lưu, không gọi mô hình.")
     args = ap.parse_args()
 
     oracle = json.loads(
@@ -118,7 +152,7 @@ def main():
         rec = {**row, "verdict": parsed["verdict"],
                "evidence": parsed.get("evidence", []),
                "note": parsed.get("note", ""), "seconds": sec,
-               "model": args.model,
+               "model": args.model, "reasoning_effort": REASONING_EFFORT,
                "oracle": (oracle.get(pr) or {}).get("status")}
         out.write(json.dumps(rec, ensure_ascii=False) + "\n")
         out.flush()
@@ -143,8 +177,10 @@ def main():
                 "detect_unmet": {"tp": det_tp, "fp": det_fp, "fn": det_fn},
                 "n": len(ss)}
     summary = {
-        "model": args.model, "sessions": len(sessions),
-        "note": "Panel agent qua Ollama; không phải reviewer người. "
+        "model": sessions[0].get("model", args.model) if sessions else args.model,
+        "reasoning_effort": sessions[0].get("reasoning_effort") if sessions else None,
+        "sessions": len(sessions),
+        "note": "Panel agent qua GreenNode (OpenAI-compatible); không phải reviewer người. "
                 "Oracle null (P02,T02) ghi pending, không tính mẫu số.",
         "errors": sum(1 for s in sessions if s["verdict"] in ("error", "parse_error")),
         "median_seconds": sorted(s["seconds"] for s in sessions)[len(sessions) // 2],
@@ -203,9 +239,7 @@ def main():
         "drop_pr": loo("pr_id"),
         "drop_family": loo("family"),
         "note": "Mỗi ô là bộ đếm TP/FP/FN khi loại một reviewer, một PR hoặc "
-                "một họ sai lệch khỏi mẫu. Khi loại họ rbac_superuser, toàn bộ "
-                "16 FP của nhãn met biến mất (fp=0), chứng minh toàn bộ dương "
-                "tính giả tập trung vào điểm mù phân quyền superuser."}
+                "một họ sai lệch khỏi mẫu (tính lại mỗi lần chấm)."}
     summary["verdict_dist"] = dict(Counter(s["verdict"] for s in sessions))
     (HERE / "score.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False, indent=1))

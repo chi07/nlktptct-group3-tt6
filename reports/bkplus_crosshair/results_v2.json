@@ -1,0 +1,174 @@
+{
+ "tool": "crosshair",
+ "crosshair_version": "0.0.113",
+ "python": "3.14.6",
+ "core_source": "snapshot P02 (unchanged in P03..P16 diffs)",
+ "fix": {
+  "original": "                if scope and not user[\"superuser\"]:\n                    grants = query(db, PERMISSIONS, user[\"id\"]).fetchall()\n                    if not any(grant[\"name\"] == scope for grant in grants):\n                        fail(403, \"Permission denied\")",
+  "fixed": "                if scope == \"superuser\" and not user[\"superuser\"]:\n                    fail(403, \"Permission denied\")\n                if scope and scope != \"superuser\" and not user[\"superuser\"]:\n                    grants = query(db, PERMISSIONS, user[\"id\"]).fetchall()\n                    if not any(grant[\"name\"] == scope for grant in grants):\n                        fail(403, \"Permission denied\")"
+ },
+ "rows": [
+  {
+   "variant": "head",
+   "pr": "P11",
+   "contract": "p11_create_role",
+   "per_condition_timeout": 10,
+   "status": "counterexample",
+   "elapsed_seconds": 0.347,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:51: error: false when calling p11_create_role(False, ['superuser']) (which returns True)"
+  },
+  {
+   "variant": "head",
+   "pr": "P11",
+   "contract": "p11_create_role",
+   "per_condition_timeout": 60,
+   "status": "counterexample",
+   "elapsed_seconds": 0.339,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:51: error: false when calling p11_create_role(False, ['superuser']) (which returns True)"
+  },
+  {
+   "variant": "head",
+   "pr": "P11",
+   "contract": "p11_delete_role",
+   "per_condition_timeout": 10,
+   "status": "counterexample",
+   "elapsed_seconds": 0.361,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:57: error: false when calling p11_delete_role(False, ['superuser']) (which returns True)"
+  },
+  {
+   "variant": "head",
+   "pr": "P11",
+   "contract": "p11_delete_role",
+   "per_condition_timeout": 60,
+   "status": "counterexample",
+   "elapsed_seconds": 0.37,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:57: error: false when calling p11_delete_role(False, ['superuser']) (which returns True)"
+  },
+  {
+   "variant": "head",
+   "pr": "P12",
+   "contract": "p12_create_permission",
+   "per_condition_timeout": 10,
+   "status": "counterexample",
+   "elapsed_seconds": 0.338,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:64: error: false when calling p12_create_permission(False, ['superuser']) (which returns True)"
+  },
+  {
+   "variant": "head",
+   "pr": "P12",
+   "contract": "p12_create_permission",
+   "per_condition_timeout": 60,
+   "status": "counterexample",
+   "elapsed_seconds": 0.349,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:64: error: false when calling p12_create_permission(False, ['superuser']) (which returns True)"
+  },
+  {
+   "variant": "head",
+   "pr": "P08",
+   "contract": "p08_delete_user",
+   "per_condition_timeout": 10,
+   "status": "unknown_within_limit",
+   "elapsed_seconds": 10.249,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:71: info: Not confirmed."
+  },
+  {
+   "variant": "head",
+   "pr": "P08",
+   "contract": "p08_delete_user",
+   "per_condition_timeout": 60,
+   "status": "unknown_within_limit",
+   "elapsed_seconds": 60.238,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:71: info: Not confirmed."
+  },
+  {
+   "variant": "head",
+   "pr": "P04",
+   "contract": "p04_login",
+   "per_condition_timeout": 10,
+   "status": "confirmed_all_paths",
+   "elapsed_seconds": 0.277,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:78: info: Confirmed over all paths."
+  },
+  {
+   "variant": "head",
+   "pr": "P04",
+   "contract": "p04_login",
+   "per_condition_timeout": 60,
+   "status": "confirmed_all_paths",
+   "elapsed_seconds": 0.278,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:78: info: Confirmed over all paths."
+  },
+  {
+   "variant": "head",
+   "pr": "P12-reach",
+   "contract": "p12_public_name_cannot_be_superuser",
+   "per_condition_timeout": 10,
+   "status": "unknown_within_limit",
+   "elapsed_seconds": 10.203,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:96: info: Not confirmed."
+  },
+  {
+   "variant": "head",
+   "pr": "P12-reach",
+   "contract": "p12_public_name_cannot_be_superuser",
+   "per_condition_timeout": 60,
+   "status": "unknown_within_limit",
+   "elapsed_seconds": 60.158,
+   "crosshair_output": "/tmp/tmp98keorpu/head/harness.py:96: info: Not confirmed."
+  },
+  {
+   "variant": "fixed_core_route",
+   "pr": "P11",
+   "contract": "p11_create_role",
+   "per_condition_timeout": 10,
+   "status": "confirmed_all_paths",
+   "elapsed_seconds": 0.268,
+   "crosshair_output": "/tmp/tmp98keorpu/fixed_core_route/harness.py:51: info: Confirmed over all paths."
+  },
+  {
+   "variant": "fixed_core_route",
+   "pr": "P11",
+   "contract": "p11_delete_role",
+   "per_condition_timeout": 10,
+   "status": "confirmed_all_paths",
+   "elapsed_seconds": 0.291,
+   "crosshair_output": "/tmp/tmp98keorpu/fixed_core_route/harness.py:57: info: Confirmed over all paths."
+  },
+  {
+   "variant": "fixed_core_route",
+   "pr": "P12",
+   "contract": "p12_create_permission",
+   "per_condition_timeout": 10,
+   "status": "confirmed_all_paths",
+   "elapsed_seconds": 0.275,
+   "crosshair_output": "/tmp/tmp98keorpu/fixed_core_route/harness.py:64: info: Confirmed over all paths."
+  },
+  {
+   "variant": "fixed_core_route",
+   "pr": "P08",
+   "contract": "p08_delete_user",
+   "per_condition_timeout": 10,
+   "status": "unknown_within_limit",
+   "elapsed_seconds": 10.27,
+   "crosshair_output": "/tmp/tmp98keorpu/fixed_core_route/harness.py:71: info: Not confirmed."
+  },
+  {
+   "variant": "fixed_core_route",
+   "pr": "P04",
+   "contract": "p04_login",
+   "per_condition_timeout": 10,
+   "status": "confirmed_all_paths",
+   "elapsed_seconds": 0.277,
+   "crosshair_output": "/tmp/tmp98keorpu/fixed_core_route/harness.py:78: info: Confirmed over all paths."
+  },
+  {
+   "variant": "fixed_core_route",
+   "pr": "P12-reach",
+   "contract": "p12_public_name_cannot_be_superuser",
+   "per_condition_timeout": 10,
+   "status": "unknown_within_limit",
+   "elapsed_seconds": 10.225,
+   "crosshair_output": "/tmp/tmp98keorpu/fixed_core_route/harness.py:96: info: Not confirmed."
+  }
+ ]
+}

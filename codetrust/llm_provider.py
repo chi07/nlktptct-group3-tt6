@@ -1,6 +1,6 @@
 """Optional OpenAI-compatible *chat-completions* provider for the VLP pipeline.
 
-Works with OpenRouter, Groq, Qwen/DashScope, DeepSeek, Ollama... Nothing here runs unless
+Works with GreenNode (GLM 5.3), OpenRouter, Groq, DeepSeek or any OpenAI-compatible endpoint. Nothing here runs unless
 ``install()`` is called, so the shared pipeline keeps its default behavior (vlp.py's
 OPENAI_BASE_URL + /responses path). When installed it replaces, in-process only:
 ``vlp._structured_response``, ``vlp._embeddings`` and ``vlp.configured_model``.
@@ -8,7 +8,7 @@ OPENAI_BASE_URL + /responses path). When installed it replaces, in-process only:
 Environment (also read from codetrust/.env): ``LLM_BASE_URL`` (or just ``OPENROUTER_API_KEY``,
 which selects OpenRouter), ``LLM_API_KEY`` (falls back to OPENROUTER_API_KEY / GROQ_API_KEY /
 OPENAI_API_KEY by host), ``LLM_MODEL`` (required; free model ids rotate), ``LLM_MAX_TOKENS``,
-``LLM_TIMEOUT``, ``EMBEDDING_PROVIDER`` (lexical|remote), ``EMBEDDING_BASE_URL``,
+``LLM_TIMEOUT``, ``LLM_REASONING_EFFORT`` (default low), ``EMBEDDING_PROVIDER`` (lexical|remote), ``EMBEDDING_BASE_URL``,
 ``EMBEDDING_MODEL``, ``EMBEDDING_API_KEY``.
 """
 
@@ -49,6 +49,8 @@ def base_url() -> str:
     explicit = _env("LLM_BASE_URL").rstrip("/")
     if explicit:
         return explicit
+    if _env("OPENAI_STRUCTURED_API").lower() == "chat_completions":
+        return vlp.base_url()
     return OPENROUTER_BASE_URL if _env("OPENROUTER_API_KEY") else ""
 
 
@@ -71,7 +73,12 @@ def api_key(url: str) -> str:
 
 
 def model() -> str:
-    return _env("LLM_MODEL")
+    return _env("LLM_MODEL") or (vlp.configured_model() if _env("OPENAI_STRUCTURED_API").lower() == "chat_completions" else "")
+
+
+def reasoning_effort() -> str:
+    """Sent as ``reasoning_effort``; team default is low. Set LLM_REASONING_EFFORT=none to omit it."""
+    return _env("LLM_REASONING_EFFORT") or "low"
 
 
 def embedding_mode() -> str:
@@ -85,7 +92,8 @@ def embedding_model() -> str:
 
 def provider_info() -> dict[str, str]:
     """Non-secret description of the active provider, for result provenance."""
-    return {"api": "chat_completions", "base_url": base_url(), "model": model(), "embedding": embedding_model()}
+    return {"api": "chat_completions", "base_url": base_url(), "model": model(), "embedding": embedding_model(),
+            "reasoning_effort": reasoning_effort()}
 
 
 def post_json(url: str, payload: dict[str, Any], key: str) -> dict[str, Any]:
@@ -183,6 +191,8 @@ def structured_response(name: str, instructions: str, data: dict[str, Any], sche
                          {"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
             "response_format": {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}},
         }
+        if reasoning_effort().lower() != "none":
+            payload["reasoning_effort"] = reasoning_effort()
         try:
             response = post_json(f"{base}/chat/completions", payload, api_key(base))
             break

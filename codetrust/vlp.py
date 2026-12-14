@@ -50,6 +50,12 @@ def configured_model() -> str:
     return os.environ.get("OPENAI_MODEL", "gpt-5.4-2026-03-05")
 
 
+def reasoning_effort() -> str:
+    """Reasoning effort sent to remote models; the team default is low (OPENAI_REASONING_EFFORT overrides)."""
+    load_local_env()
+    return os.environ.get("OPENAI_REASONING_EFFORT", "low").strip() or "low"
+
+
 def base_url() -> str:
     load_local_env()
     return os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
@@ -113,9 +119,14 @@ def _post_json(path: str, payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _structured_response(name: str, instructions: str, data: dict[str, Any], schema: dict[str, Any]) -> dict[str, Any]:
+    load_local_env()
+    if os.environ.get("OPENAI_STRUCTURED_API", "").strip().lower() == "chat_completions":
+        # GreenNode's /responses ignores text.format json_schema; /chat/completions honors response_format.
+        import llm_provider
+        return llm_provider.structured_response(name, instructions, data, schema)
     payload = {
         "model": configured_model(),
-        **({} if endpoint_is_local() else {"reasoning": {"effort": "medium"}}),
+        **({} if endpoint_is_local() else {"reasoning": {"effort": reasoning_effort()}}),
         "instructions": instructions,
         "input": json.dumps(data, ensure_ascii=False),
         "text": {"format": {"type": "json_schema", "name": name, "strict": True, "schema": schema}},
@@ -178,7 +189,19 @@ def decompose_prompt(prompt: str) -> list[dict[str, Any]]:
     return units
 
 
+def _embedding_is_lexical() -> bool:
+    load_local_env()
+    return os.environ.get("EMBEDDING_PROVIDER", "").strip().lower() == "lexical"
+
+
+def _embedding_name() -> str:
+    return "lexical-hash-v1" if _embedding_is_lexical() else os.environ.get("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
+
+
 def _embeddings(texts: list[str]) -> list[list[float]]:
+    if _embedding_is_lexical():  # endpoints without an embedding model (e.g. GreenNode GLM)
+        import llm_provider
+        return llm_provider.lexical_embeddings(texts)
     vectors: list[list[float]] = []
     for start in range(0, len(texts), 128):
         result = _post_json("embeddings", {
@@ -335,7 +358,7 @@ def run_vlp(review: dict[str, Any]) -> dict[str, Any]:
     review["findings"] = findings
     review["analysis_mode"] = "vlp_partial"
     review["vlp"] = {
-        "model": configured_model(), "embedding_model": os.environ.get("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
+        "model": configured_model(), "embedding_model": _embedding_name(),
         "endpoint_host": urlparse(base_url()).hostname, "endpoint_local": endpoint_is_local(),
         "prompt_decomposition": "llm_hierarchical_exact_quote", "retrieval": "embedding_top3",
         "link_judge": "llm_semantic_judge", "mismatch_detection": "llm_taxonomy",

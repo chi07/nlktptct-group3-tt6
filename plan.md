@@ -632,3 +632,14 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [ ] Mẫn và Phương tổ chức sàng lọc độc lập. Chí đối chiếu log GitLab và xác nhận giao thức với BKplusSoft trước khi thu dữ liệu người.
 
 - [x] Đồng bộ vai trò trưởng nhóm Phạm Văn Chí trên bìa, Phụ lục A và slide 1. Chí chủ trì từ thiết kế nghiên cứu đến nghiệm thu và bảo vệ.
+
+## Chuyển mô hình sang GLM 5.3 (14/12/2026)
+
+- [x] Chuyển toàn bộ lượt chạy mô hình sang `z-ai/glm-5.3` qua GreenNode, reasoning effort low; khóa chỉ trong `codetrust/.env`. Xem `docs/optional_llm_provider.md`.
+- [x] Chạy lại LLM-21 (pipeline chung và add-on S05), panel agent 48 phiên và nghiệm thu `clamp.py` (thêm `pre: hi >= 0`). Xóa kết quả mô hình cũ và nhánh C nguyên bản trong gói bàn giao.
+- [x] Cập nhật báo cáo §4.4, §4.5, §4.7, §4.8, kết luận RQ2/RQ3, bảng kiểm tuyên bố; slide 12, 14, 15, 19, 20; biên dịch lại PDF.
+- [x] Gộp nội dung riêng của nhánh `review/p0-fixes-2026-12-08` (tái kiểm bản sửa, CrossHair v2, phân tích độ nhạy, bài ngắn, nhãn Agent-A/B/C*, lề mới) vào `feat/glm-5.3`; `sensitivity.py` đọc kết quả GLM 5.3.
+- [ ] Commit, mở PR vào `main` và để Phạm Văn Chí rà lại số liệu panel và LLM-21 trong bản nộp.
+- [ ] Sau khi PR được duyệt, xóa nhánh `review/p0-fixes-2026-12-08`.
+- [x] Gộp origin/main 8d15781 vào `feat/glm-5.3`: giữ số GLM 5.3 và phần đối chứng hợp đồng, nghiệm thu Chrome, bộ chấm pilot người của main; sửa chỗ lệch (163 kiểm thử, 7 trạng thái, giới hạn bộ nhớ, 33 review trong script).
+- [x] Sửa bộ chấm S03 (FP theo loại dự đoán), chấm lại `per_kind` của LLM-21 từ đầu ra đã lưu, cập nhật bảng theo loại ở bài ngắn, báo cáo và slide.

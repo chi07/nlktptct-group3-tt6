@@ -15,7 +15,8 @@ SCHEMA = vlp._schema_array(vlp._object({
     "confidence": {"type": "number", "minimum": 0, "maximum": 1},
 }))
 ENV_KEYS = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "OPENAI_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY",
-            "EMBEDDING_PROVIDER", "EMBEDDING_BASE_URL", "EMBEDDING_MODEL", "EMBEDDING_API_KEY", "LLM_MAX_TOKENS")
+            "EMBEDDING_PROVIDER", "EMBEDDING_BASE_URL", "EMBEDDING_MODEL", "EMBEDDING_API_KEY", "LLM_MAX_TOKENS",
+            "LLM_REASONING_EFFORT", "OPENAI_STRUCTURED_API", "OPENAI_BASE_URL", "OPENAI_MODEL")
 
 
 def chat_reply(content):
@@ -41,6 +42,25 @@ class SelectionAndInstallTests(EnvCase):
         self.assertFalse(llm_provider.install())
         self.assertEqual(before, (vlp._structured_response, vlp._embeddings, vlp.configured_model, vlp.run_vlp))
         self.assertFalse(vlp_patch.installed())
+
+    def test_reasoning_effort_defaults_to_low_and_can_be_omitted(self):
+        self.env(LLM_BASE_URL="https://example.test/v1", LLM_API_KEY="k", LLM_MODEL="m")
+        sent = []
+        reply = chat_reply(json.dumps({"items": []}))
+        with patch.object(llm_provider, "post_json", side_effect=lambda url, payload, key: sent.append(payload) or reply):
+            llm_provider.structured_response("n", "i", {}, SCHEMA)
+            self.env(LLM_REASONING_EFFORT="none")
+            llm_provider.structured_response("n", "i", {}, SCHEMA)
+        self.assertEqual(sent[0]["reasoning_effort"], "low")
+        self.assertNotIn("reasoning_effort", sent[1])
+
+    def test_structured_api_switch_routes_vlp_through_chat_completions(self):
+        self.env(OPENAI_STRUCTURED_API="chat_completions", OPENAI_BASE_URL="https://example.test/v1",
+                 OPENAI_API_KEY="k", OPENAI_MODEL="glm")
+        self.assertEqual((llm_provider.base_url(), llm_provider.model()), ("https://example.test/v1", "glm"))
+        with patch.object(llm_provider, "post_json", return_value=chat_reply(json.dumps({"items": []}))) as post:
+            self.assertEqual(vlp._structured_response("n", "i", {}, SCHEMA), {"items": []})
+        self.assertEqual(post.call_args.args[0], "https://example.test/v1/chat/completions")
 
     def test_openrouter_key_alone_selects_openrouter_with_local_embeddings(self):
         self.env(OPENROUTER_API_KEY="k", LLM_MODEL="m")
