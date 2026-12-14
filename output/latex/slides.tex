@@ -76,9 +76,9 @@ SGCR (neo đặc tả) & chung & có & không & có\\
 \textbf{CodeTrust} & có & có & có & pilot\\\bottomrule
 \end{tabularx}
 \vspace{1mm}
-{\tiny $^*$Kiểm chứng: thực thi ký hiệu tìm phản ví dụ (CrossHair trong VLP/CodeTrust); TiCoder dùng test tương tác. SGCR neo nhận xét vào đặc tả; CodeTrust neo tiêu chí vào ticket và head SHA.}
+{\tiny $^*$Kiểm chứng: thực thi ký hiệu tìm phản ví dụ (CrossHair trong VLP/CodeTrust); TiCoder dùng test tương tác. SGCR neo nhận xét vào đặc tả; Pilot dùng tên PR và head SHA. Đợt tới dùng ticket.}
 \end{columns}
-\src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); 23 mục từ cơ sở dữ liệu đã đối soát; sàng lọc độc lập lần hai trên mẫu 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; đối chiếu hai phiếu trong \texttt{screening\_reconciliation.csv}; 36 = danh mục tổng hợp}
+\src{\texttt{docs/lit\_search/} (9 truy vấn, script tái lập); 23 mục từ cơ sở dữ liệu đã đối soát; agent Devin rà 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; đối chiếu hai phiếu trong \texttt{screening\_reconciliation.csv}; top 10 tìm lại 25/31 bài qua truy vấn, top 25 tìm lại 31/31}
 \end{frame}
 
 \begin{frame}{VLP: diễn giải, truy vết, kiểm chứng}
@@ -185,7 +185,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \addplot[fill=bk!70,draw=bk] coordinates {(KB 10 mục,7.8) (KB 186 mục,54.2)};
 \end{axis}
 \end{tikzpicture}
-{\scriptsize Phát hiện lỗi held-out: 44/568 và 308/568, precision 100\% ở cả hai.}
+{\scriptsize Phát hiện lỗi held-out: 44/568 và 308/568, precision 100\%. Bỏ dữ kiện phiên bản vẫn đạt 308/568.}
 \end{columns}
 \src{\texttt{reports/s06\_results.md}; held-out: 185 đột biến × 4 phiên bản = 740 cặp, trong đó 568 cặp mang nhãn lỗi; 772/822 độ phủ nội bộ}
 \end{frame}
@@ -199,15 +199,15 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \scriptsize
 \begin{tabular}{@{}ll@{}}\toprule
 Hoạt động & Trạng thái\\\midrule
-Xác định vấn đề & đã có (10 phiếu, PV-01, 6 bước)\\
-Đặt mục tiêu (RQ, ngưỡng) & đã có\\
-Thiết kế, phát triển & đã có, 160 kiểm thử\\
+Xác định vấn đề & 10 phiếu, PV-01\\
+Đặt mục tiêu & đã có\\
+Thiết kế, phát triển & đã có, 160 đạt, 1 bỏ qua\\
 Trình diễn & đã có\\
-Đánh giá & pilot 32 PR + panel 48 phiên\\
+Đánh giá & 32 PR, 48 phiên AI\\
 Truyền đạt & đã có\\\bottomrule
 \end{tabular}
 \column{0.46\textwidth}
-\textbf{Ngưỡng bác bỏ (B so với A)}
+\textbf{Ngưỡng đề xuất (B so với A)}
 \begin{itemize}\scriptsize
 \item RQ1: thời gian tới vị trí đúng giảm ít nhất 20\%. Bác bỏ nếu giảm dưới 10\%.
 \item RQ2: recall tiêu chí không đạt tăng ít nhất 0,15, precision từ 0,7. Bác bỏ nếu tăng dưới 0,05.
@@ -220,7 +220,7 @@ Truyền đạt & đã có\\\bottomrule
 \begin{frame}{Khảo sát hiện trạng và quy trình AS-IS tại BKplusSoft}
 \scriptsize
 \begin{itemize}
-\item \textbf{Khảo sát (10 phiếu S01--S12, n=10/12):} S04 thao tác 22 phút; S07 định vị khó (trung vị 2, 6/10); S08 test không đủ bắt lỗi biên AI (trung vị 2); S09 hỏi lại 4 lần/4 tuần; S11 cấm/hạn chế AI ngoài 7/10.
+\item \textbf{Khảo sát (10 phiếu S01--S12, n=10/12):} S04 tự báo cáo 22 phút (n=9); S07 định vị khó (trung vị 2, 6/10); S08 tin cậy test (n=9) (trung vị 2); S09 hỏi lại 4 lần/4 tuần (nhóm duyệt 5, tác giả 2,5); S11 cấm/hạn chế AI ngoài 7/10.
 \item \textbf{Baseline GitLab nội bộ (01/10--15/11):} mở $\to$ review đầu 4,2 giờ (n=28); mở $\to$ approve 18,5 giờ (n=27) do BKplusSoft tổng hợp (4 PR mẫu PR-101--104). Tách riêng đợt pilot GitHub (32 PR Codex, 6,2h tới comment).
 \end{itemize}
 \vspace{0.5mm}
@@ -283,7 +283,7 @@ RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tin
 \item Heuristic chỉ có hai dấu hiệu (yêu cầu hoặc hành vi không truy vết được) và không bắt được ca nào.
 \item CrossHair 0.0.113: trung vị 0,14 giây mỗi lượt, khi hợp đồng đã cho sẵn và đầu vào kiểu \texttt{int}.
 \end{itemize}
-\src{\texttt{reports/pr100/}; oracle do tác giả tập viết, chưa có hai người gán nhãn độc lập}
+\src{\texttt{reports/pr100/}; oracle do tác giả tập viết. Khoảng Wilson mô tả tập có biến thể tương quan.}
 \end{frame}
 
 \begin{frame}{Bộ phát hiện sai lệch dùng LLM cục bộ (RQ2)}
@@ -388,7 +388,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \small
 \begin{itemize}
 \item 4 bí danh R1--R4 (persona trong prompt), mỗi PR 2 lượt A + 2 lượt B; mô hình cục bộ qwen3.6 qua Ollama; \textbf{panel agent, không phải reviewer người}.
-\item 48/48 phiên đạt, trung vị 43,9 giây; 36 đạt, 10 thiếu bằng chứng, 2 không đạt (cả 2 là báo nhầm trên ca đạt).
+\item 48/48 phiên hoàn tất, trung vị 43,9 giây; 36 đạt, 10 thiếu bằng chứng, 2 không đạt (cả 2 là báo nhầm trên ca đạt).
 \item Mỗi nhánh xác nhận đúng 9/12 lượt oracle đạt (đơn vị: lượt); \textbf{8/8 lượt trên ca oracle-không-đạt đều kết luận đạt} --- gộp hai nhánh 16/16 lượt trên 4 PR lỗi, tái hiện điểm mù \texttt{scope="superuser"}.
 \item Theo PR: 7/12 PR đồng thuận tuyệt đối 4 phiên; đồng thuận cặp R1--R2 9/12, R3--R4 10/12.
 \item \textbf{Độ nhạy leave-one-out:} loại họ \texttt{rbac\_superuser} thì toàn bộ 16 FP của nhãn met biến mất (fp=0); trong mẫu khảo sát này, kết quả cho thấy điểm mù tập trung vào lỗi phân quyền superuser.
@@ -400,11 +400,13 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \scriptsize
 \begin{itemize}
 \item \texttt{run\_acceptance.py} spawn server cục bộ, gọi qua HTTP API: nhập PR $\to$ phân tích $\to$ xác nhận mệnh đề $\to$ hợp đồng $\to$ đề xuất $\to$ duyệt $\to$ chạy CrossHair.
-\item \textbf{Mẫu \texttt{clamp.py}:} API trả \textbf{HTTP 200/201}; verifier trả trạng thái thô \textbf{\texttt{counterexample}} sau 159,6 ms. Đi tiếp \textbf{vòng sửa đầy đủ}: đề xuất sửa (LLM cục bộ) $\to$ áp dụng $\to$ \textbf{phiên con} $\to$ chạy lại kiểm tra: verifier tiếp tục trả \texttt{counterexample} (352,9 ms) --- phiên con bắt được bản sửa chưa triệt để.
+\item \textbf{Cùng bản sửa, khác miền đầu vào.} HTTP ghi phản ví dụ trước và sau sửa (159,6 và 352,9 ms). Hợp đồng bỏ sót $hi\ge0$. Với $hi=-1$, khoảng $[0,hi]$ rỗng.
+\item \textbf{Tám phép kiểm trên hai snapshot.} Giữ $hi\ge0$ theo yêu cầu, bản đầu sai tại $(1,0)$, bản sửa đạt cả hai hậu điều kiện đã thử. Chrome kiểm tra vòng sửa với đề xuất cố định, CrossHair thật và xuất JSON ở phiên con.
+\item \textbf{Bốn lượt đối chứng âm.} Hàm luôn trả 0 vẫn đạt kiểm tra khoảng. Đặc tả đầy đủ phát hiện sai tại $(1,1)$.
 \item \textbf{PR \#11 Python BKplusSoft (64 mệnh đề):} API trả \textbf{HTTP 200}; verifier trả trạng thái thô \textbf{\texttt{error}} (nguyên nhân \texttt{dependency\_error} do thiếu module \texttt{core/user\_crud}) --- tách bạch lỗi môi trường khỏi phản ví dụ thực tế.
 \item \textbf{PR \#11 TypeScript (T11):} Gắn hợp đồng bị API từ chối với \textbf{HTTP 400} (nguyên nhân \texttt{unsupported}) --- xác nhận ranh giới CrossHair chỉ hỗ trợ Python PEP 316.
 \end{itemize}
-\src{\texttt{reports/acceptance/} (taxonomy 7 trạng thái chuẩn hóa, \texttt{acceptance-log-*.json} và \texttt{*.md})}
+\src{\texttt{reports/acceptance/} (browser/evidence.json, clamp-contracts.json, acceptance-log-*.json)}
 \end{frame}
 
 \begin{frame}{Kết luận và bước tiếp theo}
@@ -423,7 +425,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \column{0.46\textwidth}
 \textbf{Thứ tự ưu tiên}
 \begin{enumerate}\small
-\item Xác nhận hiện trạng và theo dõi yêu cầu bổ sung tới quyết định review.
+\item Thu log GitLab đủ 32 PR và theo dõi tới quyết định review.
 \item Mở rộng tập lỗi thật để có khoảng tin cậy cho RQ2.
 \item Thêm kiểu tham số từ typeshed cho bộ kiểm tra API.
 \item Khóa một đợt đối chứng mới trên tiêu chí từ ticket.

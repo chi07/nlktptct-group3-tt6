@@ -187,3 +187,12 @@ Có công cụ phân công từ CSV metadata và bảng điều kiện chấm l�
 - Đối soát toàn bộ các câu hỏi tính toán: S04 (22 phút), S05 (6/10 ở mức 26--50%, 2/10 ở 51--75%, 1/10 >75%, 1/10 không rõ), S06 (9/10 chứa Ticket Jira), S07 (trung vị 2), S08 (trung vị 2), S09 (trung vị 4 lần/4 tuần), S10 (3 ca lỗi lọt sau merge), S11 (4 cấm, 3 có điều kiện, 3 không rõ -> 7/10 bị ràng buộc cấm/hạn chế AI ngoài), S12 (5 phút sẵn sàng thêm), 4,2h review đầu và 18,5h approve trên GitLab.
 - Sửa triệt để các điểm phản biện 7,4 và 8,0: bảng kiểm tuyên bố cuối báo cáo (VLP ít tốn công hơn PInG: 2,4 vs 1,7; không dùng 4,2); Slide 11 vẽ riêng 2 sơ đồ (AS-IS 6 bước thuần túy B01--B06 và TO-BE chèn CodeTrust); Slide 12 bổ sung CrossHair BKplusSoft vào RQ3; Slide 3 định nghĩa cột kiểm chứng; Slide 6 chú thích ảnh Hình 4; Slide 20 phân biệt HTTP API với trạng thái verifier; chuẩn hóa ngày nộp 08/12/2026 trên mọi văn bản và README bàn giao; phân biệt trạng thái `no_counterexample` của P04/P08 với `confirmed_all_paths`; thời gian `clamp.py` 159,6 ms; kết luận đóng gọn cho từng RQ kèm mẫu số và điều kiện áp dụng; phân tích độ nhạy leave-one-out theo họ lỗi (loại `rbac_superuser` thì fp=0).
 - Cập nhật ma trận nguồn-quyết định TC1 (cột Đã đo / Dự kiến, hạn chế chuyển giao theo HyTri), phân loại 7 trạng thái verifier TC3, độ nhạy leave-one-out theo họ lỗi TC4, và đồng bộ toàn bộ báo cáo (35 trang) và slide (22 trang). Đã nghiệm thu sạch sẽ.
+
+
+## Đối soát bốn tiêu chí ngày 14/12/2026
+
+Mốc này cập nhật các ghi chú cũ về AS-IS. Có 10 phiếu, PV-01 và xác nhận quy trình R01. S10 có 4 phiếu Có, gồm 3 kỹ thuật và 1 nghiệp vụ. Chạy `python3 reports/audit_tt6.py` để đối chiếu. Hai nhánh agent cùng đúng 9/20 lượt có nhãn. Cần log GitLab đầy đủ và pilot người để đánh giá tác động.
+
+## Đối chứng hợp đồng và nghiệm thu Chrome ngày 14/12/2026
+
+Bản nộp 36 trang, 22 slide. Đính chính kết luận clamp cũ. Phản ví dụ sau sửa chỉ xuất hiện khi bỏ giả định hi >= 0. Xem reports/acceptance/clamp-contracts.json và browser/evidence.json.

@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-14T03:49:26.669Z",
+  "model": "deterministic test fixture; not a real LLM",
+  "crosshair": "0.0.113",
+  "parent_id": "49c77e6e-8107-4cfe-9b3a-6e93b51860b8",
+  "child_id": "55b4b6bf-53bc-42d9-885d-91eb4a84b3ae",
+  "parent_hash": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+  "child_hash": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+  "candidate_hash": "0feff48b15f584a4e3a39c9a0a27e1f65edd9d064ef490bfdaf01d3f3425a9bd",
+  "before": {
+    "tool": "crosshair",
+    "tool_version": "0.0.113",
+    "analysis_kind": "PEP316 harness over assertions",
+    "per_condition_timeout": 5,
+    "wall_timeout": 60,
+    "target": "clamp.py:clamp",
+    "isolation": {
+      "network_blocked": true,
+      "fs_write_restricted": true,
+      "memory_limited": false
+    },
+    "status": "counterexample",
+    "call": "clamp(1, 0) (which returns 1)",
+    "violation": null,
+    "contract": {
+      "pre": "hi >= 0",
+      "post": "0 <= __return__ <= hi",
+      "raises": []
+    },
+    "snapshot_sha256": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+    "requirements_sha256": "c059ac006d0d07e4aa7cb369dfbb31483131fa25b2db346fc00ff97d5e772def",
+    "property_sha256": "df2ed197143a3514fe5e1c8e49d8be29e20d1a76d6c8a0de633fe7bfb3912dde"
+  },
+  "after": {
+    "tool": "crosshair",
+    "tool_version": "0.0.113",
+    "analysis_kind": "PEP316 harness over assertions",
+    "per_condition_timeout": 5,
+    "wall_timeout": 60,
+    "target": "clamp.py:clamp",
+    "isolation": {
+      "network_blocked": true,
+      "fs_write_restricted": true,
+      "memory_limited": false
+    },
+    "status": "confirmed_all_paths",
+    "contract": {
+      "pre": "hi >= 0",
+      "post": "0 <= __return__ <= hi",
+      "raises": []
+    },
+    "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh.",
+    "snapshot_sha256": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+    "requirements_sha256": "c059ac006d0d07e4aa7cb369dfbb31483131fa25b2db346fc00ff97d5e772def",
+    "property_sha256": "df2ed197143a3514fe5e1c8e49d8be29e20d1a76d6c8a0de633fe7bfb3912dde"
+  },
+  "checked": [
+    "proposal",
+    "reject",
+    "diff",
+    "apply",
+    "pending child",
+    "revalidation",
+    "contract approval",
+    "real CrossHair",
+    "parent/child navigation",
+    "JSON export",
+    "no page errors",
+    "no overflow at 1440/768/390"
+  ],
+  "screenshots": [
+    "repair-1440.png",
+    "repair-768.png",
+    "repair-390.png"
+  ]
+}

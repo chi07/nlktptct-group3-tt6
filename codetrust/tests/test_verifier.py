@@ -9,6 +9,12 @@ FILES = [{"path": "m.py", "content": "def bad(x: int):\n    assert x != 7\n    r
 
 class VerifierTests(unittest.TestCase):
     @needs_crosshair
+    def test_worker_deadline_is_distinct_from_no_counterexample(self):
+        result = verifier.run_check(FILES, "m.py", "good", wall=0)
+        self.assertEqual(result["status"], "timeout")
+        self.assertEqual(result["wall_timeout"], 0)
+
+    @needs_crosshair
     def test_counterexample_found(self):
         result = verifier.run_check(FILES, "m.py", "bad")
         self.assertEqual(result["status"], "counterexample")

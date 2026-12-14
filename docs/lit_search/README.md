@@ -36,7 +36,7 @@ Lý do loại chính: ngoài miền phần mềm (y tế, sinh thái, phần c�
 
 ## Giới hạn
 
-- Một người sàng lọc tiêu đề; chưa có người thứ hai kiểm tra độc lập. Nên lấy ngẫu nhiên 30 tiêu đề cho người thứ hai và báo tỷ lệ đồng thuận.
+- Một người sàng lọc tiêu đề; chưa có người thứ hai kiểm tra độc lập. Có lượt agent trên 30 tiêu đề, xem phần dưới.
 - Chỉ đọc 25 kết quả đầu mỗi truy vấn; phần còn lại của 2.140 bản ghi chưa được xem.
 - Chưa tìm trên IEEE Xplore, ACM DL, Scopus do cần quyền truy cập thư viện.
 
