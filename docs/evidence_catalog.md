@@ -17,5 +17,5 @@ Tất cả dữ liệu đã được ẩn danh mã dự án, tên nhân sự và
 ## Ghi chú phạm vi và thời hạn xác nhận
 
 1. **Phạm vi bảo hộ:** Dữ liệu minh chứng EV-01 đến EV-07 chỉ được dùng để phân tích quy trình và đánh giá học thuật trong khuôn khổ đề tài TT6 CodeTrust (học phần IT5440).
-2. **Thời điểm ký xác nhận:** Ngày 26/11/2026 bởi Tech lead R01 (phụ trách REPO-CORE-01).
+2. **Thời điểm xác nhận:** Ngày 26/11/2026 bởi Tech lead R01 (phụ trách REPO-CORE-01), ghi trên phiếu quy trình, không có ảnh chữ ký. Sheet "Quy trinh" của workbook ghi 25/11 (xem `docs/asis_data/provenance.md`, C3).
 3. **Cửa sổ quan sát:** Kéo dài từ 10/11/2026 đến hết sprint ngày 04/12/2026.

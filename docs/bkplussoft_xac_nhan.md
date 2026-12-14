@@ -116,6 +116,7 @@ Mốc thời gian nhóm đang ghi trong báo cáo. Xin xác nhận hoặc sửa:
 | C3 | Ngày R01 xác nhận quy trình: `process_steps` ghi 25/11, phiếu quy trình và danh mục EV ghi 26/11 | 25/11 / 26/11 | |
 | C4 | Người phỏng vấn: hồ sơ ghi Phạm Văn Chí (Nhóm 3). Nếu doanh nghiệp tự phỏng vấn và ghi biên bản, xin ghi đúng vai trò | Nhóm 3 / BKplusSoft (vai trò: …) | |
 | C5 | Ngày nhóm nhận dữ liệu: ghi chú nội bộ của nhóm ghi 10/12, tệp có trong kho của nhóm từ 08/12 | 08/12 / 10/12 / khác | |
+| C7 | Ngày phỏng vấn PV-01: sheet "Phong van" ghi 24/11; phiếu quy trình nhắc "biên bản phỏng vấn ngày 25–26/11" | 24/11 / 25/11 / 26/11 | |
 | C6 | Phỏng vấn mới có 2 vai trò (Tech lead, Reviewer); kế hoạch phỏng vấn yêu cầu thêm Tác giả PR | Bổ sung (xem E.3) / giữ 2 vai trò | |
 
 Nhóm sẽ sửa tất cả tài liệu theo lựa chọn của anh/chị và ghi lại thay đổi.
@@ -153,7 +154,7 @@ Nhóm sẽ sửa tất cả tài liệu theo lựa chọn của anh/chị và gh
 >
 > **B. Số liệu:** Tôi xác nhận các mục ở Phần B là đúng, trừ các mục sau: [mã mục – sửa thành …].
 >
-> **C. Chỗ lệch:** C1: …; C2: …; C3: …; C4: …; C5: …; C6: …
+> **C. Chỗ lệch:** C1: …; C2: …; C3: …; C4: …; C5: …; C6: …; C7: …
 >
 > **D. Phạm vi sử dụng:** D1: …; D2: …; D3: …; D4: …; D5: …
 >

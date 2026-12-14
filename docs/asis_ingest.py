@@ -76,7 +76,7 @@ def main():
     esc = lambda s: str(s).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
 
     out = []
-    out.append(r"\begin{table}[H]\centering\small")
+    out.append(r"\begin{table}[H]\centering\footnotesize")
     out.append(r"\caption{Khảo sát hiện trạng rà soát PR tại BKplusSoft}\label{tab:asis}")
     out.append(r"\begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}p{0.36\textwidth}X@{}}\toprule")
     out.append(r"\textbf{Nguồn / Chỉ số} & \textbf{Giá trị xác thực} & \textbf{Mẫu số \& Phạm vi}\\\midrule")
@@ -106,8 +106,8 @@ def main():
     out.append(r"\textbf{Chỉ số} & \textbf{Dữ liệu} & \textbf{Phạm vi}\\\midrule")
 
     # Nhóm 2: Quy trình AS-IS và phỏng vấn
-    out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{B. Quy trình AS-IS và phỏng vấn xác nhận (REPO-CORE-01, Tech lead R01 ký 26/11/2026)}}}\\[1mm]")
-    out.append(r"6 bước quy trình AS-IS & B01 Chốt AC $\to$ B02 Mở PR $\to$ B03 Tìm bằng chứng $\to$ B04 Sửa $\to$ B05 Approve $\to$ B06 Merge & R01 xác nhận trong phiếu quy trình (EV-01--EV-06)\\\\")
+    out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{B. Quy trình AS-IS và phỏng vấn xác nhận (REPO-CORE-01, R01 xác nhận phiếu quy trình 26/11/2026)}}}\\[1mm]")
+    out.append(r"6 bước quy trình AS-IS & B01 Chốt AC $\to$ B02 Mở PR $\to$ B03 Tìm bằng chứng $\to$ B04 Sửa $\to$ B05 Approve $\to$ B06 Merge & Phiếu quy trình; minh chứng EV-01--EV-06, chính sách EV-07\\\\")
     out.append(r"Điểm nghẽn rà soát & Bước 3: mất 2--4 giờ chờ phản hồi khi AC không đồng bộ hoặc có mã AI & Xác nhận qua I03, I04; reviewer phải hỏi lại qua Slack\\\\")
     out.append(r"Quy tắc Approve \& Hotfix & 1 approve thường; 2 approve với core/phân quyền. Hotfix merge trước, bổ sung test trong 24h & EV-05; ngoại lệ hotfix ghi nhận ở PR-104\\\\")
     out.append(r"Biên bản phỏng vấn (I01--I07) & 7/7 nội dung đã được Tech lead R01 và Reviewer R02 xác nhận & PV-01 ngày 24/11/2026; ràng buộc bảo mật on-premise (I07)\\\\[1mm]")
