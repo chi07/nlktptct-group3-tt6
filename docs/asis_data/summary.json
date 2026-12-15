@@ -8,9 +8,10 @@
   "BA": 1
  },
  "n_interview_rows": 7,
- "interview_confirmed": 7,
+ "interview_confirmed": null,
+ "interview_confirmation_claims": 7,
  "n_process_steps": 6,
- "process_confirmed_by": "R01 (Tech lead, 26/11/2026)",
+ "process_confirmed_by": null,
  "survey_window": "18/11/2026 – 24/11/2026",
  "process_window": "10/11/2026 – 04/12/2026",
  "S10_yes": 4,

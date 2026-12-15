@@ -38,7 +38,7 @@ LLM analysis is off unless the reviewer checks the explicit consent box. When en
 
 ## Prototype limitations
 
-- This is a partial reproduction: code generation from scratch, the full VLP grammar and LLM-assisted API selection are not implemented. A reviewer-controlled repair loop is available: edited statement / confirmed finding / counterexample → proposal with exact candidate diff → approved child snapshot → revalidation → approved CrossHair checks. The API knowledge base covers 186 standard-library APIs; parameter types and third-party libraries are not covered, and candidate selection for unresolved calls is left to S05. Repair-model quality has not been evaluated by the S08 browser test, which uses an explicit fake model.
+- This is a partial reproduction: code generation from scratch, the full VLP grammar and LLM-assisted API selection are not implemented. A reviewer-controlled repair loop is available: edited statement / confirmed finding / counterexample → proposal with exact candidate diff → approved child snapshot → revalidation → approved CrossHair checks. The API knowledge base covers 186 standard-library APIs; the default check excludes parameter types and third-party libraries, and candidate selection for unresolved calls is left to S05. Repair-model quality has not been evaluated by the S08 browser test, which uses an explicit fake model.
 - GitHub import is read-only and records base/head SHAs, manifest and available patches. Offline demos are labeled as sample PRs and have no verified commit.
 - The Vietnamese literate converter is a small AST rule set, not the complete VLP grammar; Python-level API calls are flagged rather than explained using retrieved API documentation.
 - CrossHair runs only after the reviewer approves a check; it imports and executes the submitted code. Install `requirements-verifier.txt` into the project SDK (for example `.venv` at the repository root). Without it the checks report `error` and dependent tests are skipped. `no_counterexample_found` is not a proof.
@@ -68,3 +68,21 @@ CODETRUST_PYTHON="$PWD/.venv/bin/python" CODETRUST_PLAYWRIGHT=/path/to/playwrigh
 ```
 
 Browser evidence is written to `/tmp/codetrust-s08-browser` by default (`CODETRUST_BROWSER_OUTPUT` overrides it). `browser_server.py` is test-only and is never loaded by the application. No production endpoint returns a reference patch. Real model proposals require the configured provider and per-call consent; failed calls do not create a proposal or modify source.
+
+## Docker local demo
+
+Run from the repository root. Docker downloads dependencies at build time. The build context excludes credentials, test reports, company data and local environments. The image runs as UID 10001. Publish only on loopback and use a trusted local machine. The server listens on all interfaces inside its container. Do not publish the port on the LAN or run untrusted code.
+
+```sh
+docker build -t codetrust:tt6 codetrust
+docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev -i codetrust:tt6 python - < reports/check_container.py
+docker run --rm --read-only --tmpfs /tmp:rw,nosuid,nodev -p 127.0.0.1:8012:8000 codetrust:tt6
+```
+
+Open http://127.0.0.1:8012/ for the last command. The middle command tests HTTP, TypeScript and a deliberately false contract with networking disabled.
+
+## Optional third-party signature check
+
+Run `python3 codetrust/vendor_signatures.py path/to/file.py` for a separate static argument-binding check. It assumes Python 3.12, FastAPI 0.115.0 and psycopg 3.2.1. It never imports the target file. Its twelve entries come from typed declarations in the two distributions. They are independent of the 186 standard-library entries and are excluded from the reported held-out benchmark. A matching signature says nothing about runtime types, database behaviour, dependency injection, or arbitrary keyword validation.
+
+To reproduce with trusted local wheels, compare their SHA-256 values to codetrust/apikb/vendor.json first. Then run `python3 codetrust/vendor_signatures.py --wheels /path/to/wheels` and inspect the diff. Wheel names must match the versions above with suffix -py3-none-any.whl.

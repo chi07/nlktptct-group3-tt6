@@ -1,21 +1,21 @@
 # Đề nghị xác nhận dữ liệu và phạm vi sử dụng – BKplusSoft
 
-**Gửi:** Anh/chị Tech lead R01 (đầu mối quy trình REPO-CORE-01), BKplusSoft
+**Gửi:** Người phụ trách hồ sơ và đại diện có thẩm quyền của BKplusSoft. [Bản ký trực tiếp](../output/ky-bkplussoft/01_Doi_chieu_va_de_nghi.pdf) và [hướng dẫn](../output/ky-bkplussoft/README.md).
 **Từ:** Nhóm 03, học phần IT5440, đề tài TT6 CodeTrust (đầu mối: Phạm Văn Chí)
 **Thời gian cần:** khoảng 30 phút
 **Đề nghị phản hồi trước:** 18/12/2026
 
 ## Vì sao cần anh/chị xác nhận
 
-Báo cáo tiểu luận của nhóm dùng dữ liệu hiện trạng do BKplusSoft cung cấp: kết quả khảo sát, biên bản phỏng vấn, quy trình review 6 bước và số liệu thời gian review trên GitLab. Hội đồng chấm không có cách nào biết những dữ liệu này đến từ doanh nghiệp, trừ khi có xác nhận của doanh nghiệp. Hiện hồ sơ chỉ ghi "đã xác nhận" bằng chữ, chưa có xác nhận gửi từ địa chỉ công ty.
+Nhóm đang đối chiếu nguồn bộ hồ sơ hiện trạng. Ghi nhận theo chứng từ hoặc phần anh/chị trực tiếp biết. Ô trống không thể hiện xác nhận hay đồng ý. Hiện nhóm chỉ trình bày kế hoạch khảo sát.
 
-Nhóm cần anh/chị làm ba việc:
+Xin trả lời các phần thuộc trách nhiệm của anh/chị.
 
 1. Cho biết dữ liệu được tạo và gửi cho nhóm như thế nào (Phần A).
 2. Kiểm tra các con số nhóm đang dùng, và chọn giá trị đúng ở những chỗ đang lệch nhau (Phần B, C).
 3. Đồng ý hoặc không đồng ý với từng phạm vi sử dụng (Phần D).
 
-Phần E là tùy chọn. Nhóm sẽ dùng email trả lời của anh/chị làm căn cứ và lưu kèm hồ sơ. Không cần ký tay.
+Phần E là tùy chọn. Có thể trả lời bằng email công ty hoặc ký trực tiếp trên phiếu tương ứng.
 
 ## Cách trả lời
 
@@ -34,7 +34,7 @@ Nhóm nhận các tệp dưới đây. Xin anh/chị điền các cột còn tr�
 | `02_Mau_quy_trinh_hien_tai_da_dien.docx` (phiếu quy trình AS-IS) | | | | |
 | Số liệu baseline 28 PR GitLab (4,2 giờ; 18,5 giờ) | | | | |
 
-Mốc thời gian nhóm đang ghi trong báo cáo. Xin xác nhận hoặc sửa:
+Mốc đang có trong hồ sơ, chưa được xác nhận.
 
 | Mốc | Nhóm đang ghi | Xác nhận |
 |---|---|---|
@@ -116,10 +116,11 @@ Mốc thời gian nhóm đang ghi trong báo cáo. Xin xác nhận hoặc sửa:
 | C3 | Ngày R01 xác nhận quy trình: `process_steps` ghi 25/11, phiếu quy trình và danh mục EV ghi 26/11 | 25/11 / 26/11 | |
 | C4 | Người phỏng vấn: hồ sơ ghi Phạm Văn Chí (Nhóm 3). Nếu doanh nghiệp tự phỏng vấn và ghi biên bản, xin ghi đúng vai trò | Nhóm 3 / BKplusSoft (vai trò: …) | |
 | C5 | Ngày nhóm nhận dữ liệu: ghi chú nội bộ của nhóm ghi 10/12, tệp có trong kho của nhóm từ 08/12 | 08/12 / 10/12 / khác | |
+| C6 | PV-01 ghi hai vai trò Tech lead và Reviewer. Có tác giả PR tham gia không? | Xin ghi vai trò thực tế | |
 | C7 | Ngày phỏng vấn PV-01: sheet "Phong van" ghi 24/11; phiếu quy trình nhắc "biên bản phỏng vấn ngày 25–26/11" | 24/11 / 25/11 / 26/11 | |
-| C6 | Phỏng vấn mới có 2 vai trò (Tech lead, Reviewer); kế hoạch phỏng vấn yêu cầu thêm Tác giả PR | Bổ sung (xem E.3) / giữ 2 vai trò | |
+| C8 | S11 ghi 4 cấm, 3 có điều kiện, 3 chưa rõ. Tổng hợp ghi 6 cấm. | Xin ghi lại từng nhóm | |
 
-Nhóm sẽ sửa tất cả tài liệu theo lựa chọn của anh/chị và ghi lại thay đổi.
+Nhóm sẽ ghi lại từng phản hồi và đối chiếu trước khi cập nhật tài liệu.
 
 ## Phần D – Đồng ý phạm vi sử dụng
 
@@ -128,8 +129,8 @@ Nhóm sẽ sửa tất cả tài liệu theo lựa chọn của anh/chị và gh
 | D1 | Công bố các số liệu ở Phần B dưới dạng ẩn danh (R01, R02, mã PR ẩn danh) trong báo cáo, slide và bài báo ngắn của học phần | |
 | D2 | Ghi tên "BKplusSoft" trong báo cáo và bài báo | |
 | D3 | Nhóm đã dùng agent AI để rà soát 32 PR thử nghiệm (#1–#16 của `api-python-codebase` và `api-typescript-codebase`) và đã nộp 33 review dạng COMMENT lên GitHub ngày 08/12/2026. Không review nào approve, không PR nào được merge | |
-| D4 | **Ngoại lệ với EV-07.** 32 PR trên do Codex sinh theo yêu cầu, không phải mã sản phẩm. Nhóm đã gửi diff của 12 PR trong số đó tới mô hình GLM 5.3 qua dịch vụ GreenNode (bên ngoài công ty) để chạy 48 phiên review bằng agent. Xin xác nhận việc này được phép với kho thử nghiệm | |
-| D5 | Mã nguồn sản phẩm và dữ liệu khách hàng **không** được gửi ra ngoài. Mọi lần chạy trên mã thật sau này chỉ dùng chế độ cục bộ, trừ khi công ty cho phép bằng văn bản | |
+| D4 | Panel 48 phiên đã gửi diff 12 PR cho GLM 5.3 qua GreenNode. Với từng kho, EV-07 có áp dụng và có quyền gửi tại thời điểm đó không? Ghi căn cứ, người cho phép, ngày và kênh. Không xin phép hồi tố. | |
+| D5 | Xin nêu yêu cầu xử lý và giới hạn lưu dữ liệu. Nhóm không xin phép gửi mã ra ngoài trong tương lai. | |
 
 ## Phần E – Tùy chọn (giúp kết quả của nhóm thuyết phục hơn)
 
@@ -140,7 +141,7 @@ Nhóm sẽ sửa tất cả tài liệu theo lựa chọn của anh/chị và gh
 | E3 | Phỏng vấn thêm 1 tác giả PR trong khoảng 20 phút | Có / Không |
 | E4 | Xem và góp ý ngưỡng đánh giá: (a) thời gian tìm tới dòng mã đúng giảm ít nhất 20%; (b) tỷ lệ phát hiện tiêu chí không đạt tăng ít nhất 0,15, độ chính xác không dưới 0,7; (c) tỷ lệ báo nhầm không quá 30% | Đồng ý / Đề xuất khác |
 | E5 | Xem phân vai đề xuất: BA chốt tiêu chí và trả lời câu hỏi nghiệp vụ; tác giả PR khai báo phần mã AI và sửa; reviewer xác nhận và duyệt kiểm chứng; Tech lead quyết định merge; CodeTrust chỉ gợi ý, không tự chặn merge | Đồng ý / Đề xuất khác |
-| E6 | Pilot với reviewer là người: 2–4 reviewer, 6–12 PR thật, mỗi PR review một lần không dùng CodeTrust và một lần có CodeTrust, ghi thời gian và kết luận. Chạy hoàn toàn cục bộ, mã không rời máy công ty. Mỗi reviewer khoảng 2–3 giờ | Có / Không / Cần trao đổi |
+| E6 | 4 reviewer, 12 PR thật, mỗi PR hai lượt A và hai lượt B (48 phiên). Phương án tối thiểu 2 reviewer, 12 PR, 24 phiên. Mỗi người tối đa 3 giờ cộng diễn tập. Chạy cục bộ. | Có / Không / Cần trao đổi |
 
 ## Phần F – Mẫu email trả lời
 
@@ -152,9 +153,9 @@ Nhóm sẽ sửa tất cả tài liệu theo lựa chọn của anh/chị và gh
 >
 > **A. Nguồn gốc dữ liệu:** [điền bảng hoặc trả lời theo từng dòng]
 >
-> **B. Số liệu:** Tôi xác nhận các mục ở Phần B là đúng, trừ các mục sau: [mã mục – sửa thành …].
+> **B. Số liệu:** [Ghi riêng mã mục xác nhận, mã cần sửa và nội dung sửa. Các mục khác chưa xác nhận.]
 >
-> **C. Chỗ lệch:** C1: …; C2: …; C3: …; C4: …; C5: …; C6: …; C7: …
+> **C. Chỗ lệch:** C1 …, C2 …, C3 …, C4 …, C5 …, C6 …, C7 …, C8 …
 >
 > **D. Phạm vi sử dụng:** D1: …; D2: …; D3: …; D4: …; D5: …
 >
@@ -167,7 +168,7 @@ Nếu tiện, anh/chị có thể trả lời ngay trong tệp này: điền cá
 
 ## Sau khi nhận phản hồi, nhóm sẽ
 
-1. Lưu email (đã che thông tin cá nhân nếu anh/chị yêu cầu) và ghi nguồn gốc dữ liệu vào `docs/asis_data/provenance.md`.
-2. Sửa các số và ngày theo Phần B, C trong báo cáo, slide, bài báo ngắn và các tệp CSV, rồi gửi lại anh/chị bản đã sửa để kiểm tra.
-3. Bỏ hoặc ghi "chưa được xác nhận" cho mọi mục anh/chị không xác nhận hoặc không đồng ý công bố.
+1. Lưu email riêng ngoài Git. Ghi mã tham chiếu và phạm vi đã được phép trong hồ sơ nguồn.
+2. Đối chiếu dữ liệu, giữ nguyên bản gốc và tách các điều chỉnh thành bản có lịch sử.
+3. Loại mục chưa được phép công bố. Không đưa số liệu chưa được xác nhận vào kết luận.
 4. Nếu anh/chị đồng ý E6, gửi giao thức pilot người (`docs/bkplussoft_human_protocol.md`) để anh/chị duyệt trước khi bắt đầu.

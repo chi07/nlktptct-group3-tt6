@@ -11,7 +11,7 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 LITERATURE = ROOT / "docs/lit_search"
-PILOT = ROOT / "bkpussoft-pilot-reports"
+PILOT = ROOT / "bkplussoft-pilot-reports"
 COMPARISON = PILOT / "codetrust-ai-comparison"
 OPERATION = PILOT / "operation-evidence"
 

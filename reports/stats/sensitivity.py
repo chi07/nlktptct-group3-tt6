@@ -79,7 +79,7 @@ def llm_dedup():
 
 def bkplus_api_coverage():
     totals = Counter()
-    files = sorted(glob.glob(str(ROOT / "bkpussoft-pilot-reports/codetrust-pilot-evidence/api-python-codebase-*.json")))
+    files = sorted(glob.glob(str(ROOT / "bkplussoft-pilot-reports/codetrust-pilot-evidence/api-python-codebase-*.json")))
 
     def find(node):
         if isinstance(node, dict):

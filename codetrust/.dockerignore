@@ -1,0 +1,12 @@
+**
+!*.py
+!package*.json
+!parse-typescript.cjs
+!requirements-verifier.txt
+!apikb/
+!apikb/python_stdlib.json
+!static/
+!static/**
+!reproduction/
+!reproduction/figure3.py
+!apikb/vendor.json

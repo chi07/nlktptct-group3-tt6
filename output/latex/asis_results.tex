@@ -1,7 +1,7 @@
 \begin{table}[H]\centering\footnotesize
 \caption{Khảo sát hiện trạng rà soát PR tại BKplusSoft}\label{tab:asis}
 \begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}p{0.36\textwidth}X@{}}\toprule
-\textbf{Nguồn / Chỉ số} & \textbf{Giá trị xác thực} & \textbf{Mẫu số \& Phạm vi}\\\midrule
+\textbf{Nguồn / Chỉ số} & \textbf{Giá trị chưa xác nhận} & \textbf{Mẫu số \& Phạm vi}\\\midrule
 \multicolumn{3}{@{}l}{\textit{\textbf{A. Khảo sát định lượng tự báo cáo (Cửa sổ 18/11--24/11/2026, n=10/12 phiếu, 83,3\%)}}}\\[1mm]
 Cơ cấu người trả lời (S1) & Tech lead: 2, Reviewer: 3, Tác giả PR: 4, BA: 1 & 10 phiếu hợp lệ (4 dev, 3 reviewer, 2 tech lead, 1 BA)\\
 Phút thao tác chủ động (S4) & 22 [19; 26.5] (n=9) phút & n=9 (BA không trực tiếp đọc diff mã; min 15, max 30)\\
@@ -18,14 +18,14 @@ Sẵn sàng thao tác thêm (S12) & 5 [5; 7.5] (n=9) phút & n=9 (9/9 sẵn sàn
 \textbf{Quy trình và thời gian theo nguồn sự kiện}\par\medskip
 \begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}p{0.36\textwidth}X@{}}\toprule
 \textbf{Chỉ số} & \textbf{Dữ liệu} & \textbf{Phạm vi}\\\midrule
-\multicolumn{3}{@{}l}{\textit{\textbf{B. Quy trình AS-IS và phỏng vấn xác nhận (REPO-CORE-01, R01 xác nhận phiếu quy trình 26/11/2026)}}}\\[1mm]
+\multicolumn{3}{@{}l}{\textit{\textbf{B. Quy trình AS-IS và phỏng vấn (chưa được doanh nghiệp xác nhận)}}}\\[1mm]
 6 bước quy trình AS-IS & B01 Chốt AC $\to$ B02 Mở PR $\to$ B03 Tìm bằng chứng $\to$ B04 Sửa $\to$ B05 Approve $\to$ B06 Merge & Phiếu quy trình; minh chứng EV-01--EV-06, chính sách EV-07\\\\
 Điểm nghẽn rà soát & Bước 3: mất 2--4 giờ chờ phản hồi khi AC không đồng bộ hoặc có mã AI & Xác nhận qua I03, I04; reviewer phải hỏi lại qua Slack\\\\
 Quy tắc Approve \& Hotfix & 1 approve thường; 2 approve với core/phân quyền. Hotfix merge trước, bổ sung test trong 24h & EV-05; ngoại lệ hotfix ghi nhận ở PR-104\\\\
-Biên bản phỏng vấn (I01--I07) & 7/7 nội dung đã được Tech lead R01 và Reviewer R02 xác nhận & PV-01 ngày 24/11/2026; ràng buộc bảo mật on-premise (I07)\\\\[1mm]
+Biên bản phỏng vấn (I01--I07) & 7 nội dung ghi trong hồ sơ, chờ đối chiếu & PV-01 ngày 24/11/2026; ràng buộc bảo mật on-premise (I07)\\\\[1mm]
 \multicolumn{3}{@{}l}{\textit{\textbf{C. Baseline sự kiện quy trình thường kỳ trên GitLab nội bộ (01/10--15/11/2026)}}}\\[1mm]
-Mở PR $\to$ review đầu & Trung vị: 4,2 giờ [2,5; 7,8] (đã gồm thời gian chờ) & n=28 (tổng hợp do BKplusSoft cung cấp từ log GitLab, kèm 4 PR mẫu PR-101--104)\\\\
-Mở PR $\to$ approve & Trung vị: 18,5 giờ [9,0; 26,4] (đã gồm thời gian chờ) & n=27 (tổng hợp do BKplusSoft cung cấp từ log GitLab, loại 2 hotfix, 2 chưa review, 1 chờ sửa)\\\\[1mm]
+Mở PR $\to$ review đầu & Trung vị: 4,2 giờ [2,5; 7,8] (đã gồm thời gian chờ) & n=28 (tổng hợp trong workbook, chưa có log gốc, kèm 4 PR mẫu PR-101--104)\\\\
+Mở PR $\to$ approve & Trung vị: 18,5 giờ [9,0; 26,4] (đã gồm thời gian chờ) & n=27 (tổng hợp trong workbook, chưa có log gốc, loại 2 hotfix, 2 chưa review, 1 chờ sửa)\\\\[1mm]
 \multicolumn{3}{@{}l}{\textit{\textbf{D. Đo lường kỹ thuật đợt pilot trên GitHub (32 PR do Codex sinh, nộp review 08/12/2026)}}}\\[1mm]
 api-python-codebase: review đầu & 6.28 giờ tới review COMMENT sàng lọc (n=16) & 16 PR mở, 0 merge; nộp ngày 08/12/2026 (rà soát 10/12)\\
 api-typescript-codebase: review đầu & 6.2 giờ tới review COMMENT sàng lọc (n=16) & 16 PR mở, 0 merge; nộp ngày 08/12/2026 (rà soát 10/12)\\

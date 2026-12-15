@@ -44,9 +44,10 @@ def main():
         "n_survey_valid": len(survey),
         "survey_roles": dict(Counter(r["S1"] for r in survey)),
         "n_interview_rows": len(interviews),
-        "interview_confirmed": sum(1 for r in interviews if "xác nhận" in r.get("status", "").lower() or r.get("confirmed_by")),
+        "interview_confirmed": None,
+        "interview_confirmation_claims": sum(1 for r in interviews if "xác nhận" in r.get("status", "").lower() or r.get("confirmed_by")),
         "n_process_steps": len(process),
-        "process_confirmed_by": "R01 (Tech lead, 26/11/2026)",
+        "process_confirmed_by": None,
         "survey_window": "18/11/2026 – 24/11/2026",
         "process_window": "10/11/2026 – 04/12/2026",
     }
@@ -79,7 +80,7 @@ def main():
     out.append(r"\begin{table}[H]\centering\footnotesize")
     out.append(r"\caption{Khảo sát hiện trạng rà soát PR tại BKplusSoft}\label{tab:asis}")
     out.append(r"\begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}p{0.36\textwidth}X@{}}\toprule")
-    out.append(r"\textbf{Nguồn / Chỉ số} & \textbf{Giá trị xác thực} & \textbf{Mẫu số \& Phạm vi}\\\midrule")
+    out.append(r"\textbf{Nguồn / Chỉ số} & \textbf{Giá trị chưa xác nhận} & \textbf{Mẫu số \& Phạm vi}\\\midrule")
 
     # Nhóm 1: Khảo sát tự báo cáo
     out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{A. Khảo sát định lượng tự báo cáo (Cửa sổ 18/11--24/11/2026, n=10/12 phiếu, 83,3\%)}}}\\[1mm]")
@@ -106,16 +107,16 @@ def main():
     out.append(r"\textbf{Chỉ số} & \textbf{Dữ liệu} & \textbf{Phạm vi}\\\midrule")
 
     # Nhóm 2: Quy trình AS-IS và phỏng vấn
-    out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{B. Quy trình AS-IS và phỏng vấn xác nhận (REPO-CORE-01, R01 xác nhận phiếu quy trình 26/11/2026)}}}\\[1mm]")
+    out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{B. Quy trình AS-IS và phỏng vấn (chưa được doanh nghiệp xác nhận)}}}\\[1mm]")
     out.append(r"6 bước quy trình AS-IS & B01 Chốt AC $\to$ B02 Mở PR $\to$ B03 Tìm bằng chứng $\to$ B04 Sửa $\to$ B05 Approve $\to$ B06 Merge & Phiếu quy trình; minh chứng EV-01--EV-06, chính sách EV-07\\\\")
     out.append(r"Điểm nghẽn rà soát & Bước 3: mất 2--4 giờ chờ phản hồi khi AC không đồng bộ hoặc có mã AI & Xác nhận qua I03, I04; reviewer phải hỏi lại qua Slack\\\\")
     out.append(r"Quy tắc Approve \& Hotfix & 1 approve thường; 2 approve với core/phân quyền. Hotfix merge trước, bổ sung test trong 24h & EV-05; ngoại lệ hotfix ghi nhận ở PR-104\\\\")
-    out.append(r"Biên bản phỏng vấn (I01--I07) & 7/7 nội dung đã được Tech lead R01 và Reviewer R02 xác nhận & PV-01 ngày 24/11/2026; ràng buộc bảo mật on-premise (I07)\\\\[1mm]")
+    out.append(r"Biên bản phỏng vấn (I01--I07) & 7 nội dung ghi trong hồ sơ, chờ đối chiếu & PV-01 ngày 24/11/2026; ràng buộc bảo mật on-premise (I07)\\\\[1mm]")
 
     # Nhóm 3: Baseline quy trình thường kỳ trên GitLab nội bộ
     out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{C. Baseline sự kiện quy trình thường kỳ trên GitLab nội bộ (01/10--15/11/2026)}}}\\[1mm]")
-    out.append(r"Mở PR $\to$ review đầu & Trung vị: 4,2 giờ [2,5; 7,8] (đã gồm thời gian chờ) & n=28 (tổng hợp do BKplusSoft cung cấp từ log GitLab, kèm 4 PR mẫu PR-101--104)\\\\")
-    out.append(r"Mở PR $\to$ approve & Trung vị: 18,5 giờ [9,0; 26,4] (đã gồm thời gian chờ) & n=27 (tổng hợp do BKplusSoft cung cấp từ log GitLab, loại 2 hotfix, 2 chưa review, 1 chờ sửa)\\\\[1mm]")
+    out.append(r"Mở PR $\to$ review đầu & Trung vị: 4,2 giờ [2,5; 7,8] (đã gồm thời gian chờ) & n=28 (tổng hợp trong workbook, chưa có log gốc, kèm 4 PR mẫu PR-101--104)\\\\")
+    out.append(r"Mở PR $\to$ approve & Trung vị: 18,5 giờ [9,0; 26,4] (đã gồm thời gian chờ) & n=27 (tổng hợp trong workbook, chưa có log gốc, loại 2 hotfix, 2 chưa review, 1 chờ sửa)\\\\[1mm]")
 
     # Nhóm 4: Đo lường kỹ thuật trên GitHub pilot
     out.append(r"\multicolumn{3}{@{}l}{\textit{\textbf{D. Đo lường kỹ thuật đợt pilot trên GitHub (32 PR do Codex sinh, nộp review 08/12/2026)}}}\\[1mm]")

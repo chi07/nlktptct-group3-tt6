@@ -1,0 +1,109 @@
+{
+  "oracle_locked_at": "2026-12-14 14:26:31 +0700",
+  "config_order": [
+    "none",
+    "nojudge",
+    "all"
+  ],
+  "by_kind": {
+    "lacking_domain_knowledge": {
+      "detected_of_6": [
+        2,
+        2,
+        1
+      ],
+      "remaining_of_36": [
+        31,
+        30,
+        29
+      ]
+    },
+    "missing_steps": {
+      "detected_of_6": [
+        6,
+        6,
+        5
+      ],
+      "remaining_of_36": [
+        27,
+        26,
+        25
+      ]
+    },
+    "redundant_steps": {
+      "detected_of_6": [
+        6,
+        6,
+        6
+      ],
+      "remaining_of_36": [
+        27,
+        26,
+        24
+      ]
+    },
+    "underspecification": {
+      "detected_of_6": [
+        5,
+        4,
+        4
+      ],
+      "remaining_of_36": [
+        28,
+        28,
+        26
+      ]
+    },
+    "wrong_action_operation": {
+      "detected_of_6": [
+        4,
+        4,
+        4
+      ],
+      "remaining_of_36": [
+        29,
+        28,
+        26
+      ]
+    },
+    "wrong_execution_flow": {
+      "detected_of_6": [
+        4,
+        4,
+        4
+      ],
+      "remaining_of_36": [
+        29,
+        28,
+        26
+      ]
+    },
+    "wrong_operand_value": {
+      "detected_of_6": [
+        6,
+        6,
+        6
+      ],
+      "remaining_of_36": [
+        27,
+        26,
+        24
+      ]
+    }
+  },
+  "detected_errors": {
+    "000": 7,
+    "001": 1,
+    "010": 1,
+    "100": 2,
+    "110": 2,
+    "111": 29
+  },
+  "flagged_clean": {
+    "000": 12,
+    "010": 1,
+    "100": 3,
+    "101": 2,
+    "111": 3
+  }
+}

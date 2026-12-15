@@ -3,14 +3,14 @@
 Dựng lại mã tại head từ snapshot CodeTrust (core.py từ P02, endpoint từ PR tương ứng;
 P03..P16 không đổi core.py theo danh sách diff), thay psycopg/fastapi bằng stub,
 giả lập CSDL ở mức lời gọi rồi chạy `crosshair check` cho từng hợp đồng.
-Oracle (bkpussoft-pilot-reports/codetrust-ai-comparison/oracle-scores.json) không được đọc ở đây.
+Oracle (bkplussoft-pilot-reports/codetrust-ai-comparison/oracle-scores.json) không được đọc ở đây.
 Chạy: codetrust/.venv/bin/python reports/bkplus_crosshair/build_and_run.py
 """
 import json, subprocess, sys, time, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SNAP = ROOT / "bkpussoft-pilot-reports/codetrust-pilot-evidence"
+SNAP = ROOT / "bkplussoft-pilot-reports/codetrust-pilot-evidence"
 WORK = Path("/tmp/codetrust-bkplus-crosshair")
 OUT = Path(__file__).with_name("results.json")
 

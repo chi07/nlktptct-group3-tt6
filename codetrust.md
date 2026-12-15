@@ -1,6 +1,6 @@
 # CodeTrust sau phản biện
 
-Phạm vi hiện tại là prototype rà soát PR bằng VLP, thực nghiệm cục bộ trên 100 ca PR do nhóm xây dựng và kiểm tra API held-out. Hồ sơ thử nghiệm BKplusSoft sẽ được lập khi có dữ liệu được phép dùng.
+CodeTrust hỗ trợ rà soát PR theo VLP. [Hồ sơ thử nghiệm](bkplussoft-pilot-reports/) gồm 32 PR do Codex sinh, đánh giá bởi agent. Pilot người chưa diễn ra.
 
 ## Câu hỏi nghiên cứu
 
@@ -29,13 +29,13 @@ Lớp đánh giá định lượng theo hướng thực chứng, với giả thu
 - [Tài liệu liên quan](docs/related_work.md).
 - [Benchmark PR100](reports/pr100/README.md) và [API held-out](reports/s06_results.md).
 - [Phiếu thực nghiệm BKplusSoft](docs/bkplussoft_pilot_template.md).
-- [Bản thảo bài báo](paper/main.pdf).
+- [Bản thảo bài báo](output/paper.pdf).
 
 ## Đối chiếu năm tiêu chí của phiếu đánh giá
 
 | Tiêu chí | Bằng chứng trong repo | Mục còn mở |
 |---|---|---|
-| Tài liệu và ứng dụng | 12 nguồn, từ khóa Việt/Anh, chuỗi tìm và tiêu chí chọn bài | Số lượng bài ở từng bước lọc theo cơ sở dữ liệu |
+| Tài liệu và ứng dụng | 11 truy vấn, 352 tiêu đề duy nhất, giữ 41 công trình | Chờ người sàng lọc độc lập |
 | RQ và khảo sát hiện trạng | Ba RQ đo được và mẫu thu số liệu, phỏng vấn, AS-IS/TO-BE | Xác nhận bối cảnh và hiện trạng doanh nghiệp |
 | Trình bày và thử nghiệm | Slide theo RQ, PR100 có SHA và lệnh chạy | Đo reviewer trên cùng giao thức |
 | Đóng góp, triết lý và đo | DSR, C1–C5, oracle riêng, chỉ số và giới hạn | So sánh hai prompt judge và chạy lại nhiều mô hình trên bộ đã khóa |

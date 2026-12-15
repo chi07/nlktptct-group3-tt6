@@ -157,7 +157,7 @@ Báo cáo nhóm trên Google Docs đã lưu. Báo cáo mô tả CodeTrust trong 
 
 ## Bản nộp theo phản hồi BKplusSoft
 
-Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkpussoft-pilot-reports/`. Phân biệt phân tích cục bộ 32/32, sàng lọc 3/32 đủ bằng chứng, replay oracle 25/29 ca chuyển tiếp và trạng thái GitHub 32 mở, 0 review, 0 merge ở snapshot bàn giao (đợt nộp review 10/12/2026 thêm 33 review COMMENT, chưa có merge). Trung vị 50,816 ms là phép xác minh vị trí trong replay. Giao thức đo thời gian từ yêu cầu đến quyết định nằm trong `docs/analysis_plan.md`. Bản DOCX/PPTX cũ chưa đồng bộ và không dùng làm bản nộp. Xem `docs/implement_notes.md` để đối chiếu build và kiểm thử.
+Báo cáo LaTeX và hai PDF ở `output/` đã đồng bộ với gói `bkplussoft-pilot-reports/`. Phân biệt phân tích cục bộ 32/32, sàng lọc 3/32 đủ bằng chứng, replay oracle 25/29 ca chuyển tiếp và trạng thái GitHub 32 mở, 0 review, 0 merge ở snapshot bàn giao (đợt nộp review 10/12/2026 thêm 33 review COMMENT, chưa có merge). Trung vị 50,816 ms là phép xác minh vị trí trong replay. Giao thức đo thời gian từ yêu cầu đến quyết định nằm trong `docs/analysis_plan.md`. Bản DOCX/PPTX cũ chưa đồng bộ và không dùng làm bản nộp. Xem `docs/implement_notes.md` để đối chiếu build và kiểm thử.
 
 Đợt 10/12/2026: sàng lọc độc lập lần hai trên mẫu 30 tiêu đề (đồng thuận 19/30, phân xử +8 → tổng 36 công trình); nộp 33 review COMMENT lên 32 PR của hai kho pilot qua API (script `submit_reviews.py`, kết quả `review-submit.json`); chạy panel agent 48 phiên (4 persona) trên 12 PR trong `reports/agent_panel/` — tái hiện điểm mù superuser 0/8 phát hiện mỗi chế độ. Đã xóa tham chiếu `docs/course/` và `HuongDanTieuLuan` theo yêu cầu. Còn chờ dữ liệu AS-IS và đợt đối chứng reviewer người từ BKplusSoft.
 
@@ -179,19 +179,14 @@ Bản PDF cập nhật có hai ma trận bằng chứng và thêm đối chiếu
 
 Có công cụ phân công từ CSV metadata và bảng điều kiện chấm lại cho cả năm tiêu chí trong `docs/submission_acceptance.md`. Cần xác nhận của BKplusSoft để đi từ hồ sơ khả thi sang thu dữ liệu người.
 
-## Khảo sát hiện trạng BKplusSoft đã hoàn tất và đối soát
+Hồ sơ hiện trạng do nhóm nhận, chưa được doanh nghiệp xác nhận. Giữ dữ liệu để đối soát nguồn và chênh lệch S05, S06, S11. Chưa dùng làm baseline.
 
-- Đã tiếp nhận và xử lý đầy đủ hai tài liệu chính thức từ BKplusSoft: `output/02_Mau_quy_trinh_hien_tai_da_dien.docx` (quy trình 6 bước B01--B06 trên REPO-CORE-01 do Tech lead R01 ký xác nhận 26/11/2026, EV-01--EV-07) và `output/Ket_qua_khao_sat_hien_trang_PR_BKplusSoft.xlsx` (10 phiếu khảo sát R01--R10, 7 mục phỏng vấn I01--I07, 28/27 PR baseline GitLab nội bộ).
-- Đã xuất thành `docs/asis_data/survey.csv`, `interviews.csv`, `process_steps.csv` và tạo `docs/evidence_catalog.md`.
-- `docs/asis_ingest.py` cập nhật bảng hiện trạng chi tiết `output/latex/asis_results.tex`, phân định rõ 3 tầng dữ liệu: (1) Khảo sát tự báo cáo; (2) Baseline quy trình thường kỳ GitLab nội bộ; (3) Pilot kỹ thuật GitHub.
-- Đối soát toàn bộ các câu hỏi tính toán: S04 (22 phút), S05 (6/10 ở mức 26--50%, 2/10 ở 51--75%, 1/10 >75%, 1/10 không rõ), S06 (9/10 chứa Ticket Jira), S07 (trung vị 2), S08 (trung vị 2), S09 (trung vị 4 lần/4 tuần), S10 (3 ca lỗi lọt sau merge), S11 (4 cấm, 3 có điều kiện, 3 không rõ -> 7/10 bị ràng buộc cấm/hạn chế AI ngoài), S12 (5 phút sẵn sàng thêm), 4,2h review đầu và 18,5h approve trên GitLab.
-- Sửa triệt để các điểm phản biện 7,4 và 8,0: bảng kiểm tuyên bố cuối báo cáo (VLP ít tốn công hơn PInG: 2,4 vs 1,7; không dùng 4,2); Slide 11 vẽ riêng 2 sơ đồ (AS-IS 6 bước thuần túy B01--B06 và TO-BE chèn CodeTrust); Slide 12 bổ sung CrossHair BKplusSoft vào RQ3; Slide 3 định nghĩa cột kiểm chứng; Slide 6 chú thích ảnh Hình 4; Slide 20 phân biệt HTTP API với trạng thái verifier; chuẩn hóa ngày nộp 08/12/2026 trên mọi văn bản và README bàn giao; phân biệt trạng thái `no_counterexample` của P04/P08 với `confirmed_all_paths`; kết luận đóng gọn cho từng RQ kèm mẫu số và điều kiện áp dụng; phân tích độ nhạy leave-one-out theo họ lỗi (loại `rbac_superuser` thì fp=0).
 - Cập nhật ma trận nguồn-quyết định TC1 (cột Đã đo / Dự kiến, hạn chế chuyển giao theo HyTri), phân loại 7 trạng thái verifier TC3, độ nhạy leave-one-out theo họ lỗi TC4, và đồng bộ toàn bộ báo cáo (35 trang) và slide (22 trang). Đã nghiệm thu sạch sẽ.
 
 
 ## Đối soát bốn tiêu chí ngày 14/12/2026
 
-Mốc này cập nhật các ghi chú cũ về AS-IS. Có 10 phiếu, PV-01 và xác nhận quy trình R01. S10 có 4 phiếu Có, gồm 3 kỹ thuật và 1 nghiệp vụ. Chạy `python3 reports/audit_tt6.py` để đối chiếu. Hai nhánh agent cùng đúng 9/20 lượt có nhãn. Cần log GitLab đầy đủ và pilot người để đánh giá tác động.
+Chưa có xác nhận độc lập cho PV-01 và quy trình.
 
 ## Đối chứng hợp đồng và nghiệm thu Chrome ngày 14/12/2026
 
@@ -249,10 +244,8 @@ Mục này thay thế số liệu của các mô hình chạy cục bộ trướ
 
 ## Việc P0 theo phản biện 14/12 (14/12/2026, chiều)
 
-- Nguồn gốc dữ liệu hiện trạng: thêm `docs/asis_data/provenance.md` (tệp nhận, công cụ tạo theo siêu dữ liệu, tệp nhóm chép và trường nhóm thêm, mốc 17–26/11 → giao 08/12 theo commit `2b1a1c5`, tám chỗ lệch C1–C8). Chưa có email xác nhận của R01; phiếu đề nghị `docs/bkplussoft_xac_nhan.md` thêm C7 (ngày phỏng vấn 24/11 hay 25–26/11).
-- Không sửa đè số doanh nghiệp: `process_steps.csv` giữ 25/11 như sheet Quy trinh, báo cáo dùng 26/11 theo phiếu quy trình và ghi rõ chỗ lệch; `interviews.csv` I01 giữ ghi chú gốc 8/10, thêm chú thích 9/10. Bỏ chữ "ký" ở báo cáo, `asis_ingest.py`, `evidence_catalog.md`, `implement_notes.md` vì hai tệp không có ảnh chữ ký.
-- `asis_ingest.py`: bảng A dùng `\footnotesize` như bản đã commit (trước đó sửa tay `asis_results.tex`), dòng B ghi "R01 xác nhận phiếu quy trình 26/11/2026" và "EV-01–EV-06, chính sách EV-07".
-- Báo cáo: phụ đề "Đánh giá khả thi kỹ thuật tại BKplusSoft"; đóng góp thứ năm (triển khai dưới EV-07) ở §1.5 và câu ở tóm tắt; §3.6 ghi đúng mốc và trỏ tới `provenance.md`; đoạn và bảng "Ràng buộc EV-07" ở §3.7; câu VLP chậm ở tác vụ ngắn (§V-E) nối với PR trung vị 23 dòng ở §4.11; 165 kiểm thử; Bảng B.2 ghi "DN cung cấp, chờ xác nhận".
+Hồ sơ ngày 14/12 được đối soát lại ngày 15/12. Mốc commit chỉ xác định lúc đưa tệp vào kho. Chưa xác minh kênh nhận, tác giả hoặc quyền sử dụng dữ liệu.
+
 - Slide: phụ đề ở slide 1; slide 6 thêm ý tác vụ ngắn; slide 10 "159 đạt, 6 bỏ qua"; slide 11 EV-01–EV-07, dòng EV-07, dòng nguồn trỏ `provenance.md`.
 - Bài ngắn: phụ đề "A Technical Feasibility Study at a Software Company"; mục mới "Review Practice at the Company" (quy trình, Bảng khảo sát, baseline, phỏng vấn); đoạn 33 review và panel 48 phiên; đoạn triển khai dưới EV-07 và đe dọa "Company data"; đóng góp (5); câu tác vụ ngắn. Sửa "pre-registered" thành "planned, protocol not yet frozen" và câu kết luận còn nhắc "local LLMs". 6 trang.
 - `make test`: 165 lượt, 159 đạt, 6 bỏ qua. `reports/audit_tt6.py` đạt. Build bằng tectonic 0.17.0: report 45 trang, slides 22, paper 6.
@@ -265,3 +258,29 @@ Mục này thay thế số liệu của các mô hình chạy cục bộ trướ
 - 1.2 Q10–Q11: 109 lượt khớp, 47 tiêu đề mới, giữ 5 (llmpa, sdhd, soliditymig, hytri, toolguided). Q11 tìm lại hai bài giảng viên giao. Tổng hợp 41 công trình. PRISMA 2.249 → 417 → 352 → 28. Sàng lọc do agent Claude làm một mình, **cần một thành viên rà lại** `docs/lit_search/q10_q11_screening.csv`.
 - 1.4 Danh mục tài liệu báo cáo dùng `output/latex/IEEEtran-vi.bst` ("và cộng sự", "và"). Đã kiểm 13pt, giãn dòng 1,5, phương trình đánh số theo chương, không mục nào chỉ có một mục con, không `\nocite`. Times New Roman chưa cài trên máy build nên dùng TeX Gyre Termes (cùng metric).
 - `make test`: 181 lượt, 175 đạt, 6 bỏ qua. Audit và `verify_submission_evidence.py` đạt. PDF: report 46 trang, slides 22, paper 6.
+
+## Phản biện lần 2 ngày 15/12/2026
+
+- [x] Theo Feedback_Prof phần III và tiêu chí TT6 về hiện trạng và đánh giá, chuyển khảo sát thành kế hoạch. Dữ liệu do nhóm nhận, chưa được doanh nghiệp xác nhận. Giữ C1–C8 để đối chiếu. EV-07 là giả định cần kiểm tra riêng từng kho.
+- [x] Đối chiếu VLP §IV (giải thích, truy vết, kiểm chứng) với `reports/bkplus_crosshair/results_v2.json`. Hợp đồng P11/P12 sau oracle chỉ kiểm chứng lại một lỗi. Bổ sung khai báo AI ở Phụ lục A, phân công chưa chứng minh đã đọc lại.
+- [x] XeLaTeX xuất báo cáo 43 trang, slide 22 trang và bài ngắn 6 trang. 180/181 kiểm thử đạt, 1 bỏ qua. Kiểm tra cú pháp JS, HTTP 200 ở / và /api/sample, verify_submission_evidence.py và 10 mã băm giao thức đạt. Đường dẫn cũ trong analysis_plan.md được giữ nguyên để bảo toàn bản khóa, nay dùng bkplussoft-pilot-reports/.
+- [ ] Xin bản gốc, xác nhận phạm vi GreenNode và ghi người thực sự đã rà từng sản phẩm. Pilot người 0/48 phiên. Chờ người sàng lọc 30 tiêu đề, gán nhãn độc lập và viết hợp đồng mù. Chưa chạy thêm S03x qua API ngoài.
+
+## Bổ sung sau phản biện, 15/12/2026
+
+- [x] Đã xuất phiếu đối chiếu 6 trang, phiếu tự nguyện và nhật ký kiểm tra nội bộ ở `output/ky-bkplussoft/`. Chưa nhận chữ ký. Bản nộp mới gồm báo cáo 43 trang, bài ngắn 8 trang và 22 slide.
+- [x] Theo VLP §IV, phân biệt truy vết và kiểm chứng. Ghép một-một hậu nghiệm PR100 tại dung sai một dòng cho 120 cặp, P 54,5%, R 75%. Phân tích S03x trên kết quả cũ cho 29 lỗi cả ba cùng bắt và 7 lỗi cùng bỏ sót. Xem `reports/pr100/matching.json` và `reports/s03x/robustness.json`.
+- [x] Đã thử `reports/independent_labels.py` tạo phiếu độc lập cho 30 tiêu đề, 30 cặp truy vết và 32 PR. Chưa có nhãn người. Hướng dẫn tại `reports/README_independent.md`.
+- [x] Docker chạy ngoại tuyến với Node 22, Python 3.13 và CrossHair 0.0.113. Ba đường dẫn trả 200, TypeScript sinh mệnh đề, hợp đồng sai có phản ví dụ inc(0). Công cụ CLI riêng trích 12 chữ ký từ wheel FastAPI 0.115.0 và psycopg 3.2.1 theo giả định Python 3.12. Dùng khai báo kiểu trực tiếp, chưa tích hợp vào web hoặc chấm trên PR công ty.
+- [x] 184/185 kiểm thử ứng dụng đạt, 1 bỏ qua. 16 kiểm thử trong reports đạt. Kiểm tra JS, 10 SHA-256 giao thức, verify_submission_evidence và audit_tt6 đạt.
+- [ ] Chờ xác nhận nguồn và quyền, tổ chức pilot người, rà soát độc lập và hợp đồng mù. Chạy lặp S03x và hoàn tất DeepSeek cần quyền gọi dịch vụ và hạn mức. Chưa dùng bất kỳ phiên mô phỏng nào thay cho người.
+
+- 15/12/2026. Đã kiểm tra bản Word và PDF hồ sơ hành chính. Phiếu 01 chỉ có một vị trí ký ở mục VII trang 6. Phiếu 02 và 03 là văn bản độc lập, mỗi phiếu ký một lần ở cuối. Gói gửi doanh nghiệp chỉ có 01 và 02, chưa có chữ ký.
+
+- Hồ sơ xác nhận dùng tên tiếng Việt và mã TL-01, TL-02. Danh mục kèm theo ghi tên tệp và SHA-256 đã đối chiếu. Phiếu 01 giữ một ô ký tại trang 6.
+
+## Đối chiếu xác nhận BKplusSoft ngày 15/12/2026
+
+- Đã đọc hai bản scan và cập nhật báo cáo, slide, bài ngắn theo các mục có ý kiến. Xem `docs/asis_data/confirmation_2026-12-15.md`.
+- TL-01 và TL-02 do nhóm lập từ nội dung công ty cung cấp. Các số liệu mâu thuẫn chưa được chốt. Mốc GitLab dẫn theo QA, chưa tính lại từ log.
+- E1–E5 có ý kiến thuận. Pilot người vẫn chưa có phiên. Bảng cấp phép theo từng kho P/T còn trống.

@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "bkpussoft-pilot-reports"
+BASE = ROOT / "bkplussoft-pilot-reports"
 HERE = Path(__file__).resolve().parent
 TIMEOUT = 180
 
