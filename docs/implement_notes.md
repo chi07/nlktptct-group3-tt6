@@ -592,3 +592,15 @@ Mục này thay thế số liệu của các mô hình chạy cục bộ trướ
 - Đã đọc hai bản scan và cập nhật báo cáo, slide, bài ngắn theo các mục có ý kiến. Xem `docs/asis_data/confirmation_2026-12-15.md`.
 - TL-01 và TL-02 do nhóm lập từ nội dung công ty cung cấp. Các số liệu mâu thuẫn chưa được chốt. Mốc GitLab dẫn theo QA, chưa tính lại từ log.
 - E1–E5 có ý kiến thuận. Pilot người vẫn chưa có phiên. Bảng cấp phép theo từng kho P/T còn trống.
+
+## Gói gửi BKplusSoft (15/12/2026)
+
+`output/goi-gui-bkplussoft/` (và `.zip`): P0 pilot reviewer người chạy tại công ty, P0 phiếu EV-07, P1 baseline và C1/C2/PR-101–103. Script chấm và phân công giống bản khóa (SHA256SUMS). Công ty chỉ gửi lại JSON tổng hợp trong `GUI_LAI/`. Đã chạy thử đầu-cuối với dữ liệu giả ngoài kho rồi xóa. Chưa có dữ liệu thật.
+
+### Pilot tại BKplusSoft ngày 16/12/2026
+
+Bộ CSV thực nghiệm ghi 48 phiên hoàn thành, 4 reviewer và 12 PR Python, với 24 phiên mỗi nhánh. RQ1 đạt ngưỡng: giảm trung vị 30,1%, định vị đúng 48/56 ở A và 53/56 ở B khi tính cả lỗi công cụ. RQ2 rơi vào vùng bác bỏ theo giao thức: recall tăng 4,2 điểm phần trăm (18/24 lên 19/24), precision B là 19/22. RQ3 đạt ngưỡng trong mẫu: 2 quyết định đổi đúng, 0 đổi sai và 9 giữ nguyên trên 11 tiêu chí. Đồng thuận nhãn chuẩn là 25/30, κ = 0,71.
+
+Từ gốc kho, chạy `python3 bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/tinh_ket_qua.py` để tái tính. Đầu ra khớp JSON đã lưu trong `ket_qua/ket_qua_pilot.json`. Đối chiếu VLP §IV-C và §IV-D về truy vết và kiểm chứng. Script xác nhận mốc khóa oracle trước phiên theo CSV. Log gốc, mã nguồn và mốc khóa chưa được đối chiếu độc lập.
+
+Nghiệm thu ngày 16/12/2026: XeLaTeX biên dịch ba PDF. Bộ chấm 48 phiên tái lập JSON, 10 mã băm giao thức khớp, HTTP 200 ở / và /api/sample, 184 kiểm thử đạt và 1 bỏ qua. Kiểm tra cú pháp JavaScript đạt.

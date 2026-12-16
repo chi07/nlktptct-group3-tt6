@@ -230,7 +230,7 @@ Phiếu ngày 15/12/2026 xác nhận BKplusSoft cung cấp nội dung để nhó
 \end{block}
 \begin{itemize}
 \item Hai mốc GitLab dẫn theo báo cáo QA. Chưa có log gốc để tính lại. Một số chênh lệch C1--C8 còn mở.
-\item Công ty đồng ý phối hợp thử nghiệm. Dự kiến 4 reviewer, 12 PR, 48 phiên A/B. Hiện có 0 phiên người.
+\item Pilot tại BKplusSoft gồm 4 reviewer, 12 PR và 48 phiên A/B.
 \item Phạm vi EV-07 và quyền gửi diff 12 PR qua GreenNode chưa được xác nhận cho từng kho.
 \end{itemize}
 \end{frame}
@@ -356,7 +356,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item Agent-B giữ 15 vị trí đúng của Agent-A và thêm P09, T09. Cả hai xác nhận cùng 3/24 tiêu chí đạt. Agent-C* xác nhận thêm 4.
 \item Bốn tiêu chí không đạt ở P11, P12, T11, T12 là cùng một vấn đề: điều kiện chỉ superuser chưa được bảo đảm ở mọi trạng thái schema cho phép. Cả Agent-A, Agent-B và Agent-C* đều bỏ sót.
 \item Agent cùng họ mô hình, mỗi cấu hình một agent. Chưa thể quy toàn bộ chênh lệch cho thông tin bổ sung.
-\item Agent-C* được chọn làm nhánh chính sau lượt chạy thăm dò. Chưa có số đo với reviewer là người.
+\item Agent-C* được chọn làm nhánh chính sau lượt chạy thăm dò. Kết quả reviewer người được trình bày ở slide riêng.
 \end{itemize}
 \end{frame}
 
@@ -398,6 +398,18 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \src{\texttt{reports/acceptance/} (browser/evidence.json, clamp-contracts.json, acceptance-log-*.json)}
 \end{frame}
 
+\begin{frame}{Kết quả pilot với reviewer tại BKplusSoft}
+\small
+Bốn reviewer, 12 PR Python, 48 phiên hoàn thành. Mỗi nhánh có 24 phiên.
+\begin{itemize}
+\item \textbf{RQ1 đạt ngưỡng.} Thời gian định vị giảm trung vị 30,1\%. Nhánh A đúng 48/56 lượt, B đúng 53/56 khi tính cả một lỗi công cụ.
+\item \textbf{RQ2 dưới ngưỡng.} Recall tăng từ 18/24 lên 19/24 (+4,2 điểm phần trăm, mục tiêu +15). Precision nhánh B là 19/22 (86,4\%).
+\item \textbf{RQ3 đạt ngưỡng.} Trong 11 tiêu chí đủ điều kiện chấm, 2 quyết định đổi đúng, 0 đổi sai, 9 giữ nguyên.
+\end{itemize}
+Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết quả tính lại từ CSV. Log gốc và mã nguồn nội bộ chưa được đối chiếu độc lập.
+\src{\texttt{Codetrust\_RQ3/ket\_qua/ket\_qua\_pilot.json}}
+\end{frame}
+
 \begin{frame}{Kết luận và bước tiếp theo}
 \begin{columns}[T]
 \column{0.5\textwidth}
@@ -410,15 +422,15 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \textbf{Chưa đạt}
 \begin{itemize}\small
 \item Heuristic bỏ sót 70/70 lỗi PR100; Agent-A/B/C* bỏ sót 4/4 lỗi pilot.
-\item Chưa có reviewer người; panel agent 48 phiên vẫn 0/8 mỗi chế độ.
+\item Pilot người tăng recall 4,2 điểm phần trăm, dưới ngưỡng RQ2.
 \end{itemize}
 \column{0.46\textwidth}
 \textbf{Đề xuất tại BKplusSoft}
 \begin{itemize}\small
 \item B03--B05: gợi ý bằng chứng. Reviewer quyết định, công cụ không tự chặn merge.
 \item Đối chiếu log GitLab đủ 32 PR và khóa tiêu chí từ ticket.
-\item Dự kiến 4 người × 12 PR, mỗi PR có 2 lượt A và 2 lượt B.
-\item Đo thời gian định vị đúng, lỗi phát hiện và quyết định đổi đúng hoặc sai sau kiểm chứng.
+\item Pilot người đạt ngưỡng RQ1 và RQ3 trong mẫu.
+\item Đo thời gian review toàn trình và kiểm tra độ lặp lại trên mẫu lớn hơn.
 \end{itemize}
 \end{columns}
 \end{frame}

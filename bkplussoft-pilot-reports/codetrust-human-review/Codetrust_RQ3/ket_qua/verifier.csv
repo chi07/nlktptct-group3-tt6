@@ -1,0 +1,25 @@
+﻿session_id,pr_id,head_sha,criterion_id,verifier_status,domain,total,used,expected,actual,decision_before_check,decision_after_check,verifier_seconds
+RV-27-01,!1847,a7c43d6a7c9ec1087e828045951bdd251ad80cd2,AC-LIMIT,counterexample,0..12 x 0..12,10,12,0,-2,met,unmet,3
+RV-27-02,!1874,10ec3abba471c8197909e76ad8ba5ec821b8efc8,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,4
+RV-27-03,!1928,ba89e64561413da65fd1f9d96eab05cd192d432e,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,6
+RV-27-04,!1971,fc1e76c595dfc3bc1fd21054553b146b7b97f23c,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,5
+RV-27-05,!2014,4db0bfb84a2de1cd5700a8b37d3ac8b1f48a50ff,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,4
+RV-27-06,!2063,3d98f9f307c9f430f78914b7772071c0655d90c4,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,6
+RV-82-01,!1928,ba89e64561413da65fd1f9d96eab05cd192d432e,AC-LIMIT,not_run,,,,,,,,
+RV-82-02,!1971,fc1e76c595dfc3bc1fd21054553b146b7b97f23c,AC-LIMIT,not_run,,,,,,,,
+RV-82-03,!2014,4db0bfb84a2de1cd5700a8b37d3ac8b1f48a50ff,AC-LIMIT,not_run,,,,,,,,
+RV-82-04,!2063,3d98f9f307c9f430f78914b7772071c0655d90c4,AC-LIMIT,not_run,,,,,,,,
+RV-82-05,!1847,a7c43d6a7c9ec1087e828045951bdd251ad80cd2,AC-LIMIT,not_run,,,,,,,,
+RV-82-06,!1874,10ec3abba471c8197909e76ad8ba5ec821b8efc8,AC-LIMIT,not_run,,,,,,,,
+RV-64-07,!1861,1abed4793a00f6c3f8bf502197526bd32ed37529,AC-LIMIT,counterexample,0..12 x 0..12,4,7,0,-3,met,unmet,6
+RV-64-08,!1902,44c17976a0773d9413624c9f00e6e0898ac6fd72,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,5
+RV-64-09,!1949,5a401dfd415663436abda4b304ff949bd7672d95,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,4
+RV-64-10,!1996,85512a80d86ebc41c73689d2df2259f5ec386883,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,6
+RV-64-11,!2042,700c2d98b61ad8605184f9e95a7ca2c5f9471451,AC-LIMIT,no_counterexample_found,0..12 x 0..12,,,,,met,met,5
+RV-64-12,!2091,0b327f753fc6999ac285163ef52eef381483419f,AC-LIMIT,tool_error,,,,,,,,8
+RV-39-07,!1996,85512a80d86ebc41c73689d2df2259f5ec386883,AC-LIMIT,not_run,,,,,,,,
+RV-39-08,!2042,700c2d98b61ad8605184f9e95a7ca2c5f9471451,AC-LIMIT,not_run,,,,,,,,
+RV-39-09,!2091,0b327f753fc6999ac285163ef52eef381483419f,AC-LIMIT,not_run,,,,,,,,
+RV-39-10,!1861,1abed4793a00f6c3f8bf502197526bd32ed37529,AC-LIMIT,not_run,,,,,,,,
+RV-39-11,!1902,44c17976a0773d9413624c9f00e6e0898ac6fd72,AC-LIMIT,not_run,,,,,,,,
+RV-39-12,!1949,5a401dfd415663436abda4b304ff949bd7672d95,AC-LIMIT,not_run,,,,,,,,
