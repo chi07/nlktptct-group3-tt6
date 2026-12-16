@@ -1,1 +1,0 @@
-session_id,pr_id,head_sha,criterion_id,reviewer_id,mode,order,session_status,locate_seconds,review_seconds,verdict,evidence_path,evidence_line,context_requests,verifier_status,verifier_seconds,decision_before_check,decision_after_check,notes

@@ -25,3 +25,7 @@ htmlcov/
 !/output/latex/slides.tex
 /output/latex/paper.*
 !/output/latex/paper.tex
+
+# Local-only
+/.devin/
+/output/Feedback_Prof.docx

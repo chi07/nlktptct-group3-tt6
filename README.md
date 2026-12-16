@@ -37,7 +37,7 @@ Repo nhóm chứa ứng dụng. Mã minh họa nhiều tệp được duy trì t
 | [AGENTS.md](AGENTS.md), [CONTEXT.md](CONTEXT.md) | Hướng dẫn làm việc và trạng thái bàn giao |
 | [docs/](docs/) | Đặc tả, ghi chú triển khai, [ma trận truy vết](docs/traceability.md) và hướng dẫn tiểu luận |
 | [papers/](papers/) | Bài báo VLP và tài liệu nghiên cứu |
-| `reports/`, `assets/` | Kết quả thực nghiệm và tài sản minh họa khi phát sinh |
+| `reports/` | Kết quả thực nghiệm |
 | `codetrust/` | Máy chủ Python, pipeline VLP, giao diện, ca tái tạo và kiểm thử |
 | [Demo Python](https://github.com/chi07/codetrust-python-demo) | [So sánh nhánh demo với main](https://github.com/chi07/codetrust-python-demo/compare/main...codex%2Fpositive-total-validation?expand=1) |
 | [Demo TypeScript](https://github.com/chi07/codetrust-typescript-demo) | [So sánh nhánh demo với main](https://github.com/chi07/codetrust-typescript-demo/compare/main...codex%2Fpositive-total-validation?expand=1) |

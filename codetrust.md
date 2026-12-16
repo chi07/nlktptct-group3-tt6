@@ -28,7 +28,6 @@ Lớp đánh giá định lượng theo hướng thực chứng, với giả thu
 
 - [Tài liệu liên quan](docs/related_work.md).
 - [Benchmark PR100](reports/pr100/README.md) và [API held-out](reports/s06_results.md).
-- [Phiếu thực nghiệm BKplusSoft](docs/bkplussoft_pilot_template.md).
 - [Bản thảo bài báo](output/paper.pdf).
 
 ## Đối chiếu năm tiêu chí của phiếu đánh giá

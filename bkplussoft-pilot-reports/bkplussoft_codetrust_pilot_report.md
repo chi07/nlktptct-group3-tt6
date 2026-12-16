@@ -16,7 +16,7 @@ CodeTrust phân tích thành công **32/32 pull request**, với thời gian nh�
 
 > **Đánh giá khả thi kỹ thuật trên kho thử nghiệm, chưa phải pilot với reviewer là người.** 32 PR do Codex sinh theo yêu cầu, tiêu chí dựng lại từ tên PR. Có 96 lượt Agent-A/B/C* trên 32 PR và 28 tiêu chí đủ căn cứ để chấm theo oracle AI. Cả ba cấu hình bỏ sót bốn tiêu chí không đạt được xác định qua đối chiếu mã ở head SHA. CrossHair tạo phản ví dụ cho P11 và P12; xem mục "Kiểm chứng CrossHair".
 
-[Danh mục bằng chứng theo từng PR](codetrust-pilot-evidence/catalog.json) · [Mẫu pilot gốc](bkplussoft_pilot_template.md)
+[Danh mục bằng chứng theo từng PR](codetrust-pilot-evidence/catalog.json)
 
 ## Phạm vi và phê duyệt
 
@@ -58,7 +58,7 @@ Phạm vi đối chứng gồm **toàn bộ 32 PR hiện đang mở**, đã đ�
 
 A dùng quy trình hiện hành. B thêm CodeTrust cục bộ. C thêm CodeTrust với mô hình được duyệt. Phân công giữ cùng đầu vào và giới hạn 15 phút/PR. Các lượt phân tích tự động ở giai đoạn kỹ thuật được báo riêng với phiên reviewer.
 
-[Hướng dẫn reviewer](bkplussoft_codetrust_reviewer_guide.md) · [Phân công và tiêu chí dự kiến](codetrust-pilot-study/assignments.json) · [Bảng tổng hợp đối chứng](codetrust-pilot-study/score.json)
+[Phân công và tiêu chí dự kiến](codetrust-pilot-study/assignments.json) · [Bảng tổng hợp đối chứng](codetrust-pilot-study/score.json)
 
 ## Biểu mẫu dữ liệu
 
