@@ -27,3 +27,7 @@ git -C /tmp/codetrust-pr-review diff main origin/pr-006
 **RQ3.** Chọn 20 PR có tiêu chí ngưỡng số nguyên, gồm 10 biến thể lệch một đơn vị và 10 đối chứng. Từ tiêu chí chấp nhận lấy cùng mẫu hợp đồng `__return__ == (quantity >= minimum)`, nhập trực tiếp qua hàm verifier. Thao tác này đo checker trên hợp đồng có sẵn. Khả năng sinh hoặc xác nhận hợp đồng qua giao diện và lợi ích tăng thêm so với reviewer là các câu hỏi khác. Xem kết quả từng ca trong `crosshair.json`. Kết quả API theo phiên bản đến từ bộ held-out độc lập [S06](../s06_results.md).
 
 **Kết quả kiểm chứng.** CrossHair 0.0.113 tìm 10/10 phản ví dụ ở nhóm sai ngưỡng và trả `confirmed_all_paths` cho 10/10 đối chứng. Trung vị 0,14045 giây/lần trên máy đo. Ví dụ PR-006 cho `apply(1)` trả `False` trong khi yêu cầu chấp nhận từ 1. Kết luận áp dụng cho đầu vào được khai báo kiểu `int`, hợp đồng trong log và giới hạn 5 giây mỗi điều kiện, 60 giây thời gian tường. Máy ghi cô lập mạng và ghi file, chưa giới hạn bộ nhớ.
+
+## Phân tích ghép riêng từng dòng
+
+Chạy `python3 reports/pr100/matching.py` tại gốc để sinh `matching.json` từ local.json và oracle.json. Ghép tăng dần theo dòng trong cùng PR, yêu cầu và tệp. complete đếm PR phủ đủ chuẩn, exact_sets còn yêu cầu không có dự đoán thừa, none là không có cặp nào. Đây là phân tích bổ sung sau khi xem kết quả. Khớp chính xác vẫn là chỉ số chính.

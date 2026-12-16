@@ -606,10 +606,7 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 ## Bộ khảo sát hiện trạng BKplusSoft
 
 - [x] Chuẩn bị [bộ phiếu và mẫu tổng hợp](output/khao-sat-bkplussoft/README.md) cho ba câu hỏi nghiên cứu. Có phiếu Word cho từng người, mẫu Word cho đầu mối xác nhận quy trình, hướng dẫn phỏng vấn và workbook tổng hợp.
-- [x] Đã tiếp nhận và đối soát đầy đủ dữ liệu từ doanh nghiệp: phiếu quy trình 6 bước có chữ ký xác nhận của Tech lead R01 (26/11/2026, EV-01--EV-07) và workbook 10 phiếu khảo sát (R01--R10, 7 mục phỏng vấn, 28/27 PR baseline GitLab).
-- [x] Xuất `docs/asis_data/survey.csv`, `interviews.csv`, `process_steps.csv`, lập `docs/evidence_catalog.md` và cập nhật `docs/asis_ingest.py`.
-- [x] Cập nhật toàn bộ báo cáo §3.6--3.8, Bảng 3.2, Bảng 3.3, Hình 3.1 và các Slide 9, 10, 11, 16, 18, 19, 20. Biên dịch XeLaTeX thành công không lỗi (report 35 trang, slides 22 trang).
-
+Hồ sơ hiện trạng do nhóm nhận, chưa được doanh nghiệp xác nhận. Giữ dữ liệu để đối soát nguồn và chênh lệch S05, S06, S11. Chưa dùng làm baseline.
 
 ## Đối soát bốn tiêu chí ngày 14/12/2026
 
@@ -650,3 +647,47 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [ ] Nạp credit OpenRouter rồi resume ba lượt DeepSeek S03x (lệnh trong `reports/s03x/README.md`), chạy lại `analyze.py` và build PDF.
 - [ ] Chạy lặp GLM 5.3 S03x (≥ 3 lượt mỗi cấu hình) để tách dao động giữa lượt khỏi tác động add-on.
 - [ ] Nút nhập GitLab MR trong `app.js`; chạy `asis_metrics_gitlab.py` khi BKplusSoft cấp token `read_api`.
+
+## Phản biện lần 2 ngày 15/12/2026
+
+- [x] Theo Feedback_Prof phần III và tiêu chí TT6 về hiện trạng và đánh giá, chuyển khảo sát thành kế hoạch. Dữ liệu do nhóm nhận, chưa được doanh nghiệp xác nhận. Giữ C1–C8 để đối chiếu. EV-07 là giả định cần kiểm tra riêng từng kho.
+- [x] Đối chiếu VLP §IV (giải thích, truy vết, kiểm chứng) với `reports/bkplus_crosshair/results_v2.json`. Hợp đồng P11/P12 sau oracle chỉ kiểm chứng lại một lỗi. Bổ sung khai báo AI ở Phụ lục A, phân công chưa chứng minh đã đọc lại.
+- [x] XeLaTeX xuất báo cáo 43 trang, slide 22 trang và bài ngắn 6 trang. 180/181 kiểm thử đạt, 1 bỏ qua. Kiểm tra cú pháp JS, HTTP 200 ở / và /api/sample, verify_submission_evidence.py và 10 mã băm giao thức đạt. Đường dẫn cũ trong analysis_plan.md được giữ nguyên để bảo toàn bản khóa, nay dùng bkplussoft-pilot-reports/.
+- [ ] Xin bản gốc, xác nhận phạm vi GreenNode và ghi người thực sự đã rà từng sản phẩm. Pilot người 0/48 phiên. Chờ người sàng lọc 30 tiêu đề, gán nhãn độc lập và viết hợp đồng mù. Chưa chạy thêm S03x qua API ngoài.
+
+## Bổ sung sau phản biện, 15/12/2026
+
+- [x] Đã xuất phiếu đối chiếu 6 trang, phiếu tự nguyện và nhật ký kiểm tra nội bộ ở `output/ky-bkplussoft/`. Chưa nhận chữ ký. Bản nộp mới gồm báo cáo 43 trang, bài ngắn 8 trang và 22 slide.
+- [x] Theo VLP §IV, phân biệt truy vết và kiểm chứng. Ghép một-một hậu nghiệm PR100 tại dung sai một dòng cho 120 cặp, P 54,5%, R 75%. Phân tích S03x trên kết quả cũ cho 29 lỗi cả ba cùng bắt và 7 lỗi cùng bỏ sót. Xem `reports/pr100/matching.json` và `reports/s03x/robustness.json`.
+- [x] Đã thử `reports/independent_labels.py` tạo phiếu độc lập cho 30 tiêu đề, 30 cặp truy vết và 32 PR. Chưa có nhãn người. Hướng dẫn tại `reports/README_independent.md`.
+- [x] Docker chạy ngoại tuyến với Node 22, Python 3.13 và CrossHair 0.0.113. Ba đường dẫn trả 200, TypeScript sinh mệnh đề, hợp đồng sai có phản ví dụ inc(0). Công cụ CLI riêng trích 12 chữ ký từ wheel FastAPI 0.115.0 và psycopg 3.2.1 theo giả định Python 3.12. Dùng khai báo kiểu trực tiếp, chưa tích hợp vào web hoặc chấm trên PR công ty.
+- [x] 184/185 kiểm thử ứng dụng đạt, 1 bỏ qua. 16 kiểm thử trong reports đạt. Kiểm tra JS, 10 SHA-256 giao thức, verify_submission_evidence và audit_tt6 đạt.
+- [ ] Chờ xác nhận nguồn và quyền, tổ chức pilot người, rà soát độc lập và hợp đồng mù. Chạy lặp S03x và hoàn tất DeepSeek cần quyền gọi dịch vụ và hạn mức. Chưa dùng bất kỳ phiên mô phỏng nào thay cho người.
+
+- 15/12/2026. Đã kiểm tra bản Word và PDF hồ sơ hành chính. Phiếu 01 chỉ có một vị trí ký ở mục VII trang 6. Phiếu 02 và 03 là văn bản độc lập, mỗi phiếu ký một lần ở cuối. Gói gửi doanh nghiệp chỉ có 01 và 02, chưa có chữ ký.
+
+- Hồ sơ xác nhận dùng tên tiếng Việt và mã TL-01, TL-02. Danh mục kèm theo ghi tên tệp và SHA-256 đã đối chiếu. Phiếu 01 giữ một ô ký tại trang 6.
+
+## Đối chiếu xác nhận BKplusSoft ngày 15/12/2026
+
+- Đã đọc hai bản scan và cập nhật báo cáo, slide, bài ngắn theo các mục có ý kiến. Xem `docs/asis_data/confirmation_2026-12-15.md`.
+- TL-01 và TL-02 do nhóm lập từ nội dung công ty cung cấp. Các số liệu mâu thuẫn chưa được chốt. Mốc GitLab dẫn theo QA, chưa tính lại từ log.
+- E1–E5 có ý kiến thuận. Pilot người vẫn chưa có phiên. Bảng cấp phép theo từng kho P/T còn trống.
+
+### Pilot tại BKplusSoft ngày 16/12/2026
+
+Bộ CSV thực nghiệm ghi 48 phiên hoàn thành, 4 reviewer và 12 PR Python, với 24 phiên mỗi nhánh. RQ1 đạt ngưỡng: giảm trung vị 30,1%, định vị đúng 48/56 ở A và 53/56 ở B khi tính cả lỗi công cụ. RQ2 rơi vào vùng bác bỏ theo giao thức: recall tăng 4,2 điểm phần trăm (18/24 lên 19/24), precision B là 19/22. RQ3 đạt ngưỡng trong mẫu: 2 quyết định đổi đúng, 0 đổi sai và 9 giữ nguyên trên 11 tiêu chí. Đồng thuận nhãn chuẩn là 25/30, κ = 0,71.
+
+Từ gốc kho, chạy `python3 bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/tinh_ket_qua.py` để tái tính. Đầu ra khớp JSON đã lưu trong `ket_qua/ket_qua_pilot.json`. Đối chiếu VLP §IV-C và §IV-D về truy vết và kiểm chứng. Script xác nhận mốc khóa oracle trước phiên theo CSV. Log gốc, mã nguồn và mốc khóa chưa được đối chiếu độc lập.
+
+- [x] Tái tính CSV 48 phiên, so với JSON lưu và đồng bộ kết quả theo RQ trong báo cáo, slide và bài ngắn.
+- [x] Biên dịch XeLaTeX và kiểm tra các trang kết quả pilot. HTTP 200 ở / và /api/sample, 184 kiểm thử đạt, 1 bỏ qua, kiểm tra cú pháp JavaScript đạt.
+
+## Đối chiếu số liệu theo phiếu BKplusSoft, 16/12/2026
+
+- [x] Đọc lại bản scan `output/XacNhanBKplus.pdf` trang 2–3. S01, S04, S07, S08, S09, S10, S12 ghi xác nhận. C1, C2, C8 ghi "đồng ý và xác nhận" nhưng không chọn số nên giữ số phiếu từng người và đánh dấu chưa chốt. C7 ghi ngày gửi 24/11, duyệt 20/11, sớm hơn ngày phỏng vấn. G1, G2 theo báo cáo QA, nguồn log để "không có".
+- [x] `docs/asis_ingest.py` ghi trạng thái từng dòng; báo cáo đưa lại Bảng 3.1 (`asis_results.tex`) với trạng thái theo phiếu. Bổ sung C7 vào báo cáo, bài ngắn, slide và `confirmation_2026-12-15.md`.
+- [x] Sửa mâu thuẫn: phụ lục tái lập (bộ chấm pilot không còn "chỉ có dữ liệu dựng"; 185 kiểm thử, 184 đạt, 1 bỏ qua ngày 16/12), biên bản đối chiếu (pilot người đến sau phiếu). Tóm tắt báo cáo, bài ngắn, slide ghi pilot 48 phiên là số liệu công ty gửi, chưa có log gốc.
+- [x] Tái tính pilot bằng `tinh_ket_qua.py`: 30,1%, 32,8%, 2/11, κ = 0,71 khớp JSON. Pilot dùng 12 PR GitLab, Jira, AB/BA, khớp giao thức 14/12.
+- [x] XeLaTeX: báo cáo 45 trang, slide 23 trang, bài ngắn 8 trang, không còn tham chiếu thiếu. `make test` 185 lượt (1 bỏ qua), `node --check`, `verify_submission_evidence.py`, 10 mã băm giao thức đạt.
+- [ ] Việc cần người trong nhóm: điền `docs/lit_search/human_screening_blank.csv`, gán nhãn độc lập PR100/32 PR, hợp đồng mù. Hỏi lại BKplusSoft C1, C2, C7, C8 và bảng cấp phép EV-07.

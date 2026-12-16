@@ -1,0 +1,119 @@
+{
+  "rq1_drop_reviewer": {
+    "RV-27": 0.31626506024096385,
+    "RV-64": 0.2857142857142857,
+    "RV-39": 0.31626506024096385,
+    "RV-82": 0.2857142857142857
+  },
+  "rq2_recall_drop_family": {
+    "Giới hạn số dư": {
+      "A": 0.8,
+      "B": 0.75
+    },
+    "Công thức số dư": {
+      "A": 0.375,
+      "B": 0.875
+    },
+    "Đơn vị hiển thị": {
+      "A": 0.85,
+      "B": 0.8
+    }
+  },
+  "session_status": {
+    "complete": 48
+  },
+  "pending_criteria": 2,
+  "oracle_agreement": {
+    "total": 30,
+    "agreed": 25,
+    "labeler_1": {
+      "unmet": 12,
+      "met": 15,
+      "pending": 3
+    },
+    "labeler_2": {
+      "pending": 3,
+      "met": 16,
+      "unmet": 11
+    },
+    "observed": 0.8333333333333334,
+    "expected": 0.42333333333333334,
+    "cohen_kappa": 0.7109826589595376
+  },
+  "criterion_counts": {
+    "A": {
+      "started": 60,
+      "eligible": 56,
+      "pending_oracle_attempts": 4,
+      "tool_errors": 0,
+      "located": 48,
+      "tp": 18,
+      "fp": 6,
+      "fn": 6,
+      "tn": 25,
+      "abstain": 1,
+      "location_accuracy": 0.8571428571428571,
+      "accuracy_with_errors": 0.8571428571428571,
+      "precision": 0.75,
+      "recall": 0.75
+    },
+    "B": {
+      "started": 60,
+      "eligible": 56,
+      "pending_oracle_attempts": 4,
+      "tool_errors": 1,
+      "located": 53,
+      "tp": 19,
+      "fp": 3,
+      "fn": 5,
+      "tn": 27,
+      "abstain": 2,
+      "location_accuracy": 0.9636363636363636,
+      "accuracy_with_errors": 0.9464285714285714,
+      "precision": 0.8636363636363636,
+      "recall": 0.7916666666666666
+    }
+  },
+  "rq1_reduction": {
+    "by_reviewer": {
+      "RV-27": 0.2857142857142857,
+      "RV-64": 0.31626506024096385,
+      "RV-39": 0.15254237288135594,
+      "RV-82": 0.3400673400673401
+    },
+    "median": 0.3009896729776248
+  },
+  "rq1_penalized": {
+    "by_reviewer": {
+      "RV-27": 0.3633217993079585,
+      "RV-64": 0.31626506024096385,
+      "RV-39": 0.2537313432835821,
+      "RV-82": 0.3400673400673401
+    },
+    "median": 0.328166200154152
+  },
+  "rq2_paired_prs": 9,
+  "rq2_mean_recall_delta": 0.0,
+  "rq3_status": {
+    "counterexample": 2,
+    "no_counterexample_found": 9,
+    "tool_error": 1
+  },
+  "verifier_status_all_b": {
+    "counterexample": 2,
+    "no_counterexample_found": 9,
+    "not_run": 12,
+    "tool_error": 1
+  },
+  "rq3_incomplete_pairs": 0,
+  "rq3_turns": {
+    "corrected": 2,
+    "unchanged": 9
+  },
+  "rq3_distinct": {
+    "corrected": 2,
+    "unchanged": 9
+  },
+  "rq3_n": 11,
+  "rq3_minimum_sample_met": true
+}

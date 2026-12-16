@@ -13,8 +13,8 @@ t, m = pr["trace"], pr["mismatch"]
 def sums(f):
     pk = json.load(open(ROOT / f))["per_kind"]; return [sum(v[x] for v in pk.values()) for x in ("tp", "fp", "fn")]
 gl, ga = sums("reports/benchmark_llm_glm-5.3.json"), sums("reports/benchmark_llm_glm-5.3_addons.json")
-o = json.load(open(ROOT / "bkpussoft-pilot-reports/codetrust-ai-comparison/oracle-scores.json"))["modes"]
-H = ROOT / "bkpussoft-pilot-reports/codetrust-ai-comparison"
+o = json.load(open(ROOT / "bkplussoft-pilot-reports/codetrust-ai-comparison/oracle-scores.json"))["modes"]
+H = ROOT / "bkplussoft-pilot-reports/codetrust-ai-comparison"
 r1 = {x["pr"]: x["status"] for x in json.load(open(H / "oracle-r1.json"))}
 r2 = {x["pr"]: x["status"] for x in json.load(open(H / "oracle-r2.json"))}
 keys = sorted(r1); n = len(keys); agree = sum(r1[k] == r2[k] for k in keys)

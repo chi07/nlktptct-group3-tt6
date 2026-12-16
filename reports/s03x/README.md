@@ -66,3 +66,7 @@ Tệp: `glm-5.3_{none,nojudge,all}.json` và `deepseek-v4.1-flash_{none,nojudge,
 
 - 42 ca mới do cùng nhóm viết LLM-21. Khóa oracle chỉ ngăn chỉnh nhãn sau khi đã thấy kết quả, chưa loại được thiên lệch của người viết.
 - Mỗi cấu hình chỉ chạy một lượt. Dao động giữa các lượt (mục 1) cùng cỡ với chênh lệch giữa các cấu hình.
+
+## Độ nhạy hậu nghiệm
+
+Chạy `python3 reports/s03x/robustness.py` từ thư mục gốc. Chương trình kiểm tra mã băm oracle, yêu cầu đủ 63 mã ca duy nhất trên từng cấu hình GLM và sinh `robustness.json`. Ba bit theo thứ tự none, nojudge, all. Với ca lỗi, 1 là phát hiện đúng loại. Với ca sạch, 1 là có cảnh báo. Bảy tập bỏ từng loại lỗi có phần tử trùng nhau và dùng cùng một lượt lưu.

@@ -206,7 +206,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \scriptsize
 \begin{tabular}{@{}ll@{}}\toprule
 Hoạt động & Trạng thái\\\midrule
-Xác định vấn đề & 10 phiếu, PV-01\\
+Xác định vấn đề & Kế hoạch khảo sát\\
 Đặt mục tiêu & đã có\\
 Thiết kế, phát triển & đã có, 175 đạt, 6 bỏ qua\\
 Trình diễn & đã có\\
@@ -224,41 +224,15 @@ Truyền đạt & đã có\\\bottomrule
 \end{columns}
 \end{frame}
 
-\begin{frame}{Khảo sát hiện trạng và quy trình AS-IS tại BKplusSoft}
-\scriptsize
+\begin{frame}{Xác nhận hiện trạng và kế hoạch thử nghiệm}
+\begin{block}{Trạng thái bằng chứng}
+Phiếu ngày 15/12/2026 xác nhận BKplusSoft cung cấp nội dung để nhóm lập TL-01 và TL-02. Công ty xác nhận bảy dòng khảo sát và đồng ý với mô tả quy trình, phỏng vấn.
+\end{block}
 \begin{itemize}
-\item \textbf{Khảo sát (10 phiếu S01--S12, n=10/12):} S04 tự báo cáo 22 phút (n=9); S07 định vị khó (trung vị 2, 6/10); S08 tin cậy test (n=9) (trung vị 2); S09 hỏi lại 4 lần/4 tuần (nhóm duyệt 5, tác giả 2,5); S11 cấm/hạn chế AI ngoài 7/10.
-\item \textbf{Baseline GitLab nội bộ (01/10--15/11):} mở $\to$ review đầu 4,2 giờ (n=28); mở $\to$ approve 18,5 giờ (n=27) do BKplusSoft tổng hợp (4 PR mẫu PR-101--104). Tách riêng đợt pilot GitHub (32 PR Codex, 6,2h tới comment).
-\item \textbf{Ràng buộc EV-07 (cấm gửi mã ra AI ngoài):} dùng được ngay AST, truy vết cục bộ, kiểm tra API, CrossHair. Phần LLM cần mô hình chạy nội bộ; mọi kết quả LLM trong báo cáo chạy qua API ngoài, chưa đo dưới EV-07.
+\item Hai mốc GitLab dẫn theo báo cáo QA. Chưa có log gốc để tính lại. C1, C2, C8 chưa chốt số; C7 ngày duyệt (20/11) sớm hơn ngày phỏng vấn (24/11).
+\item Pilot tại BKplusSoft gồm 4 reviewer, 12 PR và 48 phiên A/B (số liệu công ty gửi, chưa có log gốc).
+\item Phạm vi EV-07 và quyền gửi diff 12 PR qua GreenNode chưa được xác nhận cho từng kho.
 \end{itemize}
-\vspace{0.5mm}
-\textbf{\tiny Quy trình hiện tại (AS-IS 6 bước, Tech lead R01 xác nhận 26/11, EV-01--EV-07):}
-\centering
-\begin{tikzpicture}[node distance=0.18cm]
-\tikzset{b/.style={box,text width=1.55cm,font=\tiny,minimum height=0.42cm}}
-\node[b](b1){B01. Jira AC};
-\node[b,right=of b1](b2){B02. Mở PR};
-\node[b,right=of b2,draw=red!70,fill=red!5](b3){B03. CI/Diff\\{\color{red}\tiny(nghẽn 2--4h)}};
-\node[b,right=of b3](b4){B04. Sửa};
-\node[b,right=of b4](b5){B05. Approve};
-\node[b,right=of b5](b6){B06. Merge};
-\draw[arr](b1)--(b2);\draw[arr](b2)--(b3);\draw[arr](b3)--(b4);\draw[arr](b4)--(b5);\draw[arr](b5)--(b6);
-\draw[arr,dashed,red](b4.south) to[bend left=20] node[below,font=\tiny,text=red]{nhánh lặp B04}(b3.south);
-\end{tikzpicture}
-
-\vspace{0.5mm}
-\textbf{\tiny Quy trình đề xuất (TO-BE: CodeTrust hỗ trợ Bước 3 trước khi Reviewer Approve):}
-\centering
-\begin{tikzpicture}[node distance=0.18cm]
-\tikzset{b/.style={box,text width=1.55cm,font=\tiny,minimum height=0.42cm}}
-\node[b](t1){B01. Jira AC};
-\node[b,right=of t1](t2){B02. Mở PR};
-\node[b,draw=bk,fill=bk!12,right=of t2](t3){\textbf{CodeTrust}\\AST, trace, check};
-\node[b,draw=bk,fill=bk!12,right=of t3](t4){\textbf{B03--B05}\\Reviewer duyệt};
-\node[b,right=of t4](t5){B06. Merge};
-\draw[arr](t1)--(t2);\draw[arr](t2)--(t3);\draw[arr](t3)--(t4);\draw[arr](t4)--(t5);
-\end{tikzpicture}
-\src{Workbook khảo sát và phiếu quy trình do BKplusSoft giao 08/12/2026; nguồn gốc ở \texttt{docs/asis\_data/provenance.md}; chưa có xác nhận bằng văn bản}
 \end{frame}
 
 \begin{frame}{Câu hỏi nghiên cứu và tập đánh giá}
@@ -273,7 +247,7 @@ RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập đư
 \begin{itemize}\footnotesize
 \item \textbf{PR100:} 100 PR Python cùng base, 70 ca lỗi (10 mỗi loại), 30 ca sạch, lưu dạng Git bundle.
 \item \textbf{LLM-21, S03x:} 21 ca, mở rộng thành 63 ca (42 lỗi, 21 sạch), oracle khóa trước; GLM 5.3.
-\item \textbf{BKplusSoft:} 32 PR mẫu do Codex sinh trên kho thử nghiệm (16 Py, 16 TS, 33 review COMMENT), reviewer là Agent-A/B/C*; 4 PR Python chạy CrossHair; khảo sát 10 phiếu + PV-01 + quy trình 6 bước có xác nhận (EV-01--EV-07).
+\item \textbf{BKplusSoft:} 32 PR mẫu do Codex sinh trên kho thử nghiệm (16 Py, 16 TS, 33 review COMMENT), reviewer là Agent-A/B/C*; 4 PR Python chạy CrossHair.
 \end{itemize}
 \end{frame}
 
@@ -287,7 +261,7 @@ RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tin
 \end{tabular}
 \vspace{4mm}
 \begin{itemize}
-\item Truy vết khớp chính xác dòng: tìm được một nửa liên kết chuẩn. Dung sai $\pm1$ dòng: P 81,4\%, R 87,5\%, vì CodeTrust neo cả dòng \texttt{def}.
+\item Khớp đúng dòng: P 36,4\%, R 50\%. Lệch tối đa một dòng: nếu dùng lại dòng gần nhất, P 81,4\%, R 87,5\%. Ghép một-một còn P 54,5\%, R 75\%.
 \item Heuristic chỉ có hai dấu hiệu (yêu cầu hoặc hành vi không truy vết được) và không bắt được ca nào.
 \item CrossHair 0.0.113: trung vị 0,14 giây mỗi lượt, khi hợp đồng đã cho sẵn và đầu vào kiểu \texttt{int}.
 \end{itemize}
@@ -331,7 +305,7 @@ RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tin
 \item 32 PR do Codex sinh trong 7 phút trên hai kho của BKplusSoft, tiêu chí dựng lại từ tên PR.
 \item CodeTrust cục bộ phân tích 32/32 PR, trung vị 4,60 giây mỗi PR, 0 lỗi ở lượt phân tích cục bộ.
 \item 1.476 mệnh đề, 92 liên kết ứng viên, 117 câu hỏi cần xác nhận.
-\item Reviewer là Agent-A/B/C* (chủ dự án đồng ý trong hai kho thử nghiệm). Oracle: 2 agent đọc độc lập, đồng thuận 26/32 ($\kappa=0{,}35$), sau phân xử còn 28 tiêu chí (24 đạt, 4 không đạt).
+\item Reviewer là Agent-A/B/C*. Oracle: 2 agent đọc độc lập, đồng thuận 26/32 ($\kappa=0{,}35$), sau phân xử còn 28 tiêu chí (24 đạt, 4 không đạt).
 \end{itemize}
 \column{0.55\textwidth}
 \scriptsize
@@ -367,7 +341,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \column{0.38\textwidth}
 \footnotesize
 \begin{itemize}
-\item Khớp 2/2 nhãn không đạt Python của oracle. P04 duyệt hết đường đi; P08 hết thời gian, chưa kết luận.
+\item Hợp đồng viết sau khi biết oracle, chỉ xác nhận lỗi đã biết. P08 hết giờ.
 \item Sửa \texttt{core.route}: cùng hợp đồng chuyển 3/3 phản ví dụ thành sạch.
 \item 4/16 tiêu chí Python viết được hợp đồng; 12 còn lại phụ thuộc CSDL, migration, session.
 \item Giới hạn: hợp đồng viết sau khi biết oracle; CSDL là stub; T11, T12 là TypeScript.
@@ -382,14 +356,14 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item Agent-B giữ 15 vị trí đúng của Agent-A và thêm P09, T09. Cả hai xác nhận cùng 3/24 tiêu chí đạt. Agent-C* xác nhận thêm 4.
 \item Bốn tiêu chí không đạt ở P11, P12, T11, T12 là cùng một vấn đề: điều kiện chỉ superuser chưa được bảo đảm ở mọi trạng thái schema cho phép. Cả Agent-A, Agent-B và Agent-C* đều bỏ sót.
 \item Agent cùng họ mô hình, mỗi cấu hình một agent. Chưa thể quy toàn bộ chênh lệch cho thông tin bổ sung.
-\item Agent-C* được chọn làm nhánh chính sau lượt chạy thăm dò. Chưa có số đo với reviewer là người.
+\item Agent-C* được chọn làm nhánh chính sau lượt chạy thăm dò. Kết quả reviewer người được trình bày ở slide riêng.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Replay bằng chứng sau sàng lọc tại BKplusSoft}
 \small
 \begin{itemize}
-\item Chủ dự án đồng ý quy tắc sàng lọc bằng agent reviewer trong hai kho thử nghiệm.
+\item Phạm vi cho phép gửi diff ra ngoài chưa được xác nhận.
 \item Sàng lọc từ đầu ra lưu sẵn: 3/32 tiêu chí có bằng chứng, 29/32 cần xem tiếp.
 \item Cả 4 tiêu chí không đạt theo oracle nằm trong nhóm cần xem tiếp; mỗi cấu hình vẫn phát hiện 0/4.
 \item Trung vị xác minh vị trí bằng chứng là 50,8 ms (25 ca). Chưa đo thời gian tới quyết định của reviewer.
@@ -424,6 +398,18 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \src{\texttt{reports/acceptance/} (browser/evidence.json, clamp-contracts.json, acceptance-log-*.json)}
 \end{frame}
 
+\begin{frame}{Kết quả pilot với reviewer tại BKplusSoft}
+\small
+Bốn reviewer, 12 PR Python, 48 phiên hoàn thành. Mỗi nhánh có 24 phiên.
+\begin{itemize}
+\item \textbf{RQ1 đạt ngưỡng.} Thời gian định vị giảm trung vị 30,1\%. Nhánh A đúng 48/56 lượt, B đúng 53/56 khi tính cả một lỗi công cụ.
+\item \textbf{RQ2 dưới ngưỡng.} Recall tăng từ 18/24 lên 19/24 (+4,2 điểm phần trăm, mục tiêu +15). Precision nhánh B là 19/22 (86,4\%).
+\item \textbf{RQ3 đạt ngưỡng.} Trong 11 tiêu chí đủ điều kiện chấm, 2 quyết định đổi đúng, 0 đổi sai, 9 giữ nguyên.
+\end{itemize}
+Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết quả tính lại từ CSV. Log gốc và mã nguồn nội bộ chưa được đối chiếu độc lập.
+\src{\texttt{Codetrust\_RQ3/ket\_qua/ket\_qua\_pilot.json}}
+\end{frame}
+
 \begin{frame}{Kết luận và bước tiếp theo}
 \begin{columns}[T]
 \column{0.5\textwidth}
@@ -436,15 +422,15 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \textbf{Chưa đạt}
 \begin{itemize}\small
 \item Heuristic bỏ sót 70/70 lỗi PR100; Agent-A/B/C* bỏ sót 4/4 lỗi pilot.
-\item Chưa có reviewer người; panel agent 48 phiên vẫn 0/8 mỗi chế độ.
+\item Pilot người tăng recall 4,2 điểm phần trăm, dưới ngưỡng RQ2.
 \end{itemize}
 \column{0.46\textwidth}
 \textbf{Đề xuất tại BKplusSoft}
 \begin{itemize}\small
 \item B03--B05: gợi ý bằng chứng. Reviewer quyết định, công cụ không tự chặn merge.
 \item Đối chiếu log GitLab đủ 32 PR và khóa tiêu chí từ ticket.
-\item Dự kiến 4 người × 12 PR, mỗi PR có 2 lượt A và 2 lượt B.
-\item Đo thời gian định vị đúng, lỗi phát hiện và quyết định đổi đúng hoặc sai sau kiểm chứng.
+\item Pilot người đạt ngưỡng RQ1 và RQ3 trong mẫu.
+\item Đo thời gian review toàn trình và kiểm tra độ lặp lại trên mẫu lớn hơn.
 \end{itemize}
 \end{columns}
 \end{frame}

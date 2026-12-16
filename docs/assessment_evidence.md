@@ -4,7 +4,7 @@ Phạm vi ngày 08/12/2026 gồm tài liệu, khảo sát hiện trạng từ d�
 
 ## Hiện trạng quan sát được
 
-Từ `bkpussoft-pilot-reports/codetrust-pilot-evidence/catalog.json`, lấy toàn bộ 32 bản ghi, không loại dòng. Cửa sổ tạo PR là 09:41:56–09:48:35 ngày 08/12/2026 (UTC+7). Đây là một đợt tạo mẫu trên hai kho API. Trung vị kích thước là 23 dòng thêm cộng xóa và 2 tệp mỗi PR. Tại thời điểm thu thập, 32/32 PR mở, 0/32 có thời điểm merge trong catalog.
+Từ `bkplussoft-pilot-reports/codetrust-pilot-evidence/catalog.json`, lấy toàn bộ 32 bản ghi, không loại dòng. Cửa sổ tạo PR là 09:41:56–09:48:35 ngày 08/12/2026 (UTC+7). Đây là một đợt tạo mẫu trên hai kho API. Trung vị kích thước là 23 dòng thêm cộng xóa và 2 tệp mỗi PR. Tại thời điểm thu thập, 32/32 PR mở, 0/32 có thời điểm merge trong catalog.
 
 | Kho | Số PR | Trung vị dòng thay đổi | Trung vị số tệp |
 |---|---:|---:|---:|
