@@ -1,0 +1,282 @@
+{
+ "query": "\"LLM-generated code\" AND (validation OR verification)",
+ "ieee_total": 31,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/vl/hcc60511.2024.00015",
+   "Developer Behaviors in Validating and Repairing LLM-Generated Code Using IDE and Eye Tracking",
+   2024,
+   79,
+   "IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC)"
+  ],
+  [
+   "https://doi.org/10.1109/icsme64153.2025.00043",
+   "A Taxonomy of Inefficiencies in LLM-Generated Python Code",
+   2025,
+   52,
+   "IEEE International Conference on Software Maintenance (ICSM)"
+  ],
+  [
+   "https://doi.org/10.1109/icsme64153.2025.00109",
+   "LLMLOOP: Improving LLM-Generated Code and Tests Through Automated Iterative Feedback Loops",
+   2025,
+   46,
+   "IEEE International Conference on Software Maintenance (ICSM)"
+  ],
+  [
+   "https://doi.org/10.1109/re59067.2024.00038",
+   "Code Gradients: Towards Automated Traceability of LLM-Generated Code",
+   2024,
+   33,
+   "IEEE International Requirements Engineering Conference (RE)"
+  ],
+  [
+   "https://doi.org/10.1109/vl-hcc57772.2023.00017",
+   "COLDECO: An End User Spreadsheet Inspection Tool for AI-Generated Code",
+   2023,
+   27,
+   "IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC)"
+  ],
+  [
+   "https://doi.org/10.1109/compsac65507.2025.00178",
+   "Enhancing LLM-Based Code Generation with Complexity Metrics: A Feedback-Driven Approach",
+   2025,
+   18,
+   "IEEE Annual International Computer Software and Applications Conference (COMPSAC)"
+  ],
+  [
+   "https://doi.org/10.1145/3744916.3773187",
+   "TraceCoder: A Trace-Driven Multi-Agent Framework for Automated Debugging of LLM-Generated Code",
+   2026,
+   15,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/saner-c67878.2026.00042",
+   "Persistent Human Feedback, LLMs, and Static Analyzers for Secure Code Generation and Vulnerability Detection",
+   2026,
+   14,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering - Companion (SANER-C)"
+  ],
+  [
+   "https://doi.org/10.1109/vl/hcc60511.2024.00051",
+   "Towards Effective Validation and Integration of LLM-Generated Code",
+   2024,
+   13,
+   "IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC)"
+  ],
+  [
+   "https://doi.org/10.1109/ispras64596.2024.10899123",
+   "LLM-based Interactive Code Generation: Empirical Evaluation",
+   2024,
+   7,
+   "Ivannikov ISPRAS Open Conference (ISPRAS)"
+  ],
+  [
+   "https://doi.org/10.1109/icstw60967.2024.00018",
+   "“No Free Lunch” when using Large Language Models to Verify Self-Generated Programs",
+   2024,
+   4,
+   "IEEE International Conference on Software Testing, Verification and Validation Workshops (ICSTW)"
+  ],
+  [
+   "https://doi.org/10.1109/cac63892.2024.10864579",
+   "Task Planning for Dual-Arm Robot Empowered by Large Language Model",
+   2024,
+   3,
+   "China Automation Congress (CAC)"
+  ],
+  [
+   "https://doi.org/10.1109/icst69053.2026.00075",
+   "Do Language Models Prefer Vulnerable Code? A Probabilistic Study of Insecure Code Preference",
+   2026,
+   2,
+   "IEEE International Conference on Software Testing, Verification and Validation (ICST)"
+  ],
+  [
+   "https://doi.org/10.1109/issatk69667.2026.11566869",
+   "Security-Related Code Hallucinations in Large Language Models: A Systematic Literature Review",
+   2026,
+   2,
+   "International Symposium of Systems, Advanced Technologies and Knowledge (ISSATK)"
+  ],
+  [
+   "https://doi.org/10.1145/3786582.3786809",
+   "Automatic Validation of LLM-Generated Code with Prompt Paraphrasing",
+   2026,
+   2,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/iccvw69036.2025.00191",
+   "Robust Scenario Mining Assisted by Multimodal Semantics",
+   2025,
+   2,
+   "IEEE International Conference on Computer Vision Workshops"
+  ],
+  [
+   "https://doi.org/10.1109/pdp66500.2025.00011",
+   "Deploy, but verify: Analysing LLM Generated Code Safety",
+   2025,
+   2,
+   "Euromicro International Conference on Parallel, Distributed and Network-Based Processing (PDP)"
+  ],
+  [
+   "https://doi.org/10.1109/aece67531.2025.11386596",
+   "Security Risks in AI-Generated Code: A Comparative Analysis of Industry and Academic Benchmarks",
+   2025,
+   1,
+   "International Conference on Advancement in Electronics & Communication Engineering (AECE)"
+  ],
+  [
+   "https://doi.org/10.1109/smc58881.2025.11343558",
+   "SPRoC: Semantics-Preserving Mutations for Robustness Evaluation of Code Generation Large Language Models",
+   2025,
+   1,
+   "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics"
+  ],
+  [
+   "https://doi.org/10.1109/fie68827.2026.11807607",
+   "Special Session: Preparing Students to Verify AI-Generated Code: A Collaborative Exploration for Introduction to Programming Educators",
+   2026,
+   0,
+   "IEEE Frontiers in Education Conference (FIE)"
+  ],
+  [
+   "https://doi.org/10.1109/rusautocon69876.2026.11707467",
+   "Rule Conflict Detection in LLM-Generated Content Using Lightweight Dependency Graphs with Neural-Symbolic KB Governance",
+   2026,
+   0,
+   "International Russian Automation Conference (RusAutoCon)"
+  ],
+  [
+   "https://doi.org/10.1109/iccnea70678.2026.11722236",
+   "O-GGOFuzzer: A Program-Aware Hybrid Fuzzer for LLM-Generated Python Code",
+   2026,
+   0,
+   "International Conference on Computer Network, Electronic and Automation (ICCNEA)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2026.3725731",
+   "SCG-Agent: A Scheduler-Driven Code Generation Framework With Multi-Checker",
+   2026,
+   0,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/iri69576.2026.00034",
+   "Cross-Cutting Security Analysis of LLM-Generated Code via Metamorphic Testing and Association Rule Mining",
+   2026,
+   0,
+   "IEEE International Conference on Information Reuse and Integration (IRI)"
+  ],
+  [
+   "https://doi.org/10.1109/ijcnn69854.2026.11728474",
+   "DeepDebateCoder: Meta-Policy Modeling and Few-Shot Anchored Asymmetric Debate for Reliable Code Generation",
+   2026,
+   0,
+   "International Joint Conference on Neural Networks (IJCNN)"
+  ]
+ ],
+ "acm_total": 14,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3663529.3663839",
+   "Automated Unit Test Improvement using Large Language Models at Meta",
+   2024,
+   354,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3654777.3676374",
+   "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization",
+   2024,
+   132,
+   "ACM Symposium on User Interface Software and Technology (UIST)"
+  ],
+  [
+   "https://doi.org/10.1145/3704905",
+   "Automated Program Refinement: Guide and Verify Code Large Language Model with Refinement Calculus",
+   2025,
+   59,
+   "Proceedings of the ACM on Programming Languages"
+  ],
+  [
+   "https://doi.org/10.1145/3664646.3664772",
+   "Chain of Targeted Verification Questions to Improve the Reliability of Code Generated by LLMs",
+   2024,
+   19,
+   "ACM International Conference on AI-Powered Software (AIware)"
+  ],
+  [
+   "https://doi.org/10.1145/3756681.3756987",
+   "On Simulation-Guided LLM-based Code Generation for Safe Autonomous Driving Software",
+   2025,
+   15,
+   "International Conference on Evaluation and Assessment in Software Engineering (EASE)"
+  ],
+  [
+   "https://doi.org/10.1145/3793252",
+   "Clean Code, Better Models: Enhancing LLM Performance with Smell-Cleaned Dataset",
+   2026,
+   12,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3759425.3763383",
+   "Programming Language Techniques for Bridging LLM Code Generation Semantic Gaps",
+   2025,
+   5,
+   "ACM SIGPLAN International Workshop on Language Models and Programming Languages (LMPL)"
+  ],
+  [
+   "https://doi.org/10.1145/3716368.3735300",
+   "PREFACE - A Reinforcement Learning Framework for Code Verification via LLM Prompt Repair",
+   2025,
+   4,
+   "ACM Great Lakes Symposium on VLSI (GLSVLSI)"
+  ],
+  [
+   "https://doi.org/10.1145/3770762.3772605",
+   "LLM-Based Explainable Detection of LLM-Generated Code in Python Programming Courses",
+   2026,
+   3,
+   "ACM Technical Symposium on Computer Science Education (SIGCSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3805760.3814892",
+   "Using Mutation-Analysis to Examine an LLM's Ability to Summarize Code",
+   2026,
+   2,
+   "ACM International Conference on AI-Powered Software (AIware)"
+  ],
+  [
+   "https://doi.org/10.1145/3641555.3705212",
+   "Leveraging LLM for Detecting and Explaining LLM-generated Code in Python Programming Courses",
+   2025,
+   2,
+   "ACM Technical Symposium on Computer Science Education (SIGCSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3830398.3830552",
+   "Codetations: Rich, Granular, and Maintainable Annotations for Evolving Code",
+   2026,
+   0,
+   "ACM Symposium on User Interface Software and Technology (UIST)"
+  ],
+  [
+   "https://doi.org/10.1145/3774895.3812194",
+   "Enhance Performance Tuning via LLM-guided Search Templates",
+   2026,
+   0,
+   "International Conference on Supercomputing"
+  ],
+  [
+   "https://doi.org/10.1145/3803437.3804900",
+   "Evaluating and Improving the Quality of LLM-Generated Code",
+   2026,
+   0,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ]
+ ]
+}

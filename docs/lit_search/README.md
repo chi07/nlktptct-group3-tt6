@@ -38,7 +38,7 @@ Lý do loại chính: ngoài miền phần mềm (y tế, sinh thái, phần c�
 
 - Một người sàng lọc tiêu đề; chưa có người thứ hai kiểm tra độc lập. Có lượt agent trên 30 tiêu đề, xem phần dưới.
 - Chỉ đọc 25 kết quả đầu mỗi truy vấn; phần còn lại của 2.140 bản ghi chưa được xem.
-- Chưa tìm trên IEEE Xplore, ACM DL, Scopus do cần quyền truy cập thư viện.
+- Chưa tìm trực tiếp trên IEEE Xplore, ACM DL, Scopus do cần quyền truy cập thư viện. Lượt ba (16/12) lọc bản ghi IEEE và ACM trong OpenAlex, xem cuối tệp.
 
 ## Phiếu sàng lọc độc lập
 
@@ -85,3 +85,17 @@ Chạy: `python3 search.py Q10 Q11`. Lệnh chỉ thay dòng Q10, Q11 trong `cou
 - Tổng hợp cuối: 36 công trình lượt một + 5 = **41 công trình**.
 - Người sàng lọc: agent Claude, đọc tiêu đề rồi tóm tắt của 3 bài mới để xác nhận. Chưa có lượt người thứ hai cho Q10–Q11.
 - Kiểm toán: `python3 reports/verify_submission_evidence.py` (khóa `round2_q10_q11`).
+
+## Lượt ba: bản ghi do IEEE và ACM xuất bản (16/12/2026)
+
+Phản biện lần 2 nêu thiếu IEEE Xplore, ACM DL và Scopus. Nhóm không có quyền thư viện cho ba giao diện này. Lượt ba chạy lại nguyên văn Q1–Q11 trên OpenAlex với bộ lọc nhà xuất bản (`primary_location.source.publisher_lineage`): IEEE `P4310319808`, ACM `P4310319798`, từ 2013, xếp theo số trích dẫn. Đây là chỉ mục OpenAlex của hai nhà xuất bản, không thay được việc tìm trực tiếp trên IEEE Xplore, ACM DL hay Scopus.
+
+Chạy: `python3 search_venues.py`. Kết quả: `counts_venues.csv`, `raw/venue_Q*.json`, `venue_new_candidates.csv`.
+
+- Nhận diện 385 bản ghi (IEEE 257, ACM 128). Các bản ghi này là tập con của kết quả OpenAlex ở hai lượt trước nên không cộng vào tổng 2.249.
+- Lấy 25 đầu mỗi truy vấn và nhà xuất bản: 259. Trong đó 161 tiêu đề chưa nằm trong 25 kết quả đầu của hai lượt trước, vì ở đó chúng xếp sau các bản ghi nhiều trích dẫn hơn.
+- Sàng lọc tiêu đề 161 mục theo tiêu chí (a)–(g): giữ 30. Đọc tóm tắt 30 mục (`venue_abstracts.json`): giữ 7, loại 23. Phiếu: `venue_screening.csv`.
+- Giữ: `nloutlines`, `tufanoexp`, `aireviewactions`, `contextcrbench` (review), `irllmtlr`, `hgtrtracer` (truy vết), `lamda` (dùng sai API).
+- Tổng hợp cuối: 41 + 7 = **48 công trình**.
+- Người sàng lọc: agent Devin, một lượt. Chưa có người đối soát. Mô tả trong báo cáo chỉ dùng số liệu có trong tóm tắt.
+- Kiểm toán: `python3 reports/verify_submission_evidence.py` (khóa `round3_ieee_acm`).

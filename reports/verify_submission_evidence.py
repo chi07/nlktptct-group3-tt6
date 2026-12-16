@@ -44,7 +44,26 @@ def literature_counts():
     for row in included:
         if row["source"] == "database-q10q11":
             assert normalized_title(row["title"]) in second_titles, row["key"]
+    # Round 3 (16/12/2026): Q1-Q11 restricted to IEEE and ACM records in OpenAlex.
+    venue = [read(LITERATURE / "raw" / f"venue_Q{number}.json") for number in range(1, 12)]
+    venue_hits = [item for record in venue for source in ("ieee_top", "acm_top") for item in record[source]]
+    venue_titles = {normalized_title(item[1]) for item in venue_hits}
+    with (LITERATURE / "venue_screening.csv").open(newline="") as sheet:
+        venue_screening = list(csv.DictReader(sheet))
+    venue_kept = {row["key"] for row in venue_screening if row["abstract_decision"] == "include"}
+    for row in included:
+        if row["source"] == "database-venue":
+            assert normalized_title(row["title"]) in venue_titles, row["key"]
+            assert row["key"] in venue_kept, row["key"]
+    assert venue_kept == {row["key"] for row in included if row["source"] == "database-venue"}
     return {
+        "round3_ieee_acm": {
+            "reported_hits_by_query": sum(row["ieee_total"] + row["acm_total"] for row in venue),
+            "saved_hits": len(venue_hits),
+            "new_vs_rounds_1_2": len(venue_screening),
+            "kept_after_title": sum(row["title_decision"] == "include" for row in venue_screening),
+            "kept_after_abstract": len(venue_kept),
+        },
         "reported_hits_by_query": sum(row["openalex_total"] + row["arxiv_total"] for row in files),
         "saved_hits": len(hits),
         "unique_normalized_titles": len(deduplicated),

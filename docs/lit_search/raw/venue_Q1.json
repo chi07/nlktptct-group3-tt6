@@ -1,0 +1,23 @@
+{
+ "query": "\"requirements clarification\" AND \"code generation\"",
+ "ieee_total": 1,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/ccet66260.2025.11199679",
+   "Debate, Verify, and Debug: A Multi-Agent Planning Framework for Reliable Code Generation",
+   2025,
+   1,
+   "IEEE International Conference on Computer and Communication Engineering Technology (CCET)"
+  ]
+ ],
+ "acm_total": 1,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3660810",
+   "ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification",
+   2024,
+   296,
+   "Proceedings of the ACM on Software Engineering"
+  ]
+ ]
+}

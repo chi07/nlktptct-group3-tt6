@@ -1,0 +1,156 @@
+{
+ "query": "(\"AI pair programmer\" OR \"coding assistant\") AND (experiment OR \"field study\")",
+ "ieee_total": 10,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/access.2024.3486365",
+   "Assessing GitHub Copilot in Solidity Development: Capabilities, Testing, and Bug Fixing",
+   2024,
+   16,
+   "IEEE Access"
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00124",
+   "An Exploratory Study of ML Sketches and Visual Code Assistants",
+   2025,
+   8,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/icsme58944.2024.00029",
+   "Deep Learning-Based Code Completion: On the Impact on Performance of Contextual Information",
+   2024,
+   5,
+   "IEEE International Conference on Software Maintenance (ICSM)"
+  ],
+  [
+   "https://doi.org/10.1109/icac57685.2022.10025171",
+   "Voice Enabled Intelligent Programming Assistant",
+   2022,
+   4,
+   "International Conference on Advancements in Computing (ICAC)"
+  ],
+  [
+   "https://doi.org/10.1145/3774748.3795658",
+   "Exploring Prompts as Mixed Requirements and Solutions Artifacts",
+   2026,
+   2,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/svcc65277.2025.11133629",
+   "Artificially Insecure: Examining GitHub Copilot’s AI-based Vulnerability Prevention System",
+   2025,
+   2,
+   "Silicon Valley Cybersecurity Conference (SVCC)"
+  ],
+  [
+   "https://doi.org/10.1109/fie61694.2024.10893165",
+   "A Systematic Evaluation of Code-generating Chatbots for Use in Undergraduate Computer Science Education",
+   2024,
+   2,
+   "IEEE Frontiers in Education Conference (FIE)"
+  ],
+  [
+   "https://doi.org/10.1109/noms69089.2026.11668251",
+   "Transforma: Accelerating Industrial Control Software: LLM-Based ST Code Generation Pipeline",
+   2026,
+   1,
+   "IEEE/IFIP Network Operations and Management Symposium (NOMS)"
+  ],
+  [
+   "https://doi.org/10.1109/cste69562.2026.11649800",
+   "Research on the Application of AI Code Assistants in Java Programming Courses",
+   2026,
+   0,
+   "International Conference on Computer Science and Technologies in Education (CSTE)"
+  ],
+  [
+   "https://doi.org/10.1109/acdsa67686.2026.11468147",
+   "JavaTutor: An Integrated Large Language Model Tutoring Platform for Learning Java",
+   2026,
+   0,
+   "International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA)"
+  ]
+ ],
+ "acm_total": 11,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3696630.3728549",
+   "Alibaba LingmaAgent: Improving Automated Issue Resolution via Comprehensive Repository Exploration",
+   2025,
+   168,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3702652.3744219",
+   "The Effects of GitHub Copilot on Computing Students' Programming Effectiveness, Efficiency, and Processes in Brownfield Coding Tasks",
+   2025,
+   101,
+   "ACM Conference on International Computing Education Research (ICER)"
+  ],
+  [
+   "https://doi.org/10.1145/3643795.3648392",
+   "Enhancing LLM-Based Coding Tools through Native Integration of IDE-Derived Static Context",
+   2024,
+   44,
+   "International Workshop on Large Language Models for Code (LLM4Code)"
+  ],
+  [
+   "https://doi.org/10.1145/3695868",
+   "Building a Coding Assistant via the Retrieval-Augmented Language Model",
+   2025,
+   28,
+   "ACM Transactions on Information Systems"
+  ],
+  [
+   "https://doi.org/10.1145/3702980",
+   "Trained without My Consent: Detecting Code Inclusion in Language Models Trained on Code",
+   2025,
+   22,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3742413.3789148",
+   "Developer Interaction Patterns with Proactive AI: A Five-Day Field Study",
+   2026,
+   16,
+   "ACM International Conference on Intelligent User Interfaces (IUI)"
+  ],
+  [
+   "https://doi.org/10.1145/3742413.3789121",
+   "Whose Code Is It? How AI Autonomy Reshapes Ownership, Responsibility, and Disclosure in AI-Assisted Programming",
+   2026,
+   11,
+   "ACM International Conference on Intelligent User Interfaces (IUI)"
+  ],
+  [
+   "https://doi.org/10.1145/3847122",
+   "Developers’ Experience with Generative AI Beyond Productivity Assessment – Insights from an Empirical Mixed-Methods Field Study",
+   2026,
+   8,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3815572.3815751",
+   "CelloAI: Leveraging Large Language Models for HPC Software Development in High Energy Physics",
+   2026,
+   7,
+   "Platform for Advanced Scientific Computing Conference (PASC)"
+  ],
+  [
+   "https://doi.org/10.1145/3805760.3814912",
+   "Co-located Tests, Better AI Code: How Test Syntax Structure Affects Foundation Model Code Generation",
+   2026,
+   0,
+   "ACM International Conference on AI-Powered Software (AIware)"
+  ],
+  [
+   "https://doi.org/10.1145/3803437.3804903",
+   "Scaling Code Assistants Without Retraining with Model Merging: Capability Fusion & Sustainable Adaptation",
+   2026,
+   0,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ]
+ ]
+}

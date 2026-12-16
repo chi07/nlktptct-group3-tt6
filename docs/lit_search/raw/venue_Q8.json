@@ -1,0 +1,310 @@
+{
+ "query": "\"API misuse\" AND detection",
+ "ieee_total": 35,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/dasc.2014.22",
+   "Modelling Analysis and Auto-detection of Cryptographic Misuse in Android Applications",
+   2014,
+   88,
+   "IEEE Intl Conf on Dependable, Autonomic and Secure Computing, Intl Conf on Pervasive Intelligence and Computing, Intl Conf on Cloud and Big Data Computing, Intl Conf on Cyber Science and Technology Congress (DASC/PiCom/CBDCom/CyberSciTech)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2022.3150302",
+   "Automatic Detection of Java Cryptographic API Misuses: Are We There Yet?",
+   2022,
+   66,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/secdev.2019.00017",
+   "CryptoAPI-Bench: A Comprehensive Benchmark on Java Cryptographic API Misuses",
+   2019,
+   65,
+   "IEEE Cybersecurity Development (SecDev)"
+  ],
+  [
+   "https://doi.org/10.1109/sp46214.2022.9833582",
+   "Why Crypto-detectors Fail: A Systematic Evaluation of Cryptographic Misuse Detection Techniques",
+   2022,
+   59,
+   "IEEE Symposium on Security and Privacy (S&P)"
+  ],
+  [
+   "https://doi.org/10.1109/compsac.2019.00012",
+   "An Empirical Study on API-Misuse Bugs in Open-Source C Programs",
+   2019,
+   45,
+   "IEEE Annual International Computer Software and Applications Conference (COMPSAC)"
+  ],
+  [
+   "https://doi.org/10.1109/sp40001.2021.00090",
+   "ARBITRAR: User-Guided API Misuse Detection",
+   2021,
+   42,
+   "IEEE Symposium on Security and Privacy (S&P)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2021.3067156",
+   "Evaluating Automatic Program Repair Capabilities to Repair API Misuses",
+   2021,
+   41,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3597503.3639177",
+   "Demystifying and Detecting Misuses of Deep Learning APIs",
+   2024,
+   40,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/icst49551.2021.00034",
+   "A Large-scale Study on API Misuses in the Wild",
+   2021,
+   40,
+   "IEEE International Conference on Software Testing, Verification and Validation (ICST)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2021.3069978",
+   "Active Learning of Discriminative Subgraph Patterns for API Misuse Detection",
+   2021,
+   36,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2024.3377182",
+   "Methods and Benchmark for Detecting Cryptographic API Misuses in Python",
+   2024,
+   18,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2023.3301660",
+   "Runtime Verification of Crypto APIs: An Empirical Study",
+   2023,
+   16,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/icse48619.2023.00032",
+   "APICAD: Augmenting API Misuse Detection through Specifications from Code and Documents",
+   2023,
+   15,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/saner53432.2022.00085",
+   "FUM - A Framework for API Usage constraint and Misuse Classification",
+   2022,
+   15,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ],
+  [
+   "https://doi.org/10.1109/icsa51549.2021.00021",
+   "ArCode: Facilitating the Use of Application Frameworks to Implement Tactics and Patterns",
+   2021,
+   12,
+   "IEEE International Conference on Software Architecture (ICSA)"
+  ],
+  [
+   "https://doi.org/10.1109/tase49443.2020.00029",
+   "Analyzing Cryptographic API Usages for Android Applications Using HMM and N-Gram",
+   2020,
+   10,
+   "International Symposium on Theoretical Aspects of Software Engineering (TASE)"
+  ],
+  [
+   "https://doi.org/10.1109/apsec53868.2021.00024",
+   "Mining API Constraints from Library and Client to Detect API Misuses",
+   2021,
+   9,
+   "Asia-Pacific Software Engineering Conference (APSEC)"
+  ],
+  [
+   "https://doi.org/10.1109/compsac51774.2021.00165",
+   "FireBugs: Finding and Repairing Cryptography API Misuses in Mobile Applications",
+   2021,
+   8,
+   "IEEE Annual International Computer Software and Applications Conference (COMPSAC)"
+  ],
+  [
+   "https://doi.org/10.1109/icws55610.2022.00046",
+   "MisuseHint: A Service for API Misuse Detection Based on Building Knowledge Graph from Documentation and Codebase",
+   2022,
+   6,
+   "IEEE International Conference on Web Services (ICWS)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2021.3093246",
+   "Assisting Example-Based API Misuse Detection via Complementary Artificial Examples",
+   2021,
+   6,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3639478.3643080",
+   "Poirot: Deep Learning for API Misuse Detection",
+   2024,
+   5,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/qrs57517.2022.00100",
+   "API Misuse Detection Method Based on Transformer",
+   2022,
+   5,
+   "IEEE International Conference on Software Quality, Reliability and Security (QRS)"
+  ],
+  [
+   "https://doi.org/10.1109/tnse.2026.3653678",
+   "DroneTest-Copilot: LLM-Powered Automated Detection and Repair of Flaws in Drone Autotest Suites",
+   2026,
+   4,
+   "IEEE Transactions on Network Science and Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/eurosp60621.2024.00045",
+   "MtdScout: Complementing the Identification of Insecure Methods in Android Apps via Source-to-Bytecode Signature Generation and Tree-based Layered Search",
+   2024,
+   4,
+   "IEEE European Symposium on Security and Privacy"
+  ],
+  [
+   "https://doi.org/10.1109/apsec60848.2023.00017",
+   "Do App Developers Follow the Android Official Data Security Guidelines? An Empirical Measurement on App Data Security",
+   2023,
+   3,
+   "Asia-Pacific Software Engineering Conference (APSEC)"
+  ]
+ ],
+ "acm_total": 18,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3319535.3345659",
+   "CryptoGuard: High Precision Detection of Cryptographic Vulnerabilities in Massive-sized Java Projects",
+   2019,
+   216,
+   "ACM SIGSAC Conference on Computer and Communications Security (CCS)"
+  ],
+  [
+   "https://doi.org/10.1145/3735968",
+   "Detecting Misuse of Security APIs: A Systematic Review",
+   2025,
+   49,
+   "ACM Computing Surveys"
+  ],
+  [
+   "https://doi.org/10.1145/3372297.3423360",
+   "RTFM! Automatic Assumption Discovery and Verification Derivation from Library Document for API Misuse Detection",
+   2020,
+   46,
+   "ACM SIGSAC Conference on Computer and Communications Security (CCS)"
+  ],
+  [
+   "https://doi.org/10.1145/3293882.3330552",
+   "Effective and efficient API misuse detection via exception propagation and search-based testing",
+   2019,
+   42,
+   "ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)"
+  ],
+  [
+   "https://doi.org/10.1145/3728875",
+   "Beyond Static Pattern Matching? Rethinking Automatic Cryptographic API Misuse Detection in the Era of LLMs",
+   2025,
+   26,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3658644.3690276",
+   "Gopher: High-Precision and Deep-Dive Detection of Cryptographic API Misuse in the Go Ecosystem",
+   2024,
+   9,
+   "ACM SIGSAC Conference on Computer and Communications Security (CCS)"
+  ],
+  [
+   "https://doi.org/10.1145/3650212.3652112",
+   "API Misuse Detection via Probabilistic Graphical Model",
+   2024,
+   8,
+   "ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)"
+  ],
+  [
+   "https://doi.org/10.1145/3629526.3645033",
+   "An Adaptive Logging System (ALS): Enhancing Software Logging with Reinforcement Learning Techniques",
+   2024,
+   5,
+   "ACM/SPEC International Conference on Performance Engineering (ICPE)"
+  ],
+  [
+   "https://doi.org/10.1109/cascon66301.2025.00025",
+   "Can We Trust the AI Pair Programmer? Copilot for API Misuse Detection and Correction",
+   2025,
+   3,
+   "IEEE International Conference on Collaborative Advances in Software and Computing (CASCON)"
+  ],
+  [
+   "https://doi.org/10.1145/3319535.3363252",
+   "Poster: Deployment-quality and Accessible Solutions for Cryptography Code Development",
+   2019,
+   3,
+   "ACM SIGSAC Conference on Computer and Communications Security (CCS)"
+  ],
+  [
+   "https://doi.org/10.1145/3374664.3379537",
+   "A Comprehensive Benchmark on Java Cryptographic API Misuses",
+   2020,
+   2,
+   "ACM Conference on Data and Application Security and Privacy (CODASPY)"
+  ],
+  [
+   "https://doi.org/10.1145/3837764",
+   "LAMDA: Leveraging Large Language Models for Better API Misuse Detection via Multi-Agent Collaboration",
+   2026,
+   1,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1109/cascon66301.2025.00083",
+   "Detecting and Fixing API Misuses of Data Science Libraries Using Large Language Models",
+   2025,
+   1,
+   "IEEE International Conference on Collaborative Advances in Software and Computing (CASCON)"
+  ],
+  [
+   "https://doi.org/10.1145/3567512.3567526",
+   "jGuard: Programming Misuse-Resilient APIs",
+   2022,
+   1,
+   "ACM SIGPLAN International Conference on Software Language Engineering (SLE)"
+  ],
+  [
+   "https://doi.org/10.1145/3374664.3379536",
+   "Deployment-quality and Accessible Solutions for Cryptography Code Development",
+   2020,
+   1,
+   "ACM Conference on Data and Application Security and Privacy (CODASPY)"
+  ],
+  [
+   "https://doi.org/10.1145/3844691.3844710",
+   "Summary of the Fourth International Workshop on Software Vulnerability Management (SVM 2026)",
+   2026,
+   0,
+   "ACM SIGSOFT Software Engineering Notes"
+  ],
+  [
+   "https://doi.org/10.1145/3779208.3807487",
+   "CCA-Droid: Context-Aware Cryptographic API Misuse Detection in Android Apps",
+   2026,
+   0,
+   "ACM Asia Conference on Computer and Communications Security (ASIA CCS)"
+  ],
+  [
+   "https://doi.org/10.1145/3779208.3785384",
+   "SysDiver: Lightweight and Fast Static Analysis for Windows Kernel Drivers",
+   2026,
+   0,
+   "ACM Asia Conference on Computer and Communications Security (ASIA CCS)"
+  ]
+ ]
+}

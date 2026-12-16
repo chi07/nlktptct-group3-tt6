@@ -1,0 +1,177 @@
+{
+ "query": "(\"hybrid program analysis\" OR \"static and dynamic analysis\") AND (LLM OR \"large language model\")",
+ "ieee_total": 17,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/sp61157.2025.00117",
+   "On the (In)Security of LLM App Stores",
+   2025,
+   49,
+   "IEEE Symposium on Security and Privacy (S&P)"
+  ],
+  [
+   "https://doi.org/10.1109/infocomwkshps61880.2024.10620804",
+   "LLM-CloudSec: Large Language Model Empowered Automatic and Deep Vulnerability Analysis for Intelligent Clouds",
+   2024,
+   29,
+   "IEEE Conference on Computer Communications Workshops (INFOCOM WKSHPS)"
+  ],
+  [
+   "https://doi.org/10.1109/cars67163.2025.11337923",
+   "Hybrid Fuzzing with LLM-Guided Input Mutation and Semantic Feedback",
+   2025,
+   25,
+   "Cyber Awareness and Research Symposium (CARS)"
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00238",
+   "Dockerfile Flakiness: Characterization and Repair",
+   2025,
+   17,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2025.3640641",
+   "Advancing LLM-Generated Code Reliability: A Hybrid Approach for Hallucination Detection",
+   2025,
+   10,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/itc-egypt66095.2025.11186635",
+   "Unlocking LLM Security: Automated Penetration Testing and Source Code Review Based on Vulnerability Analysis and NLP",
+   2025,
+   9,
+   "International Telecommunications Conference (ITC-Egypt)"
+  ],
+  [
+   "https://doi.org/10.1109/icipcn67432.2026.11438709",
+   "Enhancing DevSecOps with Generative AI for Secure Code Review and Threat Modeling",
+   2026,
+   7,
+   "International Conference on Image Processing and Capsule Networks (ICIPCN)"
+  ],
+  [
+   "https://doi.org/10.1109/access.2026.3681295",
+   "Jailbreak-Free LLM-Assisted Malware Generation: An Empirical and Conceptual Analysis",
+   2026,
+   4,
+   "IEEE Access"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2026.3659630",
+   "CosFormer: A Code Semantic-Aware Transformer for Vulnerability Detection",
+   2026,
+   2,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3744916.3773158",
+   "LLM-based API Argument Completion with Knowledge-Augmented Prompts",
+   2026,
+   1,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/tps-isa67132.2025.00081",
+   "Machine Learning-Based Frameworks for Malware Detection with SHAP Explainability",
+   2025,
+   1,
+   "IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS-ISA)"
+  ],
+  [
+   "https://doi.org/10.1109/svcc65277.2025.11133627",
+   "Demo: Dynamic Defense Deployment with LLM-assissted Client-side Fuzzing in Web Applications",
+   2025,
+   1,
+   "Silicon Valley Cybersecurity Conference (SVCC)"
+  ],
+  [
+   "https://doi.org/10.1109/dasc71891.2026.00010",
+   "Automated Zero-Day Vulnerability Detection and Patching via Prompt-Optimized Language Models",
+   2026,
+   0,
+   "IEEE Intl Conf on Dependable, Autonomic and Secure Computing, Intl Conf on Pervasive Intelligence and Computing, Intl Conf on Cloud and Big Data Computing, Intl Conf on Cyber Science and Technology Congress (DASC/PiCom/CBDCom/CyberSciTech)"
+  ],
+  [
+   "https://doi.org/10.1109/icsme67971.2026.00076",
+   "Q-Spire: Quantum Code Smell Detection and LLM-Assisted Remediation in VS Code",
+   2026,
+   0,
+   "IEEE International Conference on Software Maintenance (ICSM)"
+  ],
+  [
+   "https://doi.org/10.1109/cicn70047.2026.11594236",
+   "Closing the Loop: Code Generation and Intelligent Debugging with Large Language Models",
+   2026,
+   0,
+   "International Conference on Computational Intelligence and Communication Networks (CICN)"
+  ],
+  [
+   "https://doi.org/10.1109/icbase70763.2026.11619436",
+   "Advancing Cryptographic Implementation Security through Expert-Driven CoT-RAG Architecture",
+   2026,
+   0,
+   "International Conference on Big Data & Artificial Intelligence & Software Engineering (ICBASE)"
+  ],
+  [
+   "https://doi.org/10.1109/trustcom66490.2025.00283",
+   "Review of Defect Detection Techniques for Power Information Systems",
+   2025,
+   0,
+   "IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)"
+  ]
+ ],
+ "acm_total": 7,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3769082",
+   "LLMs in Software Security: A Survey of Vulnerability Detection Techniques and Insights",
+   2025,
+   261,
+   "ACM Computing Surveys"
+  ],
+  [
+   "https://doi.org/10.1145/3830454.3846775",
+   "Comment and Control: Hijacking Agentic Workflows via Context-Grounded Evolution",
+   2026,
+   2,
+   "ACM SIGSAC Conference on Computer and Communications Security (CCS)"
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3731466",
+   "Securing Language Models Against Vulnerability Encoding",
+   2025,
+   2,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3847352.3848121",
+   "Plug 'n' Pray: Agentic LLM-based Detection of Potential Log File Exposures in Third-Party Content Management System Plugins",
+   2026,
+   0,
+   "ACM Workshop on Artificial Intelligence and Security (AISec)"
+  ],
+  [
+   "https://doi.org/10.1145/3842203.3844584",
+   "Agentic Framework for Automated Security Analysis in Multi-User Extended Reality",
+   2026,
+   0,
+   "Workshop on Enhancing Security, Privacy, and Trust in Extended Reality"
+  ],
+  [
+   "https://doi.org/10.1145/3832288",
+   "AsyncLeakBench: A Curated Benchmark of Asynchronous Resource Leaks in Open-Source Java Projects",
+   2026,
+   0,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3834680.3834692",
+   "Generative Reasoning vs. Conventional Analysis: How Well Do LLMs Detect Data Races in Concurrent Programs?",
+   2026,
+   0,
+   "Asia-Pacific Symposium on Internetware"
+  ]
+ ]
+}

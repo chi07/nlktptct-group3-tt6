@@ -1,0 +1,85 @@
+{
+ "rq1_reduction_by_reviewer": {
+  "RV-27": 0.2857,
+  "RV-64": 0.3163,
+  "RV-39": 0.1525,
+  "RV-82": 0.3401
+ },
+ "rq1_reduction_range": [
+  0.1525,
+  0.3401
+ ],
+ "rq1_sign_test_positive_n_p": [
+  4,
+  4,
+  0.125
+ ],
+ "rq1_location_A": [
+  48,
+  56,
+  0.8571,
+  0.7426,
+  0.9258
+ ],
+ "rq1_location_B_with_tool_error": [
+  53,
+  56,
+  0.9464,
+  0.8539,
+  0.9816
+ ],
+ "rq1_location_diff_B_minus_A": [
+  0.0893,
+  -0.0259,
+  0.2091
+ ],
+ "rq2_recall_A": [
+  18,
+  24,
+  0.75,
+  0.551,
+  0.88
+ ],
+ "rq2_recall_B": [
+  19,
+  24,
+  0.7917,
+  0.5953,
+  0.9076
+ ],
+ "rq2_recall_diff_B_minus_A": [
+  0.0417,
+  -0.1938,
+  0.272
+ ],
+ "rq2_precision_A": [
+  18,
+  24,
+  0.75,
+  0.551,
+  0.88
+ ],
+ "rq2_precision_B": [
+  19,
+  22,
+  0.8636,
+  0.6667,
+  0.9525
+ ],
+ "rq2_one_decision_in_points": 4.17,
+ "rq3_corrected": [
+  2,
+  11,
+  0.1818,
+  0.0514,
+  0.477
+ ],
+ "rq3_worsened": [
+  0,
+  11,
+  0.0,
+  0,
+  0.2588
+ ],
+ "note": "Các lượt chấm lồng trong 4 reviewer và 12 PR nên không độc lập; khoảng tin cậy chỉ mang tính mô tả."
+}

@@ -65,7 +65,7 @@ CrossHair: \texttt{apply(1)} trả \texttt{False}, trong khi yêu cầu chấp n
 \node[p,below=of a](b){Top 25 mỗi truy vấn/nguồn: 417};
 \node[p,below=of b](c){Bỏ trùng: 352};
 \node[p,below=of c](d){Giữ sau sàng lọc tiêu đề: 28 (5 từ Q10--Q11)};
-\node[p,draw=bk,fill=bk!8,below=of d](e){+5 trích dẫn ngược, +8 sàng lọc hai = 41; Q11 tìm lại 2 bài GV giao};
+\node[p,draw=bk,fill=bk!8,below=of d](e){+5 trích dẫn ngược, +8 sàng lọc hai, +7 lượt IEEE/ACM (161 tiêu đề mới) = 48};
 \draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);
 \end{tikzpicture}
 \column{0.65\textwidth}
@@ -407,6 +407,8 @@ Bốn reviewer, 12 PR Python, 48 phiên hoàn thành. Mỗi nhánh có 24 phiên
 \item \textbf{RQ3 đạt ngưỡng.} Trong 11 tiêu chí đủ điều kiện chấm, 2 quyết định đổi đúng, 0 đổi sai, 9 giữ nguyên.
 \end{itemize}
 Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết quả tính lại từ CSV. Log gốc và mã nguồn nội bộ chưa được đối chiếu độc lập.
+
+{\footnotesize Mức chắc chắn: bốn reviewer giảm 15,3--34,0\% (một người dưới 20\%), kiểm định dấu $p=0{,}125$. Hiệu recall +4,2 điểm, khoảng Newcombe $[-19{,}4;\,27{,}2]$. Định vị nhanh hơn không kéo theo phát hiện thêm lỗi, phù hợp thí nghiệm 29 lập trình viên của Tufano và cộng sự.}
 \src{\texttt{Codetrust\_RQ3/ket\_qua/ket\_qua\_pilot.json}}
 \end{frame}
 

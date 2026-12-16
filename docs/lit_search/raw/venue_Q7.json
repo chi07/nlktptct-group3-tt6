@@ -1,0 +1,30 @@
+{
+ "query": "\"symbolic execution\" AND Python AND (contract OR property)",
+ "ieee_total": 1,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/synasc.2013.81",
+   "Specifying Languages and Verifying Programs with K",
+   2013,
+   5,
+   "International Symposium on Symbolic and Numeric Algorithms for Scientific Computing (SYNASC)"
+  ]
+ ],
+ "acm_total": 2,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3611643.3616363",
+   "Program Repair Guided by Datalog-Defined Static Analysis",
+   2023,
+   32,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3803437.3806427",
+   "SpecPylot: Python Specification Generation with Large Language Models",
+   2026,
+   3,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ]
+ ]
+}

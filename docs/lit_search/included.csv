@@ -40,3 +40,10 @@ sdhd,Advancing LLM-Generated Code Reliability: A Hybrid Approach for Hallucinati
 soliditymig,Don’t Just Translate: Verify - LLM-Guided Solidity Migration with Semantic Guarantees,LLM sinh mã + kiểm chứng phản ví dụ,database-q10q11
 hytri,HyTri: Hybrid Triage of CI Failures via LLM Guided Semantic Reasoning and Change Attribution,"Phân tích lai, lỗi CI (giảng viên giao, tìm lại qua Q11)",database-q10q11
 toolguided,Tool-Guided Retrieval-Augmented Repair for Securing LLM-Generated C Code,"Phân tích lai, sửa mã (giảng viên giao, tìm lại qua Q11)",database-q10q11
+nloutlines,Natural Language Outlines for Code: Literate Programming in the LLM Era,"Literate programming với LLM, ca review mã",database-venue
+tufanoexp,Deep Learning-based Code Reviews: A Paradigm Shift or a Double-Edged Sword?,Thí nghiệm có đối chứng về review có hỗ trợ tự động,database-venue
+aireviewactions,Does AI Code Review Lead to Code Changes? A Case Study of GitHub Actions,Tác động của công cụ review AI trên GitHub,database-venue
+irllmtlr,A Hybrid Approach Combining Information Retrieval and Large Language Models for Traceability Link Recovery,Truy vết yêu cầu–mã lai IR và LLM,database-venue
+hgtrtracer,HGTRTracer: Advancing Requirements-Code Traceability with LLM-Augmented Attribution Reasoning and Heterogeneous Graph Transformer,Truy vết yêu cầu–mã có lý do liên kết,database-venue
+lamda,LAMDA: Leveraging Large Language Models for Better API Misuse Detection via Multi-Agent Collaboration,Phát hiện dùng sai API bằng agent LLM,database-venue
+contextcrbench,Benchmarking LLMs for Fine-Grained Code Review with Enriched Context in Practice,Benchmark review có ngữ cảnh issue,database-venue

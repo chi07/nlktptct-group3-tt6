@@ -615,3 +615,12 @@ Nghiệm thu ngày 16/12/2026: XeLaTeX biên dịch ba PDF. Bộ chấm 48 phiê
 - [ ] Việc cần người trong nhóm: điền `docs/lit_search/human_screening_blank.csv`, gán nhãn độc lập PR100/32 PR, hợp đồng mù. Hỏi lại BKplusSoft C1, C2, C7, C8 và bảng cấp phép EV-07.
 
 - 16/12/2026: dọn tệp gửi/ký BKplusSoft; liên kết trong bản khóa được đính chính ở `docs/preregistration_2026-12-14_dinh_chinh.md`.
+
+## Nâng tiêu chí 1–4 theo phản biện lần 2, 16/12/2026
+
+- [x] TC1. Lượt ba tìm tài liệu: chạy lại Q1–Q11 trên bản ghi IEEE và ACM trong OpenAlex (`docs/lit_search/search_venues.py`). 385 bản ghi, lưu 259, 161 tiêu đề mới, giữ 30 theo tiêu đề, 7 sau tóm tắt. Tổng hợp 48 công trình. Agent Devin sàng lọc một lượt, chưa có người đối soát. Không phải tìm trực tiếp trên IEEE Xplore, ACM DL, Scopus. Kiểm toán: khóa `round3_ieee_acm` trong `reports/verify_submission_evidence.py`.
+- [x] TC2. Đọc phiếu ký trang 4–6. B01–B06 và I01–I07 ghi đồng ý, E1–E5 ghi thuận (E4 ngưỡng, E5 phân vai, E3 phỏng vấn tác giả mã chưa diễn ra). Trang 5 ghi tay tên người tạo kho, người cấp phép và "theo quy định BKplus"; ô theo từng kho trống, không ghi thời điểm và căn cứ. Báo cáo §3 thêm Hình quy trình hiện tại và Bảng nối S04, S07, S08, S09, S10, I01, I03, I04, I06 với RQ1–RQ3; không dùng S05, S06, S11.
+- [x] TC3. Chương 4 đổi thứ tự: giao thức, pilot người, rồi trả lời RQ. Thêm bảng tóm tắt câu trả lời theo ba loại bằng chứng. Bỏ câu "theo báo cáo bàn giao, chủ dự án".
+- [x] TC4. `reports/stats/human_pilot.py`: Wilson, Newcombe, kiểm định dấu. Bốn reviewer giảm 15,3–34,0%, p = 0,125. Hiệu recall +4,2 điểm [−19,4; 27,2]. RQ3 2/11 [5,1; 47,7]. Thêm căn cứ ngưỡng (S04 và S12 cho 20%, BitsAI-CR 75,0% và 73,8% cho precision 0,7), viết sau khi ngưỡng khóa, không đổi ngưỡng. Đối chiếu RQ2 với thí nghiệm 29 lập trình viên (Tufano và cộng sự, ICSE 2025). Thêm mối đe dọa của pilot người.
+- [x] XeLaTeX: báo cáo 49 trang, slide 23 trang, bài ngắn 8 trang. `make test` 185 lượt, 1 bỏ qua.
+- [ ] Còn cần người: phiếu sàng lọc 30 tiêu đề, nhãn độc lập PR100 và 32 PR, hợp đồng mù. Chạy lặp S03x cần quyền gọi API ngoài.

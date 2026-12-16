@@ -1,0 +1,359 @@
+{
+ "query": "\"code review\" AND (\"large language model\" OR LLM)",
+ "ieee_total": 93,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/issre59848.2023.00026",
+   "LLaMA-Reviewer: Advancing Code Review Automation with Large Language Models through Parameter-Efficient Fine-Tuning",
+   2023,
+   268,
+   "Proceedings/Proceedings - International Symposium on Software Reliability Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/apsec60848.2023.00085",
+   "ChatGPT for Vulnerability Detection, Classification, and Repair: How Far Are We?",
+   2023,
+   207,
+   "Asia-Pacific Software Engineering Conference (APSEC)"
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00140",
+   "SOEN-101: Code Generation by Emulating Software Process Models Using Large Language Model Agents",
+   2025,
+   177,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2023.3348172",
+   "Code Review Automation: Strengths and Weaknesses of the State of the Art",
+   2024,
+   127,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00146",
+   "Leveraging Large Language Models to Detect NPM Malicious Packages",
+   2025,
+   68,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2024.3428324",
+   "Towards Efficient Fine-Tuning of Language Models With Organizational Data for Automated Software Review",
+   2024,
+   47,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/qrs-c63300.2024.00173",
+   "Multi-Role Consensus Through LLMs Discussions for Vulnerability Detection",
+   2024,
+   45,
+   "IEEE International Conference on Software Quality, Reliability and Security Companion (QRS-C)"
+  ],
+  [
+   "https://doi.org/10.1109/access.2025.3581139",
+   "A GPT-Based Code Review System With Accurate Feedback for Programming Education",
+   2025,
+   34,
+   "IEEE Access"
+  ],
+  [
+   "https://doi.org/10.1109/icosse62619.2024.00014",
+   "A Quantitative Analysis of Quality and Consistency in AI-generated Code",
+   2024,
+   33,
+   "International Conference on Software and System Engineering (ICoSSE)"
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00060",
+   "Deep Learning-based Code Reviews: A Paradigm Shift or a Double-Edged Sword?",
+   2025,
+   30,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/bigdata62323.2024.10825949",
+   "CodEv: An Automated Grading Framework Leveraging Large Language Models for Consistent and Constructive Feedback",
+   2024,
+   27,
+   "IEEE International Conference on Big Data (BigData)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2026.3688237",
+   "Does AI Code Review Lead to Code Changes? A Case Study of GitHub Actions",
+   2026,
+   26,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2025.3621462",
+   "Hydra-Reviewer: A Holistic Multi-Agent System for Automatic Code Review Comment Generation",
+   2025,
+   17,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/cai64502.2025.00113",
+   "Bugdar: AI-Augmented Secure Code Review for GitHub Pull Requests",
+   2025,
+   17,
+   "IEEE Conference on Artificial Intelligence (CAI)"
+  ],
+  [
+   "https://doi.org/10.1109/sparc61891.2024.10829223",
+   "AI-Powered Code Reviews: Leveraging Large Language Models",
+   2024,
+   17,
+   "International Conference on Signal Processing and Advance Research in Computing (SPARC)"
+  ],
+  [
+   "https://doi.org/10.1109/icsme64153.2025.00061",
+   "Automated Code Review Using Large Language Models at Ericsson: An Experience Report",
+   2025,
+   15,
+   "IEEE International Conference on Software Maintenance (ICSM)"
+  ],
+  [
+   "https://doi.org/10.1109/saner64311.2025.00070",
+   "Exploring the Potential of Llama Models in Automated Code Refinement: A Replication Study",
+   2025,
+   14,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ],
+  [
+   "https://doi.org/10.1109/cseet62301.2024.10663028",
+   "Cultivating Software Quality Improvement in the Classroom: An Experience with ChatGPT",
+   2024,
+   13,
+   "IEEE International Conference on Software Engineering Education and Training (CSEE&T)"
+  ],
+  [
+   "https://doi.org/10.1109/fie61694.2024.10893407",
+   "WIP: ARTful Insights from a Pilot Study on GPT-Based Automatic Code Reviews in Undergraduate Computer Science Programs",
+   2024,
+   12,
+   "IEEE Frontiers in Education Conference (FIE)"
+  ],
+  [
+   "https://doi.org/10.1145/3744916.3787822",
+   "Improving Code Generation via Small Language Model-as-a-judge",
+   2026,
+   11,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/fmec65595.2025.11119365",
+   "AI-Driven Continuous Integration: Automating Code Review and Deployment with LLMs",
+   2025,
+   11,
+   "International Conference on Fog and Mobile Edge Computing (FMEC)"
+  ],
+  [
+   "https://doi.org/10.1109/icaic67076.2026.11395740",
+   "Semantic Mastery: Enhancing LLMs with Advanced Natural Language Understanding",
+   2026,
+   10,
+   "IEEE International Conference on AI in Cybersecurity (ICAIC)"
+  ],
+  [
+   "https://doi.org/10.1109/csce60160.2023.00051",
+   "Digital Rubber Duck: Leveraging Large Language Models for Extreme Programming",
+   2023,
+   10,
+   "Congress in Computer Science, Computer Engineering, and Applied Computing (CSCE)"
+  ],
+  [
+   "https://doi.org/10.1109/itc-egypt66095.2025.11186635",
+   "Unlocking LLM Security: Automated Penetration Testing and Source Code Review Based on Vulnerability Analysis and NLP",
+   2025,
+   9,
+   "International Telecommunications Conference (ITC-Egypt)"
+  ],
+  [
+   "https://doi.org/10.1109/isas66241.2025.11101776",
+   "Automated Code Review Using Large Language Models with Symbolic Reasoning",
+   2025,
+   9,
+   "International Symposium on Innovative Approaches in Smart Technologies (ISAS)"
+  ]
+ ],
+ "acm_total": 52,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3712005",
+   "The Current Challenges of Software Engineering in the Era of Large Language Models",
+   2025,
+   136,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3650212.3680328",
+   "CREF: An LLM-Based Conversational Software Repair Framework for Programming Tutors",
+   2024,
+   95,
+   "ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)"
+  ],
+  [
+   "https://doi.org/10.1145/3709358",
+   "Exploring the Capabilities of LLMs for Code-Change-Related Tasks",
+   2025,
+   92,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3695993",
+   "Fine-Tuning Large Language Models to Improve Accuracy and Comprehensibility of Automated Code Review",
+   2024,
+   83,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3664646.3665664",
+   "AI-Assisted Assessment of Coding Practices in Modern Code Review",
+   2024,
+   82,
+   "ACM International Conference on AI-Powered Software (AIware)"
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3728552",
+   "BitsAI-CR: Automated Code Review via LLM in Practice",
+   2025,
+   65,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3661167.3661183",
+   "On the Use of ChatGPT for Code Review: Do Developers Like Reviews By ChatGPT?",
+   2024,
+   52,
+   "International Conference on Evaluation and Assessment in Software Engineering (EASE)"
+  ],
+  [
+   "https://doi.org/10.1145/3661167.3661218",
+   "LLM-Based Chatbots for Mining Software Repositories: Challenges and Opportunities",
+   2024,
+   44,
+   "International Conference on Evaluation and Assessment in Software Engineering (EASE)"
+  ],
+  [
+   "https://doi.org/10.1145/3701625.3701650",
+   "Evaluating Source Code Quality with Large Language Models: a comparative study",
+   2024,
+   43,
+   "Brazilian Symposium on Software Quality (SBQS)"
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3728541",
+   "Natural Language Outlines for Code: Literate Programming in the LLM Era",
+   2025,
+   38,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3808144",
+   "SWR-Bench: Assessing LLM Performance in Real-World Code Review Comment Generation",
+   2026,
+   34,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3708518",
+   "Explaining Explanations: An Empirical Study of Explanations in Code Reviews",
+   2025,
+   33,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3721127",
+   "Accountability in Code Review: The Role of Intrinsic Drivers and the Impact of LLMs",
+   2025,
+   28,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3722229",
+   "Nurturing Code Quality: Leveraging Static Analysis and Large Language Models for Software Quality in Education",
+   2025,
+   25,
+   "ACM Transactions on Computing Education"
+  ],
+  [
+   "https://doi.org/10.1145/3660806",
+   "An Empirical Study on Code Review Activity Prediction and Its Impact in Practice",
+   2024,
+   23,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3728618",
+   "AutoReview: An LLM-based Multi-Agent System for Security Issue-Oriented Code Review",
+   2025,
+   18,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3803437.3805235",
+   "Benchmarking LLMs for Fine-Grained Code Review with Enriched Context in Practice",
+   2026,
+   14,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3803437.3805236",
+   "HalluJudge: A Reference-Free Hallucination Detection for Context Misalignment in Code Review Automation",
+   2026,
+   10,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1109/cascon66301.2025.00068",
+   "ChatGPT for Code Refactoring: Analyzing Topics, Interaction, and Effective Prompts",
+   2025,
+   10,
+   "IEEE International Conference on Collaborative Advances in Software and Computing (CASCON)"
+  ],
+  [
+   "https://doi.org/10.1145/3817606",
+   "Issue-Oriented Agent-Based Framework for Automated Review Comment Generation",
+   2026,
+   9,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3756681.3756985",
+   "Large Language Models as Robust Data Generators in Software Analytics: Are We There Yet?",
+   2025,
+   8,
+   "International Conference on Evaluation and Assessment in Software Engineering (EASE)"
+  ],
+  [
+   "https://doi.org/10.1145/3729265",
+   "DR.FIX: Automatically Fixing Data Races at Industry Scale",
+   2025,
+   7,
+   "Proceedings of the ACM on Programming Languages"
+  ],
+  [
+   "https://doi.org/10.1145/3822177",
+   "LLM-Driven Collaborative Model for Untangling Commits via Explicit and Implicit Dependency Reasoning",
+   2026,
+   6,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3832219",
+   "From Static to Dynamic: Benchmarking Real-World Code Review with MCR-Bench",
+   2026,
+   6,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3728518",
+   "From Overload to Insight: Bridging Code Search and Code Review with LLMs",
+   2025,
+   4,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ]
+ ]
+}

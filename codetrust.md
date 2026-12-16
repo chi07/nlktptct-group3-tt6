@@ -34,7 +34,7 @@ Lớp đánh giá định lượng theo hướng thực chứng, với giả thu
 
 | Tiêu chí | Bằng chứng trong repo | Mục còn mở |
 |---|---|---|
-| Tài liệu và ứng dụng | 11 truy vấn, 352 tiêu đề duy nhất, giữ 41 công trình | Chờ người sàng lọc độc lập |
+| Tài liệu và ứng dụng | 11 truy vấn, 352 tiêu đề duy nhất, thêm 161 tiêu đề từ lượt IEEE/ACM, giữ 48 công trình | Chờ người sàng lọc độc lập |
 | RQ và khảo sát hiện trạng | Ba RQ đo được và mẫu thu số liệu, phỏng vấn, AS-IS/TO-BE | Xác nhận bối cảnh và hiện trạng doanh nghiệp |
 | Trình bày và thử nghiệm | Slide theo RQ, PR100 có SHA và lệnh chạy | Đo reviewer trên cùng giao thức |
 | Đóng góp, triết lý và đo | DSR, C1–C5, oracle riêng, chỉ số và giới hạn | So sánh hai prompt judge và chạy lại nhiều mô hình trên bộ đã khóa |

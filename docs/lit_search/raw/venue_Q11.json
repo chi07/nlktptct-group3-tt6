@@ -1,0 +1,15 @@
+{
+ "query": "(\"LLM-guided\" OR \"tool-guided\") AND (\"symbolic execution\" OR \"CI failure\" OR \"code review\")",
+ "ieee_total": 1,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/tifs.2026.3666859",
+   "LLAMA: Multi-Feedback Smart Contract Fuzzing Framework With LLM-Guided Seed Generation",
+   2026,
+   11,
+   "IEEE Transactions on Information Forensics and Security"
+  ]
+ ],
+ "acm_total": 0,
+ "acm_top": []
+}

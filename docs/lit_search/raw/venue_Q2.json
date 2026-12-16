@@ -1,0 +1,93 @@
+{
+ "query": "\"human-in-the-loop\" AND \"code generation\" AND LLM",
+ "ieee_total": 9,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/vl-hcc65237.2025.00032",
+   "HiLDE: Intentional Code Generation via Human-in-the-Loop Decoding",
+   2025,
+   9,
+   "IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC)"
+  ],
+  [
+   "https://doi.org/10.1109/conisoft66928.2025.00035",
+   "Enhancing SEE With LLMs: A Human-In-The-Loop Platform for Student-Tutor Collaboration",
+   2025,
+   2,
+   "International Conference in Software Engineering Research and Innovation (CONISOFT)"
+  ],
+  [
+   "https://doi.org/10.1109/iecon58223.2025.11221727",
+   "A Modular Code Generation Method for Industrial Automation Systems based on Large-Language Models",
+   2025,
+   1,
+   "Annual Conference of the IEEE Industrial Electronics Society (IECON)"
+  ],
+  [
+   "https://doi.org/10.1109/iccs71313.2026.11739915",
+   "LLM-Driven Code Generation for Mathematical Visualization in STEM Education: A Workflow and Case Study",
+   2026,
+   0,
+   "International Conference on Computer Systems (ICCS)"
+  ],
+  [
+   "https://doi.org/10.1109/codit70676.2026.11630927",
+   "From Chain-of-Note to Explainable Cognitive Prompting: Reproducible Multi-Layer Validation for Auditable LLM-Assisted PLC Programming : Structured Explainability and Deterministic Reasoning for Industrial PLC Applications",
+   2026,
+   0,
+   "International Conference on Control, Decision and Information Technologies (CoDIT)"
+  ],
+  [
+   "https://doi.org/10.1109/codit70676.2026.11630913",
+   "Standard Conformant Prompting (SCP): A Reproducible Framework for Compiler-Ready PLC Code Generation with Large Language Models : From Post-Hoc Verification to Standard-Driven Code Synthesis in Industrial Automation",
+   2026,
+   0,
+   "International Conference on Control, Decision and Information Technologies (CoDIT)"
+  ],
+  [
+   "https://doi.org/10.1109/sose69681.2026.11622341",
+   "Automated Merging of Multi-Source Engineering Documents Using LLM Decision Making",
+   2026,
+   0,
+   "International Conference on System of Systems Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/access.2026.3727682",
+   "Security Analysis of LLM-Generated Web API Backends",
+   2026,
+   0,
+   "IEEE Access"
+  ],
+  [
+   "https://doi.org/10.1109/icirt66379.2025.11216746",
+   "Transforming LLMs into Domain Experts: A Case Study of Train Trajectory Evaluation",
+   2025,
+   0,
+   "IEEE International Conference on Intelligent Rail Transportation (ICIRT)"
+  ]
+ ],
+ "acm_total": 3,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3797142",
+   "Deployability-Centric Infrastructure-as-Code Generation: Fail, Learn, Refine, and Succeed through LLM-Empowered DevOps Simulation",
+   2026,
+   35,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3803437.3805255",
+   "Leveraging LLMs for Alert Summarization and Mitigation Plan Generation",
+   2026,
+   1,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3742414.3794951",
+   "P2P: From Prompt to Prototype - Functional UI Design with LLMs and MCP",
+   2026,
+   1,
+   "ACM International Conference on Intelligent User Interfaces (IUI)"
+  ]
+ ]
+}

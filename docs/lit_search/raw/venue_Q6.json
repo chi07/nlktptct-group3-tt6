@@ -1,0 +1,205 @@
+{
+ "query": "\"modern code review\" AND (industrial OR industry OR \"case study\")",
+ "ieee_total": 19,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/icse.2013.6606617",
+   "Expectations, outcomes, and challenges of modern code review",
+   2013,
+   1143,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/saner.2015.7081824",
+   "Who should review my code? A file location-based code-reviewer recommendation approach for Modern Code Review",
+   2015,
+   321,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ],
+  [
+   "https://doi.org/10.1109/saner.2015.7081827",
+   "Do code review practices impact design quality? A case study of the Qt, VTK, and ITK projects",
+   2015,
+   191,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ],
+  [
+   "https://doi.org/10.1145/2884781.2884852",
+   "Revisiting code ownership and its relationship with software quality in the scope of modern code review",
+   2016,
+   189,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2022.3144348",
+   "DeepLineDP: Towards a Deep Learning Approach for Line-Level Defect Prediction",
+   2022,
+   172,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/saner.2019.8667996",
+   "A Study on the Interplay between Pull Request Review and Continuous Integration Builds",
+   2019,
+   73,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ],
+  [
+   "https://doi.org/10.1145/3180155.3180217",
+   "\"Was my contribution fairly reviewed?\": a framework to study the perception of fairness in modern code reviews",
+   2018,
+   73,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/iwesep.2014.11",
+   "Assessing MCR Discussion Usefulness Using Semantic Similarity",
+   2014,
+   33,
+   "International Workshop on Empirical Software Engineering in Practice (IWESEP)"
+  ],
+  [
+   "https://doi.org/10.1109/iwor.2019.00019",
+   "Refactoring-Aware Code Review: A Systematic Mapping Study",
+   2019,
+   26,
+   "IEEE/ACM International Workshop on Refactoring (IWoR)"
+  ],
+  [
+   "https://doi.org/10.1109/issre52982.2021.00056",
+   "iReview: an Intelligent Code Review Evaluation Tool using Biofeedback",
+   2021,
+   22,
+   "Proceedings/Proceedings - International Symposium on Software Reliability Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/saner.2018.8330241",
+   "Review participation in modern code review: An empirical study of the Android, Qt, and OpenStack projects (journal-first abstract)",
+   2018,
+   12,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ],
+  [
+   "https://doi.org/10.1109/qrs54544.2021.00104",
+   "Accept or Not? An Empirical Study on Analyzing the Factors that Affect the Outcomes of Modern Code Review?",
+   2021,
+   9,
+   "IEEE International Conference on Software Quality, Reliability and Security (QRS)"
+  ],
+  [
+   "https://doi.org/10.1109/icsme58846.2023.00037",
+   "Integrating Visual Aids to Enhance the Code Reviewer Selection Process",
+   2023,
+   7,
+   "IEEE International Conference on Software Maintenance (ICSM)"
+  ],
+  [
+   "https://doi.org/10.1109/vlhcc.2018.8506527",
+   "Code review tool for Visual Programming Languages",
+   2018,
+   6,
+   "IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC)"
+  ],
+  [
+   "https://doi.org/10.1109/ms.2015.113",
+   "Collaborations and Code Reviews",
+   2015,
+   3,
+   "IEEE Software"
+  ],
+  [
+   "https://doi.org/10.1109/apsec.2018.00107",
+   "An Exploratory Study to Identify Similar Patches: A Case Study in Modern Code Review",
+   2018,
+   2,
+   "Asia-Pacific Software Engineering Conference (APSEC)"
+  ],
+  [
+   "https://doi.org/10.1145/3524459.3527352",
+   "What can program repair learn from code review?",
+   2022,
+   1,
+   "IEEE/ACM International Workshop on Automated Program Repair (APR)"
+  ],
+  [
+   "https://doi.org/10.1109/tse.2026.3681776",
+   "An Empirical Study of Overlooked Code Review Comments in OSS Projects",
+   2026,
+   0,
+   "IEEE Transactions on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1109/saner56733.2023.00009",
+   "Keynotes",
+   2023,
+   0,
+   "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ]
+ ],
+ "acm_total": 9,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3664646.3665664",
+   "AI-Assisted Assessment of Coding Practices in Modern Code Review",
+   2024,
+   82,
+   "ACM International Conference on AI-Powered Software (AIware)"
+  ],
+  [
+   "https://doi.org/10.1145/3800963",
+   "A Roadmap for Modern Code Review: Challenges and Opportunities",
+   2026,
+   44,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3463274.3463336",
+   "Detection and Elimination of Systematic Labeling Bias in Code Reviewer Recommendation Systems",
+   2021,
+   19,
+   "International Conference on Evaluation and Assessment in Software Engineering (EASE)"
+  ],
+  [
+   "https://doi.org/10.1145/3378936.3378954",
+   "Modern Code Review Benefits-Primary Findings of A Systematic Literature Review",
+   2020,
+   19,
+   "International Conference on Software Engineering and Information Management (ICSIM)"
+  ],
+  [
+   "https://doi.org/10.1145/3377929.3390057",
+   "Recommending peer reviewers in modern code review: a multi-objective search-based approach",
+   2020,
+   14,
+   "Genetic and Evolutionary Computation Conference Companion (GECCO Companion)"
+  ],
+  [
+   "https://doi.org/10.1145/3593434.3593462",
+   "Assessing the Impact of File Ordering Strategies on Code Review Process",
+   2023,
+   13,
+   "International Conference on Evaluation and Assessment in Software Engineering (EASE)"
+  ],
+  [
+   "https://doi.org/10.1145/3540250.3558952",
+   "Leveraging test plan quality to improve code review efficacy",
+   2022,
+   7,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3493244.3493255",
+   "What really matters in Code Review? A study about challenges and opportunities related to code review in industry",
+   2021,
+   3,
+   "Brazilian Symposium on Software Quality (SBQS)"
+  ],
+  [
+   "https://doi.org/10.1145/3672089.3672098",
+   "Debunking the Myths of Code Velocity: The Elusive Search for Speed",
+   2024,
+   0,
+   "ACM SIGSOFT Software Engineering Notes"
+  ]
+ ]
+}

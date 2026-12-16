@@ -1,0 +1,12 @@
+date,qid,topic,query,ieee_total,acm_total
+2026-12-16,Q1,intent / clarification,"""requirements clarification"" AND ""code generation""",1,1
+2026-12-16,Q2,human-in-the-loop,"""human-in-the-loop"" AND ""code generation"" AND LLM",9,3
+2026-12-16,Q3,validation of LLM code,"""LLM-generated code"" AND (validation OR verification)",31,14
+2026-12-16,Q4,traceability,"traceability AND requirements AND code AND ""language model""",40,11
+2026-12-16,Q5,code review,"""code review"" AND (""large language model"" OR LLM)",93,52
+2026-12-16,Q6,industrial code review,"""modern code review"" AND (industrial OR industry OR ""case study"")",19,9
+2026-12-16,Q7,symbolic execution,"""symbolic execution"" AND Python AND (contract OR property)",1,2
+2026-12-16,Q8,API misuse,"""API misuse"" AND detection",35,18
+2026-12-16,Q9,field experiment,"(""AI pair programmer"" OR ""coding assistant"") AND (experiment OR ""field study"")",10,11
+2026-12-16,Q10,hybrid analysis,"(""hybrid program analysis"" OR ""static and dynamic analysis"") AND (LLM OR ""large language model"")",17,7
+2026-12-16,Q11,tool-guided LLM,"(""LLM-guided"" OR ""tool-guided"") AND (""symbolic execution"" OR ""CI failure"" OR ""code review"")",1,0

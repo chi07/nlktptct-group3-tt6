@@ -1,0 +1,261 @@
+{
+ "query": "traceability AND requirements AND code AND \"language model\"",
+ "ieee_total": 40,
+ "ieee_top": [
+  [
+   "https://doi.org/10.1109/icse43902.2021.00040",
+   "Traceability Transformed: Generating More Accurate Links with Pre-Trained BERT Models",
+   2021,
+   236,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/icse55347.2025.00186",
+   "LiSSA: Toward Generic Traceability Link Recovery Through Retrieval-Augmented Generation",
+   2025,
+   85,
+   "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)"
+  ],
+  [
+   "https://doi.org/10.1109/iclad65226.2025.00013",
+   "Spec2RTL-Agent: Automated Hardware Code Generation from Complex Specifications Using LLM Agent Systems",
+   2025,
+   60,
+   "IEEE International Conference on LLM-Aided Design (ICLAD)"
+  ],
+  [
+   "https://doi.org/10.1109/re59067.2024.00024",
+   "Requirements Classification for Traceability Link Recovery",
+   2024,
+   37,
+   "IEEE International Requirements Engineering Conference (RE)"
+  ],
+  [
+   "https://doi.org/10.1109/re59067.2024.00038",
+   "Code Gradients: Towards Automated Traceability of LLM-Generated Code",
+   2024,
+   33,
+   "IEEE International Requirements Engineering Conference (RE)"
+  ],
+  [
+   "https://doi.org/10.1109/modre.2014.6890820",
+   "Model Driven Requirements Engineering: Mapping the field and beyond",
+   2014,
+   32,
+   "IEEE International Model-Driven Requirements Engineering Workshop (MoDRE)"
+  ],
+  [
+   "https://doi.org/10.1109/icaic67076.2026.11395740",
+   "Semantic Mastery: Enhancing LLMs with Advanced Natural Language Understanding",
+   2026,
+   10,
+   "IEEE International Conference on AI in Cybersecurity (ICAIC)"
+  ],
+  [
+   "https://doi.org/10.1109/mrai70020.2026.11621074",
+   "CacheCast: Learning-Guided KV Cache Placement for Multi-Tenant Cloud LLM Serving",
+   2026,
+   5,
+   "International Conference on Mechatronics, Robotics, and Artificial Intelligence (MRAI)"
+  ],
+  [
+   "https://doi.org/10.1109/icissgt67741.2026.11483940",
+   "Systematic Review of Cloud Enabled AI Framework for Optimizing the Software Development Life Cycle",
+   2026,
+   2,
+   "IEEE International Conference on Intelligent Systems, Smart and Green Technologies (ICISSGT)"
+  ],
+  [
+   "https://doi.org/10.1109/iisec69317.2026.11418529",
+   "DDD-Enforcer: An AI-Powered Multi-Agent System for Real-Time Domain-Driven Design Enforcement",
+   2026,
+   2,
+   "International Informatics and Software Engineering Conference (IISEC)"
+  ],
+  [
+   "https://doi.org/10.1109/re68928.2026.00041",
+   "RECODE: Requirements Recovery from CODE for Adoption Review of Autonomous Driving Software",
+   2026,
+   1,
+   "IEEE International Requirements Engineering Conference (RE)"
+  ],
+  [
+   "https://doi.org/10.1109/icosaas68663.2026.11648694",
+   "Operationalizing Large Language Models for Automated Software Requirement Interpretation and Change Impact Analysis",
+   2026,
+   1,
+   "International Conference on Intelligent and Sustainable AI Systems (ICOSAAS)"
+  ],
+  [
+   "https://doi.org/10.1109/apsec66846.2025.00070",
+   "HGTRTracer: Advancing Requirements-Code Traceability with LLM-Augmented Attribution Reasoning and Heterogeneous Graph Transformer",
+   2025,
+   1,
+   "Asia-Pacific Software Engineering Conference (APSEC)"
+  ],
+  [
+   "https://doi.org/10.1109/iccbdai66607.2025.11388648",
+   "KNSE-Code: A Knowledge-Aware, Safety-Enhanced, Rule-Driven Framework for Aviation Safety-Critical Software Code Generation",
+   2025,
+   1,
+   "International Conference on Computer, Big Data and Artificial Intelligence (ICCBD+AI)"
+  ],
+  [
+   "https://doi.org/10.1109/phm-xian66756.2025.11427576",
+   "Development of a Simplified Multi-Agent System for Fault Diagnosis",
+   2025,
+   1,
+   "Global Reliability and Prognostics and Health Management Conference (PHM)"
+  ],
+  [
+   "https://doi.org/10.1109/isie62713.2025.11124673",
+   "LLM4VC: Harnessing Large Language Models for Virtual Commissioning of IEC 61499 Automation Systems",
+   2025,
+   1,
+   "IEEE International Symposium on Industrial Electronics (ISIE)"
+  ],
+  [
+   "https://doi.org/10.1109/icsit70359.2026.11766084",
+   "A Pattern-Oriented Reference Architecture for AI-Native Programming Assessment Systems",
+   2026,
+   0,
+   "International Conference on Sustainability, Innovation & Technology (ICSIT)"
+  ],
+  [
+   "https://doi.org/10.1109/asyu71790.2026.11772252",
+   "CONTEXTA: An LLM-Assisted Framework for Structured Test Case Generation from Software Artifacts",
+   2026,
+   0,
+   "Innovations in Intelligent Systems and Applications Conference (ASYU)"
+  ],
+  [
+   "https://doi.org/10.1109/aibthings71029.2026.11771256",
+   "Trust, But Verify: A Hybrid RAG System for Real-Time Detection and Correction of LLM Hallucinations in Automotive Engineering",
+   2026,
+   0,
+   "International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings)"
+  ],
+  [
+   "https://doi.org/10.1109/dasc70579.2026.11787892",
+   "Reverse engineering provisional DO-178C certification artifacts with large language models",
+   2026,
+   0,
+   "IEEE/AIAA Digital Avionics Systems Conference (DASC)"
+  ],
+  [
+   "https://doi.org/10.1109/spies71093.2026.11818478",
+   "LLM-Assisted Adaptive Unit Commitment Formulation with Guaranteed Feasibility",
+   2026,
+   0,
+   "International Conference on Smart Power & Internet Energy Systems (SPIES)"
+  ],
+  [
+   "https://doi.org/10.1109/tcsvt.2026.3723109",
+   "CB-VQA: Chain-Bridge Visual Question Answering via Question-Aware Intermediate Validation",
+   2026,
+   0,
+   "IEEE Transactions on Circuits and Systems for Video Technology"
+  ],
+  [
+   "https://doi.org/10.1109/cmss69636.2026.11688408",
+   "AgentMoE-Test: A Mixture-of-Experts Agentic Framework with Graph Retrieval-Augmented Generation for Autonomous Sprint Automation in Playwright CI/CD Pipelines",
+   2026,
+   0,
+   "International Conference on Modern Sustainable Systems (CMSS)"
+  ],
+  [
+   "https://doi.org/10.1109/ccsb71176.2026.11716416",
+   "Dataset-Aware Prompting for Requirements-to-Code Traceability Link Recovery",
+   2026,
+   0,
+   "International Conference on Computer Science and Blockchain (CCSB)"
+  ],
+  [
+   "https://doi.org/10.1109/psgec70194.2026.11719205",
+   "Research on Construction Method of Security Audit Knowledge Base for Power Monitoring System Boundary Devices",
+   2026,
+   0,
+   "Power System and Green Energy Conference (PSGEC)"
+  ]
+ ],
+ "acm_total": 11,
+ "acm_top": [
+  [
+   "https://doi.org/10.1145/3620665.3640411",
+   "SpotServe: Serving Generative Large Language Models on Preemptible Instances",
+   2024,
+   224,
+   "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)"
+  ],
+  [
+   "https://doi.org/10.1145/3768292.3771251",
+   "Structured Agentic Workflows for Financial Time-Series Modelling with LLMs and Reflective Feedback",
+   2025,
+   22,
+   "ACM International Conference on AI in Finance (ICAIF)"
+  ],
+  [
+   "https://doi.org/10.1145/3696630.3730569",
+   "Embedding Traceability in Large Language Model Code Generation: Towards Trustworthy AI-Augmented Software Engineering",
+   2025,
+   10,
+   "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)"
+  ],
+  [
+   "https://doi.org/10.1145/3832196",
+   "Compiling Large Multi-modal Requirement Documents into Runnable Software Systems: From an Agentic Test-Driven Perspective",
+   2026,
+   8,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3832171",
+   "TraceDev: A Traceability-Driven Multi-agent Framework for Requirement-to-Code Development",
+   2026,
+   8,
+   "Proceedings of the ACM on Software Engineering"
+  ],
+  [
+   "https://doi.org/10.1145/3842390",
+   "KGMACG: Knowledge-Guided Multi-Agent Orchestration for Scalable Application-Level Code Generation",
+   2026,
+   3,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3801980",
+   "Ethical Prompt Engineering for AI-driven SE: Evidence-informed Interaction-time Governance Roadmap to 2030",
+   2026,
+   3,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3861085",
+   "Introduction to the Special Issue on Agentic AI in Software",
+   2026,
+   0,
+   "ACM Transactions on Software Engineering and Methodology"
+  ],
+  [
+   "https://doi.org/10.1145/3849742.3856088",
+   "AI for Urban Buildability: An Atlanta Zoning Case Study on Where Citation-Bound Verification Fails",
+   2026,
+   0,
+   "ACM SIGSPATIAL International Workshop on Advances in Urban-AI (UrbanAI)"
+  ],
+  [
+   "https://doi.org/10.1145/3829216.3829329",
+   "Disability as a Test Case for Trustworthy LLMs: Neuro-Symbolic Accountability, Governance, and Control for Inclusive Access",
+   2026,
+   0,
+   "Pan-Hellenic Conference on Progress in Computing and Informatics (PCI)"
+  ],
+  [
+   "https://doi.org/10.1145/3748522.3779867",
+   "A Hybrid Approach Combining Information Retrieval and Large Language Models for Traceability Link Recovery",
+   2026,
+   0,
+   "ACM Symposium on Applied Computing"
+  ]
+ ]
+}
