@@ -1,5 +1,32 @@
 # Đối chiếu yêu cầu sửa sau đánh giá giảng viên — 14/12/2026
 
+## Đã đóng mục FP S03 — 14/12/2026
+
+Hai runner đã dùng chung bộ chấm FP theo loại dự đoán, có kiểm thử hồi quy. Đã chấm lại ba báo cáo LLM từ dự đoán lưu và cập nhật JSON hiện hành; bản gốc/hash, bảng theo loại trước–sau và giới hạn localization nằm tại [S03 rescore](../reports/s03_rescore_2026-12-14/README.md). Tổng TP/FP/FN và precision/recall micro không đổi; precision theo loại đã sửa (qwen3.6 missing_steps 100% → 16,7%). Không gọi lại mô hình. `make test` 165 đạt, 3 skip/168; JS/HTTP đạt và hai CLI local cho cùng điểm. Các phát hiện FP ở mốc kiểm tra bên dưới là lịch sử, không còn là lỗi hiện hành. Corpus mở rộng, judge, pilot người và article vẫn chưa hoàn tất.
+
+## Kiểm tra lại sau khi pull main — HEAD 454360d
+
+**Kết luận cập nhật: đã cải thiện bằng chứng và diễn giải, vẫn chưa đáp ứng hết.** So với mốc review `363eba4`, phần mới từ `a72e1b5` chủ yếu thay đổi tài liệu, script đối soát và thêm một test timeout. Không có thay đổi ở mã ứng dụng, bộ chấm S03, corpus S03 hoặc judge.
+
+| Mục mới | Kết quả kiểm tra lại |
+|---|---|
+| Đối soát văn liệu | `reports/audit_tt6.py` tái tính được top 10 giữ 25/31, top 25 giữ 31/31; xác định rõ lượt sàng lọc thứ hai là agent. Đây là độ nhạy trên danh sách đã lưu, chưa đo độ bao phủ toàn văn liệu. |
+| Khảo sát AS-IS | Đọc trực tiếp workbook: S5 có 6/10 ở mức 26–50%, S6 Ticket 9/10, S10 có **4 phiếu Có** (3 kỹ thuật, 1 nghiệp vụ). README dữ liệu đã cập nhật và nêu ưu tiên dòng phiếu thay cho nhận định sơ bộ. S04 bỏ từng phiếu cho trung vị 21–23,5 phút. |
+| Baseline | Script tính được các khoảng thời gian của 4 PR trích xuất. Báo cáo đã nêu giới hạn thiếu log đầy đủ; chưa tái tính được thống kê 28/27 PR. PV-01 vẫn gồm hai người, chưa có thêm người/vai trò phỏng vấn. |
+| Panel agent | Cùng SHA, cùng oracle, đủ 2 A + 2 B mỗi PR. Trên 10 PR chấm được, mỗi nhánh đúng 9/20 lượt; chênh lệch trung bình bằng 0, loại từng PR cho −5,56 đến +5,56 điểm phần trăm. Không phải dữ liệu reviewer người. |
+| Vòng sửa clamp | **Đính chính nhận định lần đầu:** phản ví dụ sau sửa trong log cũ dùng `hi < 0`, ngoài miền yêu cầu `hi >= 0`. Chạy lại đủ **12/12** đối chứng cho cùng snapshot, hợp đồng và trạng thái với artifact mới. Khi giữ tiền điều kiện, bản sửa đạt cả kiểm tra khoảng và đặc tả clamp đầy đủ. Hàm hằng 0 qua kiểm tra khoảng nhưng bị đặc tả đầy đủ bác tại `(1,1)`. Không tiếp tục gọi bản sửa này là “chưa đủ” từ phản ví dụ ngoài miền. |
+| Nghiệm thu trình duyệt | Đã có `reports/acceptance/browser/evidence.json` và ba ảnh 1440/768/390: mô hình giả cố định, CrossHair thật, cha counterexample → con confirmed_all_paths, cùng property hash. Lần kiểm tra lại này đọc bằng chứng lưu; chưa chạy lại browser vì chưa có Playwright trong môi trường. |
+| Timeout và taxonomy | Có thêm test `wall=0` và test chạy đạt; tài liệu không còn đếm P08 thành worker timeout chỉ từ thời lượng 10,22 giây. Nhóm nguyên nhân và trạng thái thô đã phân biệt rõ hơn. |
+| Báo cáo | PDF hiện là **36 trang**, slide 22 trang, không phải article IEEE/ACM 8–12 trang. `paper/` vẫn không tồn tại. Chưa build lại PDF tại máy này vì thiếu latexmk. |
+
+**Các mục cũ vẫn mở:** FP theo loại ở cả hai runner S03 còn sai (phép thử `case_01 → wrong_operand_value` vẫn cộng FP vào `missing_steps`); S03 vẫn 21 ca, chưa chạy ≥2 mô hình trên corpus ≥60 ca; relation-only judge/trace chưa mặc định trong web; chưa có pilot người và thời gian/Likert; thiếu article 8–12 trang. Giao thức người được bổ sung quy tắc tính nhưng vẫn là dự thảo, chưa phải thực nghiệm đã hoàn thành.
+
+Lượt kiểm tra lại: `make test` **158 đạt, 3 skip/161**, không lỗi; `node --check codetrust/static/app.js` đạt; `make run` và `/`, health, ba sample trả HTTP 200; hai script `audit_tt6.py`, `verify_submission_evidence.py` chạy xong. Ba skip vẫn là hai TypeAlias trên Python 3.10 và một isolation. Không gọi AI ngoài, không sửa mã ứng dụng, không chạy lại PR100/API held-out vì các đường mã đó không đổi.
+
+Bằng chứng: [recheck-main-454360d](../reports/lecturer_audit_2026-12-14/recheck-main-454360d/). Căn cứ VLP §IV-C/Bảng II (tr. 6–7) và §IV-D (tr. 7): liên kết phải giữ mã có liên quan để xét mismatch; kết luận kiểm chứng luôn gắn với thuộc tính và miền đầu vào đã xác nhận. Các phần bên dưới ghi lại **mốc kiểm tra ban đầu**, được điều chỉnh bởi mục cập nhật này.
+
+---
+
 **Kết luận: chưa đáp ứng hết.** Prototype chạy được và phần trình bày đã sửa nhiều điểm, nhưng còn thiếu các thực nghiệm P0 và còn lỗi trong bộ chấm S03. Không có căn cứ từ lần kiểm tra này để công bố hoàn thành 100% hoặc tự xác nhận điểm 9,5.
 
 Nguồn yêu cầu: `audit/DanhGia_Nhom3_TT6_CodeTrust.docx`, ngày 07/12/2026, Phần I và các bảng P0/P1/P2 ở Phần II. Đối chiếu HEAD `37c76ad`, mã hiện hành, hiện vật lưu và các lượt chạy cục bộ dưới đây. Thay đổi `.gitignore` đã có trước khi kiểm tra được giữ nguyên. Đây là đánh giá, không phải đợt sửa mã ứng dụng.

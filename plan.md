@@ -1,9 +1,34 @@
 # Checklist nghiệm thu đến 100%
 
+## Kế hoạch sau phản biện triển khai doanh nghiệp — 14/12/2026
+
+Nguồn: [bản phản biện và kế hoạch đủ năm tiêu chí](docs/enterprise_review_2026-12-14.md), mục 5–7. Điểm đề xuất 7,7 phản ánh hồ sơ hiện hành, không đóng các mục nghiệm thu còn mở. Giữ các checklist lịch sử bên dưới để đối chiếu.
+
+- [x] Kiểm chứng độc lập bản hiện hành: 168 test/165 đạt/3 skip; HTTP/JS; PR100; API held-out; 12 đối chứng clamp; số đếm lưu và nguồn slide. Artifact: `reports/enterprise_review_2026-12-14/`.
+- [ ] P0/T1: khóa bảng nguồn số liệu, thống nhất phiên bản văn liệu và đối chiếu hướng dẫn học phần chính thức.
+- [ ] P0/T2: thêm vai trò phỏng vấn, giải thích ngày xác nhận/đính chính CSV-workbook; thu event GitLab đủ mẫu hoặc giữ nhãn thống kê đơn vị cung cấp.
+- [ ] P0/T3: trình bày kết quả theo RQ, nghiệm thu cấu hình pipeline/judge thực dùng trong UI; sửa mô tả isolation theo môi trường.
+- [ ] P0/T4: thống nhất đơn vị TP/FP/FN giữa report và S03; giữ riêng số finding lặp; sửa median panel (43,81 thay 43,88); corpus ≥60 ca/≥6 dương mỗi loại, ≥2 model và đối chứng hai judge trên bản khóa.
+- [ ] P0/T5: pilot độc lập theo giao thức được duyệt, log theo phiên/SHA/ticket, quyền dữ liệu/retention; article 8–12 trang theo kế hoạch, đồng bộ PDF và link.
+- [ ] P1: người kiểm lại văn liệu/trace, version-held-out, video/demo và runbook; P2: thêm sprint/repo, adapter GitLab, vận hành nhiều người. Phân công và cổng tuần 1–3 ở bản phản biện.
+
+## Đã sửa FP S03 và chấm lại — 14/12/2026
+
+- [x] Hai runner dùng chung `score_case`: FP thuộc loại dự đoán, FN vẫn thuộc loại oracle; có phiên bản chấm và hash đường chấm cho resume.
+- [x] Chấm lại ba báo cáo LLM từ đầu ra lưu, giữ nguyên dự đoán/metadata lượt sinh và lưu bản trước sửa. Bảng trước/sau, giới hạn localization và lệnh tái lập: [S03 rescore](reports/s03_rescore_2026-12-14/README.md).
+- [x] 168 test: 165 đạt, 3 skip; JS syntax/HTTP đạt; hai CLI local cho cùng điểm. Đối soát độc lập số đếm theo loại và hash archive đạt. Tổng micro không đổi; Qwen3.6 precision `missing_steps` từ 100% xuống 16,7%.
+- Chỉ đóng mục sửa/chấm lại FP; chưa chạy lại mô hình, chưa mở rộng corpus hoặc hoàn tất S03/S10 tổng thể.
+
+## Kiểm tra lại bản pull main — 454360d
+
+- [x] Chạy lại `make test`: 158 đạt, 3 skip/161; JS syntax và HTTP ứng dụng/mẫu đạt. Hai script đối soát và 12 đối chứng clamp khớp kết quả lưu. Chi tiết: [đánh giá cập nhật](docs/lecturer_review_2026-12-14.md), artifact `reports/lecturer_audit_2026-12-14/recheck-main-454360d/`.
+- [x] Xác nhận S10 có 4 phiếu Có và README AS-IS đã cập nhật; kiểm tra độ nhạy tìm kiếm/panel. Đính chính diễn giải clamp: giữ `hi >= 0` thì bản sửa đạt hợp đồng, phản ví dụ log cũ nằm ngoài miền.
+- [ ] Các mục corpus LLM, judge trong web, pilot người, log baseline đủ mẫu và article 8–12 trang bên dưới chưa hoàn tất. FP đã được đóng ở mốc trên. PDF hiện 36 trang. Bằng chứng browser mới dùng model giả; lần này chưa chạy lại browser/LaTeX vì thiếu công cụ.
+
 ## Đối chiếu phiếu giảng viên ngày 14/12/2026
 
 - [x] Đọc DOCX đánh giá, đối chiếu source/artifact và chạy lại kiểm thử; kết quả tại [ma trận chi tiết](docs/lecturer_review_2026-12-14.md), bằng chứng `reports/lecturer_audit_2026-12-14/`.
-- [ ] Sửa FP theo loại dự đoán trong `benchmark/run.py` và `run_resumable.py`, chấm lại bảng S03/LLM-21.
+- [x] Sửa FP theo loại dự đoán trong `benchmark/run.py` và `run_resumable.py`, chấm lại bảng S03/LLM-21. Bằng chứng: `reports/s03_rescore_2026-12-14/`.
 - [ ] Hoàn tất corpus LLM ≥60 ca, ≥6 dương/loại, ≥2 mô hình trên bản khóa; đối chứng hai prompt judge và xác định tích hợp add-on trong UI.
 - [ ] Đồng bộ hồ sơ AS-IS với workbook đã có; bổ sung vai trò phỏng vấn, nguồn tái tính baseline GitLab hoặc nêu giới hạn thống kê được cung cấp.
 - [ ] Pilot reviewer người có thời gian/Likert và nhãn độc lập, hoặc giảng viên xác nhận thay phạm vi; panel agent hiện tại chưa đáp ứng mục này.
@@ -149,7 +174,7 @@ Lần rà soát này phân tích và ghi bằng chứng, không triển khai s�
 - [x] Chạy baseline local trên 21 ca, lưu `reports/benchmark_local_2026-11-18.json` (recall 0 cả 7 nhóm); nhận diện hai artifact LLM cũ nhưng chưa đủ provenance để nghiệm thu.
 - [ ] Làm rõ phiên bản Python/Git hỗ trợ và sửa test fixture tương ứng; hai test hiện đòi Python 3.12 dù README ghi 3.10+.
 - [ ] S08/FR-02: bảo toàn acceptance criteria và metadata nguồn khi tạo phiên sau sửa; bổ sung định danh requirements/config để phân biệt các lần phân tích khác yêu cầu.
-- [ ] S03/S10: sửa cách phân bổ false positive theo taxonomy dự đoán, thống nhất đơn vị chấm điểm và chạy lại benchmark trước khi công bố precision.
+- [x] S03/S10, phần FP: sửa phân bổ theo taxonomy dự đoán và chấm lại ba báo cáo lưu. Quy ước TP/FN theo ca dương, FP theo phát hiện giữ như cũ và được ghi rõ; đổi sang mỗi cặp ca–loại là giao thức riêng. Các thí nghiệm S03/S10 còn lại vẫn mở.
 - [ ] S11: đồng bộ README con, SRS, checklist cũ và nhãn UI với mã thực tế; phân biệt rõ artifact đã có và kết quả đã nghiệm thu.
 
 ## Checklist bàn giao trước lần rà soát

@@ -1,0 +1,28 @@
+{
+  "head": "454360d1d3556b09395d8e040adc4ee23de38abc",
+  "compared_to": "363eba4",
+  "platform": "Linux-5.16.0-051600-generic-x86_64-with-glibc2.31",
+  "python": "Python 3.10.18",
+  "tests": {
+    "total": 161,
+    "passed": 158,
+    "skipped": 3,
+    "failed": 0
+  },
+  "clamp_runs": 12,
+  "matches_saved_snapshots_contracts_statuses": true,
+  "javascript_syntax": "passed",
+  "browser_rerun": "not run; playwright unavailable, stored browser evidence inspected",
+  "latex_rebuild": "not run; latexmk unavailable",
+  "s03_fp_attribution": "still reproduces incorrect grouping",
+  "s03_case_count": 21,
+  "external_ai_called": false,
+  "input_sha256": {
+    "reports/audit_tt6.py": "28f669443ec2dd6a22f87d8939d7a45ab80fad6380d36861f8db6d9013a7fef9",
+    "reports/acceptance/check_clamp.py": "8bc19f5c9302c510779c2a4f8fbdefd2e65abd70a4005c9970a0d75f4f7300dc",
+    "codetrust/benchmark/run.py": "8f214027242d1abdfd4b33ae1ab3e6f1e7d3b6c35e19c3ac5048a58f5e9d398c",
+    "codetrust/benchmark/run_resumable.py": "6914ce2341de69759661ac700efa8d8e6b61fd5351f63b921b7302147bcb4ddd",
+    "output/report.pdf": "99bce636fc5198d0c2f77698591b30e8be6b29ee524df88e92f44b07ec91489c",
+    "output/slides.pdf": "991b7bdbeea0bfc859895ac65bbfcbb30f25455ed099c8994bb7fb12557c110d"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "scoring_version": "s03-predicted-kind-fp-v2",
+  "per_kind": {
+    "lacking_domain_knowledge": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "localized": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "missing_steps": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 2,
+      "localized": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "redundant_steps": {
+      "tp": 0,
+      "fp": 13,
+      "fn": 2,
+      "localized": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "underspecification": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "localized": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "wrong_action_operation": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "localized": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "wrong_execution_flow": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "localized": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "wrong_operand_value": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "localized": 0,
+      "precision": null,
+      "recall": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "case_01",
+      "label": "positive",
+      "kind": "missing_steps",
+      "found": [
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_02",
+      "label": "positive",
+      "kind": "missing_steps",
+      "found": []
+    },
+    {
+      "id": "case_03",
+      "label": "negative",
+      "kind": "missing_steps",
+      "found": [
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_04",
+      "label": "positive",
+      "kind": "redundant_steps",
+      "found": []
+    },
+    {
+      "id": "case_05",
+      "label": "positive",
+      "kind": "redundant_steps",
+      "found": []
+    },
+    {
+      "id": "case_06",
+      "label": "negative",
+      "kind": "redundant_steps",
+      "found": []
+    },
+    {
+      "id": "case_07",
+      "label": "positive",
+      "kind": "underspecification",
+      "found": []
+    },
+    {
+      "id": "case_08",
+      "label": "positive",
+      "kind": "underspecification",
+      "found": []
+    },
+    {
+      "id": "case_09",
+      "label": "negative",
+      "kind": "underspecification",
+      "found": []
+    },
+    {
+      "id": "case_10",
+      "label": "positive",
+      "kind": "lacking_domain_knowledge",
+      "found": []
+    },
+    {
+      "id": "case_11",
+      "label": "positive",
+      "kind": "lacking_domain_knowledge",
+      "found": [
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_12",
+      "label": "negative",
+      "kind": "lacking_domain_knowledge",
+      "found": []
+    },
+    {
+      "id": "case_13",
+      "label": "positive",
+      "kind": "wrong_action_operation",
+      "found": [
+        "missing_steps",
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_14",
+      "label": "positive",
+      "kind": "wrong_action_operation",
+      "found": []
+    },
+    {
+      "id": "case_15",
+      "label": "negative",
+      "kind": "wrong_action_operation",
+      "found": [
+        "missing_steps",
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_16",
+      "label": "positive",
+      "kind": "wrong_operand_value",
+      "found": []
+    },
+    {
+      "id": "case_17",
+      "label": "positive",
+      "kind": "wrong_operand_value",
+      "found": [
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_18",
+      "label": "negative",
+      "kind": "wrong_operand_value",
+      "found": []
+    },
+    {
+      "id": "case_19",
+      "label": "positive",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "missing_steps",
+        "redundant_steps",
+        "redundant_steps",
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_20",
+      "label": "positive",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "redundant_steps"
+      ]
+    },
+    {
+      "id": "case_21",
+      "label": "negative",
+      "kind": "wrong_execution_flow",
+      "found": [
+        "missing_steps",
+        "redundant_steps",
+        "redundant_steps",
+        "redundant_steps"
+      ]
+    }
+  ],
+  "errors": 0,
+  "detector": "local"
+}

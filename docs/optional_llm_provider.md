@@ -43,6 +43,8 @@ Chỉ cần `OPENROUTER_API_KEY` + `LLM_MODEL` là chọn OpenRouter. Không đ�
 
 ## Kết quả hiện có
 
+Đính chính bộ chấm ngày 14/12/2026: JSON S03 hiện hành đã phân bổ lại FP theo loại dự đoán bằng `s03-predicted-kind-fp-v2`. Micro P/R bên dưới không đổi; precision theo loại thay đổi. Bản gốc, hash và bảng trước/sau ở [S03 rescore](../reports/s03_rescore_2026-12-14/README.md). Đây là chấm lại đầu ra lưu, không phải chạy lại Groq trên mã mới. Hash lượt sinh gốc được giữ riêng với hash scorer mới.
+
 - `reports/s03_groq_qwen3.8-27b_addons.json`: Qwen3.8-27B qua Groq, 4 add-on, embedding lexical, đủ 21/21 ca (18/11/2026, case_07 chạy lại bằng `--resume`). P=0,54, R=0,50. Chạy trên main `ba3a9c8`. Main `73ad4c2` chỉ đổi phần nhập PR GitHub và nhánh `analyze` dành cho snapshot nhập vào, không chạm đường chấm điểm của benchmark (các ca không dùng snapshot), nên kết quả vẫn áp dụng. `code_sha256` trong tệp tính theo công thức cũ (chỉ `vlp.py` và tệp add-on); từ `73ad4c2` hàm băm gồm cả `server.py`, `apikb.py`, `benchmark/run.py`, corpus và oracle, nên tệp này không `--resume` được nữa (đã đủ ca nên không cần). Sau merge main 26/11, `server.py` (dựng statement cho detector) và `apikb.py` đổi nhiều, còn prompt trong `vlp.py` giữ nguyên; kết quả cần chạy lại để xác nhận trên mã hiện tại.
 
 ## Kiểm thử

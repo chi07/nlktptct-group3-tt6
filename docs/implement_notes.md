@@ -1,5 +1,29 @@
 # S06 — API knowledge base, đối chiếu phiên bản và đo verifier
 
+## Phản biện triển khai doanh nghiệp, kiểm chứng độc lập — 14/12/2026
+
+Đã tạo [bản phản biện](enterprise_review_2026-12-14.md) theo yêu cầu đánh giá năm tiêu chí, đối chiếu PDF chính thức (36 trang/22 slide), mã, workbook/CSV, raw log và VLP §III–V. Xem trực tiếp Hình 4–5 trang 8: các số VLP trên slide 6 khớp hình, gồm hiểu mã 4,1 so với PInG 4,2 và low effort 2,4 so với 1,7. Điểm đề xuất 7,7; phân biệt phép đo trên kho doanh nghiệp với tác động quy trình thường kỳ, không dùng điểm tự chấm pilot làm điểm học phần.
+
+Evidence mới tại `reports/enterprise_review_2026-12-14/`: make test 168 lượt, 165 đạt/3 skip khi được mở loopback (lượt sandbox đầu có 6 lỗi socket); make run và năm route HTTP200 rồi dừng server; JS syntax đạt. Từ bundle, PR100 trace 80/140/80, mismatch 0/20/70; checker 10 counterexample + 10 confirmed_all_paths, trung vị máy này 0,3374s. API chấm lại với oracle lưu 308/0/260, không rebuild đủ CPython. 12 đối chứng clamp khớp snapshot/contract/status. Isolation Linux hiện mạng/ghi file false, giới hạn bộ nhớ true. Không sửa production source, không gọi LLM, không nộp review lên dịch vụ ngoài. Browser chỉ xem evidence lưu; latexmk thiếu nên không build thành công.
+
+Script kiểm đếm lưu mới tái xác nhận FP S03 đã đúng theo nhãn dự đoán. Phát hiện khác còn mở: report mô tả gộp ca–loại nhưng S03 đếm TP/FN theo ca và FP theo finding lặp. Kiểm độ nhạy gộp ca–loại cho FP Llama3 37 thay 86, Qwen 6 thay 7; đây là giao thức chẩn đoán khác, không thay số mô hình công bố. Panel median chuẩn từ 48 dòng là 43,81s; runner lấy phần tử giữa phía trên nên báo 43,88s. Tài liệu kế hoạch mới yêu cầu khóa metric trước đợt đo mới.
+
+Nguồn thiếu vẫn gồm hướng dẫn học phần gốc, log GitLab đủ 28/27 mẫu, chứng từ EV có thể kiểm tra độc lập, dữ liệu review người và article theo kế hoạch. Đã tra Drive kết nối nhưng chưa tìm được bản CodeTrust/hướng dẫn phù hợp. Giữ nguyên các thay đổi chưa commit đầu lượt; chỉ thêm hồ sơ audit và cập nhật context/plan/notes.
+
+## S03 — sửa FP theo loại dự đoán, chấm lại đầu ra lưu (14/12/2026)
+
+Căn cứ taxonomy VLP §IV-C/Bảng II, tr. 7 và yêu cầu ma trận đo của phiếu giảng viên: một cảnh báo sai phải thuộc loại detector dự đoán. Hai runner trước đây cộng FP vào loại oracle. Đã dùng chung `benchmark.run.score_case` cho hai runner và gắn `scoring_version=s03-predicted-kind-fp-v2`. Giữ TP/FN theo ca dương, FP theo từng phát hiện (kể cả lặp); không âm thầm đổi giao thức. Thêm resumable runner vào hash chống resume trộn mã chấm. Chính sách xử lý lỗi provider của từng runner được giữ.
+
+`benchmark/rescore.py` chấm offline từ `found`/`findings`, kiểm tra oracle/TP/FN/tổng FP, bảo toàn dữ liệu lượt sinh và gắn hash nguồn/scorer/rescorer/corpus/oracle. Đã chấm lại ba JSON LLM hiện hành; bản trước sửa trùng byte với HEAD được lưu ở `reports/s03_rescore_2026-12-14/originals/`. Hai báo cáo local không có dòng từng finding nên giữ localized gốc, có nhãn provenance; báo cáo Groq tính lại localization từ dòng lưu. Không đưa oracle cho detector và không gọi mô hình. Tổng micro và khoảng Wilson không đổi; bảng theo loại đã sửa, ví dụ qwen3.6 missing_steps 1 TP/5 FP, P=16,7% thay 100%.
+
+Kiểm chứng: 7 test mới về sai loại trên ca dương/âm, phát hiện lặp, localization, cache, provenance và dữ liệu lưu mâu thuẫn. `make test` 168 lượt (165 đạt, 3 skip), `node --check` và HTTP trang chính/health/sample đạt. Hai CLI local có cùng per_kind; kiểm đếm độc lập bằng Counter và hash archive/scorer đều khớp. Chạy lại `reports/stats/intervals.py` không đổi artifact. Bằng chứng, bảng trước/sau và lệnh tái lập ở `reports/s03_rescore_2026-12-14/README.md`. Không cần đổi biểu đồ micro trong PDF hiện tại; chưa mở rộng corpus hay chạy lại mô hình. Bảo toàn thay đổi đánh giá có sẵn, chưa commit/push.
+
+## Kiểm tra lại bản pull main 454360d — 14/12/2026
+
+Đã đối chiếu phần mới từ `a72e1b5`: bổ sung script đọc workbook/độ nhạy, 12 phép đối chứng clamp, evidence browser, diễn giải taxonomy và test worker timeout. Chạy lại `make test` 158 đạt, 3 skip/161; JS syntax/HTTP đạt; hai script audit chạy xong; clamp khớp cả 12 bộ snapshot–contract–status. Đính chính kết luận trước về clamp: phản ví dụ sau sửa khi thiếu tiền điều kiện `hi >= 0` không chứng tỏ bản sửa sai trong miền yêu cầu. Hàm hằng 0 bị đặc tả đầy đủ bác dù qua kiểm tra khoảng. Căn cứ VLP §IV-D, tr. 7: phải giữ đúng thuộc tính và giả định đã xác nhận.
+
+Chưa sửa FP của hai runner S03, chưa mở rộng corpus LLM/chạy pilot người/tích hợp judge mặc định hay có article 8–12 trang. README AS-IS và S10 đã sửa một phần; còn thiếu log baseline đủ mẫu. PDF mới 36 trang. Không chạy lại browser (thiếu Playwright), LaTeX (thiếu latexmk), PR100/API held-out (đường mã không đổi). Không gọi mô hình ngoài. Artifact mới ở `reports/lecturer_audit_2026-12-14/recheck-main-454360d/`; kết luận hiện hành tại đầu `docs/lecturer_review_2026-12-14.md`. Working tree ban đầu sạch, chỉ thêm hồ sơ đánh giá.
+
 ## Mốc kiểm tra theo nhận xét giảng viên — 14/12/2026
 
 Đã lập [ma trận yêu cầu sửa → source → bằng chứng → trạng thái](lecturer_review_2026-12-14.md). Kết luận chưa hoàn tất: thiếu pilot người, S03 mở rộng chạy hai mô hình và article 8–12 trang; dữ liệu AS-IS đã có nhưng trạng thái tài liệu chưa đồng bộ. Phép thử tối thiểu xác nhận hai runner S03 phân bổ FP sai loại (nhãn oracle thay nhãn dự đoán); mới ghi nhận, chưa sửa source. Judge relation-only/trace vẫn là add-on chưa bật mặc định trên web.

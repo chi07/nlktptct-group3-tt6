@@ -1,0 +1,135 @@
+{
+  "head": "454360d1d3556b09395d8e040adc4ee23de38abc",
+  "python": "3.10.18",
+  "platform": "Linux-5.16.0-051600-generic-x86_64-with-glibc2.31",
+  "llm": {
+    "benchmark_llm_llama3_local.json": {
+      "n": 21,
+      "stored_protocol_recomputed": {
+        "tp": 7,
+        "fp": 86,
+        "fn": 7
+      },
+      "diagnostic_case_kind_dedup_only": {
+        "tp": 7,
+        "fn": 7,
+        "fp": 37
+      },
+      "note": "Diagnostic is a different protocol, not a replacement of published results.",
+      "scoring_version": "s03-predicted-kind-fp-v2"
+    },
+    "benchmark_llm_qwen3.6_local.json": {
+      "n": 21,
+      "stored_protocol_recomputed": {
+        "tp": 6,
+        "fp": 7,
+        "fn": 8
+      },
+      "diagnostic_case_kind_dedup_only": {
+        "tp": 6,
+        "fn": 8,
+        "fp": 6
+      },
+      "note": "Diagnostic is a different protocol, not a replacement of published results.",
+      "scoring_version": "s03-predicted-kind-fp-v2"
+    },
+    "s03_groq_qwen3.8-27b_addons.json": {
+      "n": 21,
+      "stored_protocol_recomputed": {
+        "tp": 7,
+        "fp": 6,
+        "fn": 7
+      },
+      "diagnostic_case_kind_dedup_only": {
+        "tp": 7,
+        "fn": 7,
+        "fp": 6
+      },
+      "note": "Diagnostic is a different protocol, not a replacement of published results.",
+      "scoring_version": "s03-predicted-kind-fp-v2"
+    }
+  },
+  "panel": {
+    "A": {
+      "assigned": 24,
+      "scorable": 20,
+      "correct_verdicts": 9,
+      "met_sessions": 12,
+      "confirmed_met": 9,
+      "unmet_sessions": 8,
+      "detected_unmet": 0
+    },
+    "B": {
+      "assigned": 24,
+      "scorable": 20,
+      "correct_verdicts": 9,
+      "met_sessions": 12,
+      "confirmed_met": 9,
+      "unmet_sessions": 8,
+      "detected_unmet": 0
+    },
+    "median_model_seconds": 43.81,
+    "stored_median_model_seconds": 43.88,
+    "middle_pair_model_seconds": [
+      43.74,
+      43.88
+    ]
+  },
+  "pilot": {
+    "catalog_prs": 32,
+    "statements": 1476,
+    "trace_links": 92,
+    "findings": 117,
+    "median_import_analysis_seconds": 4.6035,
+    "decision_log_prs": 32,
+    "stored_reviews": 33,
+    "review_events": {
+      "COMMENTED": 32
+    },
+    "submitted_dates_utc": [
+      "2026-12-08"
+    ],
+    "old_snapshot_reviews": 0
+  },
+  "survey": {
+    "forms": 10,
+    "roles": {
+      "Tech lead": 2,
+      "Reviewer": 3,
+      "Tác giả PR": 4,
+      "BA": 1
+    },
+    "S04_median_minutes": 22.0,
+    "S06_ticket": 9,
+    "S10_yes": [
+      "R01",
+      "R02",
+      "R06",
+      "R08"
+    ],
+    "interview_rows": 7,
+    "interview_sessions": 1,
+    "interview_people": [
+      "R01",
+      "R02"
+    ],
+    "interview_ticket_notes_are_self_reported": true
+  },
+  "input_sha256": {
+    "papers/2607.02333v1.pdf": "d760e10fe8c6746ff2d0bd4318223be31bcedd6db206b7bb9d5209333a9607b5",
+    "output/report.pdf": "99bce636fc5198d0c2f77698591b30e8be6b29ee524df88e92f44b07ec91489c",
+    "output/slides.pdf": "991b7bdbeea0bfc859895ac65bbfcbb30f25455ed099c8994bb7fb12557c110d",
+    "output/latex/report.tex": "88dbf4721972e12deb958add1fca8cdc08036189db03b2d3ee76c998f991ec76",
+    "output/latex/slides.tex": "a7c231816573576053489094bf5a786b9b37f35ea39cee11981a53fe515fecf2",
+    "codetrust/server.py": "d41669c8df89d6c2b84983036d90fd6ff2d89979a2f64f7548cfd64c3b1f37c1",
+    "codetrust/vlp.py": "7eee8bc92f6dd2a9b93ebb5d1931155e71c47ee8bb4694705bb2c7e06c88e35c",
+    "codetrust/verifier.py": "709c1ec2c2a942629c72828fd78cb0f93e1a39da0858714edadd149630ef10af",
+    "codetrust/benchmark/run.py": "852a6f17f5ad1c0edf7a7f17d1bf2c680df1e586901034c2b6713b4f8a69e74e",
+    "codetrust/benchmark/run_resumable.py": "1f7df31a8abf39b574dbc2907a2c95cb43469d7c1098dbdd9f8790cbd6f5d44a",
+    "docs/asis_data/survey.csv": "7a366825eb404bf7c8e0c883f0d17921f94fecd6cf3c4d68250ab4ad4203570f",
+    "docs/asis_data/interviews.csv": "098d33c5723cfeba67ade85621a1d85702b6a0fbac17e13829d445b100521f17",
+    "docs/asis_data/process_steps.csv": "64461cd45e4ee3f2fbccb55c5f47bd4219191c7e0e8917ed58c83947d22a29de",
+    "output/Ket_qua_khao_sat_hien_trang_PR_BKplusSoft.xlsx": "2f7809934b0ea0651cc6d8c96b870d440c9619abc058434bfabea1785989f79e",
+    "output/02_Mau_quy_trinh_hien_tai_da_dien.docx": "78cf1f20e565f679583aec96b72c34f0fda2f1cf5cbfc910da27d4f2221bb27d"
+  }
+}

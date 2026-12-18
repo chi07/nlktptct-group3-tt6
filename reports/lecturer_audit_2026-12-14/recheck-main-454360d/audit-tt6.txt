@@ -1,0 +1,41 @@
+Top 5 titles 81 retained 17 missing ['acrpractice', 'aicodeeval', 'bitsai', 'codeagent', 'codegrad', 'devexp', 'ericsson', 'linkshare', 'req2code', 'rovo', 'sgcr', 'smells', 'tufano', 'vukovic']
+Top 10 titles 151 retained 25 missing ['acrpractice', 'aicodeeval', 'bitsai', 'devexp', 'ericsson', 'linkshare']
+Top 15 titles 209 retained 27 missing ['aicodeeval', 'bitsai', 'devexp', 'linkshare']
+Top 20 titles 260 retained 29 missing ['aicodeeval', 'devexp']
+Top 25 titles 305 retained 31 missing []
+Sources of retained titles Counter({('openalex_top',): 19, ('arxiv_top',): 8, ('arxiv_top', 'openalex_top'): 4})
+Screening Counter({('exclude', 'exclude', 'exclude'): 15, ('exclude', 'include', 'include'): 7, ('include', 'include', 'include'): 4, ('exclude', 'uncertain', 'exclude'): 2, ('exclude', 'include', 'exclude'): 1, ('exclude', 'uncertain', 'include'): 1})
+Added ['S02', 'S04', 'S08', 'S10', 'S13', 'S15', 'S23', 'S24']
+S5 Counter({'26–50%': 6, '51–75%': 2, 'Không rõ': 1, 'Trên 75%': 1}) S6 ticket 9
+S10 ['R01', 'R02', 'R06', 'R08']
+S11 Counter({'Không': 4, 'Không rõ': 3, 'Có điều kiện': 3})
+F 9 [19.0, 22.0, 26.5]
+I 10 [2.0, 2.0, 3.0]
+J 9 [2.0, 2.0, 3.0]
+K 10 [2.75, 4.0, 5.25]
+N 9 [5.0, 5.0, 7.5]
+review 5 S04/S07/S09 medians [25.0, 2.0, 5.0]
+author 4 S04/S07/S09 medians [19.0, 3.0, 2.5]
+Drop one respondent F 21.0 23.5
+Drop one respondent I 2.0 2.0
+Drop one respondent K 4.0 4.0
+PR-101 Review đầu 4.417 h
+PR-101 Cập nhật commit sửa 6.917 h
+PR-101 Approve 24.25 h
+PR-102 Review đầu 2.5 h
+PR-102 Approve 3.75 h
+PR-103 Review đầu 4.75 h
+PR-103 Approve 25.0 h
+PR-104 Merge ngoại lệ 0.25 h
+P03 met 1 2
+P04 met 2 2
+P07 met 2 2
+P11 unmet 0 0
+P12 unmet 0 0
+P13 met 2 1
+T03 met 0 0
+T05 met 2 2
+T11 unmet 0 0
+T12 unmet 0 0
+Mean B-A 0.0
+Leave one PR out -0.05555555555555555 0.05555555555555555

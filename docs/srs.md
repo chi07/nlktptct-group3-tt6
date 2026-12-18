@@ -36,6 +36,8 @@ Mỗi phiên gồm prompt và nguồn prompt, files, phạm vi mã AI, statement
 
 Kiểm thử phải bao gồm đầu vào trống, prompt thiếu, file trùng, syntax lỗi, quote ngoài prompt, ID sai, bản sửa rỗng, lỗi dịch vụ AI và tài liệu vượt giới hạn phân tích. Luồng local phải chạy được khi không dùng dịch vụ AI. Kết quả đánh giá ghi cấu hình, tập dữ liệu, số mẫu và các ca bị loại.
 
+Benchmark S03 dùng `s03-predicted-kind-fp-v2`: TP/FN theo ca dương, FP theo từng phát hiện và gắn với loại dự đoán; ca sạch tính mọi phát hiện là FP. Đầu ra ghi phiên bản chấm. Chấm lại từ đầu ra lưu phải giữ provenance lượt sinh và hash nguồn, ghi rõ chỉ số định vị nào không thể tái tính vì thiếu dòng phát hiện. Bảng trước/sau và giới hạn ở `reports/s03_rescore_2026-12-14/README.md`.
+
 ## Đặc tả ban đầu được bảo toàn
 
 # CodeTrust — Đặc tả yêu cầu phần mềm (SRS) bản nháp

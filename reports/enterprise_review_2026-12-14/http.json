@@ -1,0 +1,54 @@
+{
+  "/": {
+    "http": 200,
+    "bytes": 15246
+  },
+  "/api/health": {
+    "http": 200,
+    "bytes": 343,
+    "health": {
+      "status": "ok",
+      "scope": "local-demo-only",
+      "crosshair": "available",
+      "llm": {
+        "host": "api.openai.com",
+        "local": false,
+        "model": "gpt-5.4-2026-03-05"
+      },
+      "api_kb": {
+        "entries": 186,
+        "target_pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "default_pythons": [
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "verified_with": [
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
+      }
+    }
+  },
+  "/api/sample": {
+    "http": 200,
+    "bytes": 1825
+  },
+  "/api/sample/figure3": {
+    "http": 200,
+    "bytes": 999
+  },
+  "/api/sample/repair": {
+    "http": 200,
+    "bytes": 947
+  }
+}

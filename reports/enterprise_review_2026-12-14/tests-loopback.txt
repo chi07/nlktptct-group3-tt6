@@ -1,0 +1,37 @@
+cd codetrust && "/home/hoangbui/Odoo/nlktptct-group3-tt6/.venv/bin/python" -m unittest discover -s tests
+......................................................s...s.......................s.....................................................................................
+----------------------------------------------------------------------
+Ran 168 tests in 11.373s
+
+OK (skipped=3)
+127.0.0.1 GET /api/sample
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 GET /api/sample
+127.0.0.1 GET /api/health
+127.0.0.1 GET /api/sample/repair
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/8fca297b-79f2-47f4-947c-4901fba1bdde/validation
+127.0.0.1 POST /api/reviews/8fca297b-79f2-47f4-947c-4901fba1bdde/repair/propose
+127.0.0.1 POST /api/reviews/8fca297b-79f2-47f4-947c-4901fba1bdde/repair/propose
+127.0.0.1 POST /api/reviews/8fca297b-79f2-47f4-947c-4901fba1bdde/repair/reject
+127.0.0.1 POST /api/reviews/8fca297b-79f2-47f4-947c-4901fba1bdde/repair/apply
+127.0.0.1 GET /api/reviews/5206e4a4-8b09-42db-9da8-2d9fab49f2c9
+127.0.0.1 GET /api/reviews/8fca297b-79f2-47f4-947c-4901fba1bdde
+127.0.0.1 POST /api/snapshots/github-pr
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/snapshots/zip
+127.0.0.1 POST /api/snapshots/git
+127.0.0.1 POST /api/snapshots/zip
+127.0.0.1 GET /api/sample/repair
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 POST /api/reviews/analyze
+127.0.0.1 GET /api/reviews/extra/91a292ec-0ee1-4231-801a-57862a0c2732
+127.0.0.1 DELETE /api/reviews/extra/91a292ec-0ee1-4231-801a-57862a0c2732
+127.0.0.1 POST /api/reviews/91a292ec-0ee1-4231-801a-57862a0c2732/extra/validation
+127.0.0.1 GET /api/reviews/91a292ec-0ee1-4231-801a-57862a0c2732

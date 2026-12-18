@@ -1,0 +1,17 @@
+{
+  "reports_checked": 3,
+  "originals_match_head": true,
+  "independent_per_kind_counts_match": true,
+  "predictions_and_generation_metadata_unchanged": true,
+  "source_hashes_match": true,
+  "local_runners_agree": true,
+  "tests": {
+    "total": 168,
+    "passed": 165,
+    "skipped": 3,
+    "failed": 0
+  },
+  "javascript_syntax": "passed",
+  "stats_intervals_unchanged": true,
+  "model_called": false
+}

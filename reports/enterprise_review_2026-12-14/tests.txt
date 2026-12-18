@@ -1,0 +1,83 @@
+cd codetrust && "/home/hoangbui/Odoo/nlktptct-group3-tt6/.venv/bin/python" -m unittest discover -s tests
+.............................................EE.......s...s.......................s.......E...............................EEE...........................................
+======================================================================
+ERROR: test_cross_site_and_rebinding_requests_are_rejected (test_fidelity_and_security.RequestGuardTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_fidelity_and_security.py", line 87, in test_cross_site_and_rebinding_requests_are_rejected
+    with LocalServer() as srv:
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_fidelity_and_security.py", line 61, in __enter__
+    self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+  File "/usr/lib/python3.10/socketserver.py", line 448, in __init__
+    self.socket = socket.socket(self.address_family,
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_health_reports_real_crosshair_state (test_fidelity_and_security.RequestGuardTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_fidelity_and_security.py", line 94, in test_health_reports_real_crosshair_state
+    with LocalServer() as srv:
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_fidelity_and_security.py", line 61, in __enter__
+    self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+  File "/usr/lib/python3.10/socketserver.py", line 448, in __init__
+    self.socket = socket.socket(self.address_family,
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_full_http_lifecycle (test_repair_workflow.HttpWorkflowTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_repair_workflow.py", line 240, in test_full_http_lifecycle
+    app = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+  File "/usr/lib/python3.10/socketserver.py", line 448, in __init__
+    self.socket = socket.socket(self.address_family,
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_http_imports_and_analyzes_github_pr_by_snapshot_id (test_snapshot.SnapshotHttpTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_snapshot.py", line 73, in setUp
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+  File "/usr/lib/python3.10/socketserver.py", line 448, in __init__
+    self.socket = socket.socket(self.address_family,
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_http_requires_pr_snapshot_and_uses_server_metadata (test_snapshot.SnapshotHttpTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_snapshot.py", line 73, in setUp
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+  File "/usr/lib/python3.10/socketserver.py", line 448, in __init__
+    self.socket = socket.socket(self.address_family,
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_review_endpoints_require_exact_routes (test_snapshot.SnapshotHttpTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hoangbui/Odoo/nlktptct-group3-tt6/codetrust/tests/test_snapshot.py", line 73, in setUp
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+  File "/usr/lib/python3.10/socketserver.py", line 448, in __init__
+    self.socket = socket.socket(self.address_family,
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 168 tests in 8.378s
+
+FAILED (errors=6, skipped=3)
+make: *** [Makefile:13: test] Error 1

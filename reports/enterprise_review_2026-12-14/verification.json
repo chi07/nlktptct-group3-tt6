@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-14",
+  "head": "454360d1d3556b09395d8e040adc4ee23de38abc",
+  "working_tree_was_dirty": true,
+  "tests": {
+    "total": 168,
+    "passed": 165,
+    "skipped": 3,
+    "sandbox_initial_socket_errors": 6,
+    "loopback_retry_exit": 0
+  },
+  "javascript_syntax": "passed",
+  "http": "200 at /, /api/health and three offline samples; server stopped",
+  "api_heldout": {
+    "baseline_kb_v1": {
+      "errors": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 524,
+        "precision": 1.0,
+        "recall": 0.0775,
+        "f1": 0.1439
+      },
+      "warnings": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      }
+    },
+    "kb_v2_no_version_facts": {
+      "errors": {
+        "tp": 308,
+        "fp": 0,
+        "fn": 260,
+        "precision": 1.0,
+        "recall": 0.5423,
+        "f1": 0.7032
+      },
+      "warnings": {
+        "tp": 20,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696
+      }
+    },
+    "kb_v2_full": {
+      "errors": {
+        "tp": 308,
+        "fp": 0,
+        "fn": 260,
+        "precision": 1.0,
+        "recall": 0.5423,
+        "f1": 0.7032
+      },
+      "warnings": {
+        "tp": 20,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696
+      }
+    }
+  },
+  "clamp_contract_status_matches_saved": true,
+  "clamp_runs": 12,
+  "worker_isolation": {
+    "network_blocked": false,
+    "fs_write_restricted": false,
+    "memory_limited": true
+  },
+  "llm_called": false,
+  "external_code_sent": false,
+  "browser_rerun": false,
+  "latex_build": "not run successfully: latexmk unavailable (exit 127)",
+  "google_drive_discovery": "No matching CodeTrust or HuongDanTieuLuan; broader search did not identify a relevant source. No document contents fetched.",
+  "origin_of_external_web_check": "Public bibliographic metadata only: https://arxiv.org/abs/2607.02333; detailed figure checks used local PDF.",
+  "files": {
+    "tests-loopback.txt": "147716ac29757c56788e18089bc6cefd0f4e02c48355b571d794fade83c1bbf1",
+    "pr100-crosshair.json": "002fc0f1b5720a7b22bcbd4afdb2900026964bd545b9172f98ececd99fcc92aa",
+    "http.json": "d6da65fdc184525a0e5d5d490ae9871658f9c9f015e3aa3b956ea2af6e0c7150",
+    "clamp-contracts.json": "766aace3a08087bdfb29cc4a208a5d0af451a9718adcbf5fb048ef9a5d02e893",
+    "pr100-local.json": "d56b996c284fe7047f67472ea41cd6c15d1650c0d6936494dfc0698ca82c90a4",
+    "api-heldout.json": "b9146bae8b327a85ac954aded70c8eebc1cb678572e5b47c89c729e5e42cc939",
+    "audit-tt6.txt": "f73c7350313c86904a78fcffab9519714dc5520b6da10301b7fd8a22f9f42ce7",
+    "check_saved_evidence.py": "b258a4e4af975f1a4ac254120e1a3247ca212ed89c934476cbfe875273ad4d57",
+    "tests.txt": "a7b32b684fb4bcf4f074c21fbc3f92bc5d131be40f8dcad848ec5533d0c53b5b",
+    "submission-evidence.txt": "226402ac5dce05f0912f58779bb686419a39edbb668298f992acee66ecb19248",
+    "saved-evidence.json": "a489a57e1d22fe1e832c584d438e819212cd11dcd7cbabc126635fe10d7731b3"
+  }
+}

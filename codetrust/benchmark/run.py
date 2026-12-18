@@ -11,6 +11,7 @@ from benchmark.oracle import ORACLE
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from vlp import VLPError
 KINDS = sorted({item["kind"] for item in ORACLE.values()})
+SCORING_VERSION = "s03-predicted-kind-fp-v2"
 
 
 def marker_line(case, marker):
@@ -18,6 +19,28 @@ def marker_line(case, marker):
         if marker in line:
             return number
     raise ValueError(marker)
+
+
+def score_case(stats, case, found):
+    """One TP/FN per positive case; each false finding belongs to its predicted kind.
+
+    Keep the original finding-level FP unit, including repeated false findings.
+    Oracle labels are read here by the evaluator, never added to detector inputs.
+    """
+    truth = ORACLE[case["id"]]
+    kind = truth["kind"]
+    positive = truth["label"] == "positive"
+    hits = [f for f in found if f["kind"] == kind] if positive else []
+    if positive:
+        if hits:
+            stats[kind]["tp"] += 1
+            target = marker_line(case, truth["marker"])
+            stats[kind]["localized"] += any(f.get("line") == target for f in hits)
+        else:
+            stats[kind]["fn"] += 1
+    for finding in found:
+        if not positive or finding["kind"] != kind:
+            stats[finding["kind"]]["fp"] += 1
 
 
 def evaluate(detector, cases=CASES):
@@ -31,22 +54,13 @@ def evaluate(detector, cases=CASES):
         except (VLPError, ValueError) as exc:
             found, error = [], str(exc)
         kind = truth["kind"]
-        hits = [f for f in found if f["kind"] == kind]
-        if truth["label"] == "positive":
-            if hits:
-                stats[kind]["tp"] += 1
-                target = marker_line(case, truth["marker"])
-                stats[kind]["localized"] += any(f.get("line") == target for f in hits)
-            else:
-                stats[kind]["fn"] += 1
-            stats[kind]["fp"] += sum(1 for f in found if f["kind"] != kind)
-        else:
-            stats[kind]["fp"] += len(found)
+        score_case(stats, case, found)
         rows.append({"id": case["id"], "label": truth["label"], "kind": kind, "found": [f["kind"] for f in found], **({"error": error} if error else {})})
     for item in stats.values():
         item["precision"] = item["tp"] / (item["tp"] + item["fp"]) if item["tp"] + item["fp"] else None
         item["recall"] = item["tp"] / (item["tp"] + item["fn"]) if item["tp"] + item["fn"] else None
-    return {"per_kind": stats, "cases": rows, "errors": sum("error" in row for row in rows)}
+    return {"scoring_version": SCORING_VERSION, "per_kind": stats, "cases": rows,
+            "errors": sum("error" in row for row in rows)}
 
 
 def null_detector(payload):

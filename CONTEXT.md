@@ -1,5 +1,27 @@
 # Bàn giao CodeTrust
 
+## Phản biện hướng triển khai doanh nghiệp — 14/12/2026
+
+- Bản đánh giá độc lập mới: [enterprise_review_2026-12-14.md](docs/enterprise_review_2026-12-14.md), điểm đề xuất 8,5/7,5/8,0/8,0/6,5, trung bình 7,7; có nguồn, đối chiếu từng slide, P0–P2, vai trò và lịch ba tuần. Đây là điểm phản biện theo hồ sơ, không phải xác nhận nghiệm thu doanh nghiệp.
+- Lượt này chạy 168 test (165 đạt, 3 skip sau quyền loopback), JS/HTTP đạt; PR100 80/140/80 và 0/20/70, checker 10+10, API held-out 308/0/260, 12 đối chứng clamp khớp. Evidence: `reports/enterprise_review_2026-12-14/`. Không gọi LLM; không sửa ứng dụng/dữ liệu nguồn.
+- Ghi nhận FP S03 đã sửa. Còn lệch giữa mô tả gộp (PR, loại) trong report với TP theo ca/FP theo finding của S03; median 48 phiên agent đúng là 43,81s, runner đang lưu phía trên 43,88s. Đề xuất sửa giao thức/công thức ở đợt tiếp theo, chưa thay dữ liệu.
+- Tiếp theo: nguồn baseline GitLab đủ mẫu, thống nhất metric, cấu hình judge trong UI, pilot độc lập và article. Chưa tìm thấy hướng dẫn học phần/bản trực tuyến phù hợp; thiếu latexmk nên chỉ đọc PDF hiện có. Bảo toàn toàn bộ thay đổi đã có đầu lượt, thêm hồ sơ đánh giá và ghi chú; chưa commit/push.
+
+## Sửa FP S03 và chấm lại — 14/12/2026
+
+- `benchmark/run.py` và `run_resumable.py` dùng chung `score_case`, phiên bản `s03-predicted-kind-fp-v2`: FP theo nhãn dự đoán, FN ở nhãn oracle. Hash resume bao gồm cả resumable runner. Oracle vẫn chỉ bộ chấm đọc.
+- Đã cập nhật ba JSON LLM tại `reports/` từ đầu ra lưu, không gọi mô hình. Bản gốc, bảng trước/sau và lệnh `python -m benchmark.rescore` ở [S03 rescore](reports/s03_rescore_2026-12-14/README.md). Hai JSON local thiếu dòng phát hiện nên giữ số localized cũ có ghi chú; Groq tái tính được từ dòng lưu.
+- Micro giữ nguyên: llama3 7/86/7, qwen3.6 6/7/8, Groq 7/6/7 (TP/FP/FN). Precision qwen3.6 missing_steps sửa 100% → 16,7%. Khoảng Wilson/biểu đồ micro không đổi.
+- Kiểm chứng 168 test: 165 đạt, 3 skip; JS/HTTP đạt; hai CLI local cùng điểm, kiểm đếm độc lập theo loại và archive/hash đạt. Chưa chạy lại browser/LaTeX vì không sửa UI/LaTeX. Bước tiếp theo là corpus/model khóa và judge, pilot người/article vẫn mở.
+- Bảo toàn thay đổi đánh giá chưa commit đã có đầu lượt ở plan/context/notes/audit và thư mục recheck; chưa commit/push. Các nhận định FP còn lỗi ở các mốc lịch sử dưới đây đã được xử lý bởi mốc này.
+
+## Kiểm tra lại main — 454360d, 14/12/2026
+
+- Phần pull mới chủ yếu củng cố tài liệu/bằng chứng, không sửa mã ứng dụng hay hai runner S03. Kết luận vẫn chưa đủ yêu cầu giảng viên; xem đầu [ma trận đánh giá](docs/lecturer_review_2026-12-14.md).
+- `make test`: 158 đạt, 3 skip/161; JS syntax/HTTP đạt. `audit_tt6.py` và script đối soát chạy xong, 12 phép clamp khớp snapshot/hợp đồng/trạng thái artifact lưu. S10 đúng là 4 phiếu Có; panel A/B cùng đúng 9/20 lượt có nhãn. PDF mới 36 trang, 22 slide.
+- Đính chính nhận định clamp ở mốc trước: counterexample sau sửa đến từ bỏ `hi >= 0`; trong miền yêu cầu, bản sửa đạt cả kiểm tra khoảng và đặc tả đầy đủ. Browser evidence mới là model giả + CrossHair thật, chưa chạy lại browser ở máy này do thiếu Playwright; chưa build LaTeX do thiếu latexmk.
+- Còn mở: FP S03, corpus LLM mở rộng/hai model, judge/trace trong web, pilot người, log GitLab đầy đủ và article. Evidence `reports/lecturer_audit_2026-12-14/recheck-main-454360d/`. Đầu lượt working tree sạch; lần này chỉ bổ sung hồ sơ đánh giá, chưa sửa source ứng dụng.
+
 ## Kiểm tra theo phiếu giảng viên — 14/12/2026
 
 - Kết luận hiện hành: **chưa đáp ứng toàn bộ**, xem [ma trận đối chiếu](docs/lecturer_review_2026-12-14.md). Có hiện vật AS-IS/10 phiếu khảo sát nhưng nhiều tài liệu còn ghi chờ; chưa tái tính được baseline GitLab 28/27 PR từ log đầy đủ.

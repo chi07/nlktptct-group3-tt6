@@ -2,13 +2,21 @@
   "per_kind": {
     "lacking_domain_knowledge": {
       "tp": 1,
-      "fp": 2,
+      "fp": 0,
       "fn": 1,
       "localized": 1,
-      "precision": 0.3333333333333333,
+      "precision": 1.0,
       "recall": 0.5
     },
     "missing_steps": {
+      "tp": 1,
+      "fp": 5,
+      "fn": 1,
+      "localized": 0,
+      "precision": 0.16666666666666666,
+      "recall": 0.5
+    },
+    "redundant_steps": {
       "tp": 1,
       "fp": 0,
       "fn": 1,
@@ -16,20 +24,12 @@
       "precision": 1.0,
       "recall": 0.5
     },
-    "redundant_steps": {
-      "tp": 1,
-      "fp": 2,
-      "fn": 1,
-      "localized": 0,
-      "precision": 0.3333333333333333,
-      "recall": 0.5
-    },
     "underspecification": {
       "tp": 0,
-      "fp": 2,
+      "fp": 0,
       "fn": 2,
       "localized": 0,
-      "precision": 0.0,
+      "precision": null,
       "recall": 0.0
     },
     "wrong_action_operation": {
@@ -42,10 +42,10 @@
     },
     "wrong_execution_flow": {
       "tp": 1,
-      "fp": 0,
+      "fp": 1,
       "fn": 1,
       "localized": 1,
-      "precision": 1.0,
+      "precision": 0.5,
       "recall": 0.5
     },
     "wrong_operand_value": {
@@ -210,5 +210,19 @@
     }
   ],
   "errors": 0,
-  "detector": "llm"
+  "detector": "llm",
+  "scoring_version": "s03-predicted-kind-fp-v2",
+  "rescoring": {
+    "method": "offline_saved_predictions",
+    "localization": "preserved_from_source_missing_finding_lines",
+    "fp_unit": "finding; repeated false findings counted separately",
+    "tp_fn_unit": "positive case",
+    "model_called": false,
+    "source_name": "benchmark_llm_qwen3.6_local.json",
+    "source_sha256": "8a3120ebdfbc2e76f471f0a6ebfacc718ad54d866b0f282b4ba338bddeb4f0d1",
+    "scorer_sha256": "852a6f17f5ad1c0edf7a7f17d1bf2c680df1e586901034c2b6713b4f8a69e74e",
+    "rescorer_sha256": "893fa3c97f4fb624263196af56857d8aaf975dc4b451331229989e393e8824a3",
+    "corpus_sha256": "f5253dcdb122bd98604f478d2d9f00acc138c08583f7c57902ef7f404184de11",
+    "oracle_sha256": "a6ce84826400b613f5d4c76272b8597336dac265102fd108b3a1474b58961ed3"
+  }
 }

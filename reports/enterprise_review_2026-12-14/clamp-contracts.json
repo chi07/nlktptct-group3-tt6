@@ -1,0 +1,301 @@
+[
+  {
+    "version": "parent",
+    "snapshot": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "counterexample",
+      "call": "clamp(-1, -1) (which returns 0)",
+      "violation": null,
+      "contract": {
+        "pre": "",
+        "post": "__return__ <= hi",
+        "raises": []
+      }
+    }
+  },
+  {
+    "version": "parent",
+    "snapshot": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "counterexample",
+      "call": "clamp(-1, -1) (which returns 0)",
+      "violation": null,
+      "contract": {
+        "pre": "",
+        "post": "0 <= __return__ <= hi",
+        "raises": []
+      }
+    }
+  },
+  {
+    "version": "parent",
+    "snapshot": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "counterexample",
+      "call": "clamp(1, 0) (which returns 1)",
+      "violation": null,
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "__return__ <= hi",
+        "raises": []
+      }
+    }
+  },
+  {
+    "version": "parent",
+    "snapshot": "c26181e7409dba054a378915a2e0de63b2cb6de8d8419b1b2a1bc628be6dcbcb",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "counterexample",
+      "call": "clamp(1, 0) (which returns 1)",
+      "violation": null,
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "0 <= __return__ <= hi",
+        "raises": []
+      }
+    }
+  },
+  {
+    "version": "child",
+    "snapshot": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "counterexample",
+      "call": "clamp(-1, -1) (which returns 0)",
+      "violation": null,
+      "contract": {
+        "pre": "",
+        "post": "__return__ <= hi",
+        "raises": []
+      }
+    }
+  },
+  {
+    "version": "child",
+    "snapshot": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "counterexample",
+      "call": "clamp(-1, -1) (which returns 0)",
+      "violation": null,
+      "contract": {
+        "pre": "",
+        "post": "0 <= __return__ <= hi",
+        "raises": []
+      }
+    }
+  },
+  {
+    "version": "child",
+    "snapshot": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "confirmed_all_paths",
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "__return__ <= hi",
+        "raises": []
+      },
+      "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    }
+  },
+  {
+    "version": "child",
+    "snapshot": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "confirmed_all_paths",
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "0 <= __return__ <= hi",
+        "raises": []
+      },
+      "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    }
+  },
+  {
+    "experiment": "negative_control",
+    "version": "constant",
+    "snapshot": "b065d4e460a93f54e9669a10546d1bbaeb224b5a7a09a1571afb5168a5c2e6fc",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "confirmed_all_paths",
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "0 <= __return__ <= hi",
+        "raises": []
+      },
+      "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    }
+  },
+  {
+    "experiment": "negative_control",
+    "version": "constant",
+    "snapshot": "b065d4e460a93f54e9669a10546d1bbaeb224b5a7a09a1571afb5168a5c2e6fc",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "counterexample",
+      "call": "clamp(1, 1) (which returns 0)",
+      "violation": null,
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "__return__ == (0 if x < 0 else hi if x > hi else x)",
+        "raises": []
+      }
+    }
+  },
+  {
+    "experiment": "negative_control",
+    "version": "child",
+    "snapshot": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "confirmed_all_paths",
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "0 <= __return__ <= hi",
+        "raises": []
+      },
+      "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    }
+  },
+  {
+    "experiment": "negative_control",
+    "version": "child",
+    "snapshot": "e0c80a94ebd2d9340a71bfef61e1b0150f4e1aaaa580f84d3043decf6da0116e",
+    "result": {
+      "tool": "crosshair",
+      "tool_version": "0.0.113",
+      "analysis_kind": "PEP316 harness over assertions",
+      "per_condition_timeout": 5,
+      "wall_timeout": 60,
+      "target": "clamp.py:clamp",
+      "isolation": {
+        "network_blocked": false,
+        "fs_write_restricted": false,
+        "memory_limited": true
+      },
+      "status": "confirmed_all_paths",
+      "contract": {
+        "pre": "hi >= 0",
+        "post": "__return__ == (0 if x < 0 else hi if x > hi else x)",
+        "raises": []
+      },
+      "reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    }
+  }
+]

@@ -1,0 +1,151 @@
+{
+  "literature": {
+    "reported_hits_by_query": 2140,
+    "saved_hits": 354,
+    "unique_normalized_titles": 305,
+    "included_sources": {
+      "database": 23,
+      "snowballing": 5,
+      "second-screen": 8
+    }
+  },
+  "pilot": {
+    "pinned_prs": 32,
+    "github_states": {
+      "OPEN": 32
+    },
+    "submitted_reviews": 0,
+    "merged": 0,
+    "followup": {
+      "pending": 4,
+      "met": 21,
+      "unmet": 4
+    },
+    "confirmed_oracle_met": 24,
+    "confirmed_oracle_unmet": 4,
+    "per_mode": {
+      "A": {
+        "confirmed_met": 3,
+        "detected_unmet": 0
+      },
+      "B": {
+        "confirmed_met": 3,
+        "detected_unmet": 0
+      },
+      "C*": {
+        "confirmed_met": 7,
+        "detected_unmet": 0
+      }
+    },
+    "paired_confirmation_A_vs_mode": {
+      "B": {
+        "no/no": 21,
+        "yes/yes": 3
+      },
+      "C*": {
+        "no/no": 17,
+        "yes/yes": 3,
+        "no/yes": 4
+      }
+    },
+    "paired_location_A_vs_mode": {
+      "B": {
+        "both": 15,
+        "a_only": [],
+        "other_only": [
+          "P09",
+          "T09"
+        ],
+        "neither": 11
+      },
+      "C*": {
+        "both": 15,
+        "a_only": [],
+        "other_only": [],
+        "neither": 13
+      }
+    },
+    "catalog_by_language": {
+      "P": {
+        "prs": 16,
+        "scorable": 14,
+        "location_matches": {
+          "A": 8,
+          "B": 9,
+          "C*": 8
+        }
+      },
+      "T": {
+        "prs": 16,
+        "scorable": 14,
+        "location_matches": {
+          "A": 7,
+          "B": 8,
+          "C*": 7
+        }
+      }
+    }
+  },
+  "pr100": {
+    "trace_by_family": {
+      "orders": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "payroll": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "shipping": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "billing": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "inventory": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "support": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "bookings": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "loyalty": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "returns": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      },
+      "procurement": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 8
+      }
+    },
+    "leave_one_family_out_precision": [
+      0.36363636363636365,
+      0.36363636363636365
+    ],
+    "leave_one_family_out_recall": [
+      0.5,
+      0.5
+    ]
+  }
+}

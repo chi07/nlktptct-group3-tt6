@@ -1,0 +1,390 @@
+{
+  "scoring_version": "s03-predicted-kind-fp-v2",
+  "model_called": false,
+  "reports": [
+    {
+      "report": "reports/benchmark_llm_llama3_local.json",
+      "original": "reports/s03_rescore_2026-12-14/originals/benchmark_llm_llama3_local.json",
+      "original_sha256": "ab97e3e6fa3946c7336e8173dbb1f15f2121c11364a126a3c08cf4f82b183f24",
+      "rescored_sha256": "aa1583b3e24b0e18169fb3e14d5b76cff03da5eb59fd3709d17f2f691295a30f",
+      "before": {
+        "lacking_domain_knowledge": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "missing_steps": {
+          "tp": 2,
+          "fp": 19,
+          "fn": 0,
+          "localized": 2,
+          "precision": 0.09523809523809523,
+          "recall": 1.0
+        },
+        "redundant_steps": {
+          "tp": 0,
+          "fp": 10,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "underspecification": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "wrong_action_operation": {
+          "tp": 2,
+          "fp": 12,
+          "fn": 0,
+          "localized": 2,
+          "precision": 0.14285714285714285,
+          "recall": 1.0
+        },
+        "wrong_execution_flow": {
+          "tp": 1,
+          "fp": 22,
+          "fn": 1,
+          "localized": 0,
+          "precision": 0.043478260869565216,
+          "recall": 0.5
+        },
+        "wrong_operand_value": {
+          "tp": 2,
+          "fp": 8,
+          "fn": 0,
+          "localized": 2,
+          "precision": 0.2,
+          "recall": 1.0
+        }
+      },
+      "after": {
+        "lacking_domain_knowledge": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "missing_steps": {
+          "tp": 2,
+          "fp": 10,
+          "fn": 0,
+          "localized": 2,
+          "precision": 0.16666666666666666,
+          "recall": 1.0
+        },
+        "redundant_steps": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "underspecification": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "localized": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "wrong_action_operation": {
+          "tp": 2,
+          "fp": 36,
+          "fn": 0,
+          "localized": 2,
+          "precision": 0.05263157894736842,
+          "recall": 1.0
+        },
+        "wrong_execution_flow": {
+          "tp": 1,
+          "fp": 14,
+          "fn": 1,
+          "localized": 0,
+          "precision": 0.06666666666666667,
+          "recall": 0.5
+        },
+        "wrong_operand_value": {
+          "tp": 2,
+          "fp": 22,
+          "fn": 0,
+          "localized": 2,
+          "precision": 0.08333333333333333,
+          "recall": 1.0
+        }
+      },
+      "micro": {
+        "tp": 7,
+        "fp": 86,
+        "fn": 7
+      },
+      "localization": "preserved_from_source_missing_finding_lines"
+    },
+    {
+      "report": "reports/benchmark_llm_qwen3.6_local.json",
+      "original": "reports/s03_rescore_2026-12-14/originals/benchmark_llm_qwen3.6_local.json",
+      "original_sha256": "8a3120ebdfbc2e76f471f0a6ebfacc718ad54d866b0f282b4ba338bddeb4f0d1",
+      "rescored_sha256": "fe79e10ef3f36508bd1da999210b9fc140dfbbba40990f9b654958772b760ecf",
+      "before": {
+        "lacking_domain_knowledge": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.3333333333333333,
+          "recall": 0.5
+        },
+        "missing_steps": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 0,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "redundant_steps": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "localized": 0,
+          "precision": 0.3333333333333333,
+          "recall": 0.5
+        },
+        "underspecification": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "wrong_action_operation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 1,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "wrong_execution_flow": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 1,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "wrong_operand_value": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.5,
+          "recall": 0.5
+        }
+      },
+      "after": {
+        "lacking_domain_knowledge": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 1,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "missing_steps": {
+          "tp": 1,
+          "fp": 5,
+          "fn": 1,
+          "localized": 0,
+          "precision": 0.16666666666666666,
+          "recall": 0.5
+        },
+        "redundant_steps": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 0,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "underspecification": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "localized": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "wrong_action_operation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 1,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "wrong_execution_flow": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.5,
+          "recall": 0.5
+        },
+        "wrong_operand_value": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.5,
+          "recall": 0.5
+        }
+      },
+      "micro": {
+        "tp": 6,
+        "fp": 7,
+        "fn": 8
+      },
+      "localization": "preserved_from_source_missing_finding_lines"
+    },
+    {
+      "report": "reports/s03_groq_qwen3.8-27b_addons.json",
+      "original": "reports/s03_rescore_2026-12-14/originals/s03_groq_qwen3.8-27b_addons.json",
+      "original_sha256": "349ce5f4224c678a236dad2831ee7831f73d38cb66c29582fceb05be16d00814",
+      "rescored_sha256": "e67ec0dfd40c216ecee5065f51b67c86389009baaa8e0bcb04a3266bcad3400f",
+      "before": {
+        "lacking_domain_knowledge": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "missing_steps": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.5,
+          "recall": 0.5
+        },
+        "redundant_steps": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "localized": 1,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "underspecification": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "localized": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "wrong_action_operation": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.3333333333333333,
+          "recall": 0.5
+        },
+        "wrong_execution_flow": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.3333333333333333,
+          "recall": 0.5
+        },
+        "wrong_operand_value": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "localized": 2,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "after": {
+        "lacking_domain_knowledge": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "localized": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "missing_steps": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "localized": 1,
+          "precision": 0.5,
+          "recall": 0.5
+        },
+        "redundant_steps": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "localized": 1,
+          "precision": 0.6666666666666666,
+          "recall": 1.0
+        },
+        "underspecification": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "localized": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "wrong_action_operation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 1,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "wrong_execution_flow": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "localized": 1,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "wrong_operand_value": {
+          "tp": 2,
+          "fp": 3,
+          "fn": 0,
+          "localized": 2,
+          "precision": 0.4,
+          "recall": 1.0
+        }
+      },
+      "micro": {
+        "tp": 7,
+        "fp": 6,
+        "fn": 7
+      },
+      "localization": "recomputed_from_saved_lines"
+    }
+  ]
+}
