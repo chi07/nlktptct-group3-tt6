@@ -218,6 +218,7 @@ Mọi thực thể phân tích phải gắn với session và source hash để 
 ### 8.2 API hiện hành cho đầu vào PR
 
 - `POST /api/snapshots/github-pr` nhận URL PR hoặc số PR kèm kho `owner/repo`.
+- `POST /api/snapshots/gitlab-mr` nhận URL MR hoặc số MR (`mr`) kèm đường dẫn dự án (`project`). Dùng `id` trả về làm `snapshot_id` khi phân tích.
 - `GET /api/sample`, `/api/sample/figure3`, `/api/sample/repair` cung cấp snapshot PR mô phỏng cục bộ.
 - `POST /api/reviews/analyze` nhận snapshot ID và phạm vi tệp AI cùng metadata yêu cầu. Server lấy nội dung tệp và nguồn từ snapshot.
 

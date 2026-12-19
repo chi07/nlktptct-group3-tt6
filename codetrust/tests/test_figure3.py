@@ -1,6 +1,6 @@
 import unittest
 import server
-from reproduction.figure3 import buggy_copy, clarified_copy
+from reproduction.figure3 import buggy_copy, clarified_copy, compare
 
 
 class Figure3Tests(unittest.TestCase):
@@ -31,3 +31,16 @@ class Figure3Tests(unittest.TestCase):
         self.assertTrue(any(unit["kind"] == "condition" for unit in review["statements"]))
         self.assertNotIn("clarified_copy", payload["files"][0]["content"])
         self.assertNotIn("suffix", payload["prompt"])
+
+    def test_compare_finds_first_gap_and_preserves_input(self):
+        files = {"a": "x", "b": "x", "b_2": "y"}
+        result = compare(files, "a", "b")
+        self.assertEqual(files, {"a": "x", "b": "x", "b_2": "y"})
+        self.assertFalse(result["buggy_copy"]["contract_ok"])
+        self.assertTrue(result["clarified_copy"]["contract_ok"])
+        self.assertEqual(result["clarified_copy"]["target"], "b_1")
+
+    def test_compare_preconditions(self):
+        for src, dst in [("missing", "b"), ("a", "a"), ("a", "")]:
+            with self.assertRaises(ValueError):
+                compare({"a": "x"}, src, dst)

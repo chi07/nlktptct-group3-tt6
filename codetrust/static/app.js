@@ -768,6 +768,7 @@ $('repair-panel').addEventListener('click',async(event)=>{
 
 const sampleRoutes = new Map([
   ['pr', '/api/sample'],
+  ['figure3', '/api/sample/figure3'],
   ['repair', '/api/sample/repair'],
 ]);
 const sampleRoute = sampleRoutes.get(new URLSearchParams(window.location.search).get('sample'));

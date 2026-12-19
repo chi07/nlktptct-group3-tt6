@@ -2,6 +2,29 @@
 
 CodeTrust hỗ trợ rà soát mã Python do AI sinh bằng cách đối chiếu yêu cầu với mô tả hành vi được trích từ mã nguồn. Dự án tái tạo một phần phương pháp VLP và cung cấp ca xung đột tên tệp phỏng theo Hình 3.
 
+Sau khi [cài đặt](INSTALL.md), chạy `make demo` để thấy ca mất tệp nguồn và `make reproduce` để đối chiếu các bảng chính ngoại tuyến. Xem [cách nhập dữ liệu mới](USAGE.md) và [giải trình hai đợt](REVIEW_RESPONSE.md).
+
+## Hồ sơ bàn giao IT5440
+
+| Hạng mục | Đường dẫn |
+|---|---|
+| Cài đặt, chạy thử, tái lập | [INSTALL](INSTALL.md), [USAGE](USAGE.md), [REPRODUCE](REPRODUCE.md) |
+| Báo cáo, bài báo và slide | [Báo cáo](output/report.pdf), [bài báo tiếng Anh](output/paper.pdf), [slide](output/slides.pdf), [nguồn LaTeX và hình](output/latex/) |
+| Nghiên cứu và giải trình | [Bảng giải trình](REVIEW_RESPONSE.md), [phiếu chốt bản nộp](docs/submission_it5440.md), [Research Blueprint](Research/BLUEPRINT.md), [nguồn tài liệu](docs/lit_search/) |
+| Công cụ và thực nghiệm | [Mã, kiểm thử và cấu hình](codetrust/), [dữ liệu, bảng và script](reports/), [giao thức pilot](docs/preregistration_2026-12-14.md) |
+| Hồ sơ doanh nghiệp | [Khảo sát và nguồn gốc](docs/asis_data/provenance.md), [xác nhận và phạm vi](docs/asis_data/confirmation_2026-12-15.md), [pilot A/B](bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/) |
+| Thành viên và AI | [Bảy thành viên và hiện vật](CONTRIBUTIONS.md), [khai báo sử dụng AI](AI_USAGE.md) |
+
+Nhóm 03 · **TT6 CodeTrust** · Học phần IT5440. Nhóm phối hợp với BKplusSoft để khảo sát việc đối chiếu tiêu chí chấp nhận và hành vi của mã do AI sinh khi rà soát PR. Pipeline trích mệnh đề từ AST, xếp hạng liên kết tiêu chí–diff, đợi người duyệt xác nhận và chạy kiểm tra API/hợp đồng Python. Phiên sau sửa giữ cùng mục tiêu kiểm chứng.
+
+| RQ | Bằng chứng chính |
+|---|---|
+| RQ1 · Định vị | PR100 P 36,4%, R 50,0% theo dòng chính xác. Pilot người báo giảm trung vị 30,1% thời gian tới vị trí đúng. |
+| RQ2 · Sai lệch | Heuristic PR100 phát hiện 0/70. Pilot người tăng recall 4,2 điểm phần trăm, dưới ngưỡng đã khóa. |
+| RQ3 · Kiểm chứng | API giữ riêng phát hiện 308/568 lỗi. Trong pilot người, verifier đổi đúng 2/11 quyết định đủ điều kiện. |
+
+Pilot A/B được tái tính từ CSV công ty cung cấp (4 reviewer, 12 PR và 48 phiên). Việc đối chiếu độc lập log gốc còn mở. Panel agent và số công bố của VLP có phạm vi riêng. Parser hỗ trợ Python và TypeScript; kiểm tra API và CrossHair tập trung vào Python. Trạng thái live phụ thuộc dịch vụ và quyền sử dụng dữ liệu. Replay hoạt động với kết quả đã lưu.
+
 ## Rà soát pull request GitHub
 
 - Dán URL `https://github.com/owner/repo/pull/42` hoặc điền `owner/repo` vào ô kho mã và nhập số PR. Chọn **Tải pull request**, đánh dấu các tệp do AI tạo rồi chọn **Phân tích PR**.

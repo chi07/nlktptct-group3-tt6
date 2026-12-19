@@ -194,7 +194,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \end{tikzpicture}
 {\scriptsize Phát hiện lỗi held-out: 44/568 và 308/568, precision 100\% ở cả hai; bỏ dữ kiện phiên bản vẫn đạt 308/568. Nhãn cảnh báo (KB 186): TP 20, FP 4, FN 2.}
 \end{columns}
-\src{\texttt{reports/s06\_results.md}; held-out: 185 đột biến × 4 phiên bản = 740 cặp, trong đó 568 cặp mang nhãn lỗi; 772/822 độ phủ nội bộ}
+\src{\texttt{reports/s06\_results.md}; held-out: 185 đột biến × 4 phiên bản = 740 cặp, trong đó 568 cặp mang nhãn lỗi; 772/822 trên phiên bản lưu}
 \end{frame}
 
 \begin{frame}{Triết lý khoa học: Design Science Research}
@@ -406,10 +406,10 @@ Bốn reviewer, 12 PR Python, 48 phiên hoàn thành. Mỗi nhánh có 24 phiên
 \item \textbf{RQ2 dưới ngưỡng.} Recall tăng từ 18/24 lên 19/24 (+4,2 điểm phần trăm, mục tiêu +15). Precision nhánh B là 19/22 (86,4\%).
 \item \textbf{RQ3 đạt ngưỡng.} Trong 11 tiêu chí đủ điều kiện chấm, 2 quyết định đổi đúng, 0 đổi sai, 9 giữ nguyên.
 \end{itemize}
-Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết quả tính lại từ CSV. Log gốc và mã nguồn nội bộ chưa được đối chiếu độc lập.
+Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết quả tính lại từ CSV. BKplusSoft giữ kín log gốc vì bảo mật.
 
-{\footnotesize Mức chắc chắn: bốn reviewer giảm 15,3--34,0\% (một người dưới 20\%), kiểm định dấu $p=0{,}125$. Hiệu recall +4,2 điểm, khoảng Newcombe $[-19{,}4;\,27{,}2]$. Định vị nhanh hơn không kéo theo phát hiện thêm lỗi, phù hợp thí nghiệm 29 lập trình viên của Tufano và cộng sự.}
-\src{\texttt{Codetrust\_RQ3/ket\_qua/ket\_qua\_pilot.json}}
+{\footnotesize Mức chắc chắn: bốn reviewer giảm 15,3--34,0\% (một người dưới 20\%), kiểm định dấu $p=0{,}125$. Bỏ lần lượt từng PR (hậu kiểm), mức giảm thời gian vẫn đạt 29,0--31,1\%. Recall tăng 0--9,1 điểm, cả 12 lượt đều dưới mục tiêu.}
+\src{\texttt{Codetrust\_RQ3/ket\_qua/ket\_qua\_pilot.json} và \texttt{reports/stats/pr\_sensitivity.py}}
 \end{frame}
 
 \begin{frame}{Kết luận và bước tiếp theo}
@@ -430,11 +430,25 @@ Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết
 \textbf{Đề xuất tại BKplusSoft}
 \begin{itemize}\small
 \item B03--B05: gợi ý bằng chứng. Reviewer quyết định, công cụ không tự chặn merge.
-\item Đối chiếu log GitLab đủ 32 PR và khóa tiêu chí từ ticket.
+\item Đối chiếu log GitLab gốc của baseline và pilot người.
 \item Pilot người đạt ngưỡng RQ1 và RQ3 trong mẫu.
 \item Đo thời gian review toàn trình và kiểm tra độ lặp lại trên mẫu lớn hơn.
 \end{itemize}
 \end{columns}
+\end{frame}
+
+\begin{frame}{Ca bảo vệ TT6: xung đột tên tệp}
+\small
+\textbf{Yêu cầu.} Sao chép tệp nguồn và giữ cả hai nội dung nếu tên đích đã tồn tại.
+\begin{itemize}
+\item Tên đích trống: có bản sao, nguồn vẫn còn.
+\item Trùng tên: bản lỗi xóa nguồn, ghi đè đích và dừng ở \texttt{KeyError}.
+\item Sau khi làm rõ: giữ nguyên \texttt{source}, \texttt{target}, \texttt{target\_1}; tạo \texttt{target\_2}.
+\end{itemize}
+Ứng dụng phân tích AST Python và gắn vị trí mệnh đề. Fixture mô phỏng trạng thái tệp bằng dictionary. Hậu tố là quy tắc nhóm thêm để minh họa yêu cầu đã làm rõ.
+\par\medskip
+\texttt{?sample=figure3} trên máy chủ cục bộ. Bốn phép thử trong \texttt{test\_figure3.py}.
+\src{Thông báo IT5440 §5.3; VLP Hình 3; \texttt{codetrust/reproduction/figure3.py}}
 \end{frame}
 
 \begin{frame}[plain]

@@ -11,6 +11,7 @@ Chấm lại từ "findings" bằng benchmark.run.tally (FP tính vào loại m�
 và được báo riêng. Chạy: python3 reports/s03x/analyze.py  (ghi reports/s03x/results.json và bảng
 output/latex/s03x_results.tex; không sửa tay tệp .tex sinh ra)
 """
+import argparse
 import hashlib
 import json
 import sys
@@ -134,7 +135,7 @@ def ci(w):
     return (f"{w[0]*100:.1f} [{w[1]*100:.1f}; {w[2]*100:.1f}]").replace(".", ",")
 
 
-def write_tex(result):
+def render_tex(result):
     lines = ["% Sinh bởi reports/s03x/analyze.py từ reports/s03x/*.json. Không sửa tay.",
              "\\begin{tabular}{@{}llrrrrrrr@{}}\\toprule",
              "Mô hình & Cấu hình & Ca chấm & TP/FP/FN & Precision \\% & Recall \\% & R 21 gốc & R 42 mới & Sạch bị báo\\\\\\midrule"]
@@ -157,10 +158,13 @@ def write_tex(result):
         lines.append("\\midrule\\multicolumn{9}{@{}l}{\\footnotesize DeepSeek chưa đủ ca để báo (OpenRouter trả HTTP 402): "
                      + ", ".join(skipped) + ".}\\\\")
     lines.append("\\bottomrule\n\\end{tabular}")
-    TEX.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return "\n".join(lines) + "\n"
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Đối chiếu JSON và LaTeX mà không ghi tệp")
+    args = parser.parse_args()
     locked_at = check_lock()
     runs, result = {}, {"oracle_locked_at": locked_at, "runs": {}, "comparisons": {}}
     for model in MODELS:
@@ -187,8 +191,16 @@ def main():
         if all((m, cfg) in runs for m in MODELS):
             result["comparisons"][f"{cfg}: glm vs deepseek"] = paired(
                 runs[(MODELS[0], cfg)], runs[(MODELS[1], cfg)], "glm", "deepseek")
-    write_tex(result)
-    (HERE / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    summary = HERE / "results.json"
+    tex = render_tex(result)
+    if args.check:
+        if json.loads(summary.read_text(encoding="utf-8")) != result:
+            parser.exit(1, "Kết quả chấm lại khác JSON đã lưu.\n")
+        if TEX.read_text(encoding="utf-8") != tex:
+            parser.exit(1, "Bảng tái tạo khác bảng LaTeX đã lưu.\n")
+    else:
+        TEX.write_text(tex, encoding="utf-8")
+        summary.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     for name, run in result["runs"].items():
         print(f"\n{name}: {run['completed']}/{run['total']} xong, {run['errors']} lỗi")
         for sub, s in run["subsets"].items():
