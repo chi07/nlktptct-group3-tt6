@@ -303,3 +303,12 @@ Bộ PDF nộp ngày 16/12 gồm báo cáo 43 trang, 23 slide và bài ngắn 8 
 - [ ] Việc cần người trong nhóm: điền `docs/lit_search/human_screening_blank.csv`, gán nhãn độc lập PR100/32 PR, hợp đồng mù. Hỏi lại BKplusSoft C1, C2, C7, C8 và bảng cấp phép EV-07.
 
 - 16/12/2026: dọn tệp gửi/ký BKplusSoft; liên kết trong bản khóa được đính chính ở `docs/preregistration_2026-12-14_dinh_chinh.md`.
+
+## Bản sửa 19/12/2026
+
+- Bộ A/B 48 phiên chuyển sang trạng thái chờ xác nhận và gỡ khỏi tóm tắt và phần trả lời RQ1–RQ3 của báo cáo, bài ngắn, slide. Lý do: `tinh_ket_qua.py` ghi "kịch bản giả định", sáu phiên ghi giờ sau commit `8d9f6d9`, oracle khóa trước phiếu 15/12, 12 PR cùng một khuôn tiêu chí, chưa có log gốc. Dữ liệu đã nhận giữ nguyên, ghi mã băm ở `bkplussoft-pilot-reports/codetrust-human-review/TRANG_THAI.md`. Các ghi chú 16/12 ở trên về "pilot đạt ngưỡng RQ1, RQ3" không còn là kết luận của bộ nộp.
+- Khai báo trưởng nhóm đồng thời là nhân sự BKplusSoft (báo cáo §3, đe dọa "Xung đột lợi ích"; bài ngắn §II và Threats; `provenance.md` mục 6). Ghi `RaSoatNoiBo.pdf` là tự rà soát.
+- Bỏ cụm "báo cáo bàn giao / chủ dự án" ở báo cáo và slide; thay bằng trạng thái chưa có văn bản phê duyệt.
+- Bài ngắn thêm mục "Use of AI Tools". Phụ lục A báo cáo thêm dòng Claude Code cho bản sửa 19/12.
+- Phiếu đề nghị xác nhận lần 2: `output/latex/phieu_de_nghi_xac_nhan.tex` → `output/PhieuDeNghiXacNhan_19-12-2026.pdf` (mục A vai trò trưởng nhóm, B bộ 48 phiên, C agent reviewer và EV-07, D các mục còn mở C1/C2/C7/C8/G1/G2, E đánh giá của công ty).
+- [ ] Gửi phiếu cho đại diện công ty không phải thành viên nhóm; lưu bản scan và biên bản đối chiếu khi nhận lại.

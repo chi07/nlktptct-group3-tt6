@@ -1,0 +1,184 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+\usepackage[top=2cm,bottom=2cm,left=2.5cm,right=2cm]{geometry}
+\usepackage{array,tabularx,longtable,amssymb,enumitem,setspace,fancyhdr,needspace}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\arraystretch}{1.35}
+\newcommand{\cb}{$\square$\,}
+\newcommand{\dline}[1][4cm]{\makebox[#1]{\dotfill}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTpre}{2pt}\setlength{\LTpost}{2pt}
+\setlist{itemsep=1pt,topsep=2pt}
+
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\bfseries CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}\\
+{\bfseries Độc lập -- Tự do -- Hạnh phúc}\\[-4pt]
+\rule{4.5cm}{0.4pt}\\[10pt]
+{\large\bfseries PHIẾU ĐỀ NGHỊ XÁC NHẬN THÔNG TIN (LẦN 2)}\\[2pt]
+{\bfseries Về việc xác nhận vai trò đầu mối, đợt thử nghiệm A/B và các mục còn mở\\ của đề tài CodeTrust tại Công ty}\\[8pt]
+Kính gửi: Trưởng phòng / Đại diện có thẩm quyền, Công ty Cổ phần BKplus Software
+\end{center}
+
+Nhóm 03, học phần IT5440, đề tài TT6, cảm ơn Quý Công ty đã phản hồi Phiếu đề nghị xác nhận ngày 15/12/2026. Khi đối chiếu hồ sơ, nhóm còn một số nội dung cần Công ty xác nhận trước khi nộp bản cuối. Ở mục D, nhóm ghi sẵn giá trị đề xuất kèm căn cứ để Công ty kiểm tra và xác nhận hoặc sửa. Ở các mục A, B, C, nhóm không có căn cứ để đề xuất nên để Công ty điền. Mọi lựa chọn, kể cả ``Không xác nhận được'', đều hợp lệ và sẽ được nhóm ghi đúng như vậy trong báo cáo.
+
+\textbf{Cách điền.} Đánh dấu \cb vào lựa chọn phù hợp và ghi ngắn vào chỗ trống. Nội dung để trống được hiểu là chưa xác nhận. \textbf{Đề nghị người ký phiếu không phải là thành viên Nhóm 03}, vì trưởng nhóm Phạm Văn Chí đồng thời là nhân sự của Công ty.
+
+Người liên hệ của nhóm nghiên cứu: \dline[9cm]\\
+Điện thoại / email: \dline[11.4cm]
+
+%------------------------------------------------
+\section*{\large A. Vai trò của trưởng nhóm tại Công ty}
+
+\begin{longtable}{|p{0.9cm}|L{8.4cm}|L{5.8cm}|}\hline
+\textbf{Mã} & \textbf{Nội dung đề nghị xác nhận} & \textbf{Ý kiến của Công ty}\\\hline
+A1 & Ông/Bà Phạm Văn Chí là nhân sự của Công ty trong thời gian thực hiện đề tài (11--12/2026). &
+\cb Đúng. Bộ phận, chức danh:\newline \dline[5.2cm]\newline \cb Không đúng \quad \cb Không xác nhận được\\\hline
+A2 & Vai trò của trưởng nhóm trong việc thu dữ liệu hiện trạng (TL-01 khảo sát, TL-02 quy trình). Có thể chọn nhiều ô. &
+\cb Chỉ nhận nội dung từ Công ty\newline \cb Trực tiếp phát phiếu, phỏng vấn\newline \cb Tự tổng hợp số liệu\newline \cb Khác: \dline[3.8cm]\\\hline
+A3 & Người phỏng vấn và người ghi biên bản PV-01 (ngày 24/11/2026). &
+Người hỏi: \dline[3.6cm]\newline Người ghi: \dline[3.6cm]\\\hline
+A4 & Công ty đồng ý để báo cáo ghi rõ vai trò kép của trưởng nhóm (thành viên nhóm và nhân sự Công ty). &
+\cb Đồng ý \quad \cb Không đồng ý\\\hline
+\end{longtable}
+
+%------------------------------------------------
+\section*{\large B. Đợt thử nghiệm A/B 48 phiên (bộ dữ liệu nhóm nhận ngày 16/12/2026)}
+
+Ngày 16/12/2026 nhóm nhận bộ tệp \textit{Codetrust\_RQ3} gồm báo cáo \textit{ReportCodeTrust.pdf}, sáu tệp CSV và script \textit{tinh\_ket\_qua.py}. Theo bộ tệp, bốn reviewer thực hiện 48 phiên trên 12 PR Python. Mã SHA-256 của các tệp ở Danh mục kèm theo.
+
+\begin{longtable}{|p{0.9cm}|L{8.0cm}|L{6.2cm}|}\hline
+\textbf{Mã} & \textbf{Nội dung đề nghị xác nhận} & \textbf{Ý kiến của Công ty}\\\hline
+B1 & Bản chất của đợt thử nghiệm. &
+\cb 48 phiên do người thật thực hiện, thời gian được ghi khi thực hiện\newline
+\cb Một phần là phiên thật, số phiên thật: \dline[1.2cm]\newline
+\cb Kịch bản giả định hoặc mô phỏng, không có phiên người thật\newline
+\cb Không xác nhận được\\\hline
+B2 & Người tham gia (không cần ghi tên). &
+Số reviewer: \dline[1cm] \; là nhân viên Công ty: \cb Có \cb Không\newline
+Số người gán đáp án: \dline[1cm] \; người phân xử: \dline[1cm]\\\hline
+B3 & Nguồn của 12 PR (\textit{!1847} \dots\ \textit{!2091}, ticket \textit{CTX-OPS-318} \dots). &
+\cb Merge Request thật trên GitLab nội bộ\newline \cb Mã minh họa dựng riêng cho thử nghiệm\newline \cb Khác: \dline[3.8cm]\\\hline
+B4 & Thời gian và địa điểm thực hiện. &
+Từ \dline[1.8cm] đến \dline[1.8cm]\newline Địa điểm: \dline[4.2cm]\\\hline
+B5 & Phạm vi được trình bày kết quả. &
+\cb Là kết quả đo với reviewer người tại Công ty\newline \cb Chỉ là kịch bản minh họa giao thức\newline \cb Không được sử dụng\\\hline
+\end{longtable}
+
+\medskip
+\Needspace{6\baselineskip}
+\textbf{B6. Đề nghị Công ty giải thích các điểm nhóm chưa đối chiếu được.}
+
+\begin{longtable}{|p{0.6cm}|L{8.3cm}|L{6.2cm}|}\hline
+\textbf{\#} & \textbf{Điểm chưa khớp trong bộ tệp} & \textbf{Giải thích của Công ty}\\\hline
+1 & Chú thích đầu \textit{tinh\_ket\_qua.py} ghi: ``CSV đi kèm là đầu vào của kịch bản giả định''. Báo cáo PDF có tiêu đề ``Kết quả trong kịch bản thực nghiệm''. & \\[1.2cm]\hline
+2 & Nhóm đưa bộ tệp vào kho lúc 16:33 ngày 16/12. Sáu phiên (RV-39-10..12, RV-82-10..12) ghi giờ bắt đầu 17:09--17:48 cùng ngày. & \\[1.2cm]\hline
+3 & Đáp án (oracle) ghi khóa 15:10--17:30 ngày 14/12, trước Phiếu ngày 15/12 đề nghị Công ty cử người xây đáp án. Phần lớn mốc khóa cách nhau đúng 181 giây. & \\[1.2cm]\hline
+4 & Giờ bắt đầu phiên của bốn reviewer theo cùng một lưới (09:03, 09:21, 09:39, 12:03, \dots). & \\[1cm]\hline
+5 & 12 PR có cùng ba tiêu chí (AC-LIMIT, AC-NET, AC-UNIT) và cùng phép tính số dư. Mã ticket trong CSV là CTX-OPS, trong báo cáo PDF là BKPLUS-OPS. & \\[1.2cm]\hline
+\end{longtable}
+
+\medskip
+\textbf{B7. Tài liệu gốc Công ty có thể gửi kèm} (đã ẩn danh; có thể chọn nhiều ô):\\
+\cb Nhật ký phiên có thời gian thực hiện \quad \cb Danh sách MR kèm base/head SHA \quad \cb Phiếu gán đáp án gốc của từng người\\
+\cb Không có tài liệu gốc \quad \cb Khác: \dline[6cm]
+
+%------------------------------------------------
+\section*{\large C. Agent AI làm reviewer và gửi mã ra dịch vụ bên ngoài}
+
+Hai kho thử nghiệm \textit{api-python-codebase} và \textit{api-typescript-codebase} (32 PR do Codex sinh, đợt 08/12/2026).
+
+\begin{longtable}{|p{0.9cm}|L{8.0cm}|L{6.2cm}|}\hline
+\textbf{Mã} & \textbf{Nội dung đề nghị xác nhận} & \textbf{Ý kiến của Công ty}\\\hline
+C1 & Người có thẩm quyền cho phép dùng agent AI làm reviewer trong hai kho. &
+Chức danh: \dline[4cm]\newline Hình thức: \cb Văn bản \cb Email \cb Trao đổi miệng\newline \cb Chưa có ai cho phép\\\hline
+C2 & Hai kho có thuộc phạm vi chính sách EV-07 (cấm gửi mã nguồn ra AI bên ngoài) không. &
+\cb Có \quad \cb Không, vì: \dline[2.6cm]\newline \cb Chưa xác định\\\hline
+C3 & Việc đã gửi diff của 12 PR tới dịch vụ GreenNode (panel agent 48 phiên). &
+\cb Được phép \quad \cb Không được phép\newline \cb Chưa xác định\\\hline
+C4 & Quy tắc sàng lọc: một tiêu chí được ghi có bằng chứng khi cả ba agent cùng kết luận đạt; không đạt dẫn tới yêu cầu bổ sung bằng chứng. &
+\cb Đã được phê duyệt bởi: \dline[2.2cm]\newline \cb Chưa được phê duyệt\\\hline
+\end{longtable}
+
+%------------------------------------------------
+\newpage
+\section*{\large D. Các số liệu nhóm đề xuất chốt (các mục còn mở từ Phiếu ngày 15/12/2026)}
+
+Nhóm đề xuất giá trị dưới đây theo dữ liệu Công ty đã cung cấp. Cột ``Căn cứ'' ghi nguồn để Công ty kiểm tra. Nếu giá trị đúng, đánh dấu \cb Đúng. Nếu chưa đúng, ghi giá trị đúng vào ô Sửa thành.
+
+\begin{longtable}{|p{0.8cm}|L{4.9cm}|L{5.2cm}|L{3.9cm}|}\hline
+\textbf{Mã} & \textbf{Nội dung và giá trị nhóm đề xuất} & \textbf{Căn cứ} & \textbf{Ý kiến của Công ty}\\\hline\endhead
+D1 & C1 -- S06, nguồn tiêu chí chấp nhận:\newline \textbf{9/10 phiếu dựa vào ticket Jira.} & Đếm từng phiếu ở sheet \textit{Phieu}: 9 phiếu có ``Ticket''; 1 phiếu chỉ ``Mô tả PR; Trao đổi''. Bảng \textit{Tong hop} ghi 8/10. & \cb Đúng\newline \cb Sửa thành:\newline \dline[3.2cm]\\\hline
+D2 & C2 -- S05, tỷ lệ PR có mã AI:\newline \textbf{6/10 phiếu ở mức 26--50\%} (2 ở 51--75\%, 1 trên 75\%, 1 không rõ). & Đếm từng phiếu ở sheet \textit{Phieu}. Bảng \textit{Tong hop} ghi 7/10. & \cb Đúng\newline \cb Sửa thành:\newline \dline[3.2cm]\\\hline
+D3 & C8 -- S11, chính sách AI bên ngoài:\newline \textbf{4 cấm, 3 có điều kiện, 3 không rõ.} & Đếm từng phiếu ở sheet \textit{Phieu}. Bảng \textit{Tong hop} ghi 6/10 cấm. & \cb Đúng\newline \cb Sửa thành:\newline \dline[3.2cm]\\\hline
+D4 & C7 -- ngày phỏng vấn và duyệt biên bản PV-01:\newline \textbf{phỏng vấn 24/11/2026, duyệt 24/11/2026.} Ngày 20/11 ở Phiếu 15/12 là ghi nhầm. & Sheet \textit{Phong van}: cả 7 dòng I01--I07 ghi ngày 24/11, xác nhận ngày 24/11 bởi R01, R02. & \cb Đúng\newline \cb Sửa thành:\newline \dline[3.2cm]\\\hline
+D5 & G1, G2 -- trung vị 4,2 giờ tới review đầu và 18,5 giờ tới approve (28 PR GitLab, 01/10--15/11/2026):\newline \textbf{số liệu theo báo cáo QA của Công ty; không cung cấp log gốc.} & Phiếu 15/12 trang 3: mục G1, G2 dẫn theo báo cáo QA, ô nguồn log ghi ``không có''. & \cb Đúng\newline \cb Sửa thành: có thể gửi trích log đã ẩn danh\\\hline
+D6 & Phỏng vấn bổ sung một tác giả PR (đề xuất E3 của Phiếu 15/12):\newline \textbf{chưa thực hiện.} & Hồ sơ PV-01 chỉ có Tech lead (R01) và Reviewer (R02). & \cb Đúng\newline \cb Sửa thành: đã thực hiện ngày \dline[1.6cm]\\\hline
+\end{longtable}
+
+%------------------------------------------------
+\Needspace{14\baselineskip}
+\section*{\large E. Đánh giá của Công ty về phần mềm CodeTrust}
+
+Mục này ghi ý kiến của người ký. Ý kiến không thay thế số đo và được trích nguyên văn, kèm ghi chú là ý kiến của Công ty.
+
+\begin{tabularx}{\textwidth}{|p{0.9cm}|Y|c|c|c|c|c|}\hline
+\textbf{Mã} & \textbf{Nội dung} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5}\\\hline
+E1 & Mức hữu ích của gợi ý vị trí dòng mã theo tiêu chí ở bước tìm bằng chứng (B03). & \cb & \cb & \cb & \cb & \cb\\\hline
+E2 & Mức hữu ích của kiểm chứng bằng hợp đồng (CrossHair) và chạy lại trên bản sửa. & \cb & \cb & \cb & \cb & \cb\\\hline
+E3 & Mức phù hợp với quy trình review và chính sách bảo mật hiện hành. & \cb & \cb & \cb & \cb & \cb\\\hline
+E4 & Mức sẵn sàng tiếp tục thử nghiệm với reviewer người và log đầy đủ. & \cb & \cb & \cb & \cb & \cb\\\hline
+\end{tabularx}
+{\small Thang 1--5: 1 = rất thấp, 5 = rất cao. Có thể để trống nếu chưa đủ căn cứ đánh giá.}
+
+\textbf{E5. Nhận xét khác của Công ty:}\\
+\dline[\textwidth]\\
+\dline[\textwidth]\\
+\dline[\textwidth]
+
+%------------------------------------------------
+\Needspace{16\baselineskip}
+\section*{\large F. Ý kiến của đại diện Công ty}
+
+Trong phạm vi thẩm quyền, tôi xác nhận các nội dung đã đánh dấu hoặc ghi tại mục A đến E của Phiếu này. Các nội dung để trống là chưa xác nhận. Tôi không phải là thành viên Nhóm 03 thực hiện đề tài.
+
+\begin{tabularx}{\textwidth}{@{}Y@{\hspace{1cm}}Y@{}}
+Tên đơn vị: \dline[4.6cm] & \hfill \dots\dots\dots, ngày \dots\dots\ tháng \dots\dots\ năm 2026\\[4pt]
+Họ và tên người ký: \dline[3.6cm] & \hfill\textbf{ĐẠI DIỆN CÔNG TY}\hspace{1.2cm}\\
+Chức danh: \dline[4.8cm] & \hfill\textit{(Ký, ghi rõ họ tên, chức vụ và đóng dấu)}\\
+Email công ty (nếu có): \dline[3.3cm] & \\[3.2cm]
+\end{tabularx}
+
+%------------------------------------------------
+\newpage
+\section*{\large Danh mục kèm theo: tệp nhóm đã nhận ngày 16/12/2026}
+
+Các tệp nằm trong thư mục \textit{bkplussoft-pilot-reports/codetrust-human-review/Codetrust\_RQ3/} của kho mã nhóm. Nhóm giữ nguyên nội dung như đã nhận. Mã SHA-256 cho phép Công ty kiểm tra đúng các tệp được hỏi ở mục B.
+
+{\small
+\begin{tabularx}{\textwidth}{|p{4.4cm}|Y|}\hline
+\textbf{Tệp} & \textbf{SHA-256}\\\hline
+ReportCodeTrust.pdf & \texttt{\scriptsize e62fbf872c06dbab105426873fe80b68acd08d051d9ddd55c397963e3327a467}\\\hline
+tinh\_ket\_qua.py & \texttt{\scriptsize 8118a974434cce266148c81c4506b4c1ef35a52baf63c8f848c180c1ef88af4d}\\\hline
+ket\_qua/prs.csv & \texttt{\scriptsize 21ce6f41b3688685ce597ff1c6b02780561e637daea0ab304047c0494a78b8dd}\\\hline
+ket\_qua/criteria.csv & \texttt{\scriptsize 5ec44464e18afcd5746eab18b1f4bff6ed4dc8c5f6a1bcd0cd65995c33a2e13c}\\\hline
+ket\_qua/oracle.csv & \texttt{\scriptsize b2abd135af50c0f973bcc47db5bc7b9f920801864d8fb2c22bf78bf4f0c5b25b}\\\hline
+ket\_qua/phan\_cong.csv & \texttt{\scriptsize 1a343bfe0911f6be689ebf75e9cf04ab49aee919b3f0ff8892a39f3e099396f1}\\\hline
+ket\_qua/sessions.csv & \texttt{\scriptsize e6875de4bb74b2586e1732f0681a1b5e6fc31fee5a97d2583ba030a5e58fe443}\\\hline
+ket\_qua/verifier.csv & \texttt{\scriptsize e56d0447e546bdc64f9998926708f22e0d1d21f651878782929d50f9512d5556}\\\hline
+ket\_qua/ket\_qua\_pilot.json & \texttt{\scriptsize f9e13192353689864467743f104a36aa944cacb7878a6189151bd6d54fac738e}\\\hline
+\end{tabularx}}
+
+\medskip
+Phiếu xác nhận lần 1 (bản scan \textit{XacNhanBKplus.pdf}) có SHA-256\\
+\texttt{\scriptsize 8a0ebb06827399211b80e1ed3d6ae6d8f84690300aa4c61a7a54528d1a0a1a67}.
+
+\medskip
+\textbf{Cách gửi lại.} Công ty gửi bản scan Phiếu đã ký và tài liệu gốc ở mục B7 (nếu có) cho người liên hệ của nhóm. Nhóm lưu bản scan kèm mã SHA-256 và ghi biên bản đối chiếu trong hồ sơ nộp.
+\end{document}

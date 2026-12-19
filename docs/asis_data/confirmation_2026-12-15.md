@@ -11,6 +11,6 @@
 | Trang 4, B01–B06, ngoại lệ và I01–I07 | Công ty ghi đồng ý với mô tả quy trình và nội dung phỏng vấn, gồm mô tả EV-07. |
 | Trang 5, D1–D3 | Ý kiến đồng ý đối với số liệu tổng hợp ẩn danh, tên công ty và minh chứng đã ẩn danh trong học phần IT5440. Chưa ghi mã minh chứng cụ thể. |
 | Trang 5, bảng hai kho P/T | Các ô về EV-07, tác nhân AI và gửi mã ra ngoài còn trống. Chưa có căn cứ khẳng định việc gửi diff qua GreenNode đã được cấp phép. |
-| Trang 6, E1–E5 | Có ý kiến thuận về phối hợp thử nghiệm. Đầu mối, địa điểm, lịch, điều kiện lưu dữ liệu và sự đồng ý cá nhân còn cần chốt. Tại thời điểm đối chiếu phiếu chưa có phiên reviewer người. Sau đó BKplusSoft gửi kết quả pilot 48 phiên (`bkplussoft-pilot-reports/codetrust-human-review/`); nhóm chưa có log gốc để đối chiếu độc lập. |
+| Trang 6, E1–E5 | Có ý kiến thuận về phối hợp thử nghiệm. Đầu mối, địa điểm, lịch, điều kiện lưu dữ liệu và sự đồng ý cá nhân còn cần chốt. Tại thời điểm đối chiếu phiếu chưa có phiên reviewer người. Sau đó BKplusSoft gửi bộ dữ liệu A/B 48 phiên (`bkplussoft-pilot-reports/codetrust-human-review/`). Bộ này đang chờ xác nhận, xem `TRANG_THAI.md` cùng thư mục. |
 
 Bản scan `output/RaSoatNoiBo.pdf` ghi Đạt cho bảy dòng và có chữ ký người tổng hợp. Phiếu chưa ghi phiên bản hoặc mã hồ sơ từng sản phẩm. SHA-256 là `08c3d270c07e9de20bbb5f9535a385f21d7b533bd2ce151fb408dd7b484898cc`. Hai bản scan được dùng để đối chiếu tại chỗ và chưa được kiểm tra bằng nguồn độc lập.

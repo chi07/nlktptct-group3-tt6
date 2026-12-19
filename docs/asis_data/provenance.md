@@ -56,4 +56,19 @@ Giữ nguyên giá trị như trong tệp gốc. Khi các tệp đang lưu lệc
 
 ## 5. Phạm vi dùng
 
-Phiếu quy trình (mục "Ngoại lệ và xác nhận") ghi cho phép dùng số liệu tổng hợp ẩn danh, quy trình 6 bước, mốc thời gian log PR và ví dụ sai lệch đã lược tên dự án, và cấm gửi mã nguồn ra công cụ AI công cộng (I07, EV-07). Chưa có văn bản riêng cho việc dùng agent reviewer trên 32 PR thử nghiệm và gửi diff 12 PR tới GreenNode. Phiếu đề nghị hỏi việc này ở D3 và D4.
+Phiếu quy trình (mục "Ngoại lệ và xác nhận") ghi cho phép dùng số liệu tổng hợp ẩn danh, quy trình 6 bước, mốc thời gian log PR và ví dụ sai lệch đã lược tên dự án, và cấm gửi mã nguồn ra công cụ AI công cộng (I07, EV-07). Chưa có văn bản riêng cho việc dùng agent reviewer trên 32 PR thử nghiệm và gửi diff 12 PR tới GreenNode. Phiếu ngày 15/12 để trống bảng cấp phép ở trang 5. Phiếu ngày 19/12 hỏi lại ở mục C.
+
+## 6. Vai trò của trưởng nhóm (bổ sung 19/12/2026)
+
+Trưởng nhóm Phạm Văn Chí đồng thời là nhân sự của BKplusSoft. Trong hồ sơ, trưởng nhóm là:
+
+- người nhận nội dung TL-01 và TL-02 (trang 1 phiếu ngày 15/12);
+- người hỏi ở PV-01 theo `interviews.csv` (C4);
+- người phụ trách 32 PR thử nghiệm do Codex sinh và hai kho thử nghiệm;
+- người tổng hợp và ký `output/RaSoatNoiBo.pdf`.
+
+Các xác nhận của công ty vì vậy không độc lập với nhóm. Báo cáo, bài ngắn và slide khai báo điều này ở phần đe dọa tính hợp lệ. Chức danh, phạm vi tham gia và đề nghị người ký không phải trưởng nhóm nằm ở mục A của `output/PhieuDeNghiXacNhan_19-12-2026.pdf`.
+
+## 7. Bộ dữ liệu A/B 48 phiên
+
+Xem `bkplussoft-pilot-reports/codetrust-human-review/TRANG_THAI.md`. Bộ tệp được giữ nguyên như đã nhận, kèm mã SHA-256, và chưa dùng để trả lời RQ cho tới khi có phản hồi mục B của phiếu ngày 19/12.

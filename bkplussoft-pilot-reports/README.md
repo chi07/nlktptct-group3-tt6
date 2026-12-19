@@ -13,6 +13,7 @@ Mở [báo cáo tích hợp mới nhất](bkplussoft_codetrust_pilot_report.md) 
 | Chuỗi quyết định từng PR | [decision-log.csv](operation-evidence/decision-log.csv) — head SHA, oracle, sàng lọc, ms xác minh, mã review |
 | Log nghiệm thu qua API | [reports/acceptance/](../reports/acceptance/README.md) — luồng đầy đủ trên PR #11 và PR mẫu |
 | Panel agent 48 phiên (08/12) | [Thiết kế và kết quả](../reports/agent_panel/README.md) (rà soát tổng hợp 10/12) |
+| Bộ A/B 48 phiên do BKplusSoft gửi (16/12) | [Trạng thái: chờ xác nhận](codetrust-human-review/TRANG_THAI.md), [dữ liệu đã nhận](codetrust-human-review/Codetrust_RQ3/) |
 | Giao thức đo | [Protocol](codetrust-ai-comparison/protocol.md) |
 | Script | [Chấm oracle](codetrust-ai-comparison/score_oracle.py), [chạy CodeTrust](codetrust/run_bkplus_pilot.py), [tạo ca tổng hợp](codetrust/ai_pilot_controls.py) |
 

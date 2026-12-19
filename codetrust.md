@@ -1,6 +1,6 @@
 # CodeTrust sau phản biện
 
-CodeTrust hỗ trợ rà soát PR theo VLP. [Hồ sơ thử nghiệm](bkplussoft-pilot-reports/) gồm 32 PR do Codex sinh, đánh giá bởi agent. [Thực nghiệm A/B với reviewer](bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/) ghi nhận 48 phiên trên 12 PR Python với 4 reviewer. RQ1 và RQ3 đạt ngưỡng trong mẫu. RQ2 có mức tăng recall 4,2 điểm phần trăm, dưới ngưỡng.
+CodeTrust hỗ trợ rà soát PR theo VLP. [Hồ sơ thử nghiệm](bkplussoft-pilot-reports/) gồm 32 PR do Codex sinh, đánh giá bởi agent. [Bộ dữ liệu A/B 48 phiên](bkplussoft-pilot-reports/codetrust-human-review/TRANG_THAI.md) do BKplusSoft gửi đang chờ xác nhận: script đi kèm ghi đây là kịch bản giả định và một số mốc thời gian chưa khớp, nên chưa dùng để trả lời RQ. Trưởng nhóm đồng thời là nhân sự của BKplusSoft.
 
 ## Câu hỏi nghiên cứu
 
@@ -38,4 +38,4 @@ Lớp đánh giá định lượng theo hướng thực chứng, với giả thu
 | RQ và khảo sát hiện trạng | Ba RQ đo được và mẫu thu số liệu, phỏng vấn, AS-IS/TO-BE | Xác nhận bối cảnh và hiện trạng doanh nghiệp |
 | Trình bày và thử nghiệm | Slide theo RQ, PR100 có SHA và lệnh chạy | Đo reviewer trên cùng giao thức |
 | Đóng góp, triết lý và đo | DSR, C1–C5, oracle riêng, chỉ số và giới hạn | So sánh hai prompt judge và chạy lại nhiều mô hình trên bộ đã khóa |
-| Báo cáo thực nghiệm | Bản thảo LaTeX, kết quả thô, pilot và rubric | Đã cập nhật kết quả 48 phiên trong bộ PDF nộp. Còn đối chiếu log gốc và bản hướng dẫn học phần. |
+| Báo cáo thực nghiệm | Bản thảo LaTeX, kết quả thô, pilot và rubric | Bộ 48 phiên ghi là chờ xác nhận trong bộ PDF nộp. Còn chờ phiếu ngày 19/12, log gốc và bản hướng dẫn học phần. |

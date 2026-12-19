@@ -321,7 +321,7 @@ Tiêu chí không đạt & 0/0/4 & 0/4 & --\\\bottomrule
 
 {\footnotesize Ba dòng Agent-A/B/C* chấm xác nhận tiêu chí đạt. Agent-B thêm heuristic CodeTrust; Agent-C* thêm ghi chú ngữ nghĩa của một agent độc lập. Với phát hiện không đạt, precision là NA do không có dự đoán dương.}
 \end{columns}
-\src{Báo cáo bàn giao BKplusSoft và \texttt{oracle-scores.json}}
+\src{\texttt{oracle-scores.json}; quyết định dùng agent reviewer chờ công ty xác nhận (phiếu 19/12, mục C)}
 \end{frame}
 
 \begin{frame}{CrossHair trên mã PR của BKplusSoft (RQ3)}
@@ -398,15 +398,18 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \src{\texttt{reports/acceptance/} (browser/evidence.json, clamp-contracts.json, acceptance-log-*.json)}
 \end{frame}
 
-\begin{frame}{Kết quả pilot với reviewer tại BKplusSoft}
+\begin{frame}{Bộ A/B 48 phiên do BKplusSoft gửi: chờ xác nhận}
 \small
-Bốn reviewer, 12 PR Python, 48 phiên hoàn thành. Mỗi nhánh có 24 phiên.
+Theo CSV: bốn reviewer, 12 PR Python, 48 phiên. \textbf{Chưa dùng để trả lời RQ.}
 \begin{itemize}
-\item \textbf{RQ1 đạt ngưỡng.} Thời gian định vị giảm trung vị 30,1\%. Nhánh A đúng 48/56 lượt, B đúng 53/56 khi tính cả một lỗi công cụ.
-\item \textbf{RQ2 dưới ngưỡng.} Recall tăng từ 18/24 lên 19/24 (+4,2 điểm phần trăm, mục tiêu +15). Precision nhánh B là 19/22 (86,4\%).
-\item \textbf{RQ3 đạt ngưỡng.} Trong 11 tiêu chí đủ điều kiện chấm, 2 quyết định đổi đúng, 0 đổi sai, 9 giữ nguyên.
+\item Script chấm đi kèm ghi: ``CSV là đầu vào của \textbf{kịch bản giả định}''.
+\item Dữ liệu vào kho lúc 16:33 ngày 16/12; sáu phiên ghi giờ 17:09--17:48 cùng ngày.
+\item Oracle khóa ngày 14/12, trước phiếu 15/12 đề nghị cử người xây đáp án.
+\item 12 PR cùng một khuôn tiêu chí; chưa có log gốc của phiên.
 \end{itemize}
-Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết quả tính lại từ CSV. Log gốc và mã nguồn nội bộ chưa được đối chiếu độc lập.
+Số như đã nhận (chưa kiểm chứng): giảm thời gian định vị 30,1\%; recall 18/24 lên 19/24; verifier đổi đúng 2/11 quyết định.
+
+Phiếu đề nghị ngày 19/12/2026 hỏi công ty về bản chất đợt này và đề nghị gửi log gốc.
 \src{\texttt{Codetrust\_RQ3/ket\_qua/ket\_qua\_pilot.json}}
 \end{frame}
 
@@ -422,14 +425,14 @@ Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết
 \textbf{Chưa đạt}
 \begin{itemize}\small
 \item Heuristic bỏ sót 70/70 lỗi PR100; Agent-A/B/C* bỏ sót 4/4 lỗi pilot.
-\item Pilot người tăng recall 4,2 điểm phần trăm, dưới ngưỡng RQ2.
+\item Chưa có số đo đã kiểm chứng với reviewer là người.
 \end{itemize}
 \column{0.46\textwidth}
 \textbf{Đề xuất tại BKplusSoft}
 \begin{itemize}\small
 \item B03--B05: gợi ý bằng chứng. Reviewer quyết định, công cụ không tự chặn merge.
 \item Đối chiếu log GitLab đủ 32 PR và khóa tiêu chí từ ticket.
-\item Pilot người đạt ngưỡng RQ1 và RQ3 trong mẫu.
+\item Pilot người có log gốc, người ký xác nhận không phải trưởng nhóm.
 \item Đo thời gian review toàn trình và kiểm tra độ lặp lại trên mẫu lớn hơn.
 \end{itemize}
 \end{columns}
