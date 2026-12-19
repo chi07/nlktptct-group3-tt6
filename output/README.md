@@ -2,11 +2,13 @@
 
 | Tệp | Vai trò | Ngày |
 |---|---|---|
-| `report.pdf` | Báo cáo chính thức (biên dịch từ `latex/report.tex`, 49 trang) | 16/12/2026 |
-| `slides.pdf` | Slide chính thức (biên dịch từ `latex/slides.tex`, 23 slide) | 16/12/2026 |
-| `paper.pdf` | Bài ngắn tiếng Anh, 8 trang (biên dịch từ `latex/paper.tex`) | 16/12/2026 |
+| `report.pdf` | Báo cáo chính thức (biên dịch từ `latex/report.tex`, 50 trang) | Bản theo thông báo IT5440 |
+| `slides.pdf` | Slide chính thức (biên dịch từ `latex/slides.tex`, 24 slide) | Bản theo thông báo IT5440 |
+| `paper.pdf` | Bản thảo tiếng Anh, 10 trang (biên dịch từ `latex/paper.tex`) | Bản theo thông báo IT5440 |
 
-Minh chứng doanh nghiệp: `XacNhanBKplus.pdf` (phiếu xác nhận đã ký 15/12), `RaSoatNoiBo.pdf`, workbook và phiếu quy trình BKplusSoft gửi, mẫu trắng ở `khao-sat-bkplussoft/`.
+Minh chứng doanh nghiệp: `XacNhanBKplus.pdf` (phiếu xác nhận đã ký 15/12), `RaSoatNoiBo.pdf`, workbook và phiếu quy trình do nhóm lập từ nội dung BKplusSoft cung cấp, mẫu trắng ở `khao-sat-bkplussoft/`.
+
+Xem [bảng giải trình của hai đợt](../REVIEW_RESPONSE.md) và [gói tái lập](../REPRODUCE.md).
 
 Biên dịch lại bộ chính thức:
 

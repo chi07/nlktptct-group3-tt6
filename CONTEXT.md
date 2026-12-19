@@ -312,3 +312,16 @@ Bộ PDF nộp ngày 16/12 gồm báo cáo 43 trang, 23 slide và bài ngắn 8 
 - [x] TC4. `reports/stats/human_pilot.py`: Wilson, Newcombe, kiểm định dấu. Bốn reviewer giảm 15,3–34,0%, p = 0,125. Hiệu recall +4,2 điểm [−19,4; 27,2]. RQ3 2/11 [5,1; 47,7]. Thêm căn cứ ngưỡng (S04 và S12 cho 20%, BitsAI-CR 75,0% và 73,8% cho precision 0,7), viết sau khi ngưỡng khóa, không đổi ngưỡng. Đối chiếu RQ2 với thí nghiệm 29 lập trình viên (Tufano và cộng sự, ICSE 2025). Thêm mối đe dọa của pilot người.
 - [x] XeLaTeX: báo cáo 49 trang, slide 23 trang, bài ngắn 8 trang. `make test` 185 lượt, 1 bỏ qua.
 - [ ] Còn cần người: phiếu sàng lọc 30 tiêu đề, nhãn độc lập PR100 và 32 PR, hợp đồng mù. Chạy lặp S03x cần quyền gọi API ngoài.
+
+## Hoàn thiện theo thông báo IT5440
+
+Đã đọc thông báo mới và Hướng dẫn I.4, cùng hai phiếu góp ý từ lịch sử Git. Chỉ mục nằm ở README và bảng trạng thái tại REVIEW_RESPONSE.md. CodeTrust mở ca Hình 3 tại `?sample=figure3`. Thao tác dữ liệu trên dictionary là mô phỏng theo VLP Hình 3; phân tích AST và các phép thử Python chạy thật. REPRODUCE.md hướng dẫn replay không cần API. Kết quả pilot người được chấm lại từ CSV công ty cung cấp, còn thiếu đối chiếu log gốc và quyền gửi diff của panel thử nghiệm.
+
+Kiểm tra có quyền loopback ghi 185 lượt, 180 đạt và 5 bỏ qua. Bốn phép thử Hình 3, JS và hai lệnh kiểm đối chiếu dữ liệu lưu đạt.
+Bộ PDF đã dựng lại bằng Tectonic/XeTeX: báo cáo 50 trang, bài báo tiếng Anh 10 trang, slide 24 trang. Đã đọc PDF và xem trực quan các trang bổ sung. Git tag và thông báo nộp chờ chốt theo checklist.
+
+## Kiểm tra bổ sung theo phiếu lần 2 và thông báo IT5440
+
+- [x] `make demo` mô phỏng Hình 3 với dữ liệu mới. `make test` đạt 186, bỏ qua 1. Cú pháp giao diện và API mẫu Hình 3 đã kiểm tra.
+- [x] `make reproduce` đối chiếu S03x, pilot, PR100, CrossHair và S06. Độ phủ KB trên mã hiện tại là 977/1042, khác 772/822 lịch sử. Kết quả held-out khớp.
+- [x] BKplusSoft không cung cấp log gốc vì bảo mật. Hậu kiểm trên CSV khi bỏ từng PR cho RQ1 29,0–31,1% và RQ2 tăng 0–9,1 điểm. Xem REPRODUCE.md và REVIEW_RESPONSE.md. Không xác minh độc lập được thời gian sự kiện.

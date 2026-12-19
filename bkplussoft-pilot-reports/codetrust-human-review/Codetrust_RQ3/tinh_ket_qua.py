@@ -226,7 +226,7 @@ def calculate(folder):
     )
 
 
-def check_report(path, result):
+def check_report(path, folder, result):
     with zipfile.ZipFile(path) as document:
         xml = ElementTree.fromstring(document.read("word/document.xml"))
     paragraphs = [
@@ -270,7 +270,7 @@ def check_report(path, result):
     require(f'{result["verifier_status_all_b"].get("not_run", 0)} lượt B còn lại', 175)
     sample_id = paragraphs[125].split(",")[0]
     sample = next(
-        row for row in read_csv(path.parent / "Codetrust_RQ3" / "ket_qua", "sessions")
+        row for row in read_csv(folder, "sessions")
         if row["session_id"] == sample_id and row["decision_after_check"]
     )
     require(f'{sample["locate_seconds"]} giây', 102)
@@ -282,15 +282,19 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Đối chiếu với JSON đã lưu")
     mode.add_argument("--write", action="store_true", help="Ghi lại JSON từ CSV")
+    parser.add_argument("--report-docx", type=Path, help="Kèm bản Word gốc khi kiểm tra")
     args = parser.parse_args()
+    if args.report_docx and not args.check:
+        parser.error("--report-docx cần --check")
     folder = Path(__file__).resolve().parent / "ket_qua"
     output = folder / "ket_qua_pilot.json"
     result = calculate(folder)
     if args.check:
         if json.loads(output.read_text(encoding="utf-8")) != result:
             parser.exit(1, "JSON đã lưu khác kết quả tính từ CSV.\n")
-        check_report(folder.parents[1] / "ReportCodeTrust.docx", result)
-        print("JSON và các chỉ số chính trong Word khớp kết quả tính từ CSV.")
+        if args.report_docx:
+            check_report(args.report_docx, folder, result)
+        print("JSON đã lưu khớp kết quả tính từ CSV.")
     elif args.write:
         output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     else:

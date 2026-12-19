@@ -702,3 +702,17 @@ Từ gốc kho, chạy `python3 bkplussoft-pilot-reports/codetrust-human-review/
 - [x] TC4. `reports/stats/human_pilot.py`: Wilson, Newcombe, kiểm định dấu. Bốn reviewer giảm 15,3–34,0%, p = 0,125. Hiệu recall +4,2 điểm [−19,4; 27,2]. RQ3 2/11 [5,1; 47,7]. Thêm căn cứ ngưỡng (S04 và S12 cho 20%, BitsAI-CR 75,0% và 73,8% cho precision 0,7), viết sau khi ngưỡng khóa, không đổi ngưỡng. Đối chiếu RQ2 với thí nghiệm 29 lập trình viên (Tufano và cộng sự, ICSE 2025). Thêm mối đe dọa của pilot người.
 - [x] XeLaTeX: báo cáo 49 trang, slide 23 trang, bài ngắn 8 trang. `make test` 185 lượt, 1 bỏ qua.
 - [ ] Còn cần người: phiếu sàng lọc 30 tiêu đề, nhãn độc lập PR100 và 32 PR, hợp đồng mù. Chạy lặp S03x cần quyền gọi API ngoài.
+
+## Bàn giao theo thông báo IT5440 và hai phiếu đánh giá
+
+- [x] Đối chiếu thông báo §1–10, Hướng dẫn tiểu luận mục I.4 trong lịch sử Git và hai phiếu có trong lịch sử. Ghi trạng thái từng nhóm góp ý tại [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md).
+- [x] Bổ sung bộ hướng dẫn cài đặt, ba ca chạy thử, replay, khai báo AI, phân công và đề xuất tiếp. Chốt minh chứng TT6 §5.3 bằng fixture Python Hình 3 và test kỳ vọng.
+- [x] Xác nhận 180/185 kiểm thử đạt, 5 bỏ qua trong lượt có quyền loopback và sandbox con. Cú pháp JS, replay S03x, chấm lại CSV pilot người và kiểm toán minh chứng đạt.
+- [x] Biên dịch PDF báo cáo 50 trang, bài tiếng Anh 10 trang và 24 slide. Kiểm tra trực quan trang bổ sung về ca bảo vệ và phạm vi triển khai.
+- [ ] Chốt hồ sơ doanh nghiệp được phép chia sẻ, ghi giới hạn bảo mật log và rà quyền EV-07, nhận xác nhận rà của từng thành viên. Chốt commit, tag và quyền truy cập theo [phiếu bàn giao](docs/submission_it5440.md).
+
+## Kiểm tra bổ sung theo phiếu lần 2 và thông báo IT5440
+
+- [x] `make demo` mô phỏng Hình 3 với dữ liệu mới. `make test` đạt 186, bỏ qua 1. Cú pháp giao diện và API mẫu Hình 3 đã kiểm tra.
+- [x] `make reproduce` đối chiếu S03x, pilot, PR100, CrossHair và S06. Độ phủ KB trên mã hiện tại là 977/1042, khác 772/822 lịch sử. Kết quả held-out khớp.
+- [x] BKplusSoft không cung cấp log gốc vì bảo mật. Hậu kiểm trên CSV khi bỏ từng PR cho RQ1 29,0–31,1% và RQ2 tăng 0–9,1 điểm. Xem REPRODUCE.md và REVIEW_RESPONSE.md. Không xác minh độc lập được thời gian sự kiện.

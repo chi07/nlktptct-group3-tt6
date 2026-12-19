@@ -624,3 +624,17 @@ Nghiệm thu ngày 16/12/2026: XeLaTeX biên dịch ba PDF. Bộ chấm 48 phiê
 - [x] TC4. `reports/stats/human_pilot.py`: Wilson, Newcombe, kiểm định dấu. Bốn reviewer giảm 15,3–34,0%, p = 0,125. Hiệu recall +4,2 điểm [−19,4; 27,2]. RQ3 2/11 [5,1; 47,7]. Thêm căn cứ ngưỡng (S04 và S12 cho 20%, BitsAI-CR 75,0% và 73,8% cho precision 0,7), viết sau khi ngưỡng khóa, không đổi ngưỡng. Đối chiếu RQ2 với thí nghiệm 29 lập trình viên (Tufano và cộng sự, ICSE 2025). Thêm mối đe dọa của pilot người.
 - [x] XeLaTeX: báo cáo 49 trang, slide 23 trang, bài ngắn 8 trang. `make test` 185 lượt, 1 bỏ qua.
 - [ ] Còn cần người: phiếu sàng lọc 30 tiêu đề, nhãn độc lập PR100 và 32 PR, hợp đồng mù. Chạy lặp S03x cần quyền gọi API ngoài.
+
+## Kiểm chứng mốc bàn giao IT5440
+
+- Theo thông báo §3–5 và §5.3, nối đường dẫn giao diện tới endpoint Hình 3 có sẵn và ghi rõ biên của fixture. Căn cứ VLP Hình 3: xung đột dẫn đến thao tác rename trên nguồn và có thể ghi đè đích; hậu tố tăng dần là cách làm rõ của nhóm.
+- `analyze.py --check` chấm lại finding S03x với oracle khóa và so cả JSON lẫn bản LaTeX. `tinh_ket_qua.py --check` kiểm tra CSV với JSON. Bản Word lịch sử chỉ được kiểm tra khi chỉ định `--report-docx`; bộ bàn giao hiện có PDF.
+- `make run` và `make test` mặc định bị giới hạn loopback/sandbox con. Lượt có quyền phù hợp đạt HTTP trên trang chính và endpoint Hình 3, 180/185 kiểm thử đạt, 5 bỏ qua. `node --check`, bốn kiểm thử Hình 3, replay và hai script đối soát số liệu đều đạt.
+- Chrome headless tải mẫu Hình 3 từ URL và gửi phân tích qua giao diện. Kết quả có mệnh đề điều kiện Python. PR100 chạy lại khớp số đếm chính, gồm truy vết 80/140/80, proxy sai lệch 0/20/70, và phép kiểm riêng cho 10 phản ví dụ cùng 10 ca duyệt hết đường đi.
+- Tectonic/XeTeX biên dịch cả ba tệp nguồn. Bản xuất được kiểm tra tại các phần bổ sung, gồm báo cáo 50 trang, bản tiếng Anh 10 trang và bộ 24 slide. Cả 10 mã băm giao thức pilot khớp. API held-out tái tạo R 54,23% với KB 186 mục.
+
+## Kiểm tra bổ sung theo phiếu lần 2 và thông báo IT5440
+
+- [x] `make demo` mô phỏng Hình 3 với dữ liệu mới. `make test` đạt 186, bỏ qua 1. Cú pháp giao diện và API mẫu Hình 3 đã kiểm tra.
+- [x] `make reproduce` đối chiếu S03x, pilot, PR100, CrossHair và S06. Độ phủ KB trên mã hiện tại là 977/1042, khác 772/822 lịch sử. Kết quả held-out khớp.
+- [x] BKplusSoft không cung cấp log gốc vì bảo mật. Hậu kiểm trên CSV khi bỏ từng PR cho RQ1 29,0–31,1% và RQ2 tăng 0–9,1 điểm. Xem REPRODUCE.md và REVIEW_RESPONSE.md. Không xác minh độc lập được thời gian sự kiện.

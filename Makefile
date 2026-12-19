@@ -11,3 +11,10 @@ run: check-source
 
 test: check-source
 	cd codetrust && "$(PYTHON)" -m unittest discover -s tests
+
+.PHONY: demo reproduce
+demo: check-source
+	cd codetrust && "$(PYTHON)" -m reproduction.figure3
+
+reproduce: check-source
+	"$(PYTHON)" reports/reproduce.py

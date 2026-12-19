@@ -164,7 +164,7 @@ Nghiên cứu theo hệ hình thực dụng: một hiện vật được coi là
 Hoạt động & Hiện vật trong kho & Trạng thái\\\midrule
 1. Xác định vấn đề & Khảo sát 10 phiếu, quy trình 6 bước, phiếu xác nhận ký ngày 15/12 & Bảy dòng khảo sát và quy trình được xác nhận; thiếu log gốc\\
 2. Đặt mục tiêu & RQ1--RQ3 và ngưỡng bác bỏ ở Bảng~\ref{tab:thresholds} & đã có\\
-3. Thiết kế và phát triển & \texttt{codetrust/}, 185 kiểm thử & đã có\\
+3. Thiết kế và phát triển & \texttt{codetrust/}, 187 kiểm thử & đã có\\
 4. Trình diễn & Ca Python và TypeScript, 32 PR mẫu & đã có\\
 5. Đánh giá & PR100, S06, LLM-21, S03x, 32 PR thử nghiệm, panel agent 48 phiên, pilot người 48 phiên & khả thi kỹ thuật; pilot người đạt RQ1, RQ3, không đạt RQ2\\
 6. Truyền đạt & Báo cáo, slide, hồ sơ tái lập & đã có\\\bottomrule
@@ -391,7 +391,7 @@ RQ2. Khi nào phải hỏi lại? & Phỏng vấn riêng tác giả và reviewer
 RQ3. Kiểm chứng có đổi quyết định? & Ghi kết luận trước và sau khi xem phản ví dụ. Khóa hợp đồng trước khi mở nhãn. & Hai người gán nhãn độc lập tại cùng SHA. Tách hết giờ khỏi xác nhận.\\\bottomrule
 \end{tabularx}\end{table}
 
-Nhóm sẽ kiểm tra sơ đồ dự kiến từ chốt tiêu chí (EV-01), mở PR (EV-02), tìm bằng chứng (EV-03), sửa (EV-04), duyệt (EV-05) tới merge (EV-06). Cần đối chiếu mốc mở, review và approve trên log gốc, ghi rõ PR thiếu sự kiện và tách mẫu GitLab khỏi PR do Codex sinh trên GitHub.
+Nhóm mô tả quy trình theo hồ sơ được cung cấp từ chốt tiêu chí (EV-01), mở PR (EV-02), tìm bằng chứng (EV-03), sửa (EV-04), duyệt (EV-05) tới merge (EV-06). Do giới hạn bảo mật, nhóm không có log để kiểm tra từng mốc. Mẫu GitLab được tách khỏi PR do Codex sinh trên GitHub.
 
 Hình~\ref{fig:tobe} là quy trình đích đề xuất. Bảng~\ref{tab:raci} phân trách nhiệm cho từng bước theo RACI (R: thực hiện, A: chịu trách nhiệm cuối, C: được hỏi ý kiến, I: được thông báo). Mục E5 của phiếu ngày 15/12/2026 ghi ý kiến thuận với bốn vai chính: chuyên viên nghiệp vụ xác lập tiêu chí, tác giả sửa mã, người rà soát đánh giá bằng chứng và trưởng nhóm kỹ thuật quyết định hợp nhất. Các ô còn lại của bảng là phần nhóm chi tiết hóa, chưa được công ty xem từng ô.
 
@@ -751,6 +751,8 @@ Quyết định đổi sai sau verifier (RQ3) & -- & 0/11, 0\% [0; 25,9] & --\\\
 
 Hai lượt gán nhãn ban đầu trùng nhau ở 25/30 tiêu chí, với Cohen's $\kappa=0{,}71$. Nhóm tính lại từ bảng PR, phân công, tiêu chí, oracle, phiên và verifier bằng \path{tinh_ket_qua.py} trong thư mục \path{bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/}. Kết quả khớp \path{ket_qua/ket_qua_pilot.json} và các chỉ số chính trong \path{ReportCodeTrust.pdf}. Script đối chiếu SHA và kiểm tra mốc khóa oracle trước phiên theo CSV. Nhóm chưa đối chiếu độc lập các mốc này hoặc số đo thời gian với log gốc và mã nguồn nội bộ. Kết quả mô tả bốn reviewer trong một đợt thực nghiệm.
 
+\paragraph{Độ nhạy khi bỏ từng PR.} Theo thông tin nhóm nhận được, BKplusSoft không cung cấp log gốc vì bảo mật. Nhóm kiểm tra độ nhạy trên CSV bằng \path{reports/stats/pr_sensitivity.py}. Đây là phân tích bổ sung sau thực nghiệm. Mỗi lượt bỏ toàn bộ phiên của một PR ở cả hai nhánh, giữ 11 PR và tính lại trung vị mức giảm thời gian tới dòng đúng theo reviewer cùng chênh lệch recall gộp B trừ A. Mức giảm đạt 29,0--31,1\% (12/12 lượt đạt ngưỡng 20\%). Recall tăng 0--9,1 điểm phần trăm (0/12 lượt đạt ngưỡng 15 điểm). Bỏ một PR không đảo kết luận theo ngưỡng. Các mẫu chồng lấn nên khoảng biến thiên này không phải khoảng tin cậy. Phép tính không xác thực được nguồn sự kiện.
+
 \section{Trả lời các câu hỏi nghiên cứu}
 Bảng~\ref{tab:rqsummary} gom bằng chứng theo ba loại: phép đo trên tập có kiểm soát, agent reviewer trên kho thử nghiệm, và reviewer là người.
 
@@ -790,6 +792,11 @@ Trên hai kho thử nghiệm, quy tắc sàng lọc ghi nhận 3/32 tiêu chí c
 %======================================================
 Pilot 48 phiên đạt ngưỡng định vị (RQ1) và giá trị tăng thêm của verifier (RQ3) trong mẫu. Recall phát hiện tiêu chí không đạt tăng 4,2 điểm phần trăm, dưới ngưỡng RQ2. Số đo định vị chưa cho biết mức giảm thời gian review toàn trình trong vận hành thường kỳ.
 
+\section{Ca bảo vệ TT6: đối chiếu hành vi Python khi trùng tên tệp}
+Theo Hình 3 của VLP \cite{vlp}, tình huống cần làm rõ là sao chép nguồn khi tên đầu ra đã tồn tại. Fixture Python biểu diễn hệ tệp bằng ánh xạ tên sang nội dung. Khi tên đích còn trống, mã tạo bản sao và giữ nguồn. Khi tên đích đã có, bản lỗi di chuyển nội dung nguồn, ghi đè đích rồi truy cập lại nguồn đã mất. Phép thử quan sát cả trạng thái sau thao tác lẫn ngoại lệ \texttt{KeyError}. Bản làm rõ giữ nguồn và đích cũ, tạo tên mới với hậu tố tiếp theo. Quy tắc hậu tố là giả định minh họa của nhóm.
+
+Ứng dụng phân tích AST Python thật và hiển thị mệnh đề có vị trí. Các thao tác tệp trong fixture chạy trên dictionary. Payload phân tích chỉ chứa bản lỗi và yêu cầu ban đầu, còn bản sửa và kỳ vọng nằm ở fixture và bộ kiểm thử. Mở mẫu với tham số \texttt{?sample=figure3} hoặc chạy \path{codetrust/tests/test_figure3.py} theo hướng dẫn sử dụng.
+
 \section{Điều kiện áp dụng tại BKplusSoft}
 Ở bước B03, reviewer mở tiêu chí trên Jira và đối chiếu dòng gợi ý với diff tại đúng head SHA. Khi tác giả cập nhật mã ở B04, reviewer kiểm tra lại tiêu chí trên SHA mới. Ở B05, reviewer chịu trách nhiệm phê duyệt. Với 140 liên kết sai trong 220 dự đoán trên PR100, nhóm đề xuất chỉ hiển thị gợi ý theo yêu cầu. Cần đo cả thời gian loại cảnh báo sai trước khi mở rộng sử dụng.
 
@@ -799,13 +806,15 @@ Pilot 48 phiên đạt ngưỡng định vị (RQ1) và giá trị tăng thêm c
 \toprule
 Nguồn & Bằng chứng hiện có & Điều cần kiểm tra tiếp \\ \midrule
 VLP, Hình 4 & GPT-5.4 đạt 91,9\% trên BCB-Hard với phản hồi mô phỏng. & Pass@1 đo chương trình sinh ra. Không dùng làm baseline thời gian review PR.\\
-Khảo sát & Nguồn nội dung và một số mục đã được xác nhận. Hai mốc GitLab dẫn theo QA. & Đối chiếu log gốc. Tách thời gian chủ động và thời gian chờ.\\
+Khảo sát & Nguồn nội dung và một số mục đã được xác nhận. Hai mốc GitLab dẫn theo QA. & Chỉ dùng làm bối cảnh. Chưa tách được thời gian chủ động và thời gian chờ.\\
 Benchmark nhóm & KB mở rộng tìm thêm 264 lỗi trên 568 cặp mang nhãn lỗi. Bỏ dữ kiện phiên bản vẫn giữ 308 TP. & Đánh giá riêng lỗi phụ thuộc phiên bản. Đo số cảnh báo sai trên mỗi PR thật.\\
 Pilot AI & B thêm hai vị trí đúng so với A. Cả hai bỏ sót bốn ca cùng họ lỗi. & Khóa tiêu chí từ ticket và so sánh A/B trên cùng SHA với reviewer người.\\
 Kiểm chứng & Hợp đồng viết sau khi biết nhãn làm lộ lỗi ở P11 và P12. & Duyệt hợp đồng trước khi mở nhãn. Ghi quyết định trước và sau kiểm chứng.\\
 \bottomrule
 \end{tabularx}
 \end{center}
+
+\paragraph{Chi phí triển khai.} Pilot đo thời gian đến vị trí đúng. Chưa có tổng chi phí vận hành hay thời gian rà soát toàn trình. Khi thử ở B03, ghi riêng thời gian tìm vị trí, thời gian loại gợi ý sai, thời gian chuẩn bị và duyệt hợp đồng, thời gian tái kiểm và thời gian chờ phản hồi. Ghi thêm công cài đặt, cập nhật KB và tỷ lệ tiêu chí có thể kiểm chứng. Các mốc GitLab từ QA dùng mô tả hiện trạng.
 
 Chỉ chạy mã đã được duyệt trong môi trường cô lập theo quy định của doanh nghiệp. Cơ chế giới hạn tài nguyên của \path{codetrust/verifier.py} phụ thuộc hệ điều hành. Nếu thiếu thư viện, hết giờ hoặc gặp ngôn ngữ chưa hỗ trợ, reviewer chuyển sang kiểm tra thủ công và ghi lý do. Công cụ không tự động phê duyệt hay chặn merge.
 
@@ -826,7 +835,7 @@ Các phiên agent không được tính là phiên người. Bốn nhãn không 
 Bộ chấm ngoại tuyến \path{reports/score_human_pilot.py} đối chiếu lịch, phiên và oracle theo PR, SHA và tiêu chí. Quy ước CSV ở \path{docs/bkplussoft_human_protocol.md}. Kiểm thử đơn vị của bộ chấm này dùng dữ liệu dựng. Số liệu pilot người ở §\ref{sec:humanpilot} được tính lại từ CSV do BKplusSoft gửi bằng \path{bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/tinh_ket_qua.py}.
 Lượt kiểm tra ngày 16/12/2026 có 185 kiểm thử: 184 đạt, 1 bỏ qua. Image Docker được kiểm tra ngoại tuyến trên ba đường dẫn HTTP, mã TypeScript và một hợp đồng cố ý sai (\path{reports/check_container.py}). Các phép phân tích bổ sung chạy bằng \path{reports/pr100/matching.py} và \path{reports/s03x/robustness.py} trên kết quả lưu.
 
-Từ thư mục gốc của kho mã, chạy \texttt{make run} để mở ứng dụng và \texttt{make test} để chạy bộ kiểm thử (185 lượt ở lần chạy ngày 16/12/2026 với CrossHair 0.0.113 trong \texttt{.venv}: không lượt nào lỗi, 1 lượt bỏ qua tùy môi trường; lần chạy ngày 14/12 có 181 lượt, 6 lượt bỏ qua do thiếu gói npm cho TypeScript, thiếu công cụ cô lập mạng và Python 3.14 nằm ngoài dải khảo sát API). Phép thử HTTP cần quyền bind loopback và phép thử CrossHair cần môi trường hỗ trợ cô lập. Chạy \texttt{node --check codetrust/static/app.js} để kiểm tra cú pháp giao diện. Lượt nghiệm thu ngày 07/12 trên macOS với Python 3.14.7 (khi đó bộ kiểm thử có 160 lượt) cho 159 lượt đạt, một lượt bỏ qua vì dải khảo sát API. Trang chính và API mẫu trả HTTP 200. PR100, bộ chấm API held-out và 20 ca CrossHair cho cùng số đếm với hồ sơ gốc. Mẫu số độ phủ khi quét lại mã hiện hành là 920/979. Mẫu số 772/822 trong chương kết quả thuộc JSON lưu lịch sử. Các lệnh tái lập từng tập:
+Từ thư mục gốc của kho mã, chạy \texttt{make run} để mở ứng dụng và \texttt{make test} để chạy bộ kiểm thử (185 lượt ở lần chạy ngày 16/12/2026 với CrossHair 0.0.113 trong \texttt{.venv}: không lượt nào lỗi, 1 lượt bỏ qua tùy môi trường; lần chạy ngày 14/12 có 181 lượt, 6 lượt bỏ qua do thiếu gói npm cho TypeScript, thiếu công cụ cô lập mạng và Python 3.14 nằm ngoài dải khảo sát API). Phép thử HTTP cần quyền bind loopback và phép thử CrossHair cần môi trường hỗ trợ cô lập. Chạy \texttt{node --check codetrust/static/app.js} để kiểm tra cú pháp giao diện. Lượt nghiệm thu ngày 07/12 trên macOS với Python 3.14.7 (khi đó bộ kiểm thử có 160 lượt) cho 159 lượt đạt, một lượt bỏ qua vì dải khảo sát API. Trang chính và API mẫu trả HTTP 200. PR100, bộ chấm API held-out và 20 ca CrossHair cho cùng số đếm với hồ sơ gốc. Lượt chạy bổ sung sau khi thêm hai kiểm thử Hình 3 đạt 186/187, bỏ qua một. Dùng \texttt{make demo} và \texttt{make reproduce} để kiểm tra ca xung đột và các bảng chính. Độ phủ trên mã tại lượt này là 977/1042, so với 920/979 ở lượt trước. Mẫu số 772/822 trong chương kết quả thuộc JSON lưu lịch sử. Các lệnh tái lập từng tập:
 
 \begin{small}\begin{verbatim}
 python3 -m pip install crosshair-tool==0.0.113
