@@ -5,20 +5,20 @@ Chỉ khi chạy `python3 -m benchmark.run_resumable` (hoặc gọi `install()` 
 
 | Tệp | Vai trò |
 |---|---|
-| `codetrust/vlp_patch.py` | Đăng ký vá hàm có thể hoàn tác (`patch`, `wrap`, `restore`). |
-| `codetrust/llm_provider.py` | Nhà cung cấp `/chat/completions` (mặc định GLM 5.3 qua GreenNode; dùng được endpoint tương thích OpenAI khác): chọn khóa theo host, schema ghi trong prompt, lọc hàng sai schema, thử lại lỗi JSON, nhận diện hết quota ngày, embedding lexical cục bộ. |
-| `codetrust/vlp_extras.py` | Add-on bật/tắt riêng: `judge`, `decomposition`, `dedupe`, `trace`. |
-| `codetrust/benchmark/run_resumable.py` | Chạy benchmark: lưu sau từng ca, dừng khi hết quota, `--resume`, loại ca lỗi khỏi điểm. |
-| `codetrust/.env.example` | Biến môi trường. |
+| `Code/vlp_patch.py` | Đăng ký vá hàm có thể hoàn tác (`patch`, `wrap`, `restore`). |
+| `Code/llm_provider.py` | Nhà cung cấp `/chat/completions` (mặc định GLM 5.3 qua GreenNode; dùng được endpoint tương thích OpenAI khác): chọn khóa theo host, schema ghi trong prompt, lọc hàng sai schema, thử lại lỗi JSON, nhận diện hết quota ngày, embedding lexical cục bộ. |
+| `Code/vlp_extras.py` | Add-on bật/tắt riêng: `judge`, `decomposition`, `dedupe`, `trace`. |
+| `Code/benchmark/run_resumable.py` | Chạy benchmark: lưu sau từng ca, dừng khi hết quota, `--resume`, loại ca lỗi khỏi điểm. |
+| `Code/.env.example` | Biến môi trường. |
 
 ## Chạy
 
 ```bash
-cd codetrust
+cd Code
 # LLM_BASE_URL=https://tokenplan.api.greennode.ai/v1, LLM_MODEL=z-ai/glm-5.3, LLM_REASONING_EFFORT=low,
-# LLM_API_KEY và EMBEDDING_PROVIDER=lexical đặt trong codetrust/.env
-python3 -m benchmark.run_resumable --detector llm --allow-external-ai --out ../reports/x.json
-python3 -m benchmark.run_resumable --detector llm --allow-external-ai --out ../reports/x.json --resume   # chạy tiếp
+# LLM_API_KEY và EMBEDDING_PROVIDER=lexical đặt trong Code/.env
+python3 -m benchmark.run_resumable --detector llm --allow-external-ai --out ../Experiments/x.json
+python3 -m benchmark.run_resumable --detector llm --allow-external-ai --out ../Experiments/x.json --resume   # chạy tiếp
 python3 -m benchmark.run_resumable --detector llm --allow-external-ai --extras none ...                  # pipeline chung, không add-on
 ```
 `LLM_REASONING_EFFORT` (mặc định `low`) được gửi thành `reasoning_effort`; đặt `none` để bỏ. Không đặt `LLM_BASE_URL`/`OPENROUTER_API_KEY` thì dùng đường OpenAI của repo.
@@ -44,11 +44,11 @@ python3 -m benchmark.run_resumable --detector llm --allow-external-ai --extras n
 
 ## Kết quả hiện có
 
-- `reports/benchmark_llm_glm-5.3.json`: GLM 5.3 qua GreenNode (`z-ai/glm-5.3`, reasoning effort low), pipeline chung (`--extras none`), embedding lexical, 21/21 ca, 0 lỗi (14/12/2026). TP 10, FP 15, FN 4; P=0,40, R=0,71.
-- `reports/benchmark_llm_glm-5.3_addons.json`: như trên, bật 4 add-on. TP 12, FP 11, FN 2; P=0,52, R=0,86.
-- `reports/s03_groq_qwen3.8-27b_addons.json`: Qwen3.8-27B qua Groq, 4 add-on, embedding lexical, đủ 21/21 ca (18/11/2026, case_07 chạy lại bằng `--resume`). P=0,54, R=0,50. Chạy trên main `ba3a9c8`. Main `73ad4c2` chỉ đổi phần nhập PR GitHub và nhánh `analyze` dành cho snapshot nhập vào, không chạm đường chấm điểm của benchmark (các ca không dùng snapshot), nên kết quả vẫn áp dụng. `code_sha256` trong tệp tính theo công thức cũ (chỉ `vlp.py` và tệp add-on); từ `73ad4c2` hàm băm gồm cả `server.py`, `apikb.py`, `benchmark/run.py`, corpus và oracle, nên tệp này không `--resume` được nữa (đã đủ ca nên không cần). Sau merge main 26/11, `server.py` (dựng statement cho detector) và `apikb.py` đổi nhiều, còn prompt trong `vlp.py` giữ nguyên; kết quả cần chạy lại để xác nhận trên mã hiện tại.
+- `Experiments/benchmark_llm_glm-5.3.json`: GLM 5.3 qua GreenNode (`z-ai/glm-5.3`, reasoning effort low), pipeline chung (`--extras none`), embedding lexical, 21/21 ca, 0 lỗi (14/12/2026). TP 10, FP 15, FN 4; P=0,40, R=0,71.
+- `Experiments/benchmark_llm_glm-5.3_addons.json`: như trên, bật 4 add-on. TP 12, FP 11, FN 2; P=0,52, R=0,86.
+- `Experiments/s03_groq_qwen3.8-27b_addons.json`: Qwen3.8-27B qua Groq, 4 add-on, embedding lexical, đủ 21/21 ca (18/11/2026, case_07 chạy lại bằng `--resume`). P=0,54, R=0,50. Chạy trên main `ba3a9c8`. Main `73ad4c2` chỉ đổi phần nhập PR GitHub và nhánh `analyze` dành cho snapshot nhập vào, không chạm đường chấm điểm của benchmark (các ca không dùng snapshot), nên kết quả vẫn áp dụng. `code_sha256` trong tệp tính theo công thức cũ (chỉ `vlp.py` và tệp add-on); từ `73ad4c2` hàm băm gồm cả `server.py`, `apikb.py`, `benchmark/run.py`, corpus và oracle, nên tệp này không `--resume` được nữa (đã đủ ca nên không cần). Sau merge main 26/11, `server.py` (dựng statement cho detector) và `apikb.py` đổi nhiều, còn prompt trong `vlp.py` giữ nguyên; kết quả cần chạy lại để xác nhận trên mã hiện tại.
 
-- `reports/s03x/`: 63 ca (21 S03 và 42 ca mới, oracle khóa 14/12/2026 14:26), GLM 5.3, ba cấu hình `none`, `decomposition,dedupe,trace`, `judge,decomposition,dedupe,trace`, mỗi cấu hình 63/63 ca và 0 lỗi. R lần lượt 78,6%, 76,2%, 71,4%. Ca sạch bị báo 8/21, 4/21, 5/21. Chạy lại 21 ca gốc thì không lặp lại được lợi thế add-on ở hai dòng trên. Xem `reports/s03x/README.md`.
+- `Experiments/s03x/`: 63 ca (21 S03 và 42 ca mới, oracle khóa 14/12/2026 14:26), GLM 5.3, ba cấu hình `none`, `decomposition,dedupe,trace`, `judge,decomposition,dedupe,trace`, mỗi cấu hình 63/63 ca và 0 lỗi. R lần lượt 78,6%, 76,2%, 71,4%. Ca sạch bị báo 8/21, 4/21, 5/21. Chạy lại 21 ca gốc thì không lặp lại được lợi thế add-on ở hai dòng trên. Xem `Experiments/s03x/README.md`.
 - DeepSeek V4.1 Flash qua OpenRouter: đặt `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_MODEL=deepseek/deepseek-v4.1-flash`, `LLM_API_KEY` lấy từ `OPENROUTER_API_KEY` trong `.env`. Biến tiến trình được ưu tiên hơn `.env`. Ngày 14/12, OpenRouter trả HTTP 402 (tài khoản 0 credit), nên lượt S03x chỉ xong 27/63, 12/63 và 5/63 ca.
 
 ## Kiểm thử

@@ -1,6 +1,6 @@
 # CodeTrust sau phản biện
 
-CodeTrust hỗ trợ rà soát PR theo VLP. [Hồ sơ thử nghiệm](bkplussoft-pilot-reports/) gồm 32 PR do Codex sinh, đánh giá bởi agent. [Thực nghiệm A/B với reviewer](bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/) ghi nhận 48 phiên trên 12 PR Python với 4 reviewer. RQ1 và RQ3 đạt ngưỡng trong mẫu. RQ2 có mức tăng recall 4,2 điểm phần trăm, dưới ngưỡng.
+CodeTrust hỗ trợ rà soát PR theo VLP. [Hồ sơ thử nghiệm](Industrial_Evaluation/) gồm 32 PR do Codex sinh, đánh giá bởi agent. [Thực nghiệm A/B với reviewer](Industrial_Evaluation/codetrust-human-review/Codetrust_RQ3/) ghi nhận 48 phiên trên 12 PR Python với 4 reviewer. RQ1 và RQ3 đạt ngưỡng trong mẫu. RQ2 có mức tăng recall 4,2 điểm phần trăm, dưới ngưỡng.
 
 ## Câu hỏi nghiên cứu
 
@@ -27,15 +27,15 @@ Lớp đánh giá định lượng theo hướng thực chứng, với giả thu
 ## Bằng chứng và bàn giao
 
 - [Tài liệu liên quan](docs/related_work.md).
-- [Benchmark PR100](reports/pr100/README.md) và [API held-out](reports/s06_results.md).
-- [Bản thảo bài báo](output/paper.pdf).
+- [Benchmark PR100](Experiments/pr100/README.md) và [API held-out](Experiments/s06_results.md).
+- [Bản thảo bài báo](Paper/Manuscript.pdf).
 
 ## Đối chiếu năm tiêu chí của phiếu đánh giá
 
 | Tiêu chí | Bằng chứng trong repo | Mục còn mở |
 |---|---|---|
 | Tài liệu và ứng dụng | 11 truy vấn, 352 tiêu đề duy nhất, thêm 161 tiêu đề từ lượt IEEE/ACM, giữ 48 công trình | Chờ người sàng lọc độc lập |
-| RQ và khảo sát hiện trạng | Ba RQ đo được, khảo sát, phỏng vấn, AS-IS/TO-BE và [phiếu đối chiếu](docs/asis_data/confirmation_2026-12-15.md) | Xác minh C1, C2, C7, C8 và log GitLab |
+| RQ và khảo sát hiện trạng | Ba RQ đo được, khảo sát, phỏng vấn, AS-IS/TO-BE và [phiếu đối chiếu](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) | Xác minh C1, C2, C7, C8 và log GitLab |
 | Trình bày và thử nghiệm | Slide theo RQ, PR100 có SHA, pilot A/B từ CSV và [ca Hình 3](USAGE.md) | Đối chiếu log gốc và chạy thử trên máy độc lập |
 | Đóng góp, triết lý và đo | DSR, C1–C5, oracle riêng, chỉ số và giới hạn | So sánh hai prompt judge và chạy lại nhiều mô hình trên bộ đã khóa |
 | Báo cáo thực nghiệm | Bản thảo LaTeX, kết quả thô, pilot và rubric | Đã cập nhật kết quả 48 phiên trong bộ PDF nộp. Đối chiếu yêu cầu học phần và góp ý tại [REVIEW_RESPONSE](REVIEW_RESPONSE.md). Còn đối chiếu log gốc. |

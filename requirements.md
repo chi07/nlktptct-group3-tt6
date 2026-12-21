@@ -3,7 +3,7 @@ Bạn tiếp quản dự án CodeTrust trong workspace này. Hãy thực hiện 
 MỤC TIÊU
 
 Đọc requirements.md và thực hiện đầy đủ yêu cầu trong đó:
-1. Nghiên cứu bài “Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming” tại papers/2607.02333v1.pdf.
+1. Nghiên cứu bài “Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming” tại Paper/Supplementary/2607.02333v1.pdf.
 2. Tái tạo các vấn đề và phương pháp trong bài báo.
 3. Hoàn thiện phần mềm codetrust áp dụng phương pháp đó.
 4. Đề xuất cải tiến có căn cứ, triển khai và đánh giá các cải tiến.
@@ -17,8 +17,8 @@ Trước khi sửa mã, hãy đọc:
 - CONTEXT.md, nếu có.
 - Checklist hiện hành trong plan.md.
 - docs/srs.md và docs/implement_notes.md.
-- codetrust/README.md, mã nguồn và kiểm thử hiện có.
-- papers/2607.02333v1.pdf.
+- Code/USER_GUIDE.md, mã nguồn và kiểm thử hiện có.
+- Paper/Supplementary/2607.02333v1.pdf.
 
 Đối chiếu thông tin trong tài liệu với mã nguồn và kết quả chạy thực tế. Khi có mâu thuẫn, ghi nhận và sửa tài liệu theo yêu cầu người dùng, bài báo và bằng chứng hiện có. Những nội dung kế hoạch cũ chưa được xác nhận phải được đánh dấu rõ.
 
@@ -31,7 +31,7 @@ Các phần đã được triển khai ở mức prototype gồm:
 - Xác nhận và chỉnh sửa nội dung review.
 - Snapshot SHA-256, lịch sử quyết định, xuất JSON.
 - Hiển thị phạm vi phân tích khi bị giới hạn 200 mệnh đề.
-- Mô hình tái tạo Hình 3 tại codetrust/reproduction/figure3.py và kiểm thử tương ứng.
+- Mô hình tái tạo Hình 3 tại Code/reproduction/figure3.py và kiểm thử tương ứng.
 
 Lần chạy gần nhất báo 10 kiểm thử đạt (số cũ; hiện 45). Hãy kiểm tra lại.
 Quy tắc thêm hậu tố _1, _2 trong ví dụ sửa Hình 3 là giả định minh họa của dự án.

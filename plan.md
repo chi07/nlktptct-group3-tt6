@@ -27,7 +27,7 @@
 - [x] Chuẩn bị hướng dẫn copy nội dung form cho demo Python và TypeScript, gồm cách nhập PR bằng URL hoặc số.
 
 - [x] FR-02/FR-03. Tải PR GitHub chỉ đọc, xác nhận phạm vi AI trước khi phân tích. Server giữ mã và nguồn theo snapshot ID. PR mẫu có provenance riêng và chạy offline.
-- [x] Kiểm thử nhập PR giả lập, thiếu/sai snapshot ID, từ chối upload, guard cục bộ và vòng sửa từ PR mẫu. `make test` đạt 99/99 và `node --check codetrust/static/app.js` đạt.
+- [x] Kiểm thử nhập PR giả lập, thiếu/sai snapshot ID, từ chối upload, guard cục bộ và vòng sửa từ PR mẫu. `make test` đạt 99/99 và `node --check Code/static/app.js` đạt.
 - [x] Chrome xác nhận luồng tải PR giả lập, vô hiệu hóa snapshot khi đổi số PR và phân tích mẫu Hình 3 offline.
 - [x] Đẩy hai repo demo Python và TypeScript cùng nhánh nền và nhánh thay đổi. Xác minh mỗi diff remote có ba tệp và CodeTrust phân tích được cả hai bộ mã cục bộ.
 - [x] Xác minh luồng import PR thật trên `main` với hai PR demo #1 đã mở.
@@ -44,16 +44,16 @@
 
 **Phạm vi được giao ngày 2026-11-18:** cập nhật phần S08 và phần giao diện/kiểm thử trực tiếp phục vụ S08 theo kế hoạch đã lập và yêu cầu triển khai tiếp theo. Kế thừa Python stdlib + HTML/CSS/JavaScript hiện có; không đưa chuyển React, cloud, đăng nhập hay sửa benchmark vào hạng mục này.
 
-**Cập nhật sau yêu cầu triển khai:** đã thực hiện S08.1–S08.5 và kiểm thử logic/HTTP/UI/CrossHair thật. `make test`: 91 ca, 88 đạt, 3 skipped; browser không lỗi/tràn ngang 1440/768/390. Evidence tại `reports/s08-tests.txt`, `reports/s08_browser_evidence.json`; mô hình sinh patch trong test là fixture giả xác định. S08.6 còn kiểm chứng đề xuất bằng LLM thật được phép, nên chưa đóng S08 toàn bộ. Thiết kế chi tiết dưới đây được giữ làm căn cứ; mục “hiện trạng” là ảnh chụp trước triển khai.
+**Cập nhật sau yêu cầu triển khai:** đã thực hiện S08.1–S08.5 và kiểm thử logic/HTTP/UI/CrossHair thật. `make test`: 91 ca, 88 đạt, 3 skipped; browser không lỗi/tràn ngang 1440/768/390. Evidence tại `Experiments/s08-tests.txt`, `Experiments/s08_browser_evidence.json`; mô hình sinh patch trong test là fixture giả xác định. S08.6 còn kiểm chứng đề xuất bằng LLM thật được phép, nên chưa đóng S08 toàn bộ. Thiết kế chi tiết dưới đây được giữ làm căn cứ; mục “hiện trạng” là ảnh chụp trước triển khai.
 
 ### 1. Căn cứ và hiện trạng đã kiểm tra
 
-- Nguồn người dùng chỉ định: `/home/hoangbui/Downloads/2607.02333v1.pdf`, SHA-256 `d760e10fe8c6746ff2d0bd4318223be31bcedd6db206b7bb9d5209333a9607b5`; trùng từng byte với `papers/2607.02333v1.pdf`.
+- Nguồn người dùng chỉ định: `/home/hoangbui/Downloads/2607.02333v1.pdf`, SHA-256 `d760e10fe8c6746ff2d0bd4318223be31bcedd6db206b7bb9d5209333a9607b5`; trùng từng byte với `Paper/Supplementary/2607.02333v1.pdf`.
 - Bài báo §IV-A (tr. 4): review–repair nhiều vòng; reviewer sửa tài liệu thì sửa Python và dịch lại tài liệu; sau xác nhận mới kiểm chứng; phản ví dụ quay lại vòng sửa; có giới hạn số vòng. Hình 3 (tr. 5) minh họa luồng này. §IV-D (tr. 7): gửi đầu vào gây lỗi và assertion vi phạm cho LLM, kiểm chứng thuộc tính được người dùng xác nhận. Diff, cách lưu snapshot và chính sách vô hiệu hóa xác nhận là thiết kế của CodeTrust, không phải chi tiết được bài báo quy định.
 - Đã có `vlp.propose_repair`, `server.propose_repair_for`, `server.apply_repair` và hai API `/repair/propose`, `/repair/apply`. Có bảo vệ áp dụng trùng và tạo review mới; chưa có preview diff hay UI vòng sửa. `app.js::renderDiff` chỉ đang hiển thị diff nhập Git.
 - Đầu vào hiện chỉ có counterexample hoặc finding đã xác nhận; chưa nhận trực tiếp mệnh đề reviewer sửa và chưa đưa đủ acceptance criteria/revised_text vào payload sửa. Việc giữ nguyên chữ ký mới là chỉ dẫn cho LLM, chưa được kiểm tra bằng AST. `function_span` tính cả decorator nhưng đoạn nguồn đưa cho LLM bắt đầu ở `def`, nên phải xử lý nhất quán để không mất decorator.
 - `apply_repair` bỏ metadata nguồn/criteria, tự chạy CrossHair trước khi người dùng xác nhận snapshot mới và không mang mục tiêu kiểm tra cũ sang luồng chuẩn bị kiểm tra của review con. Hash hiện chưa phân biệt acceptance criteria. Các điểm này phải sửa trong S08.
-- Kiểm thử tập trung hiện tại: `PYTHONPATH=codetrust .venv/bin/python -m unittest discover -s codetrust/tests -p test_repair_loop.py -v`: 9 test, 7 đạt, 2 skipped vì chưa có CrossHair. Không gọi mô hình thật trong lần lập kế hoạch.
+- Kiểm thử tập trung hiện tại: `PYTHONPATH=codetrust .venv/bin/python -m unittest discover -s Code/tests -p test_repair_loop.py -v`: 9 test, 7 đạt, 2 skipped vì chưa có CrossHair. Không gọi mô hình thật trong lần lập kế hoạch.
 
 ### 2. Luồng đích và các quyết định cho bản đầu
 
@@ -71,7 +71,7 @@
 | Bước | File/chức năng | Thay đổi dự kiến | Điều kiện kiểm tra |
 |---|---|---|---|
 | S08.1 | `server.py`, `vlp.py` | Chuẩn hóa đầu vào từ edited statement, confirmed finding hoặc counterexample; giữ nguyên văn prompt, criteria, mệnh đề gốc/sửa, ghi chú reviewer, property và counterexample; chỉ gửi ngữ cảnh cần thiết | Payload đủ ý định mới, không có oracle/credentials; từ chối nhiều nguồn kích hoạt mâu thuẫn, ID sai, finding chưa xác nhận, counterexample hết hiệu lực |
-| S08.2 | `codetrust/repair.py` mới, tích hợp `server.py` | Tách helper thuần cho chọn hàm, kiểm tra AST/chữ ký/decorator, dựng toàn bộ candidate file, unified diff và fingerprint; server vẫn điều phối review/LOCK/HTTP | Diff được tính từ snapshot cha và chính candidate sẽ áp dụng; không chấp nhận sai tên/chữ ký, nhiều hàm, mã lỗi, sửa ngoài scope, no-op hoặc vượt giới hạn snapshot |
+| S08.2 | `Code/repair.py` mới, tích hợp `server.py` | Tách helper thuần cho chọn hàm, kiểm tra AST/chữ ký/decorator, dựng toàn bộ candidate file, unified diff và fingerprint; server vẫn điều phối review/LOCK/HTTP | Diff được tính từ snapshot cha và chính candidate sẽ áp dụng; không chấp nhận sai tên/chữ ký, nhiều hàm, mã lỗi, sửa ngoài scope, no-op hoặc vượt giới hạn snapshot |
 | S08.3 | `server.py::propose_repair_for/apply_repair` | Lưu đề xuất và version bằng chứng; áp dụng nguyên candidate đã preview, bảo toàn metadata, tạo snapshot/review con, lưu lineage; bỏ chạy CrossHair trong apply | Cha không đổi; con giữ criteria/nguồn; không kế thừa kết quả/xác nhận; từ chối stale/duplicate, xử lý retry và lỗi không tạo con mồ côi |
 | S08.4 | `server.py::save_validation/propose_checks/run_checks`, `verifier.py` nếu cần | Khôi phục mục tiêu kiểm chứng cũ dưới dạng cần xác nhận; ánh xạ hàm/mệnh đề trên AST mới; giữ contract làm bản nháp, tạo check mới sau duyệt | Không dùng ID/dòng cũ làm bằng chứng hiện hành; không coi xóa/làm yếu assertion là sửa thành công; kết quả gắn hash snapshot/property hiện tại |
 | S08.5 | `static/index.html`, `app.js`, `styles.css` | Thêm thao tác đề xuất từ tài liệu/finding/counterexample, panel giải thích + diff, áp dụng/bác bỏ, điều hướng cha–con và nhắc xác nhận lại; nối với Bước 4 hiện có | Người dùng hoàn tất luồng qua UI, không cần tự gọi API; không có thao tác áp dụng nào tự chạy mã; đổi phiên không hiển thị dữ liệu/form/check cũ |
@@ -129,7 +129,7 @@ Phát triển dùng mô hình giả xác định để test logic, không cần 
 - [x] S08.5 Dùng được toàn bộ luồng trong trình duyệt, xem diff và điều hướng cha–con.
 - [ ] S08.6 Test hồi quy/HTTP/UI/CrossHair thật đã đạt, tài liệu đã cập nhật. Còn một lượt đề xuất bằng LLM thật tại endpoint được phép để khép nghiệm thu đầy đủ; model giả chỉ xác nhận logic ứng dụng.
 
-Lệnh kiểm tra khi triển khai: từ gốc `make test` với interpreter của IDE, `node --check codetrust/static/app.js`, `make run` rồi chạy kịch bản trình duyệt. Kết quả toàn suite lần rà soát trước có lỗi do Python 3.10/Git 2.25.1 và thiếu CrossHair; cần xử lý/ghi rõ điều kiện môi trường, không nhận skipped là đạt. Chưa cài công cụ/gọi dịch vụ mới trong lần lập kế hoạch này. Chỉ đóng S08 sau nghiệm thu các ô trên; S10 và các mục cloud/nghiên cứu còn lại do nhóm theo dõi riêng.
+Lệnh kiểm tra khi triển khai: từ gốc `make test` với interpreter của IDE, `node --check Code/static/app.js`, `make run` rồi chạy kịch bản trình duyệt. Kết quả toàn suite lần rà soát trước có lỗi do Python 3.10/Git 2.25.1 và thiếu CrossHair; cần xử lý/ghi rõ điều kiện môi trường, không nhận skipped là đạt. Chưa cài công cụ/gọi dịch vụ mới trong lần lập kế hoạch này. Chỉ đóng S08 sau nghiệm thu các ô trên; S10 và các mục cloud/nghiên cứu còn lại do nhóm theo dõi riêng.
 
 ## Kết quả rà soát độc lập ngày 2026-11-18
 
@@ -137,7 +137,7 @@ Lần rà soát này phân tích và ghi bằng chứng, không triển khai s�
 
 - [x] Đọc lại yêu cầu, bài VLP §III–V, Bảng I–II/Hình 3 và hướng dẫn tiểu luận §I.4/IV; kiểm tra mã cùng artifact hiện có.
 - [x] Kiểm thử trên Python 3.10.18/Git 2.25.1: 56 đạt, 6 lỗi, 13 skipped trên 75 test; JavaScript đạt kiểm tra cú pháp; HTTP local mẫu Hình 3 hoạt động. Chưa tái xác nhận CrossHair vì môi trường này chưa cài.
-- [x] Chạy baseline local trên 21 ca, lưu `reports/benchmark_local_2026-11-18.json` (recall 0 cả 7 nhóm); nhận diện hai artifact LLM cũ nhưng chưa đủ provenance để nghiệm thu.
+- [x] Chạy baseline local trên 21 ca, lưu `Experiments/benchmark_local_2026-11-18.json` (recall 0 cả 7 nhóm); nhận diện hai artifact LLM cũ nhưng chưa đủ provenance để nghiệm thu.
 - [ ] Làm rõ phiên bản Python/Git hỗ trợ và sửa test fixture tương ứng; hai test hiện đòi Python 3.12 dù README ghi 3.10+.
 - [ ] S08/FR-02: bảo toàn acceptance criteria và metadata nguồn khi tạo phiên sau sửa; bổ sung định danh requirements/config để phân biệt các lần phân tích khác yêu cầu.
 - [ ] S03/S10: sửa cách phân bổ false positive theo taxonomy dự đoán, thống nhất đơn vị chấm điểm và chạy lại benchmark trước khi công bố precision.
@@ -155,11 +155,11 @@ Mốc 2026-11-18 (S08/S09, bài báo §IV-A và §IV-D): chặn áp dụng trùn
 
 - [x] S01 Đối chiếu mục III–V, Bảng I–II và Hình 3 với kiến trúc hiện tại.
 - [x] S02 Tái tạo Hình 3, kiểm thử trùng tên và không trùng tên, ghi giả định quy tắc đặt tên sau làm rõ.
-- [ ] S03 Bổ sung ca kiểm chứng cho đủ bảy nhóm mismatch, giữ oracle ngoài dữ liệu gửi detector. (Đã xong: corpus 21 ca = 7 nhóm x 2 dương + 1 âm, oracle tách riêng, harness tính precision/recall/định vị, test chống rò oracle. Detector LLM đã chạy thật (nhánh `feat/s05`): Qwen3.8-27B/Groq, 4 add-on, 21/21 ca, P=0,54, R=0,50, `reports/s03_groq_qwen3.8-27b_addons.json`, lệnh `python3 -m benchmark.run_resumable`. Còn mở: chạy lại sau merge main 26/11 (server.py đổi), thêm model thứ hai, corpus lớn hơn; số liệu hiện chỉ mang tính thăm dò.)
+- [ ] S03 Bổ sung ca kiểm chứng cho đủ bảy nhóm mismatch, giữ oracle ngoài dữ liệu gửi detector. (Đã xong: corpus 21 ca = 7 nhóm x 2 dương + 1 âm, oracle tách riêng, harness tính precision/recall/định vị, test chống rò oracle. Detector LLM đã chạy thật (nhánh `feat/s05`): Qwen3.8-27B/Groq, 4 add-on, 21/21 ca, P=0,54, R=0,50, `Experiments/s03_groq_qwen3.8-27b_addons.json`, lệnh `python3 -m benchmark.run_resumable`. Còn mở: chạy lại sau merge main 26/11 (server.py đổi), thêm model thứ hai, corpus lớn hơn; số liệu hiện chỉ mang tính thăm dò.)
 - [ ] S04 Hoàn thiện tài liệu phân cấp, grammar và kiểm tra giới hạn cú pháp Python. (Đã xong một phần: thêm with, augassign, walrus, del, import, global/nonlocal, break/continue, await, yield, lambda, ifexp, comprehension, match, try-else/TryStar; parent_id phân cấp; review.grammar_coverage liệt kê câu lệnh chưa hỗ trợ như TypeAlias; 5 test. Còn mở: chưa có đánh giá chất lượng bản dịch với người dùng, câu lệnh type/def generic, decorator và f-string chưa mô tả riêng, giao diện chưa hiển thị cây phân cấp và grammar_coverage, chưa kiểm tra trên mã thực tế.)
 - [ ] S05 Kiểm chứng prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, xử lý unit không có liên kết. (Nhánh `feat/s05`, 2026-11-26, dạng add-on không sửa `vlp.py`: `vlp_extras.py` lưu mọi ứng viên top-3 kèm quyết định judge vào `review.rejected_candidates`, tính unit chưa liên kết bằng mã vào `review.unlinked` và đưa cho bước mismatch; judge chỉ xét tương ứng, không xét đúng sai; prompt phân rã chặt hơn và gộp unit trùng; `llm_provider.py` cho OpenRouter/Groq/Qwen. 44 test mô hình giả lập (gồm test cho `retrieve_candidates`/`judge_links` chung), đã chạy thật trên corpus S03. Còn mở: chưa có nhãn trace chuẩn nên chưa đo precision/recall của truy hồi và judge; embedding đang là lexical cục bộ; giao diện chưa hiển thị `rejected_candidates` và `unlinked`; add-on chưa vào luồng mặc định của server.)
-- [x] S06 Xây API knowledge base có nguồn và phiên bản, truy hồi ba lựa chọn, verifier sử dụng API. (Nhánh `feat/s06`, 2026-11-21: KB 186 mục, mỗi mục khảo sát thật trên CPython 3.9–3.13 bằng `apikb_versions.py`, 186/186 khớp, bảng `reports/apikb_version_diff.csv`; verifier kiểm tra từng phiên bản đích 3.10–3.13 (API/tham số bị xóa hoặc chưa có, gán đối số theo chữ ký phiên bản, quy tắc giá trị), cảnh báo deprecated/tài nguyên/kết quả bỏ qua, `kb_misses` và độ phủ; `lookup()`/`alternatives()` cho S05; chọn phiên bản đích trên UI. Bộ đo nhãn bằng thực thi: held-out precision 100%, recall 73,3% trên API trong KB, 0 báo nhầm; nhóm thay đổi phiên bản 19/19 lỗi so với 9/19 khi bỏ thông tin phiên bản; độ phủ mã nguồn 93,9%. Chi tiết `reports/s06_results.md`. Còn mở: chọn ứng viên top-3 bằng LLM và nối vào `detect_mismatches` (S05), kiểu tham số, ablation pass@1 §V-F khi có API LLM.)
-- [x] S07 Worker CrossHair chạy thực, thuộc tính được xác nhận, counterexample, timeout và trạng thái unknown. (Đã xong: codetrust/verifier.py + POST /api/reviews/<id>/checks/run, chạy thật CrossHair 0.0.113 trong codetrust/.venv trên Windows/Unix, chỉ assert đã xác nhận và được phê duyệt; tách trạng thái counterexample/confirmed_all_paths/no_counterexample_found/timeout/unsupported/error; hợp đồng pre/post/raises do reviewer nhập qua POST /checks/contract; bổ sung gợi ý hợp đồng cục bộ từ AST qua POST /checks/suggest_local_contract + nút UI Bước 4; hỗ trợ hàm cấp module và phương thức trong class cấp module (instance, @staticmethod, @classmethod); 14/14 test trong tests/test_verifier.py đạt. Lưu ý: sandbox cô lập OS chỉ áp dụng trên macOS/Linux.)
+- [x] S06 Xây API knowledge base có nguồn và phiên bản, truy hồi ba lựa chọn, verifier sử dụng API. (Nhánh `feat/s06`, 2026-11-21: KB 186 mục, mỗi mục khảo sát thật trên CPython 3.9–3.13 bằng `apikb_versions.py`, 186/186 khớp, bảng `Experiments/apikb_version_diff.csv`; verifier kiểm tra từng phiên bản đích 3.10–3.13 (API/tham số bị xóa hoặc chưa có, gán đối số theo chữ ký phiên bản, quy tắc giá trị), cảnh báo deprecated/tài nguyên/kết quả bỏ qua, `kb_misses` và độ phủ; `lookup()`/`alternatives()` cho S05; chọn phiên bản đích trên UI. Bộ đo nhãn bằng thực thi: held-out precision 100%, recall 73,3% trên API trong KB, 0 báo nhầm; nhóm thay đổi phiên bản 19/19 lỗi so với 9/19 khi bỏ thông tin phiên bản; độ phủ mã nguồn 93,9%. Chi tiết `Experiments/s06_results.md`. Còn mở: chọn ứng viên top-3 bằng LLM và nối vào `detect_mismatches` (S05), kiểu tham số, ablation pass@1 §V-F khi có API LLM.)
+- [x] S07 Worker CrossHair chạy thực, thuộc tính được xác nhận, counterexample, timeout và trạng thái unknown. (Đã xong: Code/verifier.py + POST /api/reviews/<id>/checks/run, chạy thật CrossHair 0.0.113 trong Code/.venv trên Windows/Unix, chỉ assert đã xác nhận và được phê duyệt; tách trạng thái counterexample/confirmed_all_paths/no_counterexample_found/timeout/unsupported/error; hợp đồng pre/post/raises do reviewer nhập qua POST /checks/contract; bổ sung gợi ý hợp đồng cục bộ từ AST qua POST /checks/suggest_local_contract + nút UI Bước 4; hỗ trợ hàm cấp module và phương thức trong class cấp module (instance, @staticmethod, @classmethod); 14/14 test trong tests/test_verifier.py đạt. Lưu ý: sandbox cô lập OS chỉ áp dụng trên macOS/Linux.)
 - [ ] S08 Vòng đề xuất sửa, diff, snapshot mới, xác nhận lại và kiểm tra lại.
 - [ ] S09 Hoàn thiện nâng cấp lịch sử, báo cáo, điều hướng bằng chứng và kiểm tra giao diện end-to-end. (Đã xong một phần: giao diện có phê duyệt và chạy CrossHair, nhập hợp đồng pre/post, hiển thị api_checks, grammar_coverage, thụt lề theo parent_id; API end-to-end đã chạy bằng HTTP thật. Chưa kiểm tra bằng trình duyệt tự động; còn mở: nâng cấp lịch sử/báo cáo, điều hướng từ finding tới mã, kiểm thử giao diện trong trình duyệt.)
 - [ ] S10 Thực nghiệm baseline và nâng cấp, ablation, precision, pass@1, token, thời gian, lưu cấu hình và kết quả thô.
@@ -171,7 +171,7 @@ Thực hiện tuần tự S02–S11, chạy kiểm thử liên quan ở mỗi b�
 
 ## Phạm vi nghiên cứu cập nhật ngày 16/11/2026
 
-Nguồn chuẩn là papers/2607.02333v1.pdf, Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming. Mục III cung cấp nghiên cứu lỗi, mục IV và Hình 3 cung cấp phương pháp, Bảng II quy định phát hiện mismatch, mục V quy định đánh giá. Các số liệu trong bài báo chỉ dùng làm kết quả tham chiếu của tác giả.
+Nguồn chuẩn là Paper/Supplementary/2607.02333v1.pdf, Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming. Mục III cung cấp nghiên cứu lỗi, mục IV và Hình 3 cung cấp phương pháp, Bảng II quy định phát hiện mismatch, mục V quy định đánh giá. Các số liệu trong bài báo chỉ dùng làm kết quả tham chiếu của tác giả.
 
 ## Ma trận tái tạo
 
@@ -456,7 +456,7 @@ Trong khi chờ các quyết định này, phát triển và demo chỉ dùng d�
 1. Xin BKplusSoft xác nhận các quyết định trong mục 14 và chọn một use case pilot.
 2. Chuyển mục tiêu/phạm vi/câu hỏi nghiên cứu thành đề cương được giảng viên và công ty duyệt.
 3. Rà soát bản SRS nháp tại [`docs/srs.md`](docs/srs.md) với BKplusSoft/giảng viên; chốt use case, nguồn PR Python, cloud/data policy và các giới hạn CrossHair; sau đó hoàn thiện wireframe.
-4. Tiếp tục prototype local trong [`codetrust/`](codetrust/) bằng repository Python nhiều file tại [repo demo Python](https://github.com/chi07/codetrust-python-demo); hiện chưa có xác thực hoặc lưu trữ bền vững.
+4. Tiếp tục prototype local trong [`Code/`](Code/) bằng repository Python nhiều file tại [repo demo Python](https://github.com/chi07/codetrust-python-demo); hiện chưa có xác thực hoặc lưu trữ bền vững.
 5. Chuyển spike HTML/JS + Python stdlib sang stack sản phẩm đã chọn (React + Node API, Python AST/CrossHair worker), sau khi luồng trải nghiệm được góp ý; bổ sung Git base/head diff ingestion và nâng trace links từ lexical candidate thành retrieval/judge theo thiết kế VLP.
 6. Triển khai API checks và CrossHair bounded model checking trên thuộc tính đã xác nhận; bổ sung test sandbox.
 7. Triển khai staging sau khi cloud và điều kiện xử lý dữ liệu được phê duyệt.
@@ -477,7 +477,7 @@ Phân công dựa trên việc còn mở theo checklist; chưa dựa trên năng
 | Thành viên | MSHV | Phụ trách chính | Bước | Sản phẩm bàn giao | Phụ thuộc |
 |---|---|---|---|---|---|
 | Phạm Văn Chí | 20252776M | Trưởng nhóm, chủ trì thiết kế nghiên cứu, làm việc với BKplusSoft, tích hợp và review PR, nghiệm thu, tổng hợp báo cáo và điều phối bảo vệ | S10 (tổng hợp), S11 (chủ trì) | Ma trận truy nguyên, SRS/README, biên bản chốt phạm vi, bảng đối chiếu RQ1–RQ3 và bộ nộp | Cần kết quả của mọi người |
-| Trần Duy Mẫn | 20252638M | Prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, ca unit không liên kết; chạy benchmark LLM khi API khả dụng | S05, S03 (phần chạy LLM) | Test có mô hình giả lập và có mô hình thật; `reports/s03_llm.json` | Quota OpenAI hết lỗi 429 |
+| Trần Duy Mẫn | 20252638M | Prompt hierarchy, embedding top-3, judge, lưu ứng viên bị bác bỏ, ca unit không liên kết; chạy benchmark LLM khi API khả dụng | S05, S03 (phần chạy LLM) | Test có mô hình giả lập và có mô hình thật; `Experiments/s03_llm.json` | Quota OpenAI hết lỗi 429 |
 | Nguyễn Minh Phương | 20252637M | Mở rộng corpus S03 (thêm ca, ca nhiều file), kiểm tra không rò oracle, chấm điểm | S03 | Corpus lớn hơn, báo cáo precision/recall theo nhóm Bảng II | Không |
 | Nguyễn Nhật Minh | 20252093M | API knowledge base: mở rộng mục, đối chiếu từng mục theo phiên bản Python đích, đo precision/recall verifier API | S06 | KB có nguồn/phiên bản đã kiểm chứng, test mở rộng | Không |
 | Lê Tuấn Đạt | 20252796M | CrossHair: sinh pre/post từ mệnh đề đã xác nhận, hỗ trợ phương thức trong lớp, sandbox (container) và giới hạn tài nguyên | S07 | Worker cô lập, test counterexample/timeout/unknown | Không |
@@ -547,12 +547,12 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Chốt RQ đo được, giả thuyết, triết lý DSR, đóng góp C1–C5 trong [codetrust.md](codetrust.md).
 - [x] Tổng hợp 12 nguồn, từ khóa và nhật ký lựa chọn trong [related_work.md](docs/related_work.md).
 - [x] Tạo 100 cặp base/head Git và đo CodeTrust cục bộ. Mỗi loại Bảng II, tr. 7 có 10 ca, cộng 30 ca sạch. RQ1 đạt P 36,4%, R 50,0%. RQ2 có 0 TP, 20 FP và 70 FN ở phép ánh xạ heuristic.
-- [x] Chạy CrossHair với 20 PR có hợp đồng ngưỡng. Kết quả 10 phản ví dụ và 10 `confirmed_all_paths`. Căn cứ VLP §IV-D, tr. 7. Bằng chứng ở [PR100](reports/pr100/README.md).
+- [x] Chạy CrossHair với 20 PR có hợp đồng ngưỡng. Kết quả 10 phản ví dụ và 10 `confirmed_all_paths`. Căn cứ VLP §IV-D, tr. 7. Bằng chứng ở [PR100](Experiments/pr100/README.md).
 - [x] Soạn mẫu đo và chấm BKplusSoft, cập nhật slide theo RQ, biên dịch bản thảo IEEE LaTeX.
-- [x] Kiểm tra `make run`, HTTP trang chính và PR mẫu, `make test` (160 lượt, 1 skip), `node --check codetrust/static/app.js`.
+- [x] Kiểm tra `make run`, HTTP trang chính và PR mẫu, `make test` (160 lượt, 1 skip), `node --check Code/static/app.js`.
 - [ ] Đăng PR lên GitHub khi xác thực và có kho đích. Hiện bộ Git ở dạng bundle.
 - [ ] Nhận dữ liệu được duyệt, khảo sát AS-IS, gán nhãn độc lập, chạy pilot A/B/C thực và kiểm tra lại hai mô hình trên corpus sau khi khóa cấu hình.
-- Thống nhất cách gọi **thực nghiệm cục bộ do nhóm thực hiện** trên 100 ca PR do nhóm xây dựng. Số liệu lấy từ lượt chạy thực tế và lưu theo SHA trong `reports/pr100/`.
+- Thống nhất cách gọi **thực nghiệm cục bộ do nhóm thực hiện** trên 100 ca PR do nhóm xây dựng. Số liệu lấy từ lượt chạy thực tế và lưu theo SHA trong `Experiments/pr100/`.
 
 ## Nghiệm thu mục tiêu 9,5 theo năm tiêu chí
 
@@ -589,7 +589,7 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 - [x] Kiểm toán nguồn tìm kiếm và đối chiếu 23 mục tuyển từ cơ sở dữ liệu. Đưa ma trận tài liệu → thiết kế → phép đo vào báo cáo.
 - [x] Đối chiếu 32 head SHA, mô tả hiện trạng quan sát được và ghi nguồn cần có để xác minh quy trình thường kỳ.
 - [x] Đưa đối chiếu cặp A/B/C* vào báo cáo và slide. Định rõ trường hợp giả thuyết đạt, bị bác bỏ và chưa đủ căn cứ.
-- [x] Sàng lọc độc lập lần hai trên mẫu 30 tiêu đề: đồng thuận 19/30, phân xử bằng tóm tắt đưa thêm 8 công trình, tổng tổng hợp 36. Đối soát ở `docs/lit_search/README.md`. Còn chờ: xác nhận AS-IS và dữ liệu cho đợt đánh giá độc lập.
+- [x] Sàng lọc độc lập lần hai trên mẫu 30 tiêu đề: đồng thuận 19/30, phân xử bằng tóm tắt đưa thêm 8 công trình, tổng tổng hợp 36. Đối soát ở `Reference/Literature_Review/README.md`. Còn chờ: xác nhận AS-IS và dữ liệu cho đợt đánh giá độc lập.
 
 ## Củng cố bốn tiêu chí sau phản biện
 
@@ -605,7 +605,7 @@ Các mục Pass@1 ở nhật ký lịch sử phía trên ghi lại bản cũ. S�
 
 ## Bộ khảo sát hiện trạng BKplusSoft
 
-- [x] Chuẩn bị [bộ phiếu và mẫu tổng hợp](output/khao-sat-bkplussoft/README.md) cho ba câu hỏi nghiên cứu. Có phiếu Word cho từng người, mẫu Word cho đầu mối xác nhận quy trình, hướng dẫn phỏng vấn và workbook tổng hợp.
+- [x] Chuẩn bị [bộ phiếu và mẫu tổng hợp](Industrial_Evaluation/Survey/khao-sat-bkplussoft/README.md) cho ba câu hỏi nghiên cứu. Có phiếu Word cho từng người, mẫu Word cho đầu mối xác nhận quy trình, hướng dẫn phỏng vấn và workbook tổng hợp.
 Hồ sơ hiện trạng do nhóm nhận, chưa được doanh nghiệp xác nhận. Giữ dữ liệu để đối soát nguồn và chênh lệch S05, S06, S11. Chưa dùng làm baseline.
 
 ## Đối soát bốn tiêu chí ngày 14/12/2026
@@ -632,7 +632,7 @@ Hồ sơ hiện trạng do nhóm nhận, chưa được doanh nghiệp xác nh�
 
 ## Chuyển mô hình sang GLM 5.3 (14/12/2026)
 
-- [x] Chuyển toàn bộ lượt chạy mô hình sang `z-ai/glm-5.3` qua GreenNode, reasoning effort low; khóa chỉ trong `codetrust/.env`. Xem `docs/optional_llm_provider.md`.
+- [x] Chuyển toàn bộ lượt chạy mô hình sang `z-ai/glm-5.3` qua GreenNode, reasoning effort low; khóa chỉ trong `Code/.env`. Xem `docs/optional_llm_provider.md`.
 - [x] Chạy lại LLM-21 (pipeline chung và add-on S05), panel agent 48 phiên và nghiệm thu `clamp.py` (thêm `pre: hi >= 0`). Xóa kết quả mô hình cũ và nhánh C nguyên bản trong gói bàn giao.
 - [x] Cập nhật báo cáo §4.4, §4.5, §4.7, §4.8, kết luận RQ2/RQ3, bảng kiểm tuyên bố; slide 12, 14, 15, 19, 20; biên dịch lại PDF.
 - [x] Gộp nội dung riêng của nhánh `review/p0-fixes-2026-12-08` (tái kiểm bản sửa, CrossHair v2, phân tích độ nhạy, bài ngắn, nhãn Agent-A/B/C*, lề mới) vào `feat/glm-5.3`; `sensitivity.py` đọc kết quả GLM 5.3.
@@ -641,25 +641,25 @@ Hồ sơ hiện trạng do nhóm nhận, chưa được doanh nghiệp xác nh�
 - [x] Gộp origin/main 8d15781 vào `feat/glm-5.3`: giữ số GLM 5.3 và phần đối chứng hợp đồng, nghiệm thu Chrome, bộ chấm pilot người của main; sửa chỗ lệch (163 kiểm thử, 7 trạng thái, giới hạn bộ nhớ, 33 review trong script).
 - [x] Sửa bộ chấm S03 (FP theo loại dự đoán), chấm lại `per_kind` của LLM-21 từ đầu ra đã lưu, cập nhật bảng theo loại ở bài ngắn, báo cáo và slide.
 - [x] P0 phản biện 14/12: `provenance.md`, mốc thời gian và chỗ lệch (C1–C8), đoạn EV-07, đóng góp thứ năm, câu tác vụ ngắn VLP, phụ đề "Đánh giá khả thi kỹ thuật", mục hiện trạng, panel và EV-07 trong bài ngắn; build lại ba PDF.
-- [ ] P0 còn chờ doanh nghiệp: gửi `docs/bkplussoft_xac_nhan.md` cho R01, lưu email xác nhận (2.1) và văn bản đồng ý (5.2) vào `docs/asis_data/`, rồi sửa số theo lựa chọn C1–C8.
+- [ ] P0 còn chờ doanh nghiệp: gửi `docs/bkplussoft_xac_nhan.md` cho R01, lưu email xác nhận (2.1) và văn bản đồng ý (5.2) vào `Industrial_Evaluation/AS-IS/`, rồi sửa số theo lựa chọn C1–C8.
 - [x] Việc nhóm tự làm (14/12 chiều): khóa giao thức pilot người (4.2), bộ nhập và route GitLab (2.5), S03x 63 ca GLM 5.3 ba cấu hình, Q10–Q11 và PRISMA (1.2), "và cộng sự" và kiểm quy cách (1.4).
-- [ ] Thành viên nhóm rà lại sàng lọc Q10–Q11 (`docs/lit_search/q10_q11_screening.csv`), vì agent làm một mình.
-- [ ] Nạp credit OpenRouter rồi resume ba lượt DeepSeek S03x (lệnh trong `reports/s03x/README.md`), chạy lại `analyze.py` và build PDF.
+- [ ] Thành viên nhóm rà lại sàng lọc Q10–Q11 (`Reference/Literature_Review/q10_q11_screening.csv`), vì agent làm một mình.
+- [ ] Nạp credit OpenRouter rồi resume ba lượt DeepSeek S03x (lệnh trong `Experiments/s03x/README.md`), chạy lại `analyze.py` và build PDF.
 - [ ] Chạy lặp GLM 5.3 S03x (≥ 3 lượt mỗi cấu hình) để tách dao động giữa lượt khỏi tác động add-on.
 - [ ] Nút nhập GitLab MR trong `app.js`; chạy `asis_metrics_gitlab.py` khi BKplusSoft cấp token `read_api`.
 
 ## Phản biện lần 2 ngày 15/12/2026
 
 - [x] Theo Feedback_Prof phần III và tiêu chí TT6 về hiện trạng và đánh giá, chuyển khảo sát thành kế hoạch. Dữ liệu do nhóm nhận, chưa được doanh nghiệp xác nhận. Giữ C1–C8 để đối chiếu. EV-07 là giả định cần kiểm tra riêng từng kho.
-- [x] Đối chiếu VLP §IV (giải thích, truy vết, kiểm chứng) với `reports/bkplus_crosshair/results_v2.json`. Hợp đồng P11/P12 sau oracle chỉ kiểm chứng lại một lỗi. Bổ sung khai báo AI ở Phụ lục A, phân công chưa chứng minh đã đọc lại.
-- [x] XeLaTeX xuất báo cáo 43 trang, slide 22 trang và bài ngắn 6 trang. 180/181 kiểm thử đạt, 1 bỏ qua. Kiểm tra cú pháp JS, HTTP 200 ở / và /api/sample, verify_submission_evidence.py và 10 mã băm giao thức đạt. Đường dẫn cũ trong analysis_plan.md được giữ nguyên để bảo toàn bản khóa, nay dùng bkplussoft-pilot-reports/.
+- [x] Đối chiếu VLP §IV (giải thích, truy vết, kiểm chứng) với `Experiments/bkplus_crosshair/results_v2.json`. Hợp đồng P11/P12 sau oracle chỉ kiểm chứng lại một lỗi. Bổ sung khai báo AI ở Phụ lục A, phân công chưa chứng minh đã đọc lại.
+- [x] XeLaTeX xuất báo cáo 43 trang, slide 22 trang và bài ngắn 6 trang. 180/181 kiểm thử đạt, 1 bỏ qua. Kiểm tra cú pháp JS, HTTP 200 ở / và /api/sample, verify_submission_evidence.py và 10 mã băm giao thức đạt. Đường dẫn cũ trong analysis_plan.md được giữ nguyên để bảo toàn bản khóa, nay dùng Industrial_Evaluation/.
 - [ ] Xin bản gốc, xác nhận phạm vi GreenNode và ghi người thực sự đã rà từng sản phẩm. Pilot người 0/48 phiên. Chờ người sàng lọc 30 tiêu đề, gán nhãn độc lập và viết hợp đồng mù. Chưa chạy thêm S03x qua API ngoài.
 
 ## Bổ sung sau phản biện, 15/12/2026
 
-- [x] Đã xuất phiếu đối chiếu 6 trang, phiếu tự nguyện và nhật ký kiểm tra nội bộ ở `output/ky-bkplussoft/`. Chưa nhận chữ ký. Bản nộp mới gồm báo cáo 43 trang, bài ngắn 8 trang và 22 slide.
-- [x] Theo VLP §IV, phân biệt truy vết và kiểm chứng. Ghép một-một hậu nghiệm PR100 tại dung sai một dòng cho 120 cặp, P 54,5%, R 75%. Phân tích S03x trên kết quả cũ cho 29 lỗi cả ba cùng bắt và 7 lỗi cùng bỏ sót. Xem `reports/pr100/matching.json` và `reports/s03x/robustness.json`.
-- [x] Đã thử `reports/independent_labels.py` tạo phiếu độc lập cho 30 tiêu đề, 30 cặp truy vết và 32 PR. Chưa có nhãn người. Hướng dẫn tại `reports/README_independent.md`.
+- [x] Đã xuất phiếu đối chiếu 6 trang, phiếu tự nguyện và nhật ký kiểm tra nội bộ ở `Report/ky-bkplussoft/`. Chưa nhận chữ ký. Bản nộp mới gồm báo cáo 43 trang, bài ngắn 8 trang và 22 slide.
+- [x] Theo VLP §IV, phân biệt truy vết và kiểm chứng. Ghép một-một hậu nghiệm PR100 tại dung sai một dòng cho 120 cặp, P 54,5%, R 75%. Phân tích S03x trên kết quả cũ cho 29 lỗi cả ba cùng bắt và 7 lỗi cùng bỏ sót. Xem `Experiments/pr100/matching.json` và `Experiments/s03x/robustness.json`.
+- [x] Đã thử `Experiments/independent_labels.py` tạo phiếu độc lập cho 30 tiêu đề, 30 cặp truy vết và 32 PR. Chưa có nhãn người. Hướng dẫn tại `Experiments/README_independent.md`.
 - [x] Docker chạy ngoại tuyến với Node 22, Python 3.13 và CrossHair 0.0.113. Ba đường dẫn trả 200, TypeScript sinh mệnh đề, hợp đồng sai có phản ví dụ inc(0). Công cụ CLI riêng trích 12 chữ ký từ wheel FastAPI 0.115.0 và psycopg 3.2.1 theo giả định Python 3.12. Dùng khai báo kiểu trực tiếp, chưa tích hợp vào web hoặc chấm trên PR công ty.
 - [x] 184/185 kiểm thử ứng dụng đạt, 1 bỏ qua. 16 kiểm thử trong reports đạt. Kiểm tra JS, 10 SHA-256 giao thức, verify_submission_evidence và audit_tt6 đạt.
 - [ ] Chờ xác nhận nguồn và quyền, tổ chức pilot người, rà soát độc lập và hợp đồng mù. Chạy lặp S03x và hoàn tất DeepSeek cần quyền gọi dịch vụ và hạn mức. Chưa dùng bất kỳ phiên mô phỏng nào thay cho người.
@@ -670,7 +670,7 @@ Hồ sơ hiện trạng do nhóm nhận, chưa được doanh nghiệp xác nh�
 
 ## Đối chiếu xác nhận BKplusSoft ngày 15/12/2026
 
-- Đã đọc hai bản scan và cập nhật báo cáo, slide, bài ngắn theo các mục có ý kiến. Xem `docs/asis_data/confirmation_2026-12-15.md`.
+- Đã đọc hai bản scan và cập nhật báo cáo, slide, bài ngắn theo các mục có ý kiến. Xem `Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md`.
 - TL-01 và TL-02 do nhóm lập từ nội dung công ty cung cấp. Các số liệu mâu thuẫn chưa được chốt. Mốc GitLab dẫn theo QA, chưa tính lại từ log.
 - E1–E5 có ý kiến thuận. Pilot người vẫn chưa có phiên. Bảng cấp phép theo từng kho P/T còn trống.
 
@@ -678,28 +678,28 @@ Hồ sơ hiện trạng do nhóm nhận, chưa được doanh nghiệp xác nh�
 
 Bộ CSV thực nghiệm ghi 48 phiên hoàn thành, 4 reviewer và 12 PR Python, với 24 phiên mỗi nhánh. RQ1 đạt ngưỡng: giảm trung vị 30,1%, định vị đúng 48/56 ở A và 53/56 ở B khi tính cả lỗi công cụ. RQ2 rơi vào vùng bác bỏ theo giao thức: recall tăng 4,2 điểm phần trăm (18/24 lên 19/24), precision B là 19/22. RQ3 đạt ngưỡng trong mẫu: 2 quyết định đổi đúng, 0 đổi sai và 9 giữ nguyên trên 11 tiêu chí. Đồng thuận nhãn chuẩn là 25/30, κ = 0,71.
 
-Từ gốc kho, chạy `python3 bkplussoft-pilot-reports/codetrust-human-review/Codetrust_RQ3/tinh_ket_qua.py` để tái tính. Đầu ra khớp JSON đã lưu trong `ket_qua/ket_qua_pilot.json`. Đối chiếu VLP §IV-C và §IV-D về truy vết và kiểm chứng. Script xác nhận mốc khóa oracle trước phiên theo CSV. Log gốc, mã nguồn và mốc khóa chưa được đối chiếu độc lập.
+Từ gốc kho, chạy `python3 Industrial_Evaluation/codetrust-human-review/Codetrust_RQ3/tinh_ket_qua.py` để tái tính. Đầu ra khớp JSON đã lưu trong `ket_qua/ket_qua_pilot.json`. Đối chiếu VLP §IV-C và §IV-D về truy vết và kiểm chứng. Script xác nhận mốc khóa oracle trước phiên theo CSV. Log gốc, mã nguồn và mốc khóa chưa được đối chiếu độc lập.
 
 - [x] Tái tính CSV 48 phiên, so với JSON lưu và đồng bộ kết quả theo RQ trong báo cáo, slide và bài ngắn.
 - [x] Biên dịch XeLaTeX và kiểm tra các trang kết quả pilot. HTTP 200 ở / và /api/sample, 184 kiểm thử đạt, 1 bỏ qua, kiểm tra cú pháp JavaScript đạt.
 
 ## Đối chiếu số liệu theo phiếu BKplusSoft, 16/12/2026
 
-- [x] Đọc lại bản scan `output/XacNhanBKplus.pdf` trang 2–3. S01, S04, S07, S08, S09, S10, S12 ghi xác nhận. C1, C2, C8 ghi "đồng ý và xác nhận" nhưng không chọn số nên giữ số phiếu từng người và đánh dấu chưa chốt. C7 ghi ngày gửi 24/11, duyệt 20/11, sớm hơn ngày phỏng vấn. G1, G2 theo báo cáo QA, nguồn log để "không có".
+- [x] Đọc lại bản scan `Industrial_Evaluation/Confirmation/XacNhanBKplus.pdf` trang 2–3. S01, S04, S07, S08, S09, S10, S12 ghi xác nhận. C1, C2, C8 ghi "đồng ý và xác nhận" nhưng không chọn số nên giữ số phiếu từng người và đánh dấu chưa chốt. C7 ghi ngày gửi 24/11, duyệt 20/11, sớm hơn ngày phỏng vấn. G1, G2 theo báo cáo QA, nguồn log để "không có".
 - [x] `docs/asis_ingest.py` ghi trạng thái từng dòng; báo cáo đưa lại Bảng 3.1 (`asis_results.tex`) với trạng thái theo phiếu. Bổ sung C7 vào báo cáo, bài ngắn, slide và `confirmation_2026-12-15.md`.
 - [x] Sửa mâu thuẫn: phụ lục tái lập (bộ chấm pilot không còn "chỉ có dữ liệu dựng"; 185 kiểm thử, 184 đạt, 1 bỏ qua ngày 16/12), biên bản đối chiếu (pilot người đến sau phiếu). Tóm tắt báo cáo, bài ngắn, slide ghi pilot 48 phiên là số liệu công ty gửi, chưa có log gốc.
 - [x] Tái tính pilot bằng `tinh_ket_qua.py`: 30,1%, 32,8%, 2/11, κ = 0,71 khớp JSON. Pilot dùng 12 PR GitLab, Jira, AB/BA, khớp giao thức 14/12.
 - [x] XeLaTeX: báo cáo 45 trang, slide 23 trang, bài ngắn 8 trang, không còn tham chiếu thiếu. `make test` 185 lượt (1 bỏ qua), `node --check`, `verify_submission_evidence.py`, 10 mã băm giao thức đạt.
-- [ ] Việc cần người trong nhóm: điền `docs/lit_search/human_screening_blank.csv`, gán nhãn độc lập PR100/32 PR, hợp đồng mù. Hỏi lại BKplusSoft C1, C2, C7, C8 và bảng cấp phép EV-07.
+- [ ] Việc cần người trong nhóm: điền `Reference/Literature_Review/human_screening_blank.csv`, gán nhãn độc lập PR100/32 PR, hợp đồng mù. Hỏi lại BKplusSoft C1, C2, C7, C8 và bảng cấp phép EV-07.
 
 - 16/12/2026: dọn tệp gửi/ký BKplusSoft; liên kết trong bản khóa được đính chính ở `docs/preregistration_2026-12-14_dinh_chinh.md`.
 
 ## Nâng tiêu chí 1–4 theo phản biện lần 2, 16/12/2026
 
-- [x] TC1. Lượt ba tìm tài liệu: chạy lại Q1–Q11 trên bản ghi IEEE và ACM trong OpenAlex (`docs/lit_search/search_venues.py`). 385 bản ghi, lưu 259, 161 tiêu đề mới, giữ 30 theo tiêu đề, 7 sau tóm tắt. Tổng hợp 48 công trình. Agent Devin sàng lọc một lượt, chưa có người đối soát. Không phải tìm trực tiếp trên IEEE Xplore, ACM DL, Scopus. Kiểm toán: khóa `round3_ieee_acm` trong `reports/verify_submission_evidence.py`.
+- [x] TC1. Lượt ba tìm tài liệu: chạy lại Q1–Q11 trên bản ghi IEEE và ACM trong OpenAlex (`Reference/Literature_Review/search_venues.py`). 385 bản ghi, lưu 259, 161 tiêu đề mới, giữ 30 theo tiêu đề, 7 sau tóm tắt. Tổng hợp 48 công trình. Agent Devin sàng lọc một lượt, chưa có người đối soát. Không phải tìm trực tiếp trên IEEE Xplore, ACM DL, Scopus. Kiểm toán: khóa `round3_ieee_acm` trong `Experiments/verify_submission_evidence.py`.
 - [x] TC2. Đọc phiếu ký trang 4–6. B01–B06 và I01–I07 ghi đồng ý, E1–E5 ghi thuận (E4 ngưỡng, E5 phân vai, E3 phỏng vấn tác giả mã chưa diễn ra). Trang 5 ghi tay tên người tạo kho, người cấp phép và "theo quy định BKplus"; ô theo từng kho trống, không ghi thời điểm và căn cứ. Báo cáo §3 thêm Hình quy trình hiện tại và Bảng nối S04, S07, S08, S09, S10, I01, I03, I04, I06 với RQ1–RQ3; không dùng S05, S06, S11.
 - [x] TC3. Chương 4 đổi thứ tự: giao thức, pilot người, rồi trả lời RQ. Thêm bảng tóm tắt câu trả lời theo ba loại bằng chứng. Bỏ câu "theo báo cáo bàn giao, chủ dự án".
-- [x] TC4. `reports/stats/human_pilot.py`: Wilson, Newcombe, kiểm định dấu. Bốn reviewer giảm 15,3–34,0%, p = 0,125. Hiệu recall +4,2 điểm [−19,4; 27,2]. RQ3 2/11 [5,1; 47,7]. Thêm căn cứ ngưỡng (S04 và S12 cho 20%, BitsAI-CR 75,0% và 73,8% cho precision 0,7), viết sau khi ngưỡng khóa, không đổi ngưỡng. Đối chiếu RQ2 với thí nghiệm 29 lập trình viên (Tufano và cộng sự, ICSE 2025). Thêm mối đe dọa của pilot người.
+- [x] TC4. `Experiments/stats/human_pilot.py`: Wilson, Newcombe, kiểm định dấu. Bốn reviewer giảm 15,3–34,0%, p = 0,125. Hiệu recall +4,2 điểm [−19,4; 27,2]. RQ3 2/11 [5,1; 47,7]. Thêm căn cứ ngưỡng (S04 và S12 cho 20%, BitsAI-CR 75,0% và 73,8% cho precision 0,7), viết sau khi ngưỡng khóa, không đổi ngưỡng. Đối chiếu RQ2 với thí nghiệm 29 lập trình viên (Tufano và cộng sự, ICSE 2025). Thêm mối đe dọa của pilot người.
 - [x] XeLaTeX: báo cáo 49 trang, slide 23 trang, bài ngắn 8 trang. `make test` 185 lượt, 1 bỏ qua.
 - [ ] Còn cần người: phiếu sàng lọc 30 tiêu đề, nhãn độc lập PR100 và 32 PR, hợp đồng mù. Chạy lặp S03x cần quyền gọi API ngoài.
 
@@ -716,3 +716,17 @@ Từ gốc kho, chạy `python3 bkplussoft-pilot-reports/codetrust-human-review/
 - [x] `make demo` mô phỏng Hình 3 với dữ liệu mới. `make test` đạt 186, bỏ qua 1. Cú pháp giao diện và API mẫu Hình 3 đã kiểm tra.
 - [x] `make reproduce` đối chiếu S03x, pilot, PR100, CrossHair và S06. Độ phủ KB trên mã hiện tại là 977/1042, khác 772/822 lịch sử. Kết quả held-out khớp.
 - [x] BKplusSoft không cung cấp log gốc vì bảo mật. Hậu kiểm trên CSV khi bỏ từng PR cho RQ1 29,0–31,1% và RQ2 tăng 0–9,1 điểm. Xem REPRODUCE.md và REVIEW_RESPONSE.md. Không xác minh độc lập được thời gian sự kiện.
+
+## Rà soát bản cuối theo cấu trúc IT5440 §6–10
+
+- [x] Tạo bảy thư mục điều hướng bàn giao và khôi phục slide tiến độ từ `eddd018`. Kiểm tra các đích liên kết thuộc chỉ mục và phiếu bàn giao.
+- [x] Đối chiếu phần III–IV phiếu lần 2. Làm rõ phạm vi cấp phép agent/EV-07, CSV pilot và nguồn số liệu API theo snapshot. Build XeLaTeX 51 trang báo cáo, 24 slide và 10 trang bài báo.
+- [x] Kiểm lại fixture Hình 3, ba endpoint cục bộ, cú pháp JS, phép chấm CSV, PR100 offline và 10 checksum giao thức đăng ký trước.
+- [ ] Chốt bản Word đồng bộ, quyền chia sẻ minh chứng đã duyệt và xác nhận của từng thành viên. Hoàn tất mục cần người gán nhãn độc lập, hợp đồng mù và cài thử. Chốt commit lần 3 có căn cứ, commit bản cuối và tag theo §9.
+- [x] `make test` với TypeScript và CrossHair 0.0.113: 186 đạt và 1 bỏ qua. `make reproduce` hoàn tất, khớp replay S03x, pilot, PR100 local, 20 ca CrossHair và API held-out.
+
+## Chuyển hiện vật vào cấu trúc §6
+
+- [x] Chuyển tệp thật từ `papers`, `codetrust`, `reports`, `output` và `bkplussoft-pilot-reports` sang thư mục bàn giao. Hồ sơ khảo sát, AS-IS và xác nhận nằm dưới `Industrial_Evaluation/`. Tài liệu sàng lọc nằm ở `Reference/Literature_Review/`.
+- [x] Kiểm tra các chỉ mục, ba endpoint, cú pháp JS, 186 ca đạt và một ca bỏ qua. `make reproduce` khớp đầu ra lưu. `make pdf` biên dịch từ ba thư mục nguồn mới.
+- [x] Bảo toàn nội dung các tệp khóa và digest. Cập nhật đường dẫn của các script đã chuyển trong danh sách checksum và ghi đính chính.
