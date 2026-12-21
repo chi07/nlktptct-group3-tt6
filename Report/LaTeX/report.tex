@@ -1,0 +1,917 @@
+\documentclass[13pt,a4paper,oneside]{extreport}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=0.85]}{\setmonofont{DejaVu Sans Mono}[Scale=0.8]}
+\usepackage[top=3.5cm,bottom=3cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{setspace}\onehalfspacing
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,multirow,array,graphicx,xcolor,enumitem,caption,float}
+\usepackage{tikz,pgfplots}\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[nottoc]{tocbibind}
+
+\definecolor{bk}{HTML}{B4141E}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{soft}{HTML}{F3F4F6}
+\definecolor{ok}{HTML}{15803D}
+
+\titleformat{\chapter}[hang]{\Large\bfseries\color{ink}}{Chương \thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\appendixname}{Phụ lục}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=2pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\color{gray}CodeTrust, Nhóm 03}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\tikzset{
+  box/.style={draw=ink!70,rounded corners=3pt,fill=soft,align=center,font=\small,minimum height=1cm,text width=2.6cm},
+  hl/.style={box,draw=bk,fill=bk!8},
+  arr/.style={-{Latex[length=2.2mm]},thick,ink!70}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI\\VIỆN ĐÀO TẠO SAU ĐẠI HỌC\par}
+\vspace{0.4cm}\rule{0.5\textwidth}{0.6pt}\par\vspace{2.2cm}
+{\Large\bfseries BÁO CÁO TIỂU LUẬN MÔN HỌC\par}\vspace{0.4cm}
+{\large IT5440 -- NGUYÊN LÝ VÀ KỸ THUẬT PHÂN TÍCH CHƯƠNG TRÌNH\par}\vspace{1.8cm}
+{\LARGE\bfseries\color{bk} CODETRUST: RÀ SOÁT MÃ DO AI TẠO TRÊN PULL REQUEST DỰA TRÊN VERIFIABLE LITERATE PROGRAMMING\par}
+\vspace{0.5cm}{\large Đánh giá khả thi kỹ thuật tại BKplusSoft\par}
+\vfill
+\begin{tabular}{ll}
+Giảng viên hướng dẫn: & GVCC.PGS.TS. Huỳnh Quyết Thắng\\[4pt]
+Nhóm học viên: & Nhóm 03\\
+Trưởng nhóm: & \textbf{Phạm Văn Chí -- 20252776M}\\
+Thành viên: & Trần Duy Mẫn -- 20252638M\\
+& Nguyễn Minh Phương -- 20252637M\\
+& Nguyễn Nhật Minh -- 20252093M\\
+& Lê Tuấn Đạt -- 20252796M\\
+& Bùi Tú Hoàng -- 20252581M\\
+& Lê Xuân Lợi -- 20252781M
+\end{tabular}
+\vfill
+{Hà Nội, tháng 12 năm 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{CAM KẾT VỀ TÍNH TRUNG THỰC}
+\addcontentsline{toc}{chapter}{Cam kết về tính trung thực}
+Nhóm 03 ghi nguồn cho số liệu công bố, số đo benchmark và bằng chứng pilot. Kết quả của VLP được dẫn theo mục, bảng hoặc hình của bài gốc \cite{vlp}. Kết quả của CodeTrust dẫn tới dữ liệu lưu hoặc script tái lập. Báo cáo dùng số tổng hợp và mã định danh PR. Phạm vi chia sẻ theo phiếu ngày 15/12, với tình trạng cấp phép gửi diff ra ngoài trình bày ở §\ref{sec:ev07}.
+
+\chapter*{TÓM TẮT}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+Một pull request (PR) có thể vượt qua các kiểm thử hiện có dù mã thực hiện sai tiêu chí chấp nhận. CodeTrust chuyển Verifiable Literate Programming (VLP) sang bước rà soát PR bằng cách gắn tiêu chí và mệnh đề hành vi với tệp, dòng và commit. Công cụ phân tích Python và TypeScript, kiểm tra lời gọi thư viện chuẩn Python theo phiên bản và chạy CrossHair trên hợp đồng đã duyệt. Nghiên cứu đo khả năng định vị bằng chứng, phát hiện sai lệch và kiểm chứng thuộc tính.
+
+Trên 100 PR Python do nhóm xây dựng, truy vết theo tệp và dòng bắt đầu đạt precision 36,4\% (80/220) và recall 50,0\% (80/160). Với dung sai một dòng, hai chỉ số là 81,4\% và 87,5\%, vì CodeTrust neo cả dòng \texttt{def} lẫn dòng thân hàm còn oracle chỉ neo một dòng. Proxy heuristic phát hiện 0/70 sai lệch. Trên 63 ca mô phỏng với oracle khóa trước, bộ phát hiện dùng GLM 5.3 bắt được 33/42 ca lỗi và báo nhầm 8/21 ca sạch. Add-on S05 không tăng phát hiện. Khi có hợp đồng ngưỡng cho sẵn, CrossHair tìm phản ví dụ ở 10/10 ca lỗi. Sau khi áp dụng bản sửa trong phiên con, chạy lại đúng hợp đồng cũ phân biệt được 10/10 bản sửa đúng với 10/10 bản sửa sai, và máy chủ từ chối cả 20 lần thử nới lỏng hợp đồng. Bộ kiểm tra API phát hiện 308/568 trường hợp lỗi held-out và không sinh dương tính giả cho nhãn lỗi trong phép đo này.
+
+Nhóm đánh giá khả thi kỹ thuật trên 32 PR do Codex sinh trong hai kho thử nghiệm thuộc tổ chức GitHub của BKplusSoft. Ba cấu hình reviewer (Agent-A, Agent-B, Agent-C*) và oracle đều là agent AI. CodeTrust phân tích đủ 32/32 PR, trung vị 4,60 giây mỗi PR. Cả ba cấu hình reviewer bỏ sót bốn tiêu chí không đạt, cùng xuất phát từ một điểm thiết kế phân quyền. Hợp đồng P11/P12 được viết sau khi biết nhãn oracle. Ba phản ví dụ cùng xác nhận một lỗi phân quyền đã biết. Ca này chưa đo khả năng phát hiện lỗi mới. Sau khi sửa \texttt{core.route}, cùng hợp đồng chuyển sang trạng thái đã duyệt hết đường đi. Kết quả sàng lọc đã được nộp dưới dạng review COMMENT trên cả 32 PR (đợt nộp 08/12/2026, 33 review, rà soát tổng hợp 10/12/2026); ở thời điểm đó cả 32 PR còn mở và chưa có merge. Nếu EV-07 cấm gửi mã ra ngoài, chỉ các thành phần tĩnh và động dùng được ngay. Thành phần LLM cần mô hình chạy nội bộ. Theo dữ liệu BKplusSoft gửi, chưa đối chiếu với log gốc, pilot A/B có 48 phiên với bốn reviewer. Trung vị mức giảm thời gian định vị là 30,1\%. Recall tăng 4,2 điểm phần trăm, dưới ngưỡng RQ2. Verifier giúp đổi đúng 2/11 quyết định đủ điều kiện chấm.
+
+\medskip\noindent\textbf{Từ khóa:} rà soát mã, truy vết yêu cầu, Verifiable Literate Programming, thực thi ký hiệu, phân tích lai, mã do AI sinh.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{DANH MỤC CHỮ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{Danh mục chữ viết tắt}
+\begin{tabular}{@{}ll@{}}
+API & Giao diện lập trình ứng dụng\\
+AST & Cây cú pháp trừu tượng\\
+BCB & BigCodeBench\\
+KB & Cơ sở tri thức API (knowledge base)\\
+LLM & Mô hình ngôn ngữ lớn\\
+PR & Yêu cầu hợp nhất mã (pull request)\\
+QCE & QuantCode-Eval\\
+RQ & Câu hỏi nghiên cứu\\
+SHA & Mã băm định danh commit Git\\
+TP, FP, FN & Dương tính đúng, dương tính giả, âm tính giả\\
+VLP & Verifiable Literate Programming\\
+\end{tabular}
+
+\clearpage\pagenumbering{arabic}
+
+%======================================================
+\chapter{Bối cảnh và câu hỏi nghiên cứu}
+
+\section{Bài toán rà soát mã do AI tạo}
+Người rà soát một PR có mã do AI tạo cần biết phần thay đổi có làm đúng yêu cầu đã thống nhất hay không. Bộ kiểm thử hiện có chỉ trả lời được một phần câu hỏi này. Một hàm kiểm tra ngưỡng có thể đúng ở mọi đầu vào thường gặp nhưng nhận sai chính giá trị bằng ngưỡng, và nếu không có ca kiểm thử nào chạm biên thì PR vẫn xanh. Khi tiêu chí chấp nhận nằm trong mô tả PR còn quyết định cài đặt rải trên nhiều tệp, người rà soát phải tự ghép hai nguồn thông tin đó trước khi biết nên đọc kỹ chỗ nào.
+
+Nghiên cứu về rà soát mã ở Microsoft và Google cho thấy hiểu thay đổi là phần tốn công nhất của việc rà soát \cite{bacchelli,sadowski}. Mã do LLM sinh làm việc này khó hơn, vì tác giả PR có thể chưa đọc kỹ từng dòng mình gửi lên. Yuan và cộng sự gọi đây là bài toán xác thực ý định: người dùng cần nhìn thấy hành vi thực của chương trình bằng ngôn ngữ đọc được, rồi mới quyết định hành vi đó có đúng không \cite[§I]{vlp}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.55cm]
+\node[box](a){Tiêu chí\\chấp nhận};
+\node[box,right=of a](b){Diff PR\\(SHA base/head)};
+\node[hl,right=of b](c){Mệnh đề hành vi\\gắn dòng diff};
+\node[hl,right=of c](d){Câu hỏi và\\hợp đồng đã duyệt};
+\node[box,below=0.9cm of d](e){Phản ví dụ\\hoặc kết quả kiểm thử};
+\node[hl,left=of e](f){Phiên con\\sau bản sửa};
+\node[box,left=of f](g){Quyết định\\hợp nhất};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr](e)--(f);\draw[arr](f)--(g);
+\draw[arr,dashed,bk](f.north) to[bend left=20] node[left,font=\scriptsize,text=bk]{chạy lại cùng hợp đồng}(d.south west);
+\end{tikzpicture}
+\caption{Luồng bằng chứng của CodeTrust trên một PR. Các ô viền đỏ là phần CodeTrust bổ sung.}
+\label{fig:teaser}
+\end{figure}
+
+\section{Từ VLP đến rà soát PR}
+VLP được thiết kế cho lúc mã vừa được sinh từ một yêu cầu ngắn. Bài báo đánh giá trên BigCodeBench và QuantCode-Eval, mỗi bài là một hàm Python và một mô tả bằng tiếng Anh \cite[§V-A]{vlp}. Một PR trong doanh nghiệp khác ở ba điểm: mã đã tồn tại trước khi rà soát, thay đổi trải trên nhiều tệp và nhiều ngôn ngữ, và PR có thể được cập nhật nhiều lần trước khi hợp nhất. CodeTrust giữ lại phần lõi của VLP và thêm những gì cần cho ba điểm này: snapshot theo SHA, đánh dấu mệnh đề giao với diff, và quan hệ phiên cha con để chạy lại cùng hợp đồng trên bản sửa (Hình~\ref{fig:teaser}).
+
+\section{Câu hỏi nghiên cứu}
+Nhóm đặt ba câu hỏi theo thứ tự của chuỗi thao tác rà soát.
+
+\textbf{RQ1 (định vị).} Mệnh đề trích từ AST và liên kết truy vết có chỉ đúng tệp và dòng thực hiện từng tiêu chí chấp nhận không?
+
+\textbf{RQ2 (phát hiện sai lệch).} Câu hỏi và nhận xét theo bảy loại sai lệch của VLP phát hiện được bao nhiêu sai lệch thật, với bao nhiêu báo nhầm?
+
+\textbf{RQ3 (kiểm chứng).} Kiểm tra API theo phiên bản và CrossHair trên hợp đồng đã duyệt tìm được những lỗi nào, và kết quả có tái lập được trên bản sửa không?
+
+Mỗi câu hỏi có đơn vị đo và nguồn dữ liệu riêng (Bảng~\ref{tab:rqmap}). Khảo sát hiện trạng tại BKplusSoft (§\ref{sec:asis_bkplus}) mô tả bối cảnh theo các mục có phản hồi trong phiếu ngày 15/12; các trường còn chênh lệch giữ ở trạng thái chưa xác nhận. Nó không đo hiệu quả của CodeTrust. Bằng chứng cho từng câu hỏi đến từ các tập có kiểm soát, từ agent reviewer trên kho thử nghiệm và từ pilot 48 phiên với reviewer là người (§\ref{sec:humanpilot}).
+
+\begin{table}[H]\centering\small
+\caption{Từ vấn đề đến câu hỏi, chỉ số và dữ liệu}\label{tab:rqmap}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}\toprule
+RQ & Vấn đề quan sát & Chỉ số & Dữ liệu\\\midrule
+RQ1 & Reviewer phải tự ghép tiêu chí với dòng mã rải trên nhiều tệp \cite{bacchelli,devbehav} & Precision/recall liên kết theo (tiêu chí, tệp, dòng); thời gian tới vị trí đúng & PR100; 32 PR mẫu; pilot người\\
+RQ2 & Mã LLM sinh có lỗi đặc thù như hiểu sai yêu cầu, thiếu ca biên \cite{tambon} & TP/FP/FN theo (PR, loại) và theo tiêu chí & PR100; LLM-21; 32 PR mẫu\\
+RQ3 & Lỗi biên và dùng sai API ít khi bị test hiện có bắt \cite{mubench,amann} & Số phản ví dụ đúng, báo nhầm, timeout trên hợp đồng đã duyệt & PR100; API held-out; CrossHair trên 4 PR BKplusSoft\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Bản trước của báo cáo có một câu hỏi về pass@1 trên benchmark của bài gốc. Nhóm chưa chạy thí nghiệm đó, nên chương~\ref{ch:eval} chỉ trình bày số liệu công bố của VLP để làm mốc tham chiếu và nêu giao thức cần dùng nếu đo sau này.
+
+\section{Triết lý khoa học và phương pháp luận}\label{sec:dsr}
+Nghiên cứu theo hệ hình thực dụng: một hiện vật được coi là có giá trị khi nó giải quyết được vấn đề của người dùng trong bối cảnh cụ thể, và giá trị đó phải đo được. Nhóm dùng phương pháp Design Science Research (DSR) của Peffers và cộng sự \cite{peffers}. Hiện vật là CodeTrust cùng quy trình rà soát đi kèm. Tiêu chí đánh giá là bằng chứng mà một người duyệt khác đọc lại được: tiêu chí, vị trí mã, hợp đồng và kết quả chạy gắn với đúng SHA. Bảng~\ref{tab:dsr} ánh xạ sáu hoạt động của DSR với hiện vật có trong kho mã và chỉ ra hoạt động nào còn thiếu.
+
+\begin{table}[H]\centering\small
+\caption{Sáu hoạt động DSR và trạng thái trong dự án}\label{tab:dsr}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
+Hoạt động & Hiện vật trong kho & Trạng thái\\\midrule
+1. Xác định vấn đề & Khảo sát 10 phiếu, quy trình 6 bước, phiếu xác nhận ký ngày 15/12 & Bảy dòng khảo sát và quy trình được xác nhận; thiếu log gốc\\
+2. Đặt mục tiêu & RQ1--RQ3 và ngưỡng bác bỏ ở Bảng~\ref{tab:thresholds} & đã có\\
+3. Thiết kế và phát triển & \texttt{Code/}, 187 kiểm thử & đã có\\
+4. Trình diễn & Ca Python và TypeScript, 32 PR mẫu & đã có\\
+5. Đánh giá & PR100, S06, LLM-21, S03x, 32 PR thử nghiệm, panel agent 48 phiên, pilot người 48 phiên & khả thi kỹ thuật; pilot người đạt RQ1, RQ3, không đạt RQ2\\
+6. Truyền đạt & Báo cáo, slide, hồ sơ tái lập & đã có\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Các giả thuyết và điều kiện bác bỏ dưới đây được khóa ngày 14/12/2026, trước pilot với reviewer là người (\path{docs/preregistration_2026-12-14.md}). Kết quả âm tính được công bố như kết quả dương tính, vì chúng cho biết phạm vi áp dụng của hiện vật. Oracle luôn nằm ngoài dữ liệu gửi mô hình và chỉ bộ chấm đọc sau khi kết quả đã khóa. Bảng~\ref{tab:thresholds} nêu ngưỡng nhóm đề xuất. BKplusSoft ghi ý kiến thuận với các ngưỡng này ở mục E4 của phiếu ngày 15/12/2026.
+
+\paragraph{Căn cứ của ngưỡng.} Phần lý giải này được viết ngày 16/12/2026, sau khi ngưỡng đã khóa, và không đổi ngưỡng nào. Ngưỡng 20\% ở RQ1 gắn với hai dòng khảo sát công ty đã xác nhận: trung vị thời gian thao tác chủ động trên một PR là 22 phút (S04) và người trả lời chấp nhận thêm trung vị 5 phút thao tác nếu công cụ chỉ đúng dòng (S12). Năm phút bằng khoảng 23\% của 22 phút, nên mức giảm dưới 20\% không bù được phần thao tác thêm mà reviewer sẵn sàng bỏ ra. Ngưỡng precision 0,7 ở RQ2 lấy theo mức của công cụ review đã triển khai: BitsAI-CR báo precision 75,0\% \cite{bitsai}, và 73,8\% nhận xét tự động được đánh dấu đã xử lý trong nghiên cứu với 238 người dùng \cite{acrpractice}. Mức tăng recall 0,15 tương ứng khoảng bốn quyết định trên 24 lượt chấm tiêu chí không đạt của mỗi nhánh, còn vùng bác bỏ 0,05 tương ứng không quá một quyết định. Khoảng giữa hai mức là vùng chưa kết luận. Ngưỡng RQ3 đặt yêu cầu không có quyết định đổi sai lên trước, vì một phản ví dụ sai làm reviewer mất niềm tin nhanh hơn lợi ích của một phản ví dụ đúng. Mức 1/10 là số nguyên nhỏ nhất khác 0 với cỡ mẫu khoảng 10 tiêu chí có hợp đồng.
+
+\begin{table}[H]\centering\small
+\caption{Giả thuyết và ngưỡng bác bỏ đã đăng ký cho pilot với reviewer là người}\label{tab:thresholds}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}\toprule
+RQ & Giả thuyết (B so với A) & Bác bỏ khi\\\midrule
+RQ1 & Trung vị thời gian tới vị trí đúng đầu tiên giảm ít nhất 20\%, tỷ lệ định vị đúng không giảm & Giảm dưới 10\% hoặc tỷ lệ định vị đúng giảm quá 5 điểm\\
+RQ2 & Recall tiêu chí không đạt tăng ít nhất 0,15, precision không thấp hơn 0,7 & Recall tăng dưới 0,05 hoặc precision dưới 0,5\\
+RQ3 & Với tiêu chí có hợp đồng, verifier đổi đúng ít nhất 1 quyết định trên 10 tiêu chí và không đổi sai quyết định nào & Không có quyết định nào đổi đúng hoặc có quyết định đổi sai\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Đóng góp}
+\begin{enumerate}
+\item Một bản chuyển VLP sang rà soát PR: snapshot theo SHA, mệnh đề từ AST cho Python và TypeScript, liên kết truy vết và đánh dấu giao với diff.
+\item Cơ sở tri thức API thư viện chuẩn Python gồm 186 mục, đối chiếu với probe CPython 3.9 đến 3.13 và tài liệu cho các trường không introspect được, cùng bộ kiểm tra API theo phiên bản đích. Phạm vi hiện chỉ là thư viện chuẩn: trên 16 PR Python của BKplusSoft chỉ 15 lời gọi nằm trong phạm vi kiểm (§\ref{sec:apicov}).
+\item Vòng sửa có phiên con, chạy lại đúng hợp đồng đã phát hiện lỗi trên snapshot mới và từ chối hợp đồng bị nới lỏng. Trên 20 lượt PR100, cơ chế này phân biệt 10 bản sửa đúng với 10 bản sửa sai (§\ref{sec:repair}).
+\item Bốn tập đánh giá có oracle tách khỏi dữ liệu gửi mô hình: PR100, bộ lỗi API dev/held-out, bộ 21 ca cho bộ phát hiện dùng LLM, và 32 PR mẫu trên kho của BKplusSoft. Kết quả âm tính được báo cáo đầy đủ.
+\item Một mô tả về điều kiện triển khai xác nhận ý định trong review PR khi doanh nghiệp cấm gửi mã ra AI bên ngoài. Nếu áp dụng EV-07, chỉ các thành phần tĩnh và động (AST, truy vết cục bộ, kiểm tra API, CrossHair) dùng được ngay. Thành phần LLM cần mô hình chạy nội bộ, và chế độ không dùng LLM phát hiện 0/70 sai lệch trên PR100 (§\ref{sec:ev07}).
+\end{enumerate}
+
+%======================================================
+\chapter{Cơ sở kỹ thuật}
+
+\section{Verifiable Literate Programming}
+VLP có ba bước \cite[§IV]{vlp}. Bước thứ nhất dịch mã Python thành tài liệu diễn giải có cấu trúc. Phần lớn cú pháp (rẽ nhánh, vòng lặp, \texttt{assert}) được dịch theo bảng quy tắc cố định và ngữ pháp LALR(1). LLM chỉ được dùng cho lời gọi API hay biểu thức phức tạp \cite[§IV-B, Bảng I]{vlp}. Bước thứ hai tách yêu cầu thành các đơn vị hành vi, tìm ba mệnh đề gần nhất về ngữ nghĩa cho mỗi đơn vị, để LLM giữ hoặc loại từng liên kết, rồi tìm sai lệch trên cặp đã nối và trên các mục không có đối ứng \cite[§IV-C]{vlp}. Bước thứ ba, sau khi người dùng xác nhận tài liệu, kiểm tra cách dùng API bằng cơ sở tri thức và tìm phản ví dụ cho thuộc tính đã duyệt bằng CrossHair \cite[§IV-D]{vlp}.
+
+Bảng II của bài gốc chia sai lệch thành bảy loại, liệt kê trong Bảng~\ref{tab:taxonomy}. Một đoạn mã có thể thuộc nhiều loại cùng lúc. CodeTrust dùng đúng bảy nhãn này để các con số ở chương~\ref{ch:eval} so được với bài gốc.
+
+\begin{table}[H]\centering\small
+\caption{Bảy loại sai lệch giữa yêu cầu và mã theo VLP \cite[Bảng II]{vlp}}\label{tab:taxonomy}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+Loại & Ví dụ trong một hàm kiểm tra đơn hàng\\\midrule
+Thiếu bước & Yêu cầu ghi nhật ký trước khi trả lỗi, mã bỏ qua bước ghi.\\
+Thừa bước & Mã gửi email thông báo dù yêu cầu không đề cập.\\
+Yêu cầu thiếu đặc tả & Yêu cầu nói ``số lượng hợp lệ'' nhưng không nói 0 có hợp lệ không.\\
+Thiếu kiến thức miền & Làm tròn tiền tệ theo kiểu số thực thay vì theo quy tắc kế toán.\\
+Sai thao tác & Dùng \texttt{os.rename} trong khi yêu cầu sao chép tệp.\\
+Sai giá trị & So sánh \texttt{>} thay cho \texttt{>=} tại ngưỡng tối thiểu.\\
+Sai luồng điều khiển & Cập nhật tồn kho trước khi kiểm tra quyền.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Công trình liên quan}\label{sec:related}
+\subsection{Quy trình tìm kiếm}
+Nhóm tìm trên hai nguồn có API công khai để số đếm tái lập được: arXiv (trường tóm tắt) và OpenAlex (tiêu đề và tóm tắt, từ 2013). Chín truy vấn Q1--Q9 (lượt một, 08/12) phủ chín nhóm từ khóa: làm rõ yêu cầu, sinh mã có người trong vòng lặp, xác nhận mã do LLM sinh, truy vết yêu cầu tới mã, review mã bằng LLM, review trong công nghiệp, thực thi ký hiệu Python, phát hiện dùng sai API, và thực nghiệm trợ lý lập trình. Hai truy vấn Q10--Q11 (lượt hai, 14/12) phủ phân tích lai có LLM và LLM được công cụ dẫn hướng. Lượt ba (16/12) chạy lại nguyên văn cả 11 truy vấn trên các bản ghi do IEEE và ACM xuất bản theo chỉ mục OpenAlex. Script, truy vấn nguyên văn, kết quả thô và danh sách giữ nằm trong \texttt{docs/lit\_search/}. Hình~\ref{fig:prisma} tóm tắt các bước sàng lọc.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.35cm]
+\tikzset{p/.style={box,text width=5.6cm,minimum height=0.8cm},q/.style={box,text width=3.9cm,minimum height=0.8cm,fill=white,font=\footnotesize}}
+\node[p](a){Tổng lượt khớp 11 truy vấn: 2.249 (Q1--Q9: 2.140; Q10--Q11: 109)};
+\node[p,below=of a](b){25 bản ghi đầu mỗi truy vấn và nguồn: 417 (354 + 63)};
+\node[p,below=of b](c){Sau bỏ trùng theo tiêu đề: 352 (305 + 47)};
+\node[p,below=of c](d){Giữ sau sàng lọc tiêu đề: 28 (23 + 5)};
+\node[hl,text width=5.6cm,minimum height=0.8cm,below=of d](e){Đưa vào tổng hợp: 48 công trình};
+\node[q,right=0.5cm of c](x){Loại 324 (282 + 42): ngoài miền phần mềm, không đo xác nhận của người, ngoài phạm vi API thư viện chuẩn};
+\node[q,right=0.5cm of e](y){Bổ sung 5 qua trích dẫn ngược, 8 sau sàng lọc lần hai trên mẫu 30 tiêu đề};
+\node[q,left=0.5cm of d](z){Lượt ba IEEE/ACM: 385 bản ghi, lưu 259, 161 tiêu đề mới, giữ 30 theo tiêu đề, 7 sau khi đọc tóm tắt};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr,dashed](c)--(x);\draw[arr,dashed](y)--(e);\draw[arr,dashed](z.south)|-(e.west);
+\end{tikzpicture}
+\caption{Sơ đồ sàng lọc tài liệu kiểu PRISMA, lượt một 08/12/2026, sàng lọc lần hai 10/12/2026, truy vấn Q10--Q11 ngày 14/12/2026, lượt IEEE/ACM ngày 16/12/2026}\label{fig:prisma}
+\end{figure}
+
+Tiêu chí giữ là công trình đề xuất hoặc đánh giá phương pháp về một trong sáu chủ đề: xác nhận ý định với mã do LLM sinh, truy vết yêu cầu tới mã, review mã có số đo (ưu tiên bối cảnh công nghiệp), kiểm chứng hoặc phát hiện dùng sai API, thực nghiệm tại doanh nghiệp, và phương pháp luận nghiên cứu thiết kế. Một thành viên sàng lọc tiêu đề. Kiểm toán cục bộ xác nhận 354 mục lưu, 305 tiêu đề sau chuẩn hóa và cả 23 mục chọn từ cơ sở dữ liệu đều xuất hiện trong hồ sơ truy vấn. Năm mục bổ sung có nguồn trích dẫn ngược. Tổng 2.140 là lượt khớp cộng theo truy vấn và cơ sở dữ liệu, có thể lặp giữa truy vấn. Lệnh kiểm toán là \path{python3 Experiments/verify_submission_evidence.py}. Agent Devin sàng lọc 30 tiêu đề chọn theo thứ tự băm cố định: đồng thuận với lượt một 19/30, bất đồng 8 và 3 mục chưa xác định. Phân xử bằng tóm tắt đưa thêm 8 công trình vào tổng hợp (S02, S04, S08, S10, S13, S15, S23, S24 trong \path{Reference/Literature_Review/README.md}). Trong 30 mục, hai lượt cùng giữ 4 và cùng loại 15. Trong 8 mục lượt đầu loại và agent giữ, phân xử giữ 7. Trong 3 mục agent chưa quyết định, phân xử giữ 1. Việc rà lại 30/305 tiêu đề bổ sung 8/36 nguồn của tổng hợp cuối. Do giới hạn lấy 25 mục mỗi truy vấn và nguồn, thứ hạng tìm kiếm có thể loại mất nghiên cứu phù hợp. Tỷ lệ 19/30 mô tả đồng thuận người--agent trên mẫu này.
+
+Các truy vấn Q4 (traceability, requirements, code) và Q6 (modern code review, industry) dẫn tới hai yêu cầu ở B03 là tìm đúng dòng và biết dòng thuộc phiên bản nào. Nhóm dùng bộ ba tiêu chí, tệp, dòng trong cùng SHA để kiểm tra yêu cầu thứ nhất và tạo phiên con khi thay đổi mã để đáp ứng yêu cầu thứ hai. Q7 (symbolic execution, Python, contract) và Q8 (API misuse) dẫn tới hai mẫu số riêng là hợp đồng thực thi được và cặp đột biến--phiên bản. Q9 (coding assistant, field study) đặt ra phép đo thời gian định vị của reviewer (§\ref{sec:humanpilot}). Hai công trình về phân tích lai \cite{toolguided,hytri} ban đầu được đưa vào theo tài liệu giảng viên giao. Để biết chúng nằm ở đâu trong hướng nghiên cứu chung, ngày 14/12 nhóm chạy thêm Q10 (\textit{hybrid program analysis} hoặc \textit{static and dynamic analysis}, kết hợp LLM) và Q11 (\textit{LLM-guided} hoặc \textit{tool-guided}, kết hợp thực thi ký hiệu, lỗi CI hoặc review). Hai truy vấn cho 109 lượt khớp, 63 bản ghi lưu và 47 tiêu đề mới, không trùng lượt một. Q11 tìm lại cả hai công trình giảng viên giao. Sàng lọc thêm tiêu chí (g): LLM kết hợp phân tích tĩnh hoặc động để kiểm tra mã, không chuyên về lỗ hổng hay mã độc. Kết quả giữ 5, loại 42, phần lớn là phát hiện lỗ hổng và fuzzing. Lượt này do agent Claude sàng lọc một mình theo phiếu \path{Reference/Literature_Review/q10_q11_screening.csv}, chưa có người đối soát.
+
+\paragraph{Lượt ba: bản ghi của IEEE và ACM.} Nhóm chưa có quyền thư viện cho IEEE Xplore, ACM DL và Scopus. Để giảm khoảng trống này, ngày 16/12 nhóm chạy lại nguyên văn Q1--Q11 trên OpenAlex với bộ lọc nhà xuất bản IEEE và ACM, từ 2013, xếp theo số trích dẫn (\path{Reference/Literature_Review/search_venues.py}). Lượt này cho 385 bản ghi (IEEE 257, ACM 128). Chúng là tập con của kết quả OpenAlex ở hai lượt trước nên không cộng vào tổng 2.249. Trong 259 bản ghi lưu, 161 tiêu đề chưa xuất hiện trong 25 kết quả đầu của hai lượt trước, vì ở đó chúng xếp sau các bản ghi nhiều trích dẫn hơn. Sàng lọc tiêu đề giữ 30, đọc tóm tắt giữ 7 \cite{nloutlines,tufanoexp,aireviewactions,contextcrbench,irllmtlr,hgtrtracer,lamda}. Lượt này do agent Devin sàng lọc một mình theo phiếu \path{Reference/Literature_Review/venue_screening.csv}, chưa có người đối soát, và mô tả ở mục sau chỉ dùng số liệu có trong tóm tắt. Bộ lọc nhà xuất bản của OpenAlex không thay được việc tìm trực tiếp trên ba cơ sở trên. Kết quả 7/161 cho thấy giới hạn 25 mục mỗi truy vấn đã bỏ sót công trình ở hội nghị và tạp chí có phản biện, trong đó có một thí nghiệm có đối chứng về review \cite{tufanoexp}.
+
+\paragraph{Độ nhạy theo độ sâu tìm kiếm.} Với mỗi truy vấn và nguồn, nhóm cắt danh sách lưu tại hạng 5, 10, 15, 20 và 25 rồi chuẩn hóa tiêu đề như lần đầu. Số tiêu đề khác nhau lần lượt là 81, 151, 209, 260 và 305. Trong 31 bài giữ qua truy vấn (23 ban đầu và 8 sau phân xử), số tìm lại tương ứng là 17, 25, 27, 29 và 31. Năm bài từ trích dẫn ngược nằm ngoài mẫu số. Nếu dừng ở hạng 10, nhóm mất sáu nguồn, gồm BitsAI-CR và nghiên cứu Ericsson về review. Trong danh sách đã lưu, 19 bài chỉ xuất hiện ở OpenAlex, 8 chỉ ở arXiv và 4 ở cả hai. Do đó cả hai nguồn đều đóng góp bằng chứng riêng. Phép đo này chỉ kiểm tra độ nhạy của danh mục hiện có. Độ bao phủ toàn bộ văn liệu vẫn chưa biết.
+
+\subsection{Tổng hợp theo chủ đề}
+\textit{Làm rõ và xác nhận ý định.} ClarifyGPT hỏi lại khi các chương trình ứng viên cho kết quả khác nhau \cite{clarify}. TiCoder dùng ca kiểm thử đề xuất để người dùng xác nhận hành vi \cite{ticoder}. PInG cho sửa bình luận gắn với dòng mã theo hai chiều \cite{ping}. Wu và cộng sự cho thấy mô hình sinh mã có thể học hành vi hỏi làm rõ khi yêu cầu còn mơ hồ \cite{clarifyseek}. VLP kết hợp diễn giải, truy vết và kiểm chứng \cite{vlp}. Shi và cộng sự đề xuất dàn ý bằng ngôn ngữ tự nhiên chia hàm thành các đoạn theo kiểu literate programming, đồng bộ hai chiều với mã, nhờ lập trình viên chuyên nghiệp đánh giá chất lượng dàn ý và trình bày một ca dùng cho review mã \cite{nloutlines}. Dàn ý của họ do LLM sinh. Mệnh đề của CodeTrust lấy từ AST theo quy tắc, nên đọc lại được mà không cần mô hình. Ở phía người dùng, một nghiên cứu trong phòng thí nghiệm với 28 người cho thấy khi không được báo, lập trình viên thường không nhận ra đoạn mã do LLM sinh \cite{devbehav}. Tambon và cộng sự phân tích 333 lỗi trong mã do ba mô hình sinh và rút ra 10 mẫu lỗi, trong đó có hiểu sai yêu cầu và thiếu ca biên \cite{tambon}. Hai kết quả này là lý do CodeTrust bắt buộc khai báo phạm vi mã AI và tập trung vào điều kiện biên.
+
+\textit{Truy vết yêu cầu tới mã.} T-BERT dùng mô hình tiền huấn luyện để sinh liên kết giữa văn bản và mã \cite{tbert}. LiSSA dùng truy hồi kết hợp sinh cho truy vết tổng quát \cite{lissa}. Code Gradients thử truy vết mã do LLM sinh về yêu cầu bằng gradient của mô hình \cite{codegrad}. Banerjee và cộng sự bỏ qua đường truy hồi truyền thống và cho agent LLM duyệt cây mã để tìm liên kết yêu cầu–mã \cite{req2code}. Vogelsang và cộng sự cho thấy ``mùi'' trong cách viết yêu cầu có ảnh hưởng nhỏ nhưng có ý nghĩa thống kê khi dự đoán một yêu cầu đã được cài đặt hay chưa \cite{smells}. Nagata và cộng sự kết hợp độ tương đồng ngữ nghĩa từ LLM với độ tương đồng văn bản của truy hồi thông tin và báo F1 tăng tới 10,7 điểm phần trăm so với phương pháp trước đó \cite{irllmtlr}. HGTRTracer cho LLM sinh nút lý do giải thích liên kết rồi dùng mạng đồ thị để dự đoán, thử trên 10 dự án mã nguồn mở \cite{hgtrtracer}. Các công trình này đo truy vết trên kho tĩnh. CodeTrust đo truy vết trên diff của một PR và gắn kết quả với SHA. Precision 36,4\% ở §\ref{sec:pr100} cho thấy còn nhiều ứng viên sai trên PR100. Các công trình trên dùng bộ dữ liệu và giao thức khác, nên phép đo này không ước lượng chênh lệch với mô hình học sâu.
+
+\textit{Review mã và review bằng LLM.} Nghiên cứu ở Microsoft cho thấy hiểu thay đổi chiếm phần lớn công sức review \cite{bacchelli}. Nghiên cứu ở Google mô tả quy trình review nhẹ trên log hàng triệu thay đổi \cite{sadowski}. McIntosh và cộng sự liên hệ độ phủ và mức tham gia review với chất lượng phần mềm \cite{mcintosh}. Nghiên cứu ca trên OpenStack và Qt cho thấy reviewer trao đổi liên kết để đáp ứng nhu cầu thông tin về bối cảnh thay đổi \cite{linkshare}. CodeReviewer học sinh nhận xét từ diff mã nguồn mở \cite{codereviewer}, CodeAgent tổ chức nhiều agent đóng vai trong một quy trình review mô phỏng \cite{codeagent}, còn Tufano và cộng sự chỉ ra rằng các chỉ số định lượng của tự động hóa review che khuất loại thay đổi mà kỹ thuật thực sự làm được \cite{tufano}. Trong công nghiệp, RovoDev tại Atlassian \cite{rovo}, BitsAI-CR tại ByteDance \cite{bitsai}, nghiên cứu với 238 người dùng một công cụ dựa trên Qodo PR Agent \cite{acrpractice} và báo cáo kinh nghiệm tại Ericsson \cite{ericsson} đều đo việc đưa nhận xét do LLM sinh vào quy trình thật. SGCR nghiên cứu nhận xét neo vào đặc tả do người viết \cite{sgcr}. Ba công trình ở hội nghị và tạp chí có phản biện đo trực tiếp tác động. Tufano và cộng sự chạy thí nghiệm có đối chứng với 29 lập trình viên chuyên nghiệp, hơn 50 giờ review được ghi lại. Reviewer có nhận xét tự động làm điểm xuất phát thường tập trung vào những vị trí công cụ đã chỉ. Họ tìm thêm lỗi mức thấp, không tìm thêm lỗi mức cao, không tiết kiệm thời gian và không tự tin hơn \cite{tufanoexp}. Sun và cộng sự phân tích hơn 22.000 nhận xét của 16 công cụ review AI trên 178 kho GitHub. Nhận xét ngắn, có đoạn mã, được gọi thủ công và gắn theo hunk dễ dẫn tới thay đổi mã hơn \cite{aireviewactions}. ContextCRBench gồm 67.910 mục có mô tả issue và hàm bao quanh, chấm cả định vị lỗi theo dòng. Trên tám LLM, ngữ cảnh văn bản cải thiện kết quả nhiều hơn ngữ cảnh mã \cite{contextcrbench}. Ba kết quả này đặt ra hai điều cho CodeTrust. Gắn tiêu chí từ ticket vào phiên là hướng có căn cứ. Việc chỉ sẵn vị trí có thể làm reviewer bỏ qua phần còn lại của thay đổi, nên pilot phải đo riêng recall tiêu chí không đạt bên cạnh thời gian định vị (§\ref{sec:humanpilot}). Với BKplusSoft, điều kiện trước tiên là xác nhận tiêu chí lấy từ ticket và gắn đúng head SHA. CodeTrust khác ở chỗ neo vào tiêu chí chấp nhận của từng PR và bổ sung kiểm chứng hình thức thay vì chỉ sinh nhận xét.
+
+\textit{Kiểm chứng và dùng sai API.} MUBench tập hợp 89 lỗi dùng sai API từ 33 dự án thật \cite{mubench}, và đánh giá có hệ thống các bộ phát hiện tĩnh cho thấy chúng còn hạn chế ở cả precision lẫn recall \cite{amann}. Amann và cộng sự với MUDetect chỉ ra các hướng cải thiện recall của phát hiện dùng sai API tĩnh \cite{mudetect}. LAMDA dùng năm mô-đun LLM và công cụ để lập luận về ngữ cảnh lời gọi, đạt precision 68,34\% và recall 76,81\% trên tập dữ liệu do tác giả thu thập \cite{lamda}. Bộ kiểm tra API của CodeTrust đi hướng ngược lại: chỉ báo lỗi khi có dữ kiện trong cơ sở tri thức, nên precision 100\% và recall 54,2\% trên tập held-out (Bảng~\ref{tab:api}). SpecPylot sinh hợp đồng Python bằng LLM rồi kiểm bằng CrossHair \cite{specpylot}. Gần hơn, Granberry và cộng sự cho agent viết hợp đồng CrossHair trên ứng dụng Python có CSDL, với mô hình ký hiệu cho ORM và kiểm thử xác nhận từng lỗi báo \cite{agenticsymex}. Hai công trình này đúng là bước CodeTrust còn thiếu, vì hợp đồng ở §\ref{sec:pr100} vẫn được nhập tay.
+
+\textit{Phân tích lai.} Tổng quan của Wang và cộng sự chia việc dùng LLM trong phân tích chương trình thành ba nhóm tĩnh, động và lai \cite{llmpa}. CodeTrust thuộc nhóm lai. SDHD kết hợp phân tích tĩnh và chạy thử để phát hiện ảo giác trong mã do LLM sinh. Trên MBPP, CodeHaluEval và HalluCode, SDHD đạt F1 trung bình 0,776 \cite{sdhd}. Mukherjee và cộng sự để LLM dịch hợp đồng Solidity, rồi kiểm tra tương đương bằng so sánh bytecode, fuzzing vi sai và thực thi ký hiệu. Phản ví dụ được đưa ngược lại cho LLM \cite{soliditymig}. Hai công trình giảng viên giao cho thấy thêm hai cách kết hợp tín hiệu. Sriram và cộng sự đưa chẩn đoán của trình biên dịch, cảnh báo CodeQL và kết quả thực thi ký hiệu KLEE trở lại LLM qua truy hồi mẫu sửa. Trên 5.000 tác vụ C, tỷ lệ mã có lỗi bảo mật của CodeLlama 7B giảm từ 49\% xuống 19\%, và số lỗi CodeQL giảm từ 15.088 xuống 2.463 \cite{toolguided}. HyTri cho LLM lập luận về nguyên nhân của từng kiểm thử thất bại, rồi kết hợp với quy kết theo thay đổi trong commit để gom các lỗi CI cùng gốc \cite{hytri}. CodeTrust dùng cùng nguyên tắc phân vai. Tín hiệu tĩnh (AST, vị trí giao diff) xác định \emph{nơi} cần xem. Tín hiệu động (probe CPython, phản ví dụ CrossHair) cung cấp \emph{bằng chứng}. LLM chỉ \emph{gợi ý} liên kết và câu hỏi. Khác biệt nằm ở đơn vị phân tích: hai công trình trên xử lý mã vừa sinh hoặc một lượt build CI, còn CodeTrust xử lý một PR có tiêu chí chấp nhận và được ghim theo SHA. Khác với Sriram và cộng sự, phản ví dụ của CodeTrust không được đưa ngược vào LLM để tự sửa. Phản ví dụ được trình cho người rà soát, và bản sửa phải qua phê duyệt rồi mới tạo phiên con.
+
+\textit{Đo lường tại doanh nghiệp.} Các thử nghiệm ngẫu nhiên về trợ lý lập trình đo số tác vụ hoàn thành hoặc thời gian phát triển \cite{peng,cui,paradis}, và một khảo sát 57 lập trình viên doanh nghiệp ghi nhận yêu cầu và trở ngại khi dùng trợ lý \cite{vukovic}. Brandebusemeyer và cộng sự đo trải nghiệm và tương tác của lập trình viên chuyên nghiệp với GenAI bằng phương pháp hỗn hợp \cite{devexp}, còn Al Mariz và Haider đánh giá chất lượng, khả năng bảo trì và bảo mật của mã AI trong hệ doanh nghiệp \cite{aicodeeval}. Không thể dùng các con số đó làm ước lượng cho CodeTrust vì đơn vị đo là công việc viết mã chứ không phải quyết định duyệt. Chúng cung cấp mẫu thiết kế cho pilot: cân bằng nhiệm vụ và kinh nghiệm, đo thời gian theo phiên, và báo kết quả theo cụm người tham gia.
+
+\begin{table}[H]\centering\small
+\caption{Vị trí của CodeTrust so với các hướng liên quan}\label{tab:gap}
+\begin{tabularx}{\textwidth}{@{}Xcccc@{}}\toprule
+Hướng & Neo tiêu chí & Gắn SHA/diff & Kiểm chứng hình thức & Đo tại doanh nghiệp\\\midrule
+ClarifyGPT, TiCoder, PInG, VLP \cite{clarify,ticoder,ping,vlp} & có & không & chỉ VLP & không\\
+Truy vết T-BERT, LiSSA \cite{tbert,lissa} & có & không & không & không\\
+Review LLM công nghiệp \cite{rovo,bitsai,acrpractice,ericsson} & không & có & không & có\\
+Review đa agent \cite{codeagent} & không & không & không & không\\
+SGCR \cite{sgcr} & đặc tả chung & có & không & có\\
+Sửa có công cụ dẫn hướng \cite{toolguided} & không & không & có (CodeQL, KLEE) & không\\
+HyTri \cite{hytri} & không & có (commit CI) & không & không\\
+CodeTrust & có & có & có (Python) & khả thi kỹ thuật\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Từ nghiên cứu liên quan đến thiết kế và phép đánh giá}
+\label{tab:literature-decisions}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}XX@{}}\toprule
+Bằng chứng & Quyết định thiết kế & Cách kiểm tra trong bối cảnh PR\\\midrule
+Review công nghiệp \cite{bacchelli,sadowski} & Ghim head SHA và đưa reviewer đến dòng liên quan. & RQ1 đo trùng tệp/dòng. Pilot tiếp theo đo thời gian tìm đúng vị trí.\\
+Truy vết và xác nhận ý định \cite{tbert,vlp} & Tách tiêu chí và lưu liên kết với mệnh đề. Reviewer có thể yêu cầu thêm bằng chứng. & RQ1 chấm liên kết. RQ2 chấm riêng sai lệch và kết luận thiếu bằng chứng.\\
+Dùng sai API và kiểm chứng \cite{mubench,amann,vlp} & Kiểm tra phiên bản Python và thuộc tính đã xác nhận. & RQ3 đo held-out, ablation theo phiên bản và trạng thái checker theo hợp đồng.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Các phương pháp đối chứng}
+Bài gốc so VLP với bốn cách thu nhận ý định người dùng \cite[§V-A, Bảng IV]{vlp}. Mỗi cách cho người dùng tương tác với một loại hiện vật khác nhau (Bảng~\ref{tab:baselines}). CodeTrust gần VLP nhất. Khác biệt nằm ở điểm vào là PR thay vì một yêu cầu mới, và ở hồ sơ trước và sau sửa.
+
+\begin{table}[H]\centering\small
+\caption{Phương pháp và hiện vật người dùng tương tác}\label{tab:baselines}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+Phương pháp & Người dùng tương tác với\\\midrule
+Default Code \cite{vlp} & Không tương tác. Mô hình nhận yêu cầu và sinh một bản cài đặt.\\
+ClarifyGPT \cite{clarify} & Câu hỏi làm rõ yêu cầu, sinh ra khi các chương trình ứng viên cho kết quả khác nhau.\\
+TiCoder \cite{ticoder} & Ca kiểm thử đề xuất. Người dùng xác nhận đầu ra mong đợi.\\
+PInG \cite{ping} & Bình luận gắn với dòng mã, sửa được theo hai chiều.\\
+VLP \cite{vlp} & Tài liệu diễn giải, câu hỏi tại vị trí lệch và kết quả kiểm chứng.\\
+CodeTrust & Diff PR, mệnh đề gắn dòng thay đổi, kết quả API theo phiên bản, phản ví dụ và phiên con sau sửa.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cây cú pháp và vị trí bằng chứng}
+Một mệnh đề chỉ có ích khi người rà soát lần lại được dòng mã sinh ra nó. CodeTrust dùng mô-đun \texttt{ast} của Python và bộ phân tích TypeScript 5.9.3 để lấy hàm, câu lệnh rẽ nhánh, lời gọi và câu lệnh trả về cùng vị trí bắt đầu và kết thúc. Kết quả của hai ngôn ngữ được đưa về cùng một dạng mệnh đề gồm đường dẫn tệp, khoảng dòng và mã băm snapshot. Cần cả ba thành phần vì cùng một số dòng có thể trỏ vào hai nhánh khác nhau ở hai commit. Phép giao khoảng dòng với diff cho biết mệnh đề nào liên quan tới thay đổi. Mệnh đề không giao vẫn được giữ để người rà soát xem ngữ cảnh xung quanh.
+
+Vị trí cú pháp chính xác không có nghĩa cách diễn giải cũng chắc chắn. Bộ phân tích chỉ đúng nơi gọi một hàm thư viện, còn hành vi của hàm đó có thể đổi theo phiên bản Python. Vì vậy báo cáo phiên tách ba nguồn: phần lấy từ cấu trúc mã, phần lấy từ cơ sở tri thức API và phần đang chờ người rà soát xác nhận.
+
+\section{Hợp đồng và thực thi ký hiệu}
+Một hợp đồng gồm tiền điều kiện, xác định lớp đầu vào được xét, và hậu điều kiện, mô tả điều phải đúng sau khi hàm trả về. CrossHair thực thi ký hiệu hàm Python để tìm một đầu vào thỏa tiền điều kiện nhưng vi phạm hậu điều kiện. Kết quả có sáu trạng thái: có phản ví dụ, đã duyệt hết đường đi trong giới hạn, không tìm thấy phản ví dụ, không hỗ trợ, hết thời gian và lỗi. Chỉ trạng thái đầu là bằng chứng chắc chắn có lỗi. Các trạng thái còn lại chỉ có nghĩa trong phạm vi hợp đồng, kiểu đầu vào và giới hạn thời gian đã đặt. Một hậu điều kiện quá hẹp có thể cho kết quả sạch trong khi chương trình vẫn sai ở yêu cầu khác. Do đó CodeTrust buộc người rà soát duyệt riêng biểu thức hợp đồng trước khi chạy.
+
+%======================================================
+\chapter{Thiết kế CodeTrust}
+
+\section{Kiến trúc}
+Có thể đọc kiến trúc CodeTrust theo đường đi của một phiên rà soát (Hình~\ref{fig:arch}). Giao diện JavaScript gửi URL hoặc số PR. Máy chủ Python lấy snapshot chỉ đọc và trả danh sách tệp. Người dùng chọn tệp có mã AI và nhập tiêu chí chấp nhận. Bộ phân tích (\texttt{vlp.py}) tạo mệnh đề, liên kết truy vết và câu hỏi. Mục được duyệt đi sang bộ kiểm chứng (\texttt{verifier.py}). Khi có bản sửa, \texttt{repair.py} tạo phiên con và đưa snapshot mới qua lại các bước cần thiết.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.45cm]
+\node[box](ui){Giao diện\\\texttt{app.js}};
+\node[box,right=of ui](srv){Máy chủ phiên\\\texttt{server.py}};
+\node[box,right=of srv](snap){Snapshot PR\\SHA base/head};
+\node[hl,below=0.8cm of snap](vlp){Mệnh đề, truy vết,\\câu hỏi \texttt{vlp.py}};
+\node[hl,left=of vlp](ver){API KB + CrossHair\\\texttt{verifier.py}};
+\node[hl,left=of ver](rep){Vòng sửa,\\phiên con \texttt{repair.py}};
+\node[box,below=0.8cm of ver,text width=7cm](store){Hồ sơ phiên: SHA, tiêu chí, phạm vi tệp, mệnh đề, quyết định, hợp đồng, trạng thái lượt chạy};
+\draw[arr](ui)--(srv);\draw[arr](srv)--(snap);\draw[arr](snap)--(vlp);\draw[arr](vlp)--(ver);\draw[arr](ver)--(rep);
+\draw[arr](rep.north)--++(0,0.4)-|(srv.south);
+\draw[arr,dashed](vlp.south)|-(store.east);\draw[arr,dashed](ver)--(store);\draw[arr,dashed](rep.south)|-(store.west);
+\end{tikzpicture}
+\caption{Kiến trúc dịch vụ và dữ liệu phiên của CodeTrust}\label{fig:arch}
+\end{figure}
+
+Phiên rà soát là đơn vị tích hợp. Một phiên nối nguồn PR, mã băm snapshot, tiêu chí, phạm vi tệp, mệnh đề, câu hỏi và trạng thái từng lượt kiểm tra. Phiên con sau sửa trỏ về phiên cha, nhờ đó một người duyệt khác có thể tìm lại vì sao bản sửa được chấp nhận sau khi PR đã đổi.
+
+\section{Tiếp nhận PR và phạm vi phân tích}
+CodeTrust nhận URL PR hoặc số PR kèm tên kho, lấy snapshot rồi mới hiện danh sách tệp để chọn. Thứ tự này tránh việc người dùng chọn phạm vi trước khi biết PR có những tệp nào. Danh sách tệp ghi rõ tệp nào được lấy, được chọn và bị bỏ qua vì định dạng không hỗ trợ. Nguồn gốc của từng dòng mã khó suy ra từ cú pháp, nên phạm vi ``mã do AI tạo'' do người tạo phiên khai báo và được lưu cùng SHA. Tiêu chí chấp nhận được gắn nhãn là bản gốc, bản dựng lại sau khi mã đã sinh, hoặc không có. Nhãn này giúp người đọc cân nhắc độ tin cậy của một phát hiện theo chất lượng đầu vào.
+
+\section{Truy vết và câu hỏi}
+Chế độ cục bộ xếp tối đa ba mệnh đề ứng viên cho mỗi đơn vị yêu cầu theo mức trùng từ và không gửi dữ liệu ra ngoài. Chế độ dùng mô hình, chỉ bật khi người dùng đồng ý, có thể dùng embedding để truy hồi, LLM để giữ hoặc loại liên kết, phân loại sai lệch và sinh câu hỏi. Mỗi câu hỏi phải trỏ về một đơn vị yêu cầu hoặc một mệnh đề có trong phiên. Một câu hỏi tốt nêu hành vi đọc được từ mã và điều cần xác nhận, ví dụ: ``Điều kiện hiện tại chỉ loại số lượng âm. Số lượng bằng 0 có được chấp nhận không?''. Người rà soát có thể xác nhận, sửa cách diễn đạt, bác bỏ hoặc để mở. Câu bị bác bỏ cũng được lưu, vì đó là dữ liệu để cải thiện truy vết.
+
+\section{Kiểm tra API theo phiên bản}
+Bộ kiểm tra API đọc cơ sở tri thức gồm 186 mục (144 hàm, 27 lớp, 13 mô-đun, 2 thuộc tính). Mỗi mục được khảo sát bằng cách chạy thật trên CPython 3.9 đến 3.13 với cờ \texttt{-I -S}, lấy chữ ký bằng \texttt{inspect}, bắt cảnh báo deprecated và chạy 12 đoạn thăm dò cho các hành vi chỉ lộ ra khi gọi. Lượt khảo sát đã bác bỏ sáu dữ kiện nhóm soạn từ tài liệu. Ví dụ, \texttt{logging.warn} vẫn còn ở 3.13. Lượt này cũng phát hiện Python 3.13 đổi tên tham số đầu của \texttt{hashlib.sha256}, buộc nhóm lưu nguyên chữ ký của từng phiên bản cho năm mục \cite[\texttt{Experiments/s06\_results.md}]{codetrust}. Với mỗi lời gọi, bộ kiểm tra xét API bị xóa hoặc chưa có, tham số bị xóa hoặc mới thêm, cách gán đối số theo chữ ký của phiên bản đích và các ràng buộc giá trị có trong tài liệu.
+
+\section{Vòng sửa và kiểm tra lại}
+Một đề xuất sửa phải xuất phát từ câu hỏi đã trả lời, mệnh đề đã sửa hoặc phản ví dụ đã xem. CodeTrust hiện diff của đề xuất để người rà soát đọc phạm vi thay đổi trước khi chấp nhận. Đề xuất mang mã băm snapshot mà nó nhắm tới, và máy chủ từ chối áp dụng nếu snapshot hiện hành đã khác. Áp dụng thành công sẽ tạo phiên con. Trong phiên con, người rà soát xác nhận lại mệnh đề rồi chạy lại đúng hợp đồng cũ. Nếu đổi mã và nới lỏng hợp đồng cùng lúc, việc phản ví dụ biến mất có thể chỉ do hợp đồng, nên hồ sơ ghi rõ mọi thay đổi về hợp đồng và cấu hình. PR thật vẫn do tác giả cập nhật theo quy trình của kho mã.
+
+\section{Hiện trạng rà soát PR tại BKplusSoft}\label{sec:asis_bkplus}
+Theo phiếu xác nhận ngày 15/12/2026, BKplusSoft cung cấp nội dung để nhóm lập hai tệp TL-01 và TL-02. Công ty xác nhận bảy dòng khảo sát ở mục III.1 và đồng ý với mô tả quy trình rà soát, nội dung phỏng vấn ở mục IV. Mục D1--D3 ghi đồng ý sử dụng số liệu tổng hợp ẩn danh, nêu tên công ty và trích minh chứng đã ẩn danh trong phạm vi học phần IT5440. Danh sách mã minh chứng cụ thể còn để trống.
+
+Phiếu chưa phân giải một số chênh lệch tại C1--C8. Ở C1, C2 và C8, công ty ghi ``đồng ý và xác nhận'' nhưng không chọn giữa số của phiếu từng người và số của bảng tổng hợp, nên bảng~\ref{tab:asis} giữ số tính từ phiếu từng người và đánh dấu chưa chốt. Ở C7, công ty ghi ngày gửi 24/11 và ngày duyệt 20/11; ngày duyệt sớm hơn ngày phỏng vấn nên mốc này còn phải hỏi lại. Mục nguồn dữ liệu và cách loại trừ sự kiện tự động ở trang 3 để ``không có''. Hai mốc GitLab 4,2 giờ đến lần rà soát đầu tiên và 18,5 giờ đến khi phê duyệt được dẫn theo báo cáo QA của công ty. Nhóm chưa có log gốc để tính lại. Các mốc này chỉ mô tả hiện trạng, chưa được dùng để ước lượng hiệu quả của CodeTrust. Hồ sơ đối chiếu tại \path{Industrial_Evaluation/AS-IS/provenance.md}. Bảng~\ref{tab:asis} chỉ mô tả hiện trạng; các dòng chưa chốt không được dùng làm căn cứ cho kết luận RQ.
+
+\input{asis_results.tex}
+
+\paragraph{Quy trình hiện tại.} Hình~\ref{fig:asis} là quy trình sáu bước mà công ty ghi ``đồng ý'' cho từng dòng B01--B06 ở mục IV.1 của phiếu. Chuyên viên phân tích nghiệp vụ lập tiêu chí trên Jira và trưởng nhóm kỹ thuật rà soát trước khi phát triển. Tác giả mở PR, liên kết yêu cầu và lập danh mục kiểm tra. Hệ thống tự động kiểm tra mã và chạy kiểm thử, rồi người rà soát đối chiếu yêu cầu trên Jira với phần mã thay đổi. Người rà soát góp ý trực tiếp trên mã hoặc qua Slack và tác giả cập nhật bản sửa. Mỗi PR cần một người phê duyệt, riêng thay đổi thành phần lõi hoặc phân quyền cần hai người. Trưởng nhóm kỹ thuật hợp nhất mã và bộ phận bảo đảm chất lượng kiểm tra lại trên môi trường thử nghiệm. Trường hợp sửa lỗi khẩn cấp được bổ sung kiểm thử trong 24 giờ sau khi hợp nhất.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.3cm]
+\tikzset{b/.style={box,text width=1.95cm,font=\scriptsize,minimum height=1.25cm}}
+\node[b](b1){B01. BA lập tiêu chí trên Jira};
+\node[b,right=of b1](b2){B02. Tác giả mở PR, liên kết yêu cầu};
+\node[b,draw=bk,fill=bk!10,right=of b2](b3){\textbf{B03.} CI chạy; reviewer đối chiếu Jira với diff};
+\node[b,right=of b3](b4){B04. Góp ý trên mã hoặc Slack; tác giả sửa};
+\node[b,right=of b4](b5){B05. Một hoặc hai người phê duyệt};
+\node[b,right=of b5](b6){B06. Tech lead hợp nhất; QA kiểm tra};
+\draw[arr](b1)--(b2);\draw[arr](b2)--(b3);\draw[arr](b3)--(b4);\draw[arr](b4)--(b5);\draw[arr](b5)--(b6);
+\draw[arr,dashed,bk](b4.south) to[bend left=30] node[below,font=\scriptsize,text=bk]{vòng sửa}(b3.south);
+\end{tikzpicture}
+\caption[Quy trình rà soát hiện tại tại BKplusSoft]{Quy trình rà soát hiện tại (B01--B06, phiếu ngày 15/12/2026, mục IV.1). Bước tô màu là nơi CodeTrust can thiệp.}\label{fig:asis}
+\end{figure}
+
+\paragraph{Từ hiện trạng đến câu hỏi nghiên cứu.} Bảng~\ref{tab:asisrq} nối từng câu hỏi với các dòng khảo sát và phỏng vấn công ty đã xác nhận hoặc đồng ý. Các dòng S05, S06 và S11 còn chênh lệch nên không được dùng ở đây. Đây là số liệu tự báo cáo của 10 người trong một công ty. Chúng cho biết vấn đề có tồn tại, không cho biết mức độ phổ biến.
+
+\begin{table}[H]\centering\small
+\caption{Căn cứ hiện trạng của từng câu hỏi nghiên cứu, chỉ dùng các dòng đã có ý kiến của công ty}\label{tab:asisrq}
+\begin{tabularx}{\textwidth}{@{}p{0.07\textwidth}XXp{0.2\textwidth}@{}}\toprule
+RQ & Khảo sát (mục III.1) & Phỏng vấn PV-01 (mục IV.2) & Bước chịu tác động\\\midrule
+RQ1 & S07: 6/10 người chọn mức 2 trên thang 5 về độ dễ tìm dòng mã ứng với tiêu chí. S04: trung vị 22 phút thao tác trên một PR 20--50 dòng & I03: người rà soát tự tìm hàm liên quan & B03\\
+RQ2 & S09: 40 lần yêu cầu bổ sung thông tin trong 4 tuần, trung vị 4 lần mỗi người & I01: mô tả PR có thể chưa cập nhật khi tiêu chí đổi. I04: trao đổi điều kiện biên qua Slack khó tra cứu lại & B03, B04\\
+RQ3 & S08: 6/9 người chọn mức 2 về độ tin vào khả năng bắt lỗi biên của kiểm thử. S10: 4 phiếu ghi nhận lỗi sau khi hợp nhất & I03: ít kiểm thử ngoài kiểm thử đơn vị. I06: PR-102 thiếu bước kiểm tra quyền & B03, B05\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Việc còn mở.} Phỏng vấn PV-01 mới có trưởng nhóm kỹ thuật và người rà soát. Công ty đồng ý bố trí phỏng vấn một tác giả mã khoảng 20 phút (mục E3), buổi này chưa diễn ra. Kế hoạch đối chiếu tiếp theo ở Bảng~\ref{tab:asisplan}.
+
+\begin{table}[H]\centering\small
+\caption{Kế hoạch đối chiếu tiếp theo về quy trình review}\label{tab:asisplan}
+\begin{tabularx}{\textwidth}{@{}p{.21\textwidth}XX@{}}\toprule
+Câu hỏi & Cách thu thập & Điều kiện diễn giải\\\midrule
+RQ1. Tìm dòng có chậm? & Đối chiếu ticket với diff tại head SHA. Đo từ lúc mở tác vụ tới lần chọn đúng dòng đầu tiên. & Tách thời gian chủ động khỏi thời gian chờ review. Ghi cả phiên không tìm thấy dòng.\\
+RQ2. Khi nào phải hỏi lại? & Phỏng vấn riêng tác giả và reviewer. Đối chiếu câu hỏi với thread đã ẩn danh. & Xác minh người hỏi, người ghi và ngày phỏng vấn. Đối chiếu từng phiếu với tổng hợp S05, S06, S11.\\
+RQ3. Kiểm chứng có đổi quyết định? & Ghi kết luận trước và sau khi xem phản ví dụ. Khóa hợp đồng trước khi mở nhãn. & Hai người gán nhãn độc lập tại cùng SHA. Tách hết giờ khỏi xác nhận.\\\bottomrule
+\end{tabularx}\end{table}
+
+Nhóm mô tả quy trình theo hồ sơ được cung cấp từ chốt tiêu chí (EV-01), mở PR (EV-02), tìm bằng chứng (EV-03), sửa (EV-04), duyệt (EV-05) tới merge (EV-06). Do giới hạn bảo mật, nhóm không có log để kiểm tra từng mốc. Mẫu GitLab được tách khỏi PR do Codex sinh trên GitHub.
+
+Hình~\ref{fig:tobe} là quy trình đích đề xuất. Bảng~\ref{tab:raci} phân trách nhiệm cho từng bước theo RACI (R: thực hiện, A: chịu trách nhiệm cuối, C: được hỏi ý kiến, I: được thông báo). Mục E5 của phiếu ngày 15/12/2026 ghi ý kiến thuận với bốn vai chính: chuyên viên nghiệp vụ xác lập tiêu chí, tác giả sửa mã, người rà soát đánh giá bằng chứng và trưởng nhóm kỹ thuật quyết định hợp nhất. Các ô còn lại của bảng là phần nhóm chi tiết hóa, chưa được công ty xem từng ô.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.35cm]
+\tikzset{b/.style={box,text width=2.1cm,font=\scriptsize}}
+\node[b](ba){1. BA chốt tiêu chí trên Jira (EV-01)};
+\node[b,right=of ba](dev){2. Dev mở PR, gắn ticket (EV-02)};
+\node[b,draw=bk,fill=bk!10,right=of dev](ct){\textbf{3. CodeTrust:} AST, trace, câu hỏi, hợp đồng};
+\node[b,draw=bk,fill=bk!10,right=of ct](rv){\textbf{4. Reviewer} duyệt bằng chứng (EV-03--05)};
+\node[b,right=of rv](mg){5. Merge \& Giám sát staging (EV-06)};
+\draw[arr](ba)--(dev);\draw[arr](dev)--(ct);\draw[arr](ct)--(rv);\draw[arr](rv)--(mg);
+\draw[arr,dashed,bk](rv.south) to[bend left=25] node[below,font=\scriptsize,text=bk]{nhánh sửa B04 / hỏi lại Jira}(ba.south);
+\end{tikzpicture}
+\caption{Quy trình đề xuất để thử nghiệm CodeTrust ở bước tìm bằng chứng}\label{fig:tobe}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Phân vai RACI đề xuất cho quy trình đích, đối chiếu với ý kiến E5}\label{tab:raci}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Bước & BA/chủ yêu cầu & Tác giả PR & Reviewer & Tech Lead & CodeTrust\\\midrule
+Chốt tiêu chí trong ticket & A/R & C & I & C & --\\
+Mở PR, khai báo phạm vi mã AI & I & A/R & I & I & --\\
+Tạo phiên, mệnh đề, trace, câu hỏi & -- & I & A & I & R\\
+Trả lời câu hỏi nghiệp vụ & A/R & C & C & I & --\\
+Duyệt hợp đồng, chạy kiểm chứng & C & C & A/R & I & R\\
+Sửa và tạo phiên con & I & R & A & I & R\\
+Quyết định merge & I & I & R & A & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Vận hành tại BKplusSoft}
+CodeTrust dùng quyền đọc kho tối thiểu, chạy cục bộ theo mặc định và chỉ gửi nội dung tới mô hình bên ngoài khi tổ chức đã cho phép. Bộ thực thi CrossHair chạy trong tiến trình tách biệt với dịch vụ web, có giới hạn thời gian CPU (60 giây) và kích thước tệp ghi (1 MB). Trên Linux, tiến trình còn bị giới hạn 4 GiB bộ nhớ ảo (\texttt{RLIMIT\_AS}) và được cô lập mạng bằng \texttt{unshare -n} nếu máy cho phép. Trên macOS, \texttt{sandbox-exec} chặn mạng và chặn ghi ngoài thư mục phiên. Kết quả mỗi lượt ghi lại biện pháp nào thực sự được áp dụng (trường \texttt{isolation}). Đây là cô lập theo khả năng của máy, không phải sandbox gia cố. Nhật ký vận hành chỉ ghi thời điểm, mã phiên, loại tác vụ và trạng thái. Mã và yêu cầu nằm trong hồ sơ phiên cục bộ. Phân quyền nhiều người dùng theo FR-01 là thiết kế đích và chưa được nghiệm thu. Các vai trò được phân như sau. Tác giả PR khai báo phạm vi AI và tiêu chí. Người rà soát xác nhận mệnh đề và duyệt hợp đồng. Người sở hữu yêu cầu trả lời câu hỏi nghiệp vụ. Quyết định hợp nhất vẫn theo chính sách phê duyệt của kho. Quy tắc dùng agent reviewer trong phạm vi hai kho thử nghiệm được trình bày ở §\ref{sec:followup}.
+
+\paragraph{Phạm vi EV-07.}\label{sec:ev07} Mục I07 của phiếu ngày 15/12/2026 ghi ý kiến đồng ý với mô tả EV-07. Bảng áp dụng và cấp phép tại trang 5 còn trống cho cả hai kho thử nghiệm. Panel 48 phiên đã dùng diff của 12 PR qua GreenNode. Việc Codex tạo PR không chứng minh có ngoại lệ. Dưới bảng, phiếu ghi tay tên người tạo kho mã và phụ trách dự án (trùng tên Technical Leader ký phiếu), tên một người cấp phép, và biện pháp xử lý ``theo quy định BKplus''. Phiếu không ghi thời điểm, hình thức hay căn cứ cấp phép, cũng không ghi phạm vi miễn trừ cho từng kho. Vì vậy nhóm coi việc gửi diff qua GreenNode là chưa có căn cứ cấp phép bằng văn bản. Cần xác minh riêng từng kho trước khi lặp lại qua API ngoài. Bảng dưới phân loại theo giả định chỉ xử lý mã nội bộ.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}XX@{}}\toprule
+Chế độ & Thành phần & Kết quả đã đo\\\midrule
+Dùng được ngay (chạy hoàn toàn trên máy công ty) & Nhập PR theo SHA, mệnh đề AST Python và TypeScript, truy vết cục bộ theo từ khóa, kiểm tra API theo phiên bản, CrossHair trên hợp đồng đã duyệt, phiên con & PR100 RQ1 và RQ3; 32/32 PR thử nghiệm; CrossHair trên P04, P08, P11, P12\\
+Cần mô hình chạy nội bộ & Phân rã yêu cầu, embedding, LLM judge, phân loại sai lệch, sinh câu hỏi, đề xuất sửa & LLM-21, panel 48 phiên và đề xuất sửa \texttt{clamp.py} đều chạy qua API GreenNode bên ngoài, trên mã nhóm viết hoặc diff của 12 PR thử nghiệm do Codex sinh\\\bottomrule
+\end{tabularx}
+\end{center}
+
+Chế độ cục bộ không dùng LLM phát hiện 0/70 sai lệch trên PR100 (§\ref{sec:pr100}). Vì vậy, tại BKplusSoft, CodeTrust hiện chỉ dùng được cho định vị bằng chứng và kiểm chứng, chưa dùng được cho phát hiện sai lệch. Hiệu năng của đường dùng mô hình dưới EV-07 chưa được đo, vì nhóm chưa chạy LLM-21 với một mô hình chạy nội bộ.
+
+\paragraph{Nhập Merge Request GitLab.} BKplusSoft review trên GitLab nội bộ (B02--B05), còn đợt pilot dùng GitHub. Nhóm viết thêm bộ nhập GitLab (\path{Code/gitlab_pr.py}, API v4, token \texttt{read\_api} đọc từ biến môi trường). Bộ nhập ghim MR theo \texttt{head\_sha} và trả cùng cấu trúc snapshot như PR GitHub. Ngày 14/12, nhóm thử trên hai MR của kho công khai \texttt{inkscape/extensions} trên gitlab.com. MR !748 cho 147 mệnh đề, 27 mệnh đề giao diff. MR !756 cho 2.535 mệnh đề, 234 mệnh đề giao diff. Tổng thời gian 11,6 giây, không dùng LLM (\path{Experiments/gitlab_import/live_check.md}). Script \path{docs/asis_metrics_gitlab.py} tính lại hai mốc mở $\to$ review đầu và mở $\to$ approve từ API. Cần log gốc để tính các trung vị này. Trên gitlab.com, các API ghi chú và sự kiện trả HTTP 401 khi không có token, nên script chưa chạy được đầu--cuối. Script cần token của GitLab nội bộ BKplusSoft.
+
+%======================================================
+\chapter{Đánh giá}\label{ch:eval}
+
+\section{Thiết kế đánh giá}
+Nhóm dùng bốn tập dữ liệu, mỗi tập trả lời một phần của ba câu hỏi nghiên cứu (Bảng~\ref{tab:datasets}). Ở mọi tập, oracle được lưu ở tệp riêng và chỉ bộ chấm đọc sau khi CodeTrust đã trả kết quả, đúng nguyên tắc giữ đáp án ngoài dữ liệu gửi mô hình. Một liên kết truy vết được tính là đúng khi trùng bộ ba (chỉ số yêu cầu, tệp, dòng bắt đầu). Một phát hiện sai lệch được tính là đúng khi trùng cặp (PR, loại), các nhận xét trùng loại được gộp.
+
+Các chỉ số được định nghĩa như sau. Với tập dự đoán $\hat{L}$ và tập chuẩn $L$ cùng quy tắc khớp, $\mathrm{TP}=|\hat{L}\cap L|$, $\mathrm{FP}=|\hat{L}\setminus L|$, $\mathrm{FN}=|L\setminus\hat{L}|$ và
+\begin{equation}\label{eq:p}
+P=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},
+\end{equation}
+\begin{equation}\label{eq:r}
+R=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},
+\end{equation}
+\begin{equation}\label{eq:f1}
+F_1=\frac{2PR}{P+R}.
+\end{equation}
+Precision~\eqref{eq:p} không xác định khi $\mathrm{TP}+\mathrm{FP}=0$ và được ghi NA. Với truy vết, quy tắc khớp chính là trùng dòng bắt đầu. Quy tắc dung sai $\pm k$ dòng chỉ dùng cho phân tích độ nhạy ở Bảng~\ref{tab:tolerance}, khi đó mỗi liên kết chuẩn được ghép với tối đa một dự đoán. Một số tỷ lệ được trình bày kèm khoảng Wilson 95\% mô tả, tính bằng \texttt{Experiments/stats/intervals.py}. Ở bộ API, bốn phiên bản Python của cùng một mã lỗi không độc lập với nhau, nên khoảng tin cậy ở đó hẹp hơn thực tế. Đồng thuận giữa hai người chấm được báo bằng tỷ lệ thô và Cohen's $\kappa$.
+
+\begin{table}[H]\centering\small
+\caption{Các tập đánh giá và câu hỏi tương ứng}\label{tab:datasets}
+\begin{tabularx}{\textwidth}{@{}lXll@{}}\toprule
+Tập & Nội dung & RQ & Tệp kết quả\\\midrule
+PR100 & 100 PR Python cùng base: 70 ca lỗi (10 mỗi loại), 30 ca sạch & 1, 2, 3 & \texttt{Experiments/pr100/}\\
+API dev / held-out & 416 / 185 mã lỗi API, mỗi mã chạy trên 4 phiên bản Python & 3 & \texttt{Experiments/s06\_*}\\
+LLM-21 & 21 ca (14 lỗi, 7 sạch) cho bộ phát hiện dùng LLM (GLM 5.3) & 2 & \texttt{Experiments/benchmark\_llm\_glm-5.3*}\\
+S03x & LLM-21 cộng 42 ca mới (28 lỗi, 14 sạch), oracle khóa trước lượt chạy đầu & 2 & \texttt{Experiments/s03x/}\\
+BKplusSoft & 32 PR mẫu do Codex sinh (16 Python, 16 TypeScript), Agent-A/B/C* & 1, 2, 3 & \path{Industrial_Evaluation/}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{PR100: tập PR có kiểm soát}\label{sec:pr100}
+PR100 gồm 100 nhánh head cùng một base, lưu dưới dạng Git bundle. Một nửa thay đổi một tệp, nửa còn lại thay đổi hai tệp. Mỗi loại sai lệch có 10 ca dương cùng họ logic, phủ 10 bối cảnh nghiệp vụ. Ba loại đối chứng sạch phủ chuẩn hóa, ngưỡng và thứ tự. Các biến thể có tương quan với nhau, nên kết quả chỉ mô tả tập này. Oracle do tác giả tập dữ liệu viết và chưa được hai người gán nhãn độc lập.
+
+\begin{table}[H]\centering\small
+\caption{Kết quả CodeTrust chế độ cục bộ trên PR100. Ngoặc vuông: khoảng tin cậy Wilson 95\%.}\label{tab:pr100}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}\toprule
+Phép đo & TP & FP & FN & Precision & Recall & F1\\\midrule
+RQ1: liên kết truy vết (160 chuẩn, 220 dự đoán) & 80 & 140 & 80 & 36,4\% [30,3; 42,9] & 50,0\% [42,3; 57,7] & 42,1\%\\
+RQ2: sai lệch theo (PR, loại), proxy heuristic & 0 & 20 & 70 & 0\% & 0\% [0; 5,2] & 0\%\\
+RQ3: CrossHair, 10 ca lệch ngưỡng + 10 đối chứng & 10 & 0 & 0 & 100\% & 100\% [72,2; 100] & 100\%\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Theo quy tắc khớp chính xác, truy vết cục bộ tìm được một nửa số liên kết chuẩn, nhưng gần hai phần ba dự đoán bị tính là sai (Bảng~\ref{tab:pr100}). Bảng~\ref{tab:tolerance} cho thấy con số này nhạy với độ hạt dòng. Trong 80 FN, độ lệch giữa dự đoán gần nhất và dòng chuẩn là $+1$ ở 42 ca, $+2$ ở 20 ca và $-1$ ở 18 ca. Không FN nào lệch quá hai dòng. Nguyên nhân là CodeTrust neo cả dòng \texttt{def} lẫn dòng thân hàm thực hiện tiêu chí, còn oracle chỉ neo một dòng. Ví dụ ở PR-006, CodeTrust trả dòng 2 và 3, oracle ghi dòng 3. Nhóm giữ khớp chính xác làm chỉ số chính vì nó không cần chọn tham số dung sai sau khi đã thấy dữ liệu. Kết quả $\pm1$ dòng cho biết reviewer thường được đưa tới đúng khối mã, nhưng không thay được phép đo thời gian định vị với người.
+
+\begin{table}[H]\centering\small
+\caption[Độ nhạy của chỉ số truy vết PR100 theo dung sai dòng]{Độ nhạy của chỉ số truy vết PR100 theo dung sai dòng. Ngoặc vuông: Wilson 95\%. Nguồn: \texttt{Experiments/stats/sensitivity.json}.}\label{tab:tolerance}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Quy tắc khớp & TP/dự đoán & Precision & TP/chuẩn & Recall\\\midrule
+Trùng chính xác dòng bắt đầu & 80/220 & 36,4\% [30,3; 42,9] & 80/160 & 50,0\% [42,3; 57,7]\\
+Dung sai $\pm1$ dòng & 179/220 & 81,4\% [75,7; 86,0] & 140/160 & 87,5\% [81,5; 91,8]\\
+Dung sai $\pm2$ dòng & 189/220 & 85,9\% [80,7; 89,9] & 160/160 & 100\% [97,7; 100]\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Một dự đoán được tính cho bao nhiêu dòng?}
+Hai cột dung sai phía trên cho phép dùng lại dòng gần nhất. Chẳng hạn PR-001 gợi ý dòng 4 và 6 trong tệp dịch vụ, cả hai cùng gần dòng chuẩn 5. Ngược lại, ở PR-008, hai dự đoán 5 và 7 đều gần dòng 6 trong ba dòng chuẩn 5, 6, 7. Do đó số dự đoán gần chuẩn và số dòng chuẩn có dự đoán gần không phải cùng một tử số.
+
+Nhóm kiểm tra thêm bằng cách ghép một-một trong từng PR, tiêu chí và tệp. Xếp hai danh sách dòng tăng dần, ghép hai dòng đầu nếu đủ gần, nếu không thì bỏ dòng nhỏ hơn. Mỗi dòng chỉ được dùng một lần. Khớp chính xác vẫn cho 80 cặp. Dung sai một dòng cho 120 cặp (precision 54,5\%, recall 75,0\%). Cả 100 PR đều có ít nhất một cặp, nhưng chỉ 60 PR phủ đủ dòng chuẩn. Dung sai hai dòng cho 130 cặp (59,1\% và 81,25\%). Kết quả hậu nghiệm trong \path{Experiments/pr100/matching.json} phân biệt gợi ý đúng vùng mã với cung cấp đủ bằng chứng riêng cho từng dòng.
+
+Các phân tích còn lại dùng quy tắc khớp chính xác. Con số khớp chính xác đo độ đúng của ứng viên theo trùng từ, chưa đo việc người rà soát dùng ứng viên để định vị nhanh hơn. Với RQ2, chế độ cục bộ chỉ có hai dấu hiệu: yêu cầu không truy vết được (ánh xạ thành thiếu bước) và hành vi không truy vết được (ánh xạ thành thừa bước). Proxy này cho 0 ca đúng, và năm loại còn lại nằm ngoài khả năng của nó. Kết quả cho thấy phát hiện sai lệch cần đường dùng mô hình, đánh giá ở mục~\ref{sec:llm}.
+
+Với RQ3, nhóm chọn 20 PR có tiêu chí ngưỡng số nguyên, gồm 10 biến thể lệch một đơn vị và 10 đối chứng, và nhập trực tiếp hợp đồng \texttt{\_\_return\_\_ == (quantity >= minimum)} cho verifier. CrossHair 0.0.113 tìm phản ví dụ ở cả 10 ca lỗi và trả trạng thái đã duyệt hết đường đi ở cả 10 đối chứng, trung vị 0,14 giây mỗi lượt. Ví dụ, ở PR-006 hàm trả \texttt{False} với \texttt{apply(1)} trong khi yêu cầu chấp nhận từ 1. Kết luận chỉ áp dụng cho đầu vào kiểu \texttt{int}, hợp đồng đã ghi và giới hạn 5 giây mỗi điều kiện. Phép đo này kiểm tra bộ kiểm chứng khi hợp đồng đã có, chưa kiểm tra việc sinh hoặc duyệt hợp đồng qua giao diện. Vế thứ hai của RQ3, chạy lại trên bản sửa, được đo ở §\ref{sec:repair}.
+
+\section{Kiểm tra API theo phiên bản}
+Bộ đo sinh mã lỗi tự động từ các chương trình mẫu đúng bằng các toán tử chung: thêm từ khóa lạ, thêm hoặc bớt đối số, thay hằng số, bỏ \texttt{with}. Toán tử được áp cho mọi lời gọi thư viện chuẩn, kể cả API không có trong cơ sở tri thức, nên recall phản ánh cả độ phủ. Nhãn đến từ việc chạy thật trên Python 3.10 đến 3.13. Bộ held-out được viết sau khi đã đóng băng cơ sở tri thức và verifier ở commit \texttt{fb687cc}, và chỉ chạy một lần.
+
+\begin{table}[H]\centering\small
+\caption{Kiểm tra API trên bộ held-out (568 cặp lỗi và phiên bản)}\label{tab:api}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cấu hình & Precision & Recall (tất cả) & Recall (API có trong KB) & Báo nhầm\\\midrule
+KB ban đầu (10 mục) & 100\% & 7,8\% (44/568) & 55,0\% (44/80) & 0\\
+KB 186 mục, bỏ thông tin phiên bản & 100\% & 54,2\% (308/568) & 73,3\% (308/420) & 0\\
+KB 186 mục đầy đủ & 100\% & 54,2\% (308/568) & 73,3\% (308/420) & 0\\\midrule
+Wilson 95\% (KB 186 mục) & [98,8; 100] & [50,1; 58,3] & [68,9; 77,3] & \\\bottomrule
+\end{tabular}
+\end{table}
+
+Mở rộng cơ sở tri thức là thay đổi có tác động lớn nhất: recall trên toàn bộ lỗi tăng từ 7,8\% lên 54,2\% mà không thêm báo nhầm nào (Bảng~\ref{tab:api}). Bộ held-out không có ca nào thuộc nhóm thay đổi API giữa các phiên bản, nên hai cấu hình 186 mục cho cùng kết quả. Tác dụng của thông tin phiên bản được đo trên 11 phép thay API của bộ dev. Ở đó cấu hình đầy đủ phát hiện 19/19 lỗi và 4/4 cảnh báo, còn khi bỏ thông tin phiên bản chỉ phát hiện 9/19 lỗi và 1/4 cảnh báo. Đây là thiết kế loại bỏ thành phần theo tinh thần mục V-F của bài gốc \cite[§V-F]{vlp}, nhưng đo độ phát hiện lỗi API chứ chưa đo ảnh hưởng tới pass@1. Trên phiên bản mã CodeTrust dùng cho kết quả lưu ban đầu, 93,9\% lời gọi thư viện chuẩn (772/822) có mục trong cơ sở tri thức. Khi chạy lại trên mã bàn giao, kết quả là 977/1042; số đếm của tập held-out cố định vẫn khớp. Phần lớn lỗi bị sót trên API có trong KB là truyền sai kiểu dữ liệu, loại lỗi mà KB hiện chưa lưu. Bảng~\ref{tab:api} chỉ tính nhãn lỗi. Với nhãn cảnh báo, cấu hình 186 mục có 20 TP, 4 FP và 2 FN trên held-out (precision 83,3\%, recall 90,9\%). Cả 4 FP thuộc toán tử bỏ \texttt{with}, mỗi phiên bản Python một ca. Trên seed sạch, số cảnh báo là 0.
+
+\paragraph{Độ phủ trên mã doanh nghiệp.}\label{sec:apicov} Recall ở trên đo trên chương trình mẫu viết quanh thư viện chuẩn, nên độ phủ cao hơn mã nghiệp vụ. Trên seed held-out, 51/68 lời gọi thư viện chuẩn (75,0\%, Wilson [63,6; 83,8]) có mục trong KB. Khi chạy bộ kiểm tra API trên 16 PR Python của BKplusSoft, chỉ 15 lời gọi được đối chiếu với KB. 5 lời gọi thư viện chuẩn không có mục, và 50 lời gọi không ánh xạ được về thư viện chuẩn vì thuộc FastAPI, psycopg hoặc mã trong kho. Không có vi phạm hoặc cảnh báo nào. Kết quả 0 ở đây vì thế phản ánh độ phủ thấp, không phải bằng chứng mã không dùng sai API.
+\paragraph{Kiểm tra bổ sung cho thư viện ngoài.}
+Nhóm trích chữ ký từ khai báo kiểu trong hai gói FastAPI 0.115.0 và psycopg 3.2.1 bằng AST, không thực thi mã trong gói. Công cụ riêng \path{Code/vendor_signatures.py} đối chiếu 12 mục theo giả định Python 3.12. Trong kiểm thử đơn vị, 12 lời gọi hợp lệ không sinh cảnh báo lỗi và 6 lời gọi sai bị đánh dấu đúng dòng. Đây là các ví dụ do nhóm viết để thử bộ gán đối số. Chưa đo độ phủ trên kho triển khai hoặc tác động tới 568 ca held-out. Các lời gọi động, kiểu dữ liệu và ràng buộc của máy chủ cơ sở dữ liệu vẫn cần kiểm tra riêng.
+
+\section{Bộ phát hiện sai lệch dùng LLM}\label{sec:llm}
+Để đo đường dùng mô hình cho RQ2, nhóm chạy bộ phát hiện trên 21 ca, gồm hai ca lỗi và một ca sạch cho mỗi loại sai lệch, với mô hình \texttt{z-ai/glm-5.3} qua API GreenNode (reasoning effort \textit{low}, nhiệt độ 0, embedding lexical cục bộ do endpoint không có mô hình embedding; chạy ngày 14/12/2026). Nhóm chạy hai cấu hình: pipeline VLP chung và pipeline có bốn add-on S05 (judge, decomposition, dedupe, trace). Mỗi phát hiện được so với loại trong oracle.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=14pt,width=0.8\textwidth,height=5.5cm,ymin=0,ymax=100,
+  symbolic x coords={Precision,Recall},xtick=data,ylabel={\%},
+  nodes near coords,nodes near coords style={font=\footnotesize},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=-1,draw=none,font=\small},enlarge x limits=0.5]
+\addplot[fill=gray!50,draw=gray] coordinates {(Precision,40.0) (Recall,71.4)};
+\addplot[fill=bk!70,draw=bk] coordinates {(Precision,52.2) (Recall,85.7)};
+\legend{{GLM 5.3 (TP 10, FP 15, FN 4)},{GLM 5.3 + add-on (TP 12, FP 11, FN 2)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Bộ phát hiện sai lệch dùng GLM 5.3 trên 21 ca, gộp bảy loại}\label{fig:llm}
+\end{figure}
+
+Pipeline chung đạt precision 40,0\% và recall 71,4\% (Hình~\ref{fig:llm}). Thêm add-on S05 tăng lên 52,2\% và 85,7\%: bớt 4 báo nhầm và thêm 2 ca phát hiện đúng. Khoảng Wilson 95\% của precision là [23,4; 59,3] và [33,0; 70,8]; của recall là [45,4; 88,3] và [60,1; 96,0]. Các khoảng chồng lấn nhiều, nên chưa đủ căn cứ nói add-on tốt hơn. Cả hai cấu hình đều bắt được 2/2 ca yêu cầu thiếu đặc tả và 2/2 ca sai giá trị toán hạng. Pipeline chung bỏ sót cả hai ca sai thao tác. Báo nhầm được tính vào loại mà mô hình dự đoán. Pipeline chung báo nhầm nhiều nhất ở loại yêu cầu thiếu đặc tả (5 FP), sau đó là thiếu bước và thừa bước (3 FP mỗi loại). Add-on bớt 2 báo nhầm thiếu đặc tả, 1 thiếu kiến thức miền và 1 sai luồng điều khiển; còn lại 3 FP ở mỗi loại thiếu bước, thừa bước và thiếu đặc tả. Embedding lexical yếu hơn embedding thần kinh trong bài báo VLP. Với 14 ca lỗi, chênh lệch một ca đã đổi recall khoảng 7 điểm phần trăm, nên kết quả chỉ đủ để chọn cấu hình cho đợt đo tiếp theo, chưa đủ để kết luận về hiệu năng. Đợt đo tiếp theo (§\ref{sec:s03x}, 63 ca) không lặp lại được lợi thế của add-on.
+
+Hình~\ref{fig:llm} đếm theo từng phát hiện mô hình trả về. Đơn vị này có thể khác đơn vị (ca, loại) của PR100, vì một mô hình có thể trả nhiều phát hiện cùng loại cho một ca. Bảng~\ref{tab:llmunits} báo cả hai cách đếm và thêm tỷ lệ ca sạch bị báo nhầm, chỉ số gần nhất với chi phí đọc của người rà soát.
+
+\begin{table}[H]\centering\small
+\caption[LLM-21 theo hai đơn vị đếm, GLM 5.3]{LLM-21 theo hai đơn vị đếm, GLM 5.3. Ngoặc vuông: Wilson 95\%. Nguồn: \texttt{Experiments/stats/sensitivity.json}.}\label{tab:llmunits}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cấu hình & TP/FP/FN theo phát hiện & TP/FP/FN theo (ca, loại) & Precision theo (ca, loại) & Ca sạch bị báo\\\midrule
+Pipeline chung & 10 / 15 / 4 & 10 / 15 / 4 & 40,0\% [23,4; 59,3] & 5/7\\
++ add-on S05 & 12 / 11 / 2 & 12 / 11 / 2 & 52,2\% [33,0; 70,8] & 2/7\\\bottomrule
+\end{tabular}
+\end{table}
+
+Với GLM 5.3, hai cách đếm cho cùng số vì không ca nào có hai phát hiện cùng loại. Chênh lệch rõ nhất nằm ở ca sạch: pipeline chung báo nhầm trên 5/7 ca sạch, bản có add-on chỉ trên 2/7 ca. Với bảy ca sạch, đây vẫn chỉ là quan sát mô tả.
+
+\section{Mở rộng S03x: 63 ca, oracle khóa trước khi chạy}\label{sec:s03x}
+Để giảm phụ thuộc vào 14 ca lỗi, nhóm viết thêm 42 ca theo cùng khuôn của LLM-21. Mỗi loại sai lệch có 4 ca lỗi và 2 ca sạch, đánh số \texttt{case\_22} đến \texttt{case\_63}. Corpus và oracle được khóa bằng SHA-256 lúc 14:26 ngày 14/12/2026, trước lượt chạy đầu (\path{Experiments/s03x/oracle_lock.json}). Bộ chạy từ chối chấm nếu mã băm thay đổi. Tổng cộng có 63 ca: 42 ca lỗi và 21 ca sạch. GLM 5.3 chạy ba cấu hình trên cả 63 ca: pipeline chung (judge VLP gốc hỏi đơn vị mã có \emph{hiện thực} yêu cầu không), add-on S05 đủ (judge chỉ hỏi đơn vị mã có \emph{nhắm tới} yêu cầu không, cộng phân rã, gộp trùng và truy vết), và add-on trừ judge. Hai cấu hình sau chỉ khác nhau ở judge, nên phép so giữa chúng tách được tác động của cách chấm judge. Cách chấm giữ nguyên như LLM-21. Bảng~\ref{tab:s03x} báo kết quả. Phép so cặp từng ca dùng kiểm định McNemar chính xác.
+
+\begin{table}[H]\centering\footnotesize
+\caption[S03x: 63 ca, ba cấu hình]{S03x: 63 ca, ba cấu hình. Precision và recall theo phát hiện, ngoặc vuông là Wilson 95\%. R 21 gốc và R 42 mới là recall trên hai phần của corpus. Nguồn: \path{Experiments/s03x/results.json}.}\label{tab:s03x}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\input{s03x_results.tex}}
+\end{table}
+
+Có bốn kết quả chính.
+\begin{enumerate}
+\item \textit{Lợi thế của add-on trên LLM-21 không lặp lại.} Chạy lại 21 ca gốc trong cùng lượt, pipeline chung đạt 12/11/2 (lượt sáng 14/12 là 10/15/4), còn add-on đủ đạt 11/14/3 (lượt trước là 12/11/2). Cùng cấu hình và cùng mô hình, hai lượt lệch nhau tới 2 TP và 4 FP. Chênh lệch giữa hai cấu hình ở §\ref{sec:llm} vì vậy nằm trong dao động giữa các lượt chạy.
+\item \textit{Trên 42 ca lỗi, không cấu hình nào phát hiện tốt hơn rõ rệt.} Add-on đủ so với pipeline chung: 1 ca chỉ add-on bắt được, 4 ca chỉ pipeline bắt được ($p=0{,}375$). Add-on đủ so với add-on trừ judge: 1 và 3 ca ($p=0{,}625$). Judge quan hệ của S05 không làm tăng phát hiện. Recall trên 42 ca mới (75,0\%, 75,0\%, 67,9\%) thấp hơn trên 21 ca gốc (85,7\%, 78,6\%, 78,6\%).
+\item \textit{Ca sạch.} Pipeline chung báo nhầm 8/21 ca sạch. Hai cấu hình add-on báo nhầm 4/21 và 5/21. Add-on đủ không báo nhầm ca sạch nào mà pipeline chung bỏ qua, và bỏ qua 3 ca mà pipeline chung báo nhầm ($p=0{,}25$). Hai lượt cho cùng chiều (5/7 xuống 2/7, rồi 8/21 xuống 5/21) nhưng chưa có ý nghĩa thống kê. Phần giảm này đến từ phân rã, gộp trùng và truy vết. Judge không đóng góp vì add-on trừ judge cho 4/21.
+\item \textit{Loại khó nhất là thiếu kiến thức miền.} Trên 6 ca lỗi loại này, các cấu hình chỉ bắt được 2, 2 và 1 ca. Báo nhầm tập trung ở loại thiếu bước (8, 14 và 7 FP theo thứ tự pipeline chung, add-on trừ judge, add-on đủ). Với add-on đủ, báo nhầm còn tập trung ở thừa bước và sai giá trị toán hạng (8 FP mỗi loại).
+\end{enumerate}
+\paragraph{Độ nhạy theo nhóm lỗi.}
+Đối chiếu theo mã ca trong ba cấu hình GLM cho thấy cả ba cùng phát hiện đúng loại ở 29/42 ca lỗi, cùng bỏ sót 7 ca và khác nhau ở 6 ca. Nếu gộp mọi cảnh báo thì phát hiện 35/42 ca, đổi lại 9/21 ca sạch bị báo. Khi bỏ lần lượt từng loại lỗi, cấu hình đầy đủ vẫn phát hiện ít hơn cấu hình chung 2 hoặc 3 ca trong 36 ca còn lại. Các tập con chồng lấn nhau. Đây là phân tích hậu nghiệm từ cùng lượt lưu, chưa đo biến thiên giữa các lần gọi (\path{Experiments/s03x/robustness.json}).
+
+Lượt DeepSeek V4.1 Flash qua OpenRouter không hoàn tất: tài khoản hết hạn mức, máy chủ trả HTTP 402. Pipeline chung chạy được 27/63 ca, hai cấu hình add-on chỉ 12 và 5 ca. Nhóm chỉ báo dòng pipeline chung như quan sát mô tả và chưa so sánh hai mô hình. Lệnh resume nằm trong \path{Experiments/s03x/README.md}. Kết luận cho RQ2: chưa có căn cứ bật judge quan hệ làm mặc định. Phân rã, gộp trùng và truy vết là ứng viên để giảm báo nhầm trên ca sạch, cần xác nhận bằng nhiều lượt chạy lặp lại.
+
+\section{Đánh giá khả thi kỹ thuật trên kho thử nghiệm của BKplusSoft}\label{sec:bkplus}
+Đợt BKPLUS-20261208-B chạy trên toàn bộ PR \#1 đến \#16 của hai kho API trong tổ chức GitHub của BKplusSoft, một kho Python và một kho TypeScript. Cả 32 PR do Codex sinh theo yêu cầu trong khoảng bảy phút, với tiêu chí dựng lại từ tên PR. Vì vậy đây là đánh giá khả thi kỹ thuật trên kho của doanh nghiệp, chưa phải thực nghiệm trên quy trình review đang vận hành. CodeTrust chế độ cục bộ phân tích được 32/32 PR, tạo 1.476 mệnh đề, 92 liên kết truy vết ứng viên và 117 câu hỏi cần xác nhận. Trung vị thời gian nhập và phân tích là 4,60 giây mỗi PR. Không có PR nào lỗi vận hành.
+
+Hai kho thử nghiệm do Technical Leader của BKplusSoft tạo và phụ trách, theo phần ghi tay ở trang 5 của phiếu ngày 15/12/2026. Việc dùng agent AI làm reviewer trên hai kho này được nêu trong chính phiếu đó (mục V.2) và công ty không ghi ý kiến phản đối. Phiếu không ghi thời điểm và hình thức đồng ý trước khi chạy. Ba agent được gọi là Agent-A, Agent-B và Agent-C*. Các nhãn này chỉ cấu hình, không chỉ vai trò của người trong quy trình. Mỗi agent nhận cùng tiêu chí, SHA và diff, khác nhau ở thông tin bổ sung. Agent-A chỉ có diff và tiêu chí. Agent-B thêm kết quả heuristic của CodeTrust. Agent-C* dùng đầu vào của Agent-B cùng ghi chú ngữ nghĩa do một agent độc lập viết. Hai agent làm oracle đọc độc lập toàn bộ mã tại mỗi head SHA, đồng thuận ban đầu 26/32 (Cohen's $\kappa=0{,}35$). Sáu bất đồng gồm bốn ca agent thứ nhất kết luận không đạt còn agent thứ hai kết luận đạt, và hai ca thiếu bằng chứng so với đạt. Như vậy cả bốn nhãn không đạt sau phân xử đều đến từ một agent, và hệ số đồng thuận sau hiệu chỉnh theo ngẫu nhiên là 0,35. Sau phân xử còn 28 tiêu chí chấm được, gồm 24 đạt và 4 không đạt.
+
+\begin{table}[H]\centering\small
+\caption{Agent reviewer trên 28 tiêu chí đã chấm tại BKplusSoft. Mẫu số nhỏ nên báo số đếm trước, tỷ lệ sau.}\label{tab:pilot}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cấu hình & TP/FP/FN (tiêu chí đạt) & Precision & Recall & Trùng dòng oracle\\\midrule
+Agent-A: diff + tiêu chí & 3 / 0 / 21 & 3/3 & 3/24 (12,5\%) & 15/28\\
+Agent-B: + heuristic CodeTrust & 3 / 0 / 21 & 3/3 & 3/24 (12,5\%) & 17/28\\
+Agent-C*: + ghi chú ngữ nghĩa & 7 / 0 / 17 & 7/7 & 7/24 (29,2\%) & 15/28\\
+\multicolumn{5}{@{}l}{\footnotesize Wilson 95\% của recall: Agent-A và Agent-B [4,3; 31,0], Agent-C* [14,9; 49,2]}\\\midrule
+Phát hiện tiêu chí không đạt (cả ba) & 0 / 0 / 4 & -- & 0/4 & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+Trên tập oracle đã khóa, các nhánh Agent-A, Agent-B và Agent-C* không có dương tính giả trong lần lượt 3, 3 và 7 kết luận đạt. Cả ba đều thận trọng: phần lớn tiêu chí đạt bị đánh là thiếu bằng chứng và được tính vào FN (Bảng~\ref{tab:pilot}). Agent-B có 17/28 lượt trùng dòng oracle, so với 15/28 ở Agent-A. Hai nhánh cùng xác nhận đúng 3/24 tiêu chí đạt. Ghi chú ngữ nghĩa nâng số tiêu chí đạt được xác nhận từ 3 lên 7. So theo cặp trên 24 tiêu chí oracle đạt, Agent-A và Agent-B xác nhận đúng cùng ba ca. Agent-C* giữ ba ca đó và xác nhận thêm bốn ca. Trong 17 ca còn lại, cả Agent-A và Agent-C* đều chưa xác nhận đúng. Bảng ghép cặp giúp xác định chênh lệch đến từ ca nào; phép đo mô tả cấu hình quan sát được vì agent và thông tin đầu vào thay đổi cùng lúc. Bốn tiêu chí không đạt ở P11, P12, T11 và T12 cùng xuất phát từ một điểm thiết kế: điều kiện chỉ superuser mới được thao tác chưa được bảo đảm ở mọi trạng thái mà schema cho phép. Cả ba cấu hình đều bỏ sót nhóm này. Vì bốn tiêu chí chỉ là một vấn đề, recall 0/4 không đủ để ước lượng khả năng phát hiện nói chung. Các agent cùng họ mô hình và mỗi cấu hình chỉ có một agent ra quyết định, nên chưa thể quy chênh lệch giữa ba agent hoàn toàn cho thông tin bổ sung. Agent-C* được chọn làm nhánh chính sau một lượt chạy thăm dò, nên kết quả của nó cần được xác nhận lại ở lượt đo mới.
+
+\section{Sàng lọc và đối chiếu bằng chứng sau sàng lọc}\label{sec:followup}
+Nhóm ghi nhận quy tắc sàng lọc dùng trong hai kho thử nghiệm. Hồ sơ hiện có chưa đủ để xác định kênh và phạm vi người phụ trách phê duyệt việc dùng agent reviewer. Một tiêu chí được ghi nhận có bằng chứng khi cả Agent-A, Agent-B và Agent-C* cùng kết luận đạt. Kết luận không đạt dẫn tới yêu cầu làm rõ và cung cấp bằng chứng sửa. Các trường hợp thiếu dữ liệu, bất đồng hoặc lỗi thực thi được chuyển sang bước bổ sung mã tại head SHA hoặc ca kiểm thử. Quyền review và merge tiếp tục theo chính sách kho.
+
+Áp dụng quy tắc trên đầu ra đã lưu, 3/32 tiêu chí có bằng chứng và 29/32 PR cần xem tiếp. Cả bốn tiêu chí không đạt theo oracle nằm trong nhóm cần xem tiếp. Tỷ lệ phát hiện tiêu chí không đạt của từng cấu hình vẫn là 0/4.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Kết quả sau sàng lọc trên hai kho thử nghiệm}\label{tab:followup}
+\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}p{0.19\textwidth}X@{}}\toprule
+Phép đo & Kết quả & Đơn vị và cách đọc\\\midrule
+Xác minh bằng chứng đã lưu & 50,8 ms trung vị, 59,6 ms P75 & 25 ca có oracle đã phân xử. Script kiểm tra vị trí dòng tại đúng head SHA.\\
+Độ phủ oracle trên PR được chuyển tiếp & 25/29 & Số PR chuyển tiếp mà oracle đã có nhãn (21 đạt, 4 không đạt); 4 PR oracle còn để mở. Đây không phải số đo của CodeTrust hay của quy trình.\\
+Trạng thái snapshot GitHub & 32 mở, 0 review, 0 merge (snapshot bàn giao); sau đợt nộp 08/12: 32 mở, 33 review COMMENT (rà soát 10/12), 0 merge & Đối chiếu đủ 32 head SHA giữa lượt pilot và snapshot; review nộp qua API: 29 review ghi trong \texttt{review-submit.json}, 4 review nộp bổ sung (P04, P07, T07 và review thứ hai của P11) ghi trong \texttt{decision-log.csv}.\\
+Thời gian xử lý vận hành & NA & Chưa có cặp mốc yêu cầu bổ sung và quyết định cuối.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:followup} đo khả năng dùng lại bằng chứng đã lưu. Dòng độ phủ oracle chỉ cho biết bao nhiêu PR chuyển tiếp đã có nhãn đối chiếu. Nó không đo việc tác giả bổ sung bằng chứng hay reviewer ra quyết định, nên không được dùng làm chỉ số hiệu quả. Hồ sơ chưa ghi nhận tỷ lệ tác giả gửi đủ bằng chứng mới sau yêu cầu. Dữ liệu từng PR, hai snapshot và script đo nằm trong \path{Industrial_Evaluation/operation-evidence/}. Đợt 08/12/2026, kết quả sàng lọc được nộp lên GitHub dưới dạng review COMMENT trên cả 32 PR (33 review, rà soát và tổng hợp báo cáo ngày 10/12/2026, mã nguồn \texttt{submit\_reviews.py}, kết quả gọi API trong \texttt{review-submit.json}). Vì tài khoản đo là tác giả PR, GitHub chỉ cho phép COMMENT, không cho APPROVE hoặc REQUEST\_CHANGES; các kết luận chặn của bốn ca không đạt được ghi trong nội dung review. Chuỗi quyết định từng PR — head SHA, nhãn oracle đã khóa, quyết định sàng lọc, số mili giây xác minh và mã review trên GitHub — được liệt kê trong \texttt{decision-log.csv} (32 dòng) cùng thư mục, để mỗi quyết định truy về đúng commit và đúng sự kiện. Bảng này được đối soát trực tiếp với API GitHub sau đợt nộp: cả 32 PR đều có review (tổng 33, gồm hai lượt trên P11 do thử lại), kèm \texttt{submitted\_at} gốc của từng review (08/12/2026) và thời điểm tạo PR; ba PR từng thiếu mã review trong bản ghi nộp lần đầu (P04, P07, T07) đã được bổ sung ID từ GitHub.
+
+\section{Log nghiệm thu đầu-cuối qua API}\label{sec:acceptlog}
+Kịch bản \path{Experiments/acceptance/run_acceptance.py} tự khởi động server cục bộ rồi đi qua API theo đúng thứ tự giao diện: nhập PR, phân tích, xác nhận từng mệnh đề, viết hợp đồng, phê duyệt và chạy kiểm tra, kèm mã HTTP và thời gian từng bước. Ở mẫu \texttt{clamp.py}, hợp đồng \texttt{pre: hi >= 0} và \texttt{post: \_\_return\_\_ <= hi} cho \textit{phản ví dụ} sau 155,3 ms, đúng như dự kiến vì hàm không chặn cận trên. GLM 5.3 đề xuất bản sửa (1,4 giây). Sau khi áp dụng tạo phiên con và xác nhận lại mệnh đề, cùng hợp đồng trả \textit{đã duyệt mọi đường đi} (\texttt{confirmed\_all\_paths}, 164,2 ms). Lượt chạy ngày 10/12 dùng hợp đồng thiếu \texttt{hi >= 0}, nên HTTP trả phản ví dụ cả trước và sau khi sửa (159,6 và 352,9 ms); phản ví dụ ở bản sửa có $hi$ âm, nằm ngoài miền yêu cầu gốc. Vì vậy cần kiểm tra lại miền đầu vào trước khi đánh giá bản sửa.
+
+\paragraph{Thử nghiệm đối chứng hợp đồng.} Nhóm giữ nguyên hai snapshot, thay đổi tiền điều kiện và hậu điều kiện độc lập. Mỗi ô là một lần chạy CrossHair 0.0.113 trên số nguyên, giới hạn 5 giây mỗi điều kiện và 60 giây toàn tiến trình. Ký hiệu $r$ là kết quả hàm. Các cặp trong bảng là đầu vào phản ví dụ $(x,hi)$. Dấu đạt biểu thị \texttt{confirmed\_all\_paths} trong mô hình đã cấu hình.
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Miền & Hậu điều kiện & Bản đầu & Bản sửa \\ \midrule
+Mọi số nguyên & $r\le hi$ & $(-1,-1)$ & $(-1,-1)$ \\
+Mọi số nguyên & $0\le r\le hi$ & $(-1,-1)$ & $(-1,-1)$ \\
+$hi\ge0$ & $r\le hi$ & $(1,0)$ & đạt \\
+$hi\ge0$ & $0\le r\le hi$ & $(1,0)$ & đạt \\ \bottomrule
+\end{tabular}\end{center}
+
+Với $hi=-1$, khoảng $[0,hi]$ rỗng. Khi áp dụng giả định gốc, bản đầu vẫn sai tại $(1,0)$ và bản sửa thỏa cả hai hậu điều kiện đã thử. Tám lượt này khảo sát một hàm duy nhất. Khi review, người duyệt cần kiểm tra tiền điều kiện theo ticket trước khi dùng phản ví dụ để yêu cầu sửa.
+
+\paragraph{Đối chứng âm về độ mạnh đặc tả.} Bốn lượt bổ sung giữ $hi\ge0$ và so sánh bản sửa với biến thể luôn trả 0. Cả hai đều đạt kiểm tra khoảng giá trị. Khi yêu cầu giữ nguyên $x$ trong khoảng và trả đúng biên gần nhất khi vượt khoảng, CrossHair bác bỏ biến thể tại $(1,1)$ vì trả 0 thay vì 1. Bản sửa đạt cả hai phép kiểm. Do đó người duyệt cần kiểm tra cả miền đầu vào lẫn khả năng loại một triển khai sai đã biết.
+
+\paragraph{Nghiệm thu trình duyệt.} Chrome chạy qua API thật với đề xuất sửa cố định, CrossHair thật và hợp đồng đầy đủ về khoảng giá trị. Kịch bản kiểm tra từ chối, xem diff, áp dụng, xác nhận lại, điều hướng cha--con và xuất JSON. Không ghi nhận lỗi JavaScript hay tràn ngang tại 1440, 768 và 390 px. Hai mã băm snapshot khớp phép đối chứng. Xem \path{Experiments/acceptance/browser/evidence.json} và \path{Experiments/acceptance/clamp-contracts.json}. Kịch bản này đo luồng thao tác, chất lượng sinh bản sửa của mô hình cần phép đo riêng.
+
+\paragraph{Giới hạn trên kho pilot.} Trên PR \#11 của kho Python BKplusSoft (P11, nhập từ GitHub, 64 mệnh đề), luồng hoàn tất nhưng kiểm tra trả trạng thái \textit{lỗi môi trường} (\path{dependency_error}): hàm \texttt{name()} phụ thuộc \texttt{core} và \path{endpoints.user_crud} không nằm trong snapshot hai tệp, nên CrossHair kết thúc bất thường. Kết quả này minh họa việc tách trạng thái lỗi môi trường khỏi kết quả kiểm chứng thực sự (\textit{phản ví dụ}/\textit{đã duyệt}) và khỏi \textit{hết thời gian}. Kịch bản thứ ba trên PR \#11 của kho TypeScript (T11) cho thấy ranh giới hiện hành: nhập và phân tích chạy được, còn bước gắn hợp đồng bị từ chối (\texttt{unsupported}) vì kiểm chứng CrossHair chỉ hỗ trợ Python. Các thời lượng trên đo toàn bộ lời gọi HTTP chạy kiểm tra. Ca hồi quy \texttt{wall=0} buộc worker hết thời gian để kiểm tra riêng nhánh \texttt{timeout}. P08 ở phép dựng có stub hết thời gian ở cả giới hạn 10 và 60 giây khi chạy lại bằng \path{Experiments/bkplus_crosshair/recheck_v2.py}; bộ chạy cũ ghi \texttt{no\_counterexample} sau 10,22 giây vì gộp hết thời gian vào nhóm này. Bảng phân loại 7 trạng thái chuẩn hóa (6 trạng thái thô của verifier, trong đó \texttt{error} được tách thành \texttt{dependency\_error} và \texttt{output\_error}) và log đầy đủ nằm trong \texttt{Experiments/acceptance/}.
+
+\section{Panel agent 48 phiên trên 12 PR pilot}\label{sec:agentpanel}
+Để thử quy trình đối chứng theo phiên với nhiều reviewer, nhóm chạy 48 phiên review bằng panel agent trên 12 PR chọn từ đợt pilot (gồm cả 4 ca oracle không đạt và 2 ca oracle còn mở). Phân công do \path{Experiments/prepare_human_pilot.py} sinh: bốn bí danh R1--R4, mỗi PR có hai phiên A (chỉ diff và tiêu chí) và hai phiên B (thêm câu hỏi review và liên kết truy vết của CodeTrust). Mỗi phiên là một lượt gọi độc lập tới \texttt{z-ai/glm-5.3} qua API GreenNode (reasoning effort \textit{low}, nhiệt độ 0,2, đầu ra JSON), với bốn persona được nhắc trong prompt (thận trọng, nhanh, theo góc quyền hạn, bám nghĩa đen tiêu chí). Kết quả ở đây là panel agent, không phải reviewer người; thiết kế, phiên và số liệu nằm trong \texttt{Experiments/agent\_panel/}.
+
+48/48 phiên hoàn tất, không lỗi, trung vị 1,42 giây mỗi phiên. Phân bố kết luận: 29 đạt, 19 thiếu bằng chứng và 0 không đạt. Trên các PR có oracle đã khóa (10 PR, 20 lượt mỗi chế độ), chế độ A xác nhận đúng 7/12 lượt oracle đạt (recall 58,3\%) với 6 lượt kết luận đạt trên tiêu chí không đạt (precision xác nhận 7/13 $\approx$ 53,8\%). Chế độ B xác nhận đúng 8/12 (66,7\%) nhưng có 8 lượt kết luận nhầm là đạt (precision 8/16 = 50,0\%). Không phiên nào kết luận không đạt, nên tỷ lệ phát hiện lỗi là 0/8 mỗi chế độ: 14/16 lượt trên bốn PR lỗi kết luận đạt, 2 lượt còn lại (P11, T11 ở chế độ A) kết luận thiếu bằng chứng.
+
+Theo từng PR, 7/12 PR có bốn phiên đồng thuận tuyệt đối (P02, P04, P07, P12, T02, T03, T12). Trong đó P12 và T12 là ca oracle không đạt mà cả bốn phiên đều kết luận nhầm là đạt, còn T03 là ca đạt mà cả bốn phiên đều cho là thiếu bằng chứng. Đồng thuận cặp reviewer cùng PR và cùng chế độ: R1--R2 đạt 7/12 cặp phiên (1/6 chế độ A, 6/6 chế độ B) và R3--R4 đạt 12/12. Phân tích độ nhạy leave-one-out (\texttt{--rescore}) cho thấy bỏ bất kỳ reviewer nào thì số lượt kết luận nhầm là đạt trên 12 lượt không đạt còn lại vẫn là 10--12. Cả bốn ca oracle không đạt đều thuộc họ \texttt{rbac\_superuser} (P11, P12, T11, T12), nên khi loại họ này thì mẫu không còn ca không đạt và $fp=0$ theo cấu tạo; phép thử này không tách được điểm mù superuser khỏi các họ lỗi khác. Ba quan sát đáng chú ý. Thứ nhất, panel agent tái hiện điểm mù của đợt A/B/C*: hầu hết phiên đọc diff khai báo \texttt{scope="superuser"} là đủ, trong khi điều kiện vi phạm nằm ở trạng thái CSDL mà diff không thể hiện. Thứ hai, bằng chứng heuristic ở chế độ B tăng cả xác nhận đúng (+1) lẫn xác nhận nhầm (+2) so với A, nên chưa thấy lợi ích ròng trong mẫu này. Thứ ba, so với các agent thận trọng của đợt pilot (phần lớn ``thiếu bằng chứng''), panel GLM 5.3 thiên về xác nhận vượt mức: 14 dương tính giả trên tiêu chí không đạt. Điều này minh họa rủi ro khi chỉ có một mô hình ra quyết định, và củng cố vai trò của đối chiếu bằng chứng ở head SHA hoặc kiểm chứng như §\ref{sec:bkcrosshair}.
+
+\paragraph{Đối chiếu theo PR.} Phân tích bổ sung sau khi có kết quả, dùng \path{Experiments/audit_tt6.py}. Mỗi PR có hai lượt A và hai lượt B tại cùng head SHA. Chấm 1 khi kết luận trùng nhãn, 0 khi sai hoặc thiếu bằng chứng. Loại P02 và T02 còn chờ oracle. Trên 10 PR còn lại, nhánh A đúng 7/20 lượt và nhánh B đúng 8/20. P13 và T05 tăng từ 1/2 lên 2/2, P03 giảm từ 1/2 xuống 0/2, bảy PR giữ nguyên số lượt đúng. Chênh lệch trung bình B trừ A là $+5$ điểm phần trăm. Bỏ lần lượt một PR cho khoảng từ $0$ đến $+11{,}11$ điểm phần trăm. Đây là độ nhạy theo mẫu. Hai nhánh cùng bỏ sót toàn bộ bốn PR lỗi, nên chênh lệch nhỏ này chưa cho thấy chế độ B tốt hơn.
+
+Giới hạn: một mô hình cho cả bốn persona nên khác biệt R1--R4 phản ánh prompt chứ không phải mô hình khác nhau; hai ca oracle còn mở (P02, T02) không đưa vào mẫu số; kết quả không suy rộng sang reviewer người.
+
+\section{Kiểm chứng hợp đồng trên mã PR của BKplusSoft}\label{sec:bkcrosshair}
+Để kiểm tra RQ3 trên mã của doanh nghiệp thay vì tập tổng hợp, nhóm dựng lại mã Python tại head SHA từ snapshot CodeTrust đã lưu. Tệp \texttt{core.py} lấy từ P02; danh sách diff của P03--P16 không chạm tệp này, nên đây cũng là nội dung tại các head sau. Thư viện \texttt{psycopg} và \texttt{fastapi} được thay bằng stub, CSDL được giả lập ở mức lời gọi \texttt{execute}, và hàm \texttt{principal} trả về một người dùng có cờ superuser và danh sách quyền là biến ký hiệu. Nhóm đọc 16 tiêu chí Python và chọn được 4 tiêu chí có quyết định nằm trong mã ứng dụng để hình thức hóa (P04, P08, P11, P12). 12 tiêu chí còn lại phụ thuộc hành vi của CSDL như migration, thu hồi session hay ràng buộc duy nhất, nên cần kiểm thử tích hợp thay vì thực thi ký hiệu. Script và kết quả nằm trong \texttt{Experiments/bkplus\_crosshair/}.
+
+\begin{table}[H]\centering\small
+\caption[CrossHair trên tiêu chí của PR Python BKplusSoft tại head SHA]{CrossHair trên tiêu chí của PR Python BKplusSoft tại head SHA, hai giới hạn thời gian mỗi điều kiện. Nguồn: \texttt{Experiments/bkplus\_crosshair/results\_v2.json}.}\label{tab:bkcrosshair}
+\begin{tabularx}{\textwidth}{@{}llXlrr@{}}\toprule
+PR & Hàm & Hậu điều kiện & Kết quả & 10 s & 60 s\\\midrule
+P11 & tạo role & được phép $\Rightarrow$ superuser & phản ví dụ & 0,35 & 0,34\\
+P11 & xóa role & được phép $\Rightarrow$ superuser & phản ví dụ & 0,36 & 0,37\\
+P12 & tạo permission & được phép $\Rightarrow$ superuser & phản ví dụ & 0,34 & 0,35\\
+P08 & xóa user & được phép $\Rightarrow$ superuser hoặc có \texttt{users.delete} & hết thời gian, chưa kết luận & 10,25 & 60,24\\
+P04 & đăng nhập & trả token $\Leftrightarrow$ active, không ban, mật khẩu đúng & duyệt hết đường đi & 0,28 & 0,28\\\bottomrule
+\end{tabularx}
+\end{table}
+
+CrossHair tìm cùng một phản ví dụ \texttt{(superuser=False, grants=['superuser'])} cho cả ba hàm của P11 và P12. Nguyên nhân nằm ở \texttt{core.route}, nơi \texttt{scope="superuser"} được xử lý như tên một permission thông thường. Nếu CSDL chứa một permission mang tên \texttt{superuser} được gán cho người dùng thường, người đó sẽ tạo hoặc xóa được role và permission. Schema không cấm tên này. Tuy nhiên, API công khai chỉ ghi tên permission qua \texttt{permissions\_crud.name()}, và hàm này chỉ nhận tên dạng \texttt{tài\_nguyên.hành\_động} theo biểu thức \verb|[a-z][a-z0-9_]{0,31}\.[a-z][a-z0-9_]{0,31}|. Chuỗi \texttt{superuser} không khớp biểu thức đó, và nhóm không tìm thấy đường ghi nào khác trong mã Python. Hợp đồng \texttt{p12\_\allowbreak public\_\allowbreak name\_\allowbreak cannot\_\allowbreak be\_\allowbreak superuser}, phát biểu cùng tính chất trên đường gọi đầy đủ, hết thời gian ở cả 10 và 60 giây. Vì vậy phát hiện ở P11 và P12 là một điểm yếu phòng thủ nhiều lớp phụ thuộc dữ liệu: kiểm tra quyền dựa vào việc không ai tạo được permission trùng tên, thay vì tự bảo đảm. Đây chưa phải lỗ hổng đã khai thác được qua API. Nó vẫn khớp với nhãn không đạt của oracle, vì tiêu chí yêu cầu chỉ superuser mới được thao tác ở mọi trạng thái schema cho phép.
+
+Ở P04, oracle kết luận đạt và CrossHair duyệt hết đường đi trong giới hạn. Ở P08, oracle cũng kết luận đạt, nhưng CrossHair hết thời gian ở cả 10 và 60 giây mà không trả kết luận. Bản trước của báo cáo ghi P08 là ``không có phản ví dụ''. Cách ghi đó sai, vì bộ chạy cũ gộp trạng thái hết thời gian vào nhóm không phản ví dụ. Script \texttt{recheck\_v2.py} dùng cờ \texttt{--report\_all} để tách hai trạng thái. Như vậy CrossHair bổ sung bằng chứng chạy được cho hai nhãn không đạt và một nhãn đạt, thứ mà cả ba cấu hình agent reviewer ở Bảng~\ref{tab:pilot} đều thiếu.
+
+Phép đo có ba giới hạn. Thứ nhất, hợp đồng được viết sau khi đã biết kết luận của oracle, nên đây là xác nhận lại một lỗi đã biết, chưa phải phép phát hiện mù. Thứ hai, CSDL và xác thực là stub, nên kết luận chỉ áp dụng cho logic phân quyền trong mã ứng dụng. Thứ ba, T11 và T12 là mã TypeScript, nằm ngoài phạm vi CrossHair. Lượt đo tiếp theo cần người viết hợp đồng không biết kết quả oracle.
+
+\section{Tái kiểm trên bản sửa}\label{sec:repair}
+Vế thứ hai của RQ3 hỏi kết quả kiểm chứng có tái lập được trên bản sửa không. Nhóm đo vế này theo hai cách (Bảng~\ref{tab:repair}).
+
+Trên PR100, script \path{Experiments/rq3_repair/run_repair_recheck.py} gọi đúng các hàm của \texttt{server.py} mà giao diện dùng. Với mỗi ca trong 10 ca lệch ngưỡng, script tạo phiên cha, xác nhận mệnh đề trả về, thêm hợp đồng \texttt{\_\_return\_\_ == (quantity >= minimum)} và chạy CrossHair để có phản ví dụ. Sau đó script sinh hai bản sửa theo quy tắc cố định: bản đúng dùng \texttt{>=}, bản sai dùng \texttt{>}. Bộ sinh bản sửa dùng LLM được thay bằng quy tắc này để phép đo không phụ thuộc mô hình. Mỗi bản sửa được áp dụng với mã băm snapshot cha, tạo phiên con. Trong phiên con, script thử thêm hợp đồng nới lỏng \texttt{True} cho cùng mục tiêu kiểm chứng, rồi thêm lại đúng hợp đồng cũ và chạy lại.
+
+Trên mã BKplusSoft, nhóm sửa \texttt{core.route} để \texttt{scope="superuser"} chỉ dựa vào cờ superuser của người dùng, rồi chạy lại cùng năm hợp đồng ở Bảng~\ref{tab:bkcrosshair}. Lượt này chạy bằng harness của §\ref{sec:bkcrosshair}, chưa đi qua phiên con của CodeTrust.
+
+\begin{table}[H]\centering\small
+\caption[Trạng thái CrossHair trước và sau bản sửa]{Trạng thái CrossHair trước và sau bản sửa, cùng hợp đồng. Nguồn: \texttt{Experiments/rq3\_repair/results.json}, \texttt{Experiments/bkplus\_crosshair/results\_v2.json}.}\label{tab:repair}
+\begin{tabularx}{\textwidth}{@{}lXrll@{}}\toprule
+Tập & Bản sửa & Lượt & Trước & Sau\\\midrule
+PR100 & Đúng (\texttt{>=}) & 10 & phản ví dụ & duyệt hết đường đi (10/10)\\
+PR100 & Sai (\texttt{>}) & 10 & phản ví dụ & phản ví dụ (10/10)\\
+BKplus P11, P12 & Sửa \texttt{core.route} & 3 & phản ví dụ & duyệt hết đường đi (3/3)\\
+BKplus P04 & Sửa \texttt{core.route} & 1 & duyệt hết đường đi & duyệt hết đường đi\\
+BKplus P08 & Sửa \texttt{core.route} & 1 & hết thời gian & hết thời gian\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Trên PR100, cả 20 phiên con trỏ đúng về phiên cha và dùng đúng hợp đồng cũ. Máy chủ từ chối cả 20 lần thêm hợp đồng nới lỏng, nên phản ví dụ không thể biến mất chỉ vì đổi hợp đồng. Trung vị thời gian chạy lại là 0,15 giây. Ở PR-006, bản sửa đúng \texttt{return quantity >= 1} cho trạng thái đã duyệt hết đường đi, còn bản sửa sai vẫn trả phản ví dụ \texttt{apply(1)}. Trên BKplusSoft, sửa một chỗ ở \texttt{core.route} làm cả ba phản ví dụ biến mất mà không đổi kết quả của P04 và P08.
+
+Phép đo có hai giới hạn. Bản sửa do quy tắc viết, nên nó chỉ kiểm tra cơ chế phiên con và chạy lại, chưa đo chất lượng bản sửa do LLM hay người đề xuất. Trạng thái duyệt hết đường đi chỉ có nghĩa trong phạm vi hợp đồng, kiểu \texttt{int} và giới hạn thời gian đã đặt.
+
+\section{Đối chiếu với kết quả công bố của VLP}
+Bài gốc báo cáo pass@1, tức tỷ lệ bài mà một bản triển khai sinh ra vượt qua toàn bộ kiểm thử và bộ kiểm tra thuộc tính của benchmark, trên BCB-All, BCB-Hard và QCE-Full với hai mô hình \cite[§V-B, Hình 4]{vlp}. Bảng~\ref{tab:vlp} trích các mốc đó.
+
+\begin{table}[H]\centering\small
+\caption{Pass@1 công bố của VLP \cite[Hình 4, §V-F]{vlp}. Các số 47,3\% và 30,4\% chỉ đọc được từ Hình 4. CodeTrust chưa được đo trên các tập này.}\label{tab:vlp}
+\begin{tabular}{@{}llrr@{}}\toprule
+Mô hình & Tập bài & VLP & Đối chứng được nêu\\\midrule
+GPT-5.4 & BCB-All & 93,5\% & --\\
+GPT-5.4 & BCB-Hard & 91,9\% & PInG 47,3\%\\
+GPT-5.4 & QCE-Full & 92,1\% & --\\
+DeepSeek V4 Flash & BCB-Hard & 66,2\% & Default Code 30,4\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+Các con số này không so trực tiếp được với kết quả ở trên. Pass@1 đo chất lượng mã cuối khi một người dùng mô phỏng tương tác với quá trình sinh mã. Các phép đo của CodeTrust đo mức hỗ trợ khi một PR đã tồn tại. Nghiên cứu người dùng của bài gốc gồm 10 người (2 chạy thử, 8 chính thức) trên 6 bài BCB và 2 bài QCE. Ở Hình 5, VLP được chấm 4,6/5 về hỗ trợ phát hiện lỗi, cao nhất trong bốn phương pháp, và 4,1/5 về giúp hiểu mã, thấp hơn PInG (4,2). Ở thang ít tốn công (điểm cao là tốt), VLP được 2,4/5, cao hơn PInG (1,7) và TiCoder (2,1) nhưng thấp hơn ClarifyGPT (2,7) \cite[Hình 5, §V-D]{vlp}. Về chi phí, để tiến gần GPT-5.4 trên QCE, DeepSeek V4 Flash kết hợp VLP dùng nhiều hơn 7,66 lần token nhưng hiệu quả chi phí vẫn cao hơn 2,33 đến 6,99 lần \cite[§V-E, Bảng III, Hình 5–6]{vlp}. Cũng ở nghiên cứu người dùng, VLP làm người dùng chậm hơn rõ rệt ở tác vụ ngắn, nhất là với GPT vì mô hình hỏi nhiều câu hơn. Với các tác vụ dài hơn, VLP gần nằm trên biên Pareto giữa tỷ lệ đạt và thời gian phản hồi của người dùng \cite[§V-E]{vlp}. Với PR trung vị 23 dòng thay đổi như 32 PR mẫu của BKplusSoft, CodeTrust nên chỉ bật câu hỏi và kiểm chứng khi PR chạm tiêu chí có rủi ro (phân quyền, ngưỡng, tiền), thay vì chạy cho mọi PR. Muốn đặt CodeTrust vào cùng bảng, cần đóng gói mỗi bài benchmark thành một PR chuẩn hóa, giữ nguyên tập bài, mô hình, ngân sách tương tác và bộ chấm ẩn, rồi báo số bài đạt theo cặp và khoảng tin cậy cho chênh lệch. Nhóm chưa thực hiện bước này.
+
+\section{Giao thức và khung đo cho pilot với reviewer là người}\label{sec:protocol}
+Theo hướng nghiên cứu thiết kế, prototype cần được đánh giá theo vấn đề quan sát trong quy trình thực tế. Truy vết theo SHA hướng đến giảm thời gian định vị với độ đúng được duy trì. Câu hỏi xác nhận hướng đến tăng phát hiện tiêu chí không đạt ở mức báo nhầm chấp nhận được. Verifier hướng đến bổ sung bằng chứng trên tiêu chí có hợp đồng được duyệt. Mỗi giả thuyết có thể được kiểm tra bằng so sánh quy trình hiện hành với quy trình có CodeTrust. Nhóm đã khóa thiết kế và ngưỡng ngày 14/12/2026. BKplusSoft ghi ý kiến thuận tại E1--E5 ngày 15/12/2026. Hồ sơ chấm của đợt 48 phiên được mô tả ở §\ref{sec:humanpilot}. Giao thức, phiếu khảo sát và biểu mẫu dữ liệu gốc nằm trong thư mục \texttt{docs/}. Đối với agent reviewer, giao thức nối các sự kiện theo PR, tiêu chí và head SHA. Hai khoảng thời gian chính là từ yêu cầu đến khi nhận đủ bằng chứng mới và từ yêu cầu đến quyết định. Tỷ lệ hoàn tất là số yêu cầu có bằng chứng mới hợp lệ chia cho số yêu cầu đã gửi trong cùng cửa sổ quan sát. Ca chờ được báo riêng tại ngày chốt. Mẫu CSV và quy tắc đối chứng nằm ở \path{docs/analysis_plan.md}. Bảng~\ref{tab:deploymetrics} gom các chỉ số này thành khung đo hiệu quả triển khai. Mục E4 ghi ý kiến thuận với các ngưỡng chính.
+
+\begin{table}[H]\centering\small
+\caption{Khung đo đề xuất, với các ngưỡng chính được góp ý tại E4}\label{tab:deploymetrics}
+\begin{tabularx}{\textwidth}{@{}p{0.2\textwidth}XXll@{}}\toprule
+Chỉ số & Công thức & Nguồn dữ liệu & Tần suất & Ngưỡng đề xuất\\\midrule
+Thời gian tới vị trí đúng & Trung vị giây từ mở phiên tới lần đầu chọn dòng đúng & Log phiên CodeTrust & mỗi phiên & giảm $\ge$20\%\\
+Recall tiêu chí không đạt & Không đạt phát hiện / không đạt theo oracle người & Biểu mẫu kết luận, oracle 2 người & mỗi đợt & tăng $\ge$0,15\\
+Tỷ lệ báo nhầm & Cảnh báo bị bác bỏ / cảnh báo đã hiện & Quyết định trong phiên & hằng tuần & $\le$30\%\\
+Thời gian tới đủ bằng chứng & Trung vị giờ từ yêu cầu bổ sung tới bằng chứng mới hợp lệ & Sự kiện GitHub và phiên con & hằng tuần & báo trung vị, P75\\
+Tỷ lệ hoàn tất & Yêu cầu có bằng chứng mới / yêu cầu đã gửi & Sự kiện GitHub & hằng tuần & báo kèm ca chờ\\
+Độ phủ kiểm chứng & Lời gọi được đối chiếu KB / lời gọi trong diff; tiêu chí có hợp đồng / tiêu chí & Kết quả verifier & mỗi PR & theo dõi xu hướng\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pilot với reviewer tại BKplusSoft}\label{sec:humanpilot}
+Đợt thực nghiệm A/B ghi nhận 48 phiên hoàn thành, bốn reviewer và 12 PR Python. Quy mô khớp thiết kế đầy đủ của giao thức ngày 14/12/2026. Mỗi reviewer xem mỗi PR một lần, theo thứ tự AB hoặc BA. Nhánh A dùng Jira, diff GitLab và CI. Nhánh B bổ sung CodeTrust chạy cục bộ. Mỗi nhánh có 24 phiên và 60 lượt chấm tiêu chí. Hai tiêu chí có nhãn chuẩn chờ, tương ứng bốn lượt mỗi nhánh, được loại khỏi phép chấm.
+
+\begin{itemize}
+\item \textbf{RQ1.} Trung vị mức giảm thời gian định vị theo reviewer là 30,1\%. Nhánh A đúng 48/56 lượt. Nhánh B đúng 53/55 lượt khi loại một lỗi công cụ và 53/56 khi tính lỗi đó. Kết quả đạt ngưỡng giảm ít nhất 20\% và duy trì độ đúng. Khi gán 900 giây cho lượt định vị sai hoặc lỗi công cụ, mức giảm trung vị là 32,8\%.
+\item \textbf{RQ2.} Recall tăng từ 18/24 (75,0\%) lên 19/24 (79,2\%), tương ứng 4,2 điểm phần trăm. Precision nhánh B là 19/22 (86,4\%). Mức tăng recall dưới 5 điểm phần trăm, rơi vào vùng bác bỏ theo giao thức. Chênh lệch recall trung bình trên chín PR ghép cặp là 0 điểm phần trăm.
+\item \textbf{RQ3.} Trên 11 tiêu chí có cặp quyết định đủ điều kiện chấm, hai quyết định đổi đúng, không có lượt đổi sai và chín lượt giữ nguyên. Kết quả đạt ngưỡng RQ3 trong mẫu. Một lượt lỗi verifier được báo riêng.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption[Pilot người: số đếm và khoảng Wilson 95\%]{Pilot người: số đếm, tỷ lệ và khoảng Wilson 95\% mô tả. Hiệu B$-$A dùng khoảng Newcombe. Nguồn: \path{Experiments/stats/human_pilot.json}.}\label{tab:humanpilot}
+\begin{tabularx}{\textwidth}{@{}Xlll@{}}\toprule
+Chỉ số & Nhánh A & Nhánh B & Hiệu B$-$A\\\midrule
+Định vị đúng (RQ1) & 48/56, 85,7\% [74,3; 92,6] & 53/56, 94,6\% [85,4; 98,2] & +8,9 [$-$2,6; 20,9]\\
+Recall tiêu chí không đạt (RQ2) & 18/24, 75,0\% [55,1; 88,0] & 19/24, 79,2\% [59,5; 90,8] & +4,2 [$-$19,4; 27,2]\\
+Precision (RQ2) & 18/24, 75,0\% [55,1; 88,0] & 19/22, 86,4\% [66,7; 95,3] & --\\
+Quyết định đổi đúng sau verifier (RQ3) & -- & 2/11, 18,2\% [5,1; 47,7] & --\\
+Quyết định đổi sai sau verifier (RQ3) & -- & 0/11, 0\% [0; 25,9] & --\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Mức chắc chắn của kết quả.} Mức giảm thời gian định vị của bốn reviewer là 15,3\%, 28,6\%, 31,6\% và 34,0\%. Cả bốn cùng chiều, nhưng một người nằm dưới ngưỡng 20\%, và kiểm định dấu chính xác với bốn người cho $p=0{,}125$ hai phía. Với bốn reviewer, không kết quả nào đạt được mức ý nghĩa 5\%, nên ngưỡng RQ1 chỉ đạt theo nghĩa mô tả của giao thức. Ở RQ2, một quyết định tương ứng 4,2 điểm phần trăm trên 24 lượt. Mức tăng quan sát được đúng bằng một quyết định, và khoảng Newcombe của hiệu chứa cả 0 lẫn ngưỡng 15 điểm. Dữ liệu vì vậy không phân biệt được ``không có tác dụng'' với ``có tác dụng đạt ngưỡng''. Theo quy tắc đã đăng ký, nhóm vẫn ghi RQ2 ở vùng bác bỏ. Ở RQ3, cận dưới 5,1\% của tỷ lệ đổi đúng thấp hơn ngưỡng 1/10, và cận trên 25,9\% của tỷ lệ đổi sai chưa loại trừ được rủi ro này. Các lượt chấm lồng trong 4 reviewer và 12 PR nên không độc lập. Khoảng tin cậy ở Bảng~\ref{tab:humanpilot} chỉ mang tính mô tả.
+
+\paragraph{Đối chiếu với nghiên cứu có đối chứng.} Tufano và cộng sự thấy review có hỗ trợ tự động không tiết kiệm thời gian và reviewer tập trung vào vị trí công cụ đã chỉ \cite{tufanoexp}. Pilot này đo một đại lượng hẹp hơn là thời gian tới dòng đúng của một tiêu chí, không phải thời gian review toàn bộ, nên hai kết quả không mâu thuẫn. Kết quả RQ2 lại phù hợp với cảnh báo của họ: định vị nhanh hơn và đúng hơn (53/56 so với 48/56) không kéo theo phát hiện thêm tiêu chí không đạt. Phân tích bỏ từng họ tiêu chí cho thấy recall nhánh B chỉ cao hơn rõ khi bỏ họ ``Công thức số dư'' khỏi mẫu (87,5\% so với 37,5\%), còn hai phép bỏ còn lại cho nhánh B thấp hơn 5 điểm. Tác dụng vì vậy phụ thuộc họ lỗi và chưa ổn định.
+
+Hai lượt gán nhãn ban đầu trùng nhau ở 25/30 tiêu chí, với Cohen's $\kappa=0{,}71$. Nhóm tính lại từ bảng PR, phân công, tiêu chí, oracle, phiên và verifier bằng \path{tinh_ket_qua.py} trong thư mục \path{Industrial_Evaluation/codetrust-human-review/Codetrust_RQ3/}. Kết quả khớp \path{ket_qua/ket_qua_pilot.json} và các chỉ số chính trong \path{ReportCodeTrust.pdf}. Script đối chiếu SHA và kiểm tra mốc khóa oracle trước phiên theo CSV. Nhóm chưa đối chiếu độc lập các mốc này hoặc số đo thời gian với log gốc và mã nguồn nội bộ. Kết quả mô tả bốn reviewer trong một đợt thực nghiệm.
+
+\paragraph{Độ nhạy khi bỏ từng PR.} Theo thông tin nhóm nhận được, BKplusSoft không cung cấp log gốc vì bảo mật. Nhóm kiểm tra độ nhạy trên CSV bằng \path{Experiments/stats/pr_sensitivity.py}. Đây là phân tích bổ sung sau thực nghiệm. Mỗi lượt bỏ toàn bộ phiên của một PR ở cả hai nhánh, giữ 11 PR và tính lại trung vị mức giảm thời gian tới dòng đúng theo reviewer cùng chênh lệch recall gộp B trừ A. Mức giảm đạt 29,0--31,1\% (12/12 lượt đạt ngưỡng 20\%). Recall tăng 0--9,1 điểm phần trăm (0/12 lượt đạt ngưỡng 15 điểm). Bỏ một PR không đảo kết luận theo ngưỡng. Các mẫu chồng lấn nên khoảng biến thiên này không phải khoảng tin cậy. Phép tính không xác thực được nguồn sự kiện.
+
+\section{Trả lời các câu hỏi nghiên cứu}
+Bảng~\ref{tab:rqsummary} gom bằng chứng theo ba loại: phép đo trên tập có kiểm soát, agent reviewer trên kho thử nghiệm, và reviewer là người.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Tóm tắt câu trả lời cho từng câu hỏi nghiên cứu theo loại bằng chứng}\label{tab:rqsummary}
+\begin{tabularx}{\textwidth}{@{}p{0.07\textwidth}XXXp{0.17\textwidth}@{}}\toprule
+RQ & Tập có kiểm soát & Agent trên 32 PR thử nghiệm & Pilot người, 48 phiên & Trả lời\\\midrule
+RQ1 & PR100: P 36,4\%, R 50,0\% khớp chính xác; 81,4\% và 87,5\% với dung sai một dòng & Trùng dòng oracle 15/28 (A) và 17/28 (B) & Thời gian định vị giảm trung vị 30,1\%; định vị đúng 48/56 lên 53/56 & Có, ở mức mô tả; bốn reviewer, một người dưới 20\%\\
+RQ2 & Heuristic 0/70; GLM 5.3 trên S03x: R 78,6\%, báo nhầm 8/21 ca sạch & 0/4 tiêu chí không đạt ở cả ba cấu hình; panel 0/8 mỗi nhánh & Recall 18/24 lên 19/24, precision 19/22 & Chưa; dưới ngưỡng đã đăng ký\\
+RQ3 & CrossHair 10/10 và 10/10; API held-out 308/568, không báo sai; 20/20 bản sửa phân biệt đúng & 3 phản ví dụ P11/P12, hợp đồng viết sau oracle & 2/11 quyết định đổi đúng, 0 đổi sai & Có trong phạm vi hợp đồng và KB; mẫu người nhỏ\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{RQ1 — Định vị.} Trên PR100, theo khớp chính xác dòng bắt đầu, 80 liên kết đúng trong 220 dự đoán và 160 liên kết chuẩn, tương ứng precision 36,4\% và recall 50,0\%. Với dung sai một dòng, hai chỉ số là 81,4\% và 87,5\% (Bảng~\ref{tab:tolerance}). Phần lớn sai lệch do độ hạt dòng, không do sai khối mã. Trên kho thử nghiệm BKplusSoft, Agent-A và Agent-B trùng vị trí oracle lần lượt 15/28 và 17/28 tiêu chí. Theo từng PR, Agent-B giữ cả 15 vị trí đúng của Agent-A và có thêm P09, T09. Trên Python, số khớp là 8/14 và 9/14. Trên TypeScript, số khớp là 7/14 và 8/14. Cả hai ca tăng thêm cùng thuộc tác vụ cập nhật người dùng, nên chỉ là bằng chứng mô tả. Kiểm tra PR100 theo 10 bối cảnh nghiệp vụ cho cùng bộ đếm 8/14/8 TP/FP/FN trong từng bối cảnh. Bỏ lần lượt từng bối cảnh giữ nguyên precision 36,4\% và recall 50,0\%, phản ánh khuôn sinh lặp của tập. Có thể tính lại cả hai phép đối chiếu bằng \texttt{Experiments/verify\_submission\_evidence.py}. Trong pilot người, thời gian định vị giảm trung vị 30,1\%, với 48/56 lượt đúng ở A và 53/56 ở B khi tính cả lỗi công cụ (§\ref{sec:humanpilot}). \textit{Kết luận RQ1 (Mẫu số: 220 dự đoán PR100, 28 tiêu chí trên kho thử nghiệm, 56 lượt chấm mỗi nhánh của pilot người):} Mệnh đề AST và liên kết từ khóa định vị được một nửa số dòng thực thi chuẩn, và khoảng bốn phần năm khi chấp nhận lệch một dòng. Với bốn reviewer, thời gian tới dòng đúng giảm ở cả bốn người mà tỷ lệ định vị đúng không giảm. Điều kiện áp dụng là các thay đổi tập trung trong vùng diff của hàm độc lập. Độ phủ giảm khi tiêu chí phụ thuộc helper hoặc middleware ngoài diff.
+
+\paragraph{RQ2 — Phát hiện sai lệch.} Proxy heuristic PR100 có 0 TP, 20 FP và 70 FN. Cả 20 dự đoán đều mang nhãn bước thừa và nằm trong nhóm PR hai tệp. Mỗi loại sai lệch có 10 FN. Proxy chỉ tạo được hai loại nhãn, nên số đo này cũng chỉ ra giới hạn của ánh xạ từ truy vết sang phát hiện sai lệch. Trên LLM-21, GLM 5.3 có 10 TP, 15 FP và 4 FN với pipeline chung, 12 TP, 11 FP và 2 FN khi bật add-on S05, báo nhầm trên 5/7 và 2/7 ca sạch. Trên S03x 63 ca với oracle khóa trước, chênh lệch này không lặp lại: recall 78,6\% (pipeline chung) và 71,4\% (add-on đủ), báo nhầm trên 8/21 và 5/21 ca sạch, không phép so cặp nào có $p<0{,}2$. Trên kho thử nghiệm BKplusSoft, Agent-A, Agent-B và Agent-C* đều không kết luận đúng tiêu chí không đạt nào trong bốn tiêu chí do oracle xác định. Bốn tiêu chí thuộc một nhóm vấn đề. Trong pilot người, recall tăng từ 18/24 lên 19/24, dưới ngưỡng tăng 15 điểm phần trăm (§\ref{sec:humanpilot}). \textit{Kết luận RQ2 (Mẫu số: 70 ca lỗi PR100, 42 ca lỗi S03x gồm 14 ca LLM-21, 4 tiêu chí không đạt trên kho thử nghiệm, 24 lượt không đạt mỗi nhánh của pilot người):} Giả thuyết RQ2 không được ủng hộ. Chế độ không dùng LLM không phát hiện được sai lệch nào. Đường dùng LLM phát hiện được phần lớn ca tổng hợp nhưng báo nhầm trên 5 đến 8 trong 21 ca sạch. Agent reviewer bỏ sót cả bốn tiêu chí không đạt (recall 0/4, precision NA do không có dự đoán dương), và cả bốn thuộc họ phân quyền superuser, nên mẫu chưa cho biết điểm mù có lan sang họ lỗi khác hay không. Với reviewer là người, recall chỉ tăng một quyết định trên 24. Điều kiện áp dụng: không dùng kết luận đạt/không đạt của AI để tự động phê duyệt PR mà chỉ dùng làm bộ lọc phân luồng cần bổ sung bằng chứng.
+
+\paragraph{RQ3 — Kiểm chứng.} Trên 20 ca ngưỡng có hợp đồng cho sẵn, CrossHair cho 10 phản ví dụ và 10 lượt xác nhận tất cả đường đi trong phép kiểm đã cấu hình. Trong bộ API held-out, 308/568 trường hợp lỗi được phát hiện và không có báo sai lỗi. Tác dụng thông tin phiên bản được đo riêng trên tập dev, với 19/19 lỗi so với 9/19 khi bỏ dữ kiện phiên bản. Trên mã PR Python của BKplusSoft, 4/16 tiêu chí viết được thành hợp đồng. CrossHair tạo phản ví dụ cho điểm yếu phân quyền ở P11 và P12, khớp với oracle, duyệt hết đường đi ở P04 và hết thời gian ở P08 cả với giới hạn 60 giây (§\ref{sec:bkcrosshair}). Về tái lập trên bản sửa, cùng hợp đồng phân biệt 10/10 bản sửa đúng với 10/10 bản sửa sai trên PR100, mọi lần nới lỏng hợp đồng đều bị từ chối, và cả ba phản ví dụ của BKplusSoft biến mất sau khi sửa \texttt{core.route} (§\ref{sec:repair}). Trong pilot người, 2/11 quyết định đủ điều kiện thay đổi đúng sau khi reviewer xem kết quả verifier (§\ref{sec:humanpilot}). \textit{Kết luận RQ3 (Mẫu số: 20 ca PR100, 568 ca lỗi API, 4 hợp đồng trên kho thử nghiệm, 11 cặp quyết định của pilot người):} Khi đã có hợp đồng được duyệt hoặc dữ kiện trong cơ sở tri thức, verifier tìm đúng lỗi, không báo sai trong các tập đã đo, và kết quả tái lập được trên bản sửa. Giới hạn nằm ở độ phủ: 4/16 tiêu chí Python viết được thành hợp đồng và bộ API chỉ đối chiếu 15 lời gọi trên mã PR thử nghiệm. Hợp đồng P11/P12 được viết sau khi biết nhãn oracle, nên ba phản ví dụ chỉ xác nhận lại một lỗi phân quyền đã biết và chưa đo khả năng phát hiện lỗi mới. Trong pilot người, verifier đổi đúng 2/11 quyết định và không đổi sai quyết định nào.
+
+\section{Các mối đe dọa đến tính hợp lệ}
+\begin{itemize}
+\item \textit{Hợp lệ nội tại.} Oracle PR100 do người tạo tập dữ liệu viết. Agent reviewer, người viết ghi chú cho Agent-C* và oracle ở BKplusSoft đều là agent cùng họ mô hình. Agent-C* được chọn sau một lượt chạy thăm dò.
+\item \textit{Hợp lệ ngoại tại.} PR100 và bộ lỗi API là tập tổng hợp có biến thể tương quan. 32 PR tại BKplusSoft do Codex sinh trong bảy phút, với tiêu chí dựng lại từ tên PR. Pilot người dùng 12 PR Python (§\ref{sec:humanpilot}). Mẫu này giới hạn khả năng suy rộng sang các nhóm, ngôn ngữ và quy trình khác.
+\item \textit{Hợp lệ cấu trúc.} Trùng dòng oracle là thước đo định vị thay thế, chưa phải thời gian định vị thật, và nhạy với độ hạt dòng (Bảng~\ref{tab:tolerance}). Trạng thái hết thời gian của CrossHair (P08) không được tính là không có lỗi. Bộ kiểm tra API chỉ đối chiếu được 15 lời gọi trên 16 PR Python của doanh nghiệp. Bộ kiểm tra API chưa xét kiểu dữ liệu và chưa hỗ trợ thư viện ngoài thư viện chuẩn như numpy hay pandas.
+\item \textit{Thiên lệch người viết hợp đồng.} Hợp đồng trên PR BKplusSoft được viết khi đã biết kết luận của oracle. Bản sửa ở §\ref{sec:repair} do quy tắc sinh, không do LLM hay người. Bốn nhãn không đạt đều đến từ một agent oracle ($\kappa=0{,}35$).
+\item \textit{Pilot người.} Bốn reviewer thuộc một doanh nghiệp, mỗi người xem cả hai nhánh nên có thể có hiệu ứng học giữa các phiên dù thứ tự AB/BA đối xứng. Số liệu do doanh nghiệp ghi và gửi dưới dạng CSV. Nhóm tính lại được mọi chỉ số từ CSV nhưng chưa đối chiếu với log gốc, mã nguồn nội bộ hay danh tính người tham gia. Reviewer biết mình đang dùng công cụ được thử nghiệm. Hai tiêu chí có nhãn chuẩn còn chờ bị loại khỏi phép chấm. Việc chỉ sẵn vị trí có thể làm reviewer bỏ qua phần còn lại của thay đổi \cite{tufanoexp}, và pilot chưa đo lỗi nằm ngoài các tiêu chí đã cho.
+\item \textit{Hợp lệ kết luận.} Mẫu nhỏ (42 ca lỗi ở S03x, 4 tiêu chí không đạt ở BKplusSoft) khiến một vài ca đã làm đổi tỷ lệ đáng kể. Nhóm báo số đếm cạnh mọi tỷ lệ. Chạy lại cùng cấu hình GLM 5.3 trên 21 ca LLM-21 lệch tới 2 TP và 4 FP (§\ref{sec:s03x}), nên so cấu hình bằng một lượt chạy là chưa đủ. 42 ca S03x do nhóm viết, cùng người viết với LLM-21. Vì vậy oracle khóa trước chỉ chống điều chỉnh sau khi thấy kết quả, chưa chống được thiên lệch người viết.
+\end{itemize}
+
+%======================================================
+\chapter{Kết luận}
+
+CodeTrust cố định commit, gắn tiêu chí với tệp và dòng, rồi lưu kết quả kiểm chứng theo phiên để có thể đọc và chạy lại. Trên PR100, trace từ khóa tìm được một nửa liên kết chuẩn với precision 36,4\% khi khớp chính xác dòng, và khoảng bốn phần năm khi cho phép lệch một dòng. Hai kết quả 0/70 trên proxy heuristic và 0/4 trên agent reviewer tại BKplusSoft cho thấy cần thêm đánh giá trước khi dùng các cấu hình hiện có để xác nhận tiêu chí không đạt. Các phép đo CrossHair và API xác định được lỗi trong phạm vi hợp đồng, thư viện và phiên bản đã khai báo. Vòng sửa có phiên con chạy lại đúng hợp đồng cũ, từ chối hợp đồng bị nới lỏng và phân biệt được bản sửa đúng với bản sửa sai.
+
+Trên hai kho thử nghiệm, quy tắc sàng lọc ghi nhận 3/32 tiêu chí có bằng chứng và yêu cầu xem tiếp 29 PR. Sau khi biết nhãn oracle, CrossHair cung cấp bằng chứng chạy được cho điểm yếu phân quyền mà cả ba agent reviewer bỏ sót, nhưng đó là điểm yếu phòng thủ nhiều lớp, chưa phải lỗ hổng khai thác được qua API. Bộ kiểm tra mặc định chỉ đối chiếu thư viện chuẩn. Phần mở rộng độc lập chưa được đo trên mã nghiệp vụ. Phạm vi sử dụng hiện có thể bảo vệ bằng hồ sơ là gợi ý vị trí và tổ chức bằng chứng phục vụ review. Đợt đánh giá tiếp theo cần lấy tiêu chí từ ticket, khóa mẫu trước khi đo và theo dõi từng yêu cầu bổ sung tới quyết định. Trạng thái merge dùng để mô tả tiến trình PR theo chính sách kho.
+
+%======================================================
+Pilot 48 phiên đạt ngưỡng định vị (RQ1) và giá trị tăng thêm của verifier (RQ3) trong mẫu. Recall phát hiện tiêu chí không đạt tăng 4,2 điểm phần trăm, dưới ngưỡng RQ2. Số đo định vị chưa cho biết mức giảm thời gian review toàn trình trong vận hành thường kỳ.
+
+\section{Ca bảo vệ TT6: đối chiếu hành vi Python khi trùng tên tệp}
+Theo Hình 3 của VLP \cite{vlp}, tình huống cần làm rõ là sao chép nguồn khi tên đầu ra đã tồn tại. Fixture Python biểu diễn hệ tệp bằng ánh xạ tên sang nội dung. Khi tên đích còn trống, mã tạo bản sao và giữ nguồn. Khi tên đích đã có, bản lỗi di chuyển nội dung nguồn, ghi đè đích rồi truy cập lại nguồn đã mất. Phép thử quan sát cả trạng thái sau thao tác lẫn ngoại lệ \texttt{KeyError}. Bản làm rõ giữ nguồn và đích cũ, tạo tên mới với hậu tố tiếp theo. Quy tắc hậu tố là giả định minh họa của nhóm.
+
+Ứng dụng phân tích AST Python thật và hiển thị mệnh đề có vị trí. Các thao tác tệp trong fixture chạy trên dictionary. Payload phân tích chỉ chứa bản lỗi và yêu cầu ban đầu, còn bản sửa và kỳ vọng nằm ở fixture và bộ kiểm thử. Mở mẫu với tham số \texttt{?sample=figure3} hoặc chạy \path{Code/tests/test_figure3.py} theo hướng dẫn sử dụng.
+
+\section{Điều kiện áp dụng tại BKplusSoft}
+Ở bước B03, reviewer mở tiêu chí trên Jira và đối chiếu dòng gợi ý với diff tại đúng head SHA. Khi tác giả cập nhật mã ở B04, reviewer kiểm tra lại tiêu chí trên SHA mới. Ở B05, reviewer chịu trách nhiệm phê duyệt. Với 140 liên kết sai trong 220 dự đoán trên PR100, nhóm đề xuất chỉ hiển thị gợi ý theo yêu cầu. Cần đo cả thời gian loại cảnh báo sai trước khi mở rộng sử dụng.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.45cm}XX@{}}
+\toprule
+Nguồn & Bằng chứng hiện có & Điều cần kiểm tra tiếp \\ \midrule
+VLP, Hình 4 & GPT-5.4 đạt 91,9\% trên BCB-Hard với phản hồi mô phỏng. & Pass@1 đo chương trình sinh ra. Không dùng làm baseline thời gian review PR.\\
+Khảo sát & Nguồn nội dung và một số mục đã được xác nhận. Hai mốc GitLab dẫn theo QA. & Chỉ dùng làm bối cảnh. Chưa tách được thời gian chủ động và thời gian chờ.\\
+Benchmark nhóm & KB mở rộng tìm thêm 264 lỗi trên 568 cặp mang nhãn lỗi. Bỏ dữ kiện phiên bản vẫn giữ 308 TP. & Đánh giá riêng lỗi phụ thuộc phiên bản. Đo số cảnh báo sai trên mỗi PR thật.\\
+Pilot AI & B thêm hai vị trí đúng so với A. Cả hai bỏ sót bốn ca cùng họ lỗi. & Khóa tiêu chí từ ticket và so sánh A/B trên cùng SHA với reviewer người.\\
+Kiểm chứng & Hợp đồng viết sau khi biết nhãn làm lộ lỗi ở P11 và P12. & Duyệt hợp đồng trước khi mở nhãn. Ghi quyết định trước và sau kiểm chứng.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Chi phí triển khai.} Pilot đo thời gian đến vị trí đúng. Chưa có tổng chi phí vận hành hay thời gian rà soát toàn trình. Khi thử ở B03, ghi riêng thời gian tìm vị trí, thời gian loại gợi ý sai, thời gian chuẩn bị và duyệt hợp đồng, thời gian tái kiểm và thời gian chờ phản hồi. Ghi thêm công cài đặt, cập nhật KB và tỷ lệ tiêu chí có thể kiểm chứng. Các mốc GitLab từ QA dùng mô tả hiện trạng.
+
+Chỉ chạy mã đã được duyệt trong môi trường cô lập theo quy định của doanh nghiệp. Cơ chế giới hạn tài nguyên của \path{Code/verifier.py} phụ thuộc hệ điều hành. Nếu thiếu thư viện, hết giờ hoặc gặp ngôn ngữ chưa hỗ trợ, reviewer chuyển sang kiểm tra thủ công và ghi lý do. Công cụ không tự động phê duyệt hay chặn merge.
+
+\appendix\titleformat{\chapter}[hang]{\Large\bfseries\color{ink}}{Phụ lục \thechapter.}{0.5em}{}
+\chapter{Khai báo sử dụng AI}
+Phiếu rà soát nội bộ ngày 15/12/2026 ghi nhận kết quả đạt cho cả bảy dòng và có chữ ký người tổng hợp. Phiếu chưa ghi phiên bản hoặc mã hồ sơ của từng sản phẩm. Bảng dưới đây ghi công cụ và đầu mối theo phân công.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.21\textwidth}Xp{.26\textwidth}@{}}\toprule
+Công cụ & Công việc và nội dung cần đối chiếu & Đầu mối rà soát\\\midrule
+Codex & Sinh 32 PR thử nghiệm, hỗ trợ sửa tài liệu và mã. Kiểm tra diff, SHA và phạm vi được phép sử dụng. & Phạm Văn Chí\\
+Devin, Claude & Hỗ trợ sàng lọc tài liệu. Đọc lại tiêu đề và lý do loại. & Trần Duy Mẫn, Nguyễn Minh Phương\\
+Agent-A/B/C*, GLM 5.3 & Đánh giá PR, mô phỏng phiên A/B và đề xuất sửa. Đối chiếu prompt, phản hồi và kết quả chạy lại. & Trần Duy Mẫn, Bùi Tú Hoàng\\
+Hai agent oracle & Gán nhãn tham chiếu. Kiểm tra nhãn và thời điểm viết hợp đồng độc lập. & Nguyễn Minh Phương, Lê Tuấn Đạt\\\bottomrule
+\end{tabularx}\end{center}
+Các phiên agent không được tính là phiên người. Bốn nhãn không đạt do cùng một agent gán cho một quyết định thiết kế. Nếu loại cụm này, mẫu không còn ca không đạt để ước lượng recall.
+
+\chapter{Hồ sơ tái lập}
+Bộ chấm ngoại tuyến \path{Experiments/score_human_pilot.py} đối chiếu lịch, phiên và oracle theo PR, SHA và tiêu chí. Quy ước CSV ở \path{docs/bkplussoft_human_protocol.md}. Kiểm thử đơn vị của bộ chấm này dùng dữ liệu dựng. Số liệu pilot người ở §\ref{sec:humanpilot} được tính lại từ CSV do BKplusSoft gửi bằng \path{Industrial_Evaluation/codetrust-human-review/Codetrust_RQ3/tinh_ket_qua.py}.
+Lượt kiểm tra ngày 16/12/2026 có 185 kiểm thử: 184 đạt, 1 bỏ qua. Image Docker được kiểm tra ngoại tuyến trên ba đường dẫn HTTP, mã TypeScript và một hợp đồng cố ý sai (\path{Experiments/check_container.py}). Các phép phân tích bổ sung chạy bằng \path{Experiments/pr100/matching.py} và \path{Experiments/s03x/robustness.py} trên kết quả lưu.
+
+Từ thư mục gốc của kho mã, chạy \texttt{make run} để mở ứng dụng và \texttt{make test} để chạy bộ kiểm thử (185 lượt ở lần chạy ngày 16/12/2026 với CrossHair 0.0.113 trong \texttt{.venv}: không lượt nào lỗi, 1 lượt bỏ qua tùy môi trường; lần chạy ngày 14/12 có 181 lượt, 6 lượt bỏ qua do thiếu gói npm cho TypeScript, thiếu công cụ cô lập mạng và Python 3.14 nằm ngoài dải khảo sát API). Phép thử HTTP cần quyền bind loopback và phép thử CrossHair cần môi trường hỗ trợ cô lập. Chạy \texttt{node --check Code/static/app.js} để kiểm tra cú pháp giao diện. Lượt nghiệm thu ngày 07/12 trên macOS với Python 3.14.7 (khi đó bộ kiểm thử có 160 lượt) cho 159 lượt đạt, một lượt bỏ qua vì dải khảo sát API. Trang chính và API mẫu trả HTTP 200. PR100, bộ chấm API held-out và 20 ca CrossHair cho cùng số đếm với hồ sơ gốc. Lượt chạy bổ sung sau khi thêm hai kiểm thử Hình 3 đạt 186/187, bỏ qua một. Dùng \texttt{make demo} và \texttt{make reproduce} để kiểm tra ca xung đột và các bảng chính. Độ phủ trên mã tại lượt này là 977/1042, so với 920/979 ở lượt trước. Mẫu số 772/822 trong chương kết quả thuộc JSON lưu lịch sử. Các lệnh tái lập từng tập:
+
+\begin{small}\begin{verbatim}
+python3 -m pip install crosshair-tool==0.0.113
+PYTHONPATH=codetrust python3 -m benchmark.pr_run /tmp/codetrust-pr100
+PYTHONPATH=codetrust python3 -m benchmark.pr_contracts /tmp/codetrust-pr100
+python3 Experiments/verify_submission_evidence.py
+(cd Code && python3 -m benchmark.api_run --seed-set heldout)
+python3 Experiments/stats/sensitivity.py
+PYTHONPATH=codetrust python3 Experiments/rq3_repair/run_repair_recheck.py
+python3 Experiments/bkplus_crosshair/recheck_v2.py
+\end{verbatim}\end{small}
+
+Lệnh \texttt{benchmark.pr\_run} dựng lại PR100 từ Git bundle và dùng \texttt{git init --object-format}, nên cần Git từ 2.29 trở lên. Với Git cũ hơn, có thể \texttt{git clone} trực tiếp từ bundle đã lưu. Ba script cuối tạo \texttt{sensitivity.json}, \texttt{rq3\_repair/results.json} và \texttt{bkplus\_crosshair/results\_v2.json}. Lượt chạy lại ngày 08/12/2026 dùng Python 3.14.6 và CrossHair 0.0.113. Script \texttt{recheck\_v2.py} chạy mỗi hợp đồng ở giới hạn 10 và 60 giây, nên mất khoảng ba phút.
+
+Mỗi lượt đánh giá lưu mã tập nhiệm vụ, SHA hoặc mã băm snapshot, phiên bản mô hình, cấu hình kiểm tra, trạng thái kết thúc và thời gian. Hồ sơ một phiên rà soát gồm định danh PR, SHA base/head, phạm vi tệp, nguồn và nội dung tiêu chí, danh sách mệnh đề kèm vị trí, quyết định của người rà soát, hợp đồng đã duyệt, cấu hình checker và trạng thái từng lượt chạy. Phiên sau sửa dẫn chiếu phiên trước. Đầu ra thô của đợt BKplusSoft nằm trong \path{Industrial_Evaluation/}, kèm giao thức và script chấm oracle trong bộ bàn giao. Kiểm tra đầy đủ vị trí oracle bằng script cần checkout hai kho tại các commit tương ứng.
+
+\section*{Phân công trách nhiệm của Nhóm 03}
+\begingroup\small\setstretch{1.12}
+\noindent\textbf{Phạm Văn Chí (trưởng nhóm)} chủ trì thiết kế nghiên cứu và làm đầu mối với BKplusSoft. Trưởng nhóm phụ trách đối chiếu quy trình review với ba câu hỏi nghiên cứu, điều phối tích hợp mã nguồn, rà soát PR và chốt phạm vi nghiệm thu. Khi tổng hợp kết quả, trưởng nhóm kiểm tra từng kết luận theo dữ liệu gốc, biên tập báo cáo, thống nhất số liệu trên slide và điều phối bảo vệ.\par
+\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Thành viên & Phần việc chuyên môn và sản phẩm bàn giao \\ \midrule
+Trần Duy Mẫn & Phân rã yêu cầu, truy vết ngữ nghĩa và đánh giá mô hình.\\
+Nguyễn Minh Phương & Xây dựng tập đánh giá, quản lý nhãn chuẩn và tính các chỉ số.\\
+Nguyễn Nhật Minh & Đối chiếu tri thức API theo phiên bản Python và đánh giá trên tập giữ riêng.\\
+Lê Tuấn Đạt & Kiểm chứng hợp đồng với CrossHair, kiểm tra cô lập và phân loại lỗi.\\
+Bùi Tú Hoàng & Xây dựng vòng duyệt bản sửa, tạo phiên con và kiểm tra lại hợp đồng.\\
+Lê Xuân Lợi & Phát triển giao diện, điều hướng tới bằng chứng và kiểm thử trình duyệt.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\chapter{Tự rà soát theo năm tiêu chí}
+Các bảng dưới đây đối chiếu câu hỏi thẩm định với bằng chứng hiện có và các phép đo còn mở.
+
+\begin{table}[H]\centering\small
+\caption{Câu hỏi tự phản biện và cách xử lý}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}\toprule
+Tiêu chí & Câu hỏi & Cách xử lý trong bản này\\\midrule
+Đóng góp & CodeTrust khác VLP ở đâu? & Nêu ba điểm khác (SHA, diff, phiên con) ở §1.2 và Bảng~\ref{tab:baselines}.\\
+Độ rõ & Pass@1 và độ đúng truy vết có bị lẫn không? & Tách riêng ở mục đối chiếu với VLP, chỉ dùng pass@1 công bố.\\
+Sức mạnh thực nghiệm & Có số liệu mô phỏng không? Dữ liệu doanh nghiệp có thật không? & Đã gỡ bảng pass@1 mô phỏng. Ghi rõ 32 PR do Codex sinh và reviewer là agent AI.\\
+Độ đầy đủ & Có báo kết quả âm tính không? & Báo 0/70 ở PR100, 0/4 ở BKplusSoft, 0/8 mỗi chế độ ở panel agent, P08 hết thời gian, 15 lời gọi API được kiểm trên mã doanh nghiệp.\\
+Thiết kế phương pháp & Oracle có lọt vào đầu vào mô hình không? & Oracle lưu tệp riêng, chỉ bộ chấm đọc sau khi có kết quả.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Đối chiếu khẳng định với bằng chứng}
+\begin{tabularx}{\textwidth}{@{}XXl@{}}\toprule
+Khẳng định & Bằng chứng & Trạng thái\\\midrule
+Truy vết cục bộ P 36,4\%, R 50,0\% & \texttt{Experiments/pr100/local.json}, \texttt{oracle.json} & có căn cứ\\
+CrossHair 10/10 lỗi ngưỡng, 0 báo nhầm & \texttt{Experiments/pr100/crosshair.json} & có căn cứ\\
+API held-out P 100\%, R 54,2\% & \path{Experiments/s06_api_benchmark_heldout.json} & có căn cứ\\
+Thông tin phiên bản: 19/19 so với 9/19 & \texttt{Experiments/s06\_api\_benchmark.json} (bộ dev) & có căn cứ, tập dev\\
+CrossHair tìm điểm yếu phân quyền P11, P12; P08 hết thời gian & \path{Experiments/bkplus_crosshair/results_v2.json} & hợp đồng viết sau oracle\\
+Tái kiểm trên bản sửa: 10/10 đúng, 10/10 sai phân biệt được & \path{Experiments/rq3_repair/results.json} & bản sửa do quy tắc sinh\\
+Dung sai $\pm1$ dòng: P 81,4\%, R 87,5\% & \path{Experiments/stats/sensitivity.json} & phân tích độ nhạy\\
+15 lời gọi API được kiểm trên 16 PR doanh nghiệp & \path{Experiments/stats/sensitivity.json} & có căn cứ\\
+Khoảng Wilson và $\kappa=0{,}35$ & \texttt{Experiments/stats/intervals.json} & có căn cứ\\
+48 công trình từ 2.249 lượt khớp và lượt IEEE/ACM & \texttt{docs/lit\_search/} & đối soát 30; Q10--11 và lượt ba agent lọc\\
+GLM 5.3 LLM-21: P 40,0\%, R 71,4\% (+ add-on: 52,2\%, 85,7\%) & \path{Experiments/benchmark_llm_glm-5.3*.json} & không lặp lại ở S03x\\
+GLM 5.3 S03x 63 ca: R 78,6\% / 71,4\%, ca sạch 8/21 / 5/21 & \path{Experiments/s03x/results.json} & oracle khóa trước\\
+BKplusSoft 32/32 PR, 4,60 giây & \path{bkplussoft_codetrust_pilot_report.md} & có căn cứ\\
+Độ phủ oracle trên PR chuyển tiếp: 25/29 & \path{operation-evidence/followup-replay.json} & không phải chỉ số hiệu quả\\
+Agent-C* xác nhận 7/24 so với 3/24 & \texttt{oracle-scores.json} & có căn cứ, agent reviewer\\
+CodeTrust hỗ trợ định vị & Pilot 48 phiên, bốn reviewer. Mức giảm trung vị 30,1\%, định vị đúng 48/56 và 53/56. & Kết quả thăm dò; $p=0{,}125$\\
+Khoảng tin cậy của pilot người & \path{Experiments/stats/human_pilot.json} & mô tả, lượt chấm không độc lập\\
+Ngưỡng RQ1--RQ3 & \path{docs/preregistration_2026-12-14.md}; phiếu 15/12 mục E4 & khóa trước, công ty thuận\\
+Pass@1 của CodeTrust trên BCB/QCE & Chưa chạy & cần bằng chứng\\
+VLP ít tốn công hơn PInG, TiCoder, kém ClarifyGPT & VLP Hình 5 (2,4; 1,7; 2,1; 2,7) & đã sửa theo bài gốc\\
+Quy trình tại BKplusSoft & Phiếu xác nhận 15/12/2026, mục IV & Xác nhận mô tả quy trình và phỏng vấn\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bibliographystyle{IEEEtran-vi}
+\bibliography{../../Paper/LaTeX/references}
+\end{document}

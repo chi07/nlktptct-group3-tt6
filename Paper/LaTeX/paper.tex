@@ -1,0 +1,408 @@
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=0.82]}{\setmonofont{DejaVu Sans Mono}[Scale=0.78]}
+\usepackage{amsmath,booktabs,tabularx,graphicx,xcolor}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,frame=single,framerule=0.3pt,xleftmargin=2pt,xrightmargin=2pt,aboveskip=4pt,belowskip=4pt}
+\definecolor{bk}{HTML}{B4141E}\definecolor{ink}{HTML}{1F2937}\definecolor{soft}{HTML}{F3F4F6}
+\tikzset{box/.style={draw=ink!70,rounded corners=2pt,fill=soft,align=center,font=\scriptsize,minimum height=0.8cm,text width=1.45cm},
+ hl/.style={box,draw=bk,fill=bk!8},arr/.style={-{Latex[length=1.6mm]},thick,ink!70}}
+\newcommand{\ct}{CodeTrust}
+
+\begin{document}
+\title{CodeTrust: Reviewing AI-Generated Code in Pull Requests with Verifiable Literate Programming\\{\large A Technical Feasibility Study at a Software Company}}
+
+\author{\IEEEauthorblockN{Phạm Văn Chí, Trần Duy Mẫn, Nguyễn Minh Phương, Nguyễn Nhật Minh,\\Lê Tuấn Đạt, Bùi Tú Hoàng, Lê Xuân Lợi}
+\IEEEauthorblockA{Hanoi University of Science and Technology, Hanoi, Vietnam\\
+IT5440 Principles and Techniques of Program Analysis, Group 03 (advisor: Assoc.\ Prof.\ Huỳnh Quyết Thắng)}}
+
+\maketitle
+
+\begin{abstract}
+A pull request (PR) can pass its test suite while its code violates the acceptance criterion it was written for. We present \ct{}, which moves Verifiable Literate Programming (VLP) from the moment code is generated to the moment a PR is reviewed. \ct{} pins each review to base and head commit hashes, extracts behavioural clauses from Python and TypeScript ASTs, links criteria to changed lines, checks Python standard-library calls against a version-aware knowledge base (KB), and runs CrossHair on reviewer-approved contracts. A repair creates a child session that must re-run the same contract. On 100 controlled Python PRs, keyword tracing reaches 36.4\% precision and 50.0\% recall under exact line matching, and 81.4\% and 87.5\% with a one-line tolerance allowing reuse. Requiring distinct pairs gives 54.5\% and 75.0\% at that tolerance. A heuristic mismatch detector finds 0 of 70 seeded mismatches. With given contracts, CrossHair finds all 10 off-by-one defects. Re-checking after repair separates 10 correct fixes from 10 wrong ones, and the server rejects all 20 attempts to loosen the contract. The API checker detects 308 of 568 held-out misuse cases with no false error label. On 32 Codex-generated PRs in two test repositories of a software company, \ct{} analyses every PR (median 4.60\,s). Three AI-agent reviewer configurations miss all four unmet criteria. Contracts written after seeing the oracle reproduced one known authorization defect (P11/P12). This measures re-checking, not independent discovery. In a 48-session human pilot with four reviewers, recorded by the company and not yet audited against original logs, median time to the correct location fell by 30.1\%. Unmet-criterion recall increased by 4.2 percentage points, below the target. Two of 11 scorable decisions changed toward the oracle after verification.
+\end{abstract}
+
+\begin{IEEEkeywords}
+code review, requirements traceability, verifiable literate programming, symbolic execution, hybrid analysis, LLM-generated code
+\end{IEEEkeywords}
+
+\section{Introduction}
+Reviewers of a PR that contains AI-generated code must decide whether the change does what was agreed. Tests answer this only in part: a threshold check can be right on every common input and wrong exactly at the boundary, and if no test touches the boundary the PR is green. Understanding a change is already the most expensive part of code review~\cite{bacchelli,sadowski}. With LLM-generated code it becomes harder, because the PR author may not have read every line either.
+
+Yuan et al.\ frame this as \emph{intent validation}: users should see the program's actual behaviour in readable form before judging it~\cite{vlp}. Their VLP pipeline translates generated Python into structured prose, links requirement units to code clauses, asks questions where they diverge, and checks API usage and approved properties. VLP is evaluated on single-function benchmark tasks right after generation~\cite[§V-A]{vlp}. A company PR differs in three ways: the code already exists, the change spans files and languages, and the PR is updated several times before merge.
+
+Fig.~\ref{fig:ex} shows the kind of PR we target. The criterion says an order is valid when the quantity is at least 1. The generated code accepts only quantities of at least 2. A test suite that never calls \texttt{apply(1)} stays green. A reviewer who reads the diff in isolation may also miss it, since nothing in the diff mentions the criterion.
+
+\begin{figure}[t]
+\begin{lstlisting}
+Criterion (PR-006): Return whether quantity is at least 1.
+--- a/orders/service.py   +++ b/orders/service.py
++def apply(quantity: int):
++    return quantity >= 2
+Contract (approved): __return__ == (quantity >= 1)
+CrossHair: false when calling apply(1) (which returns False)
+Child session, fix "quantity >= 1": all paths confirmed
+Child session, fix "quantity > 1":  apply(1) still fails
+\end{lstlisting}
+\caption{Running example from PR100: a wrong-value mismatch at the boundary, the counterexample, and re-checking two candidate fixes under the same contract.}\label{fig:ex}
+\end{figure}
+
+This paper asks three research questions along the review workflow.
+\textbf{RQ1 (localisation):} do AST clauses and trace links point to the file and line that implement each criterion?
+\textbf{RQ2 (mismatch detection):} how many real mismatches do questions over VLP's seven mismatch types find, at what false-alarm cost?
+\textbf{RQ3 (verification):} which defects do the version-aware API check and CrossHair find, and do the results reproduce on a repaired snapshot?
+
+Our contributions are:
+(1) an adaptation of VLP to PR review with SHA-pinned snapshots, diff-aware clauses for Python and TypeScript, and trace links;
+(2) a Python standard-library API KB of 186 entries validated by probing CPython 3.9--3.13;
+(3) a repair loop whose child sessions must re-run the same contract and refuse loosened ones;
+(4) four evaluation sets with oracles kept out of model input, plus a technical feasibility study on a company's test repositories, reported with negative results;
+(5) an account of the conditions for intent validation in PR review when a company forbids sending code to external AI: only the static and dynamic parts (AST, local tracing, API checking, CrossHair) are usable at once, the LLM parts need an on-premises model, and the LLM-free mode finds 0 of 70 mismatches on PR100.
+
+Methodologically we follow Design Science Research~\cite{peffers}: the artefact is \ct{} together with its review procedure, and it is evaluated against problems observed in the review workflow. Negative results are reported with the same weight as positive ones, because they delimit where the artefact applies.
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:asis} documents the company setting and confirmation. Section~\ref{sec:bg} covers VLP and contracts. Section~\ref{sec:design} describes \ct{}. Section~\ref{sec:eval} reports the evaluation, and Section~\ref{sec:industry} reports the industrial case study and Section~\ref{sec:disc} discusses validity and deployment.
+
+\section{Related Work}\label{sec:related}
+We searched arXiv and OpenAlex with eleven reproducible queries (2,249 hits, 352 unique titles). Re-running the queries on IEEE- and ACM-published records in OpenAlex surfaced 161 further titles, of which seven were retained after reading abstracts, giving 48 works. Two hybrid-analysis queries recovered both hybrid works below and a survey of hybrid LLM program analysis \cite{llmpa}. In a controlled experiment with 29 professional developers, automated review comments did not save time and drew reviewers toward the locations the tool had flagged \cite{tufanoexp}; ContextCRBench found that issue text helps LLM review more than code context \cite{contextcrbench}. Both motivate measuring unmet-criterion recall separately from time to location.
+
+\emph{Intent validation.} ClarifyGPT asks clarifying questions when candidate programs disagree~\cite{clarify}. TiCoder lets users confirm suggested tests~\cite{ticoder}. PInG grounds editable comments to lines~\cite{ping}. VLP combines explanation, tracing and verification~\cite{vlp}. Tambon et al.\ catalogue LLM bugs such as misread requirements and missing corner cases~\cite{tambon}, which motivates our focus on boundary conditions.
+
+\emph{Traceability.} T-BERT~\cite{tbert}, LiSSA~\cite{lissa} and Code Gradients~\cite{codegrad} recover links on static repositories. \ct{} traces on a PR diff and pins links to a commit.
+
+\emph{LLM code review in industry.} RovoDev~\cite{rovo}, BitsAI-CR~\cite{bitsai}, a Qodo-based study~\cite{acrpractice} and Ericsson~\cite{ericsson} measure LLM comments in production. SGCR anchors comments to human-written specifications and raises acceptance from 22\% to 42\%~\cite{sgcr}. None of them adds formal checking.
+
+\emph{Verification and API misuse.} MUBench~\cite{mubench} and its evaluation~\cite{amann} show the limits of static misuse detectors. SpecPylot generates Python contracts with an LLM and checks them with CrossHair~\cite{specpylot}, the step \ct{} still does by hand.
+
+\emph{Hybrid analysis.} Sriram et al.\ feed compiler diagnostics, CodeQL alerts and KLEE results back to an LLM through retrieval of repair patterns, cutting CodeLlama-7B's vulnerable outputs from 49\% to 19\% on 5,000 C tasks~\cite{toolguided}. HyTri combines LLM reasoning about failing tests with change attribution to triage CI failures~\cite{hytri}. \ct{} shares the division of labour: static signals (AST, diff overlap) say \emph{where} to look, dynamic signals (CPython probes, CrossHair counterexamples) supply \emph{evidence}, and the LLM only \emph{suggests} links and questions. Unlike~\cite{toolguided}, counterexamples go to a human reviewer rather than back into the model.
+
+\section{Company Confirmation and Field Study Plan}\label{sec:asis}
+In a signed form dated 15 December 2026, BKplusSoft stated that it supplied the content from which the team prepared the workbook and process form. The company confirmed seven survey rows and agreed with the process and interview descriptions. It agreed to the use of anonymized aggregates and the company name within the IT5440 course. Three discrepancies between survey rows and totals (S05, S06, S11) were acknowledged without choosing a value, so we report the per-respondent counts and mark them unresolved. The recorded interview approval date (20 November) precedes the interview date (24 November) and remains open. The reported medians of 4.2 hours to first review and 18.5 hours to approval come from company QA reporting. The team has no original GitLab events to recompute them. They describe the setting and are excluded from estimates of CodeTrust's effect. The company agreed to cooperate in a human study. The company subsequently supplied scoring data for 48 completed human review sessions. The permission cells for the past external transfer of diffs remain blank for both repositories.
+
+\section{Background}\label{sec:bg}
+VLP has three stages~\cite[§IV]{vlp}. Rule tables and an LALR(1) grammar translate most Python syntax, and an LLM explains only API calls and complex expressions. Requirements are split into units, each unit retrieves its three nearest clauses, an LLM keeps or drops each link, and mismatches are classified into seven types: missing step, extra step, underspecified requirement, missing domain knowledge, wrong operation, wrong value, and wrong control flow~\cite[Table II]{vlp}. After the user confirms the document, API usage is checked against a KB and approved properties are checked by CrossHair.
+
+A contract has a precondition that bounds the inputs considered and a postcondition that must hold on return. CrossHair symbolically executes Python to find an input that satisfies the precondition and violates the postcondition~\cite{crosshair}. Only a counterexample is conclusive. ``All paths confirmed'', ``no counterexample'' and ``timeout'' are meaningful only for the given contract, input types and time limit. A loosened postcondition can make a counterexample disappear without fixing anything, which is why the repair loop must keep the contract fixed.
+
+\section{CodeTrust}\label{sec:design}
+Fig.~\ref{fig:flow} shows one review session. The server fetches a read-only snapshot of the PR, records base and head SHAs, and lists the files. The reviewer selects the AI-generated scope and enters acceptance criteria, labelled as original, reconstructed, or absent.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[node distance=0.22cm]
+\node[box](a){Criteria};
+\node[box,right=of a](b){PR diff\\SHA base/head};
+\node[hl,right=of b](c){AST clauses on diff lines};
+\node[hl,right=of c](d){Questions, approved contract};
+\node[box,below=0.55cm of d](e){Counter\-example / API check};
+\node[hl,left=of e](f){Child session after repair};
+\node[box,left=of f](g){Review decision};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr](e)--(f);\draw[arr](f)--(g);
+\draw[arr,dashed,bk](f.north)to[bend left=20](d.south west);
+\end{tikzpicture}
+\caption{Evidence flow of a \ct{} review. Red boxes are added to VLP; the dashed arrow re-runs the same contract.}\label{fig:flow}
+\end{figure}
+
+\emph{Clauses and tracing.} Python's \texttt{ast} module and the TypeScript 5.9.3 parser yield functions, branches, calls and returns with line ranges. Each clause carries file, line range and snapshot hash, because the same line number can denote different code in two commits. Clauses that overlap the diff are flagged; others stay as context. Local mode ranks up to three candidate clauses per requirement unit by word overlap and sends nothing outside. Model mode, enabled only with consent, uses embeddings and an LLM to keep links, classify mismatches and draft questions, each tied to a unit or clause.
+
+\emph{Version-aware API checking.} The KB has 186 entries (144 functions, 27 classes, 13 modules, 2 attributes). Each entry was probed by running CPython 3.9--3.13 in isolated mode, capturing signatures with \texttt{inspect}, deprecation warnings, and 12 behavioural probes. The probes refuted six facts we had written from documentation; for example, \texttt{logging.warn} still exists in 3.13. For each call, the checker tests removed or not-yet-added APIs and parameters, argument binding against the target version's signature, and documented value constraints.
+
+\emph{Repair loop.} A repair proposal must stem from an answered question, an edited clause or an observed counterexample. It carries the target snapshot hash, and the server refuses it if the live snapshot differs. Applying it creates a child session linked to the parent. The verification goal moves to the child, and the server rejects any contract for that goal that differs from the parent's. CrossHair runs in a separate process with time, network and file-write isolation.
+
+The repair loop enforces four invariants, each checked by the server rather than by convention:
+\begin{enumerate}
+\item \emph{Snapshot match:} a repair applies only if its target hash equals the live snapshot hash of the parent session.
+\item \emph{Lineage:} the child session stores the parent id and both snapshot hashes, so a later reviewer can trace why a fix was accepted.
+\item \emph{Fixed contract:} for a verification goal inherited from the parent, the child accepts only the parent's pre- and postcondition.
+\item \emph{Human approval:} applying a repair requires explicit approval; sending code to an external model requires separate consent.
+\end{enumerate}
+Invariant~3 is what makes a disappearing counterexample meaningful: with the contract fixed, the only thing that changed is the code.
+
+\emph{Data kept per session.} PR identity, base and head SHAs, file scope, criterion source and text, clauses with locations, reviewer decisions, approved contracts, checker configuration, and the status and duration of every run. Operational logs record only time, session id, task type and status. Source code and requirements stay in the local session store.
+
+\section{Evaluation}\label{sec:eval}
+Table~\ref{tab:sets} lists the four sets. Oracles are stored separately and read only by the scorer after \ct{} has produced its output. Precision, recall and $F_1$ are
+\begin{equation}
+P=\tfrac{TP}{TP+FP},\quad R=\tfrac{TP}{TP+FN},\quad F_1=\tfrac{2PR}{P+R}.
+\end{equation}
+A trace link is correct when (unit, file, start line) matches. A mismatch finding is correct when (case, type) matches. We give Wilson 95\% intervals; they are descriptive, since variants within a set are correlated.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Evaluation sets}\label{tab:sets}
+\begin{tabularx}{\columnwidth}{@{}lXl@{}}\toprule
+Set & Content & RQ\\\midrule
+PR100 & 100 Python PRs on one base: 70 seeded mismatches (10 per type), 30 clean & 1, 2, 3\\
+API & 416 dev / 185 held-out mutants over 4 Python versions (568 error pairs of 740) & 3\\
+LLM-21 & 21 cases (14 defective, 7 clean) for LLM-based detection (GLM 5.3) & 2\\
+S03x & LLM-21 plus 42 cases, oracle locked before running & 2\\
+Company & 32 Codex-generated PRs (16 Python, 16 TypeScript), two test repositories & 1, 2, 3\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{RQ1: Localisation}
+Under exact start-line matching, local tracing on PR100 is correct for 80 of 220 predicted links and finds 80 of 160 gold links (Table~\ref{tab:trace}). All 80 misses lie within two lines of a prediction: the nearest prediction is one line below in 31 cases, one line away on both sides in 29 and two lines below in 20. \ct{} anchors both the \texttt{def} line and the body line, while the oracle anchors one line; in PR-006, \ct{} returns lines 2 and 3 and the oracle records line 3. We keep exact matching as the primary metric because it needs no tolerance chosen after seeing data. The tolerance results show that reviewers are usually brought to the right block. On the synthetic PRs in the company test repositories, AI-agent reviewers given \ct{}'s heuristic output matched oracle locations for 17 of 28 criteria, against 15 of 28 without it.
+
+\begin{table}[t]\centering\scriptsize
+\caption{PR100 trace accuracy by line tolerance (Wilson 95\%)}\label{tab:trace}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}\toprule
+Matching & Precision & Recall\\\midrule
+Exact start line & 80/220, 36.4\% [30.3, 42.9] & 80/160, 50.0\% [42.3, 57.7]\\
+$\pm1$ line & 179/220, 81.4\% [75.7, 86.0] & 140/160, 87.5\% [81.5, 91.8]\\
+$\pm2$ lines & 189/220, 85.9\% [80.7, 89.9] & 160/160, 100\% [97.7, 100]\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsubsection{When two suggestions point to one statement}
+The two columns of Table~\ref{tab:trace} answer different questions at a nonzero tolerance. For precision, each proposed location counts if any reference line lies nearby. For recall, each reference counts if any suggestion lies nearby. In particular, the numerators 179 and 140 need not agree. A reviewer seeking a starting point may accept that convention. A reviewer who needs a separate piece of evidence for each clause may care about a stricter criterion.
+
+Consider PR-001. The instruction is to strip spaces from an order reference before recording it. In the service file, the local ranker selects the function definition on line 4 and the return on line 6. The reference marks the call to the recorder on line 5. Both predictions receive credit at a tolerance of one, even though a single call accounts for both credits. The third prediction is in a different file and cannot match. PR-008 illustrates the converse. Its service file has reference lines 5, 6 and 7 and predicted lines 5 and 7. Every reference has a neighbour within one line, but there are only two suggestions.
+
+We therefore ran a post-hoc one-to-one analysis. Within each PR, requirement and file, we sorted both line lists in ascending order. We paired the first two entries when their distance was at most $d$, then removed both. Otherwise we discarded the smaller entry, since it cannot reach any later partner. Pairing the earliest feasible entries preserves maximum cardinality: if an optimum pairs both to later partners, exchanging the two assignments preserves the distance bound. If either entry was unused, the earliest pair can replace the existing pair without losing a match. This argument concerns counts only. It cannot identify which of several equally close lines best explains the requirement.
+
+\begin{table}[t]\centering\small
+\caption{Distinct PR100 pairs. Full counts PRs covering every reference, including PRs with extra suggestions. None counts PRs with no match.}\label{tab:exclusive}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$d$ & Pairs & P (220) & R (160) & Full (100) & None (100)\\\midrule
+0 & 80 & 36.4\% & 50.0\% & 50 & 30\\
+1 & 120 & 54.5\% & 75.0\% & 60 & 0\\
+2 & 130 & 59.1\% & 81.3\% & 70 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+At distance one, every PR has at least one match, yet 40 still lack a separate match for at least one reference. Even the 60 fully covered PRs have additional suggestions. At distance two, ten PRs cover all references with no surplus. These counts distinguish finding a useful region from exhausting the evidence a reviewer must inspect. They also explain why the apparent increase from 50\% to 100\% recall in Table~\ref{tab:trace} cannot justify a claim that the tool located every distinct obligation. The primary exact-line estimate is unchanged.
+
+The hundred PRs repeat ten task templates in ten domains. The names and constants change, but a ranking error on a shared template can recur across domains. The Wilson intervals in Table~\ref{tab:trace} describe link counts under a working independence assumption. They understate uncertainty if treated as intervals for adoption at a new company. We did not select a deployment radius by maximising recall on these data.
+
+\subsection{RQ2: Mismatch Detection}
+Local mode has only two signals: an untraced requirement (mapped to \emph{missing step}) and untraced behaviour (\emph{extra step}). On PR100 it yields 0 TP, 20 FP and 70 FN; all 20 predictions are \emph{extra step} on two-file PRs. On LLM-21, the model path with GLM~5.3 (reasoning effort low, lexical embeddings) gives TP/FP/FN 10/15/4 (precision 40.0\% [23.4, 59.3]) without and 12/11/2 (52.2\% [33.0, 70.8]) with the S05 add-ons (judge, decomposition, de-duplication), flagging 5 and 2 of 7 clean cases; counting per (case, type) pair gives the same counts.
+
+
+\emph{Extension S03x.} We wrote 42 further cases (4 defective and 2 clean per type) and locked corpus and oracle by SHA-256 before the first run, giving 63 cases (42 defective, 21 clean). Table~\ref{tab:s03x} runs GLM~5.3 in three configurations; \emph{all} and \emph{no judge} differ only in the judge, which in the add-on asks whether a unit \emph{attempts} the requirement rather than whether it \emph{implements} it. Re-running the 21 original cases gives 12/11/2 without and 11/14/3 with add-ons: the same configuration moves by up to 2 TP and 4 FP between runs, so the LLM-21 advantage does not replicate. On the 42 defective cases, paired McNemar tests find no difference (all vs.\ none: 1 vs.\ 4 discordant, $p=0.38$; all vs.\ no judge: 1 vs.\ 3, $p=0.63$). Clean cases flagged fall from 8/21 to 4--5/21 with decomposition and de-duplication ($p=0.25$); the judge adds nothing. \emph{Missing domain knowledge} is hardest (at most 2 of 6 found). A DeepSeek V4.1 Flash run stopped at 27/63 cases when the provider returned HTTP 402; we do not compare models.
+
+\begin{table}[t]\centering\scriptsize
+\caption{S03x, GLM 5.3, 63 cases; TP/FP/FN, precision and recall per finding with Wilson 95\% intervals}\label{tab:s03x}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllll@{}}\toprule
+Configuration & TP/FP/FN & $P$ & $R$ & \shortstack{Clean\\flagged}\\\midrule
+No add-ons & 33/27/9 & 55.0 [42.5, 66.9] & 78.6 [64.1, 88.3] & 8/21\\
+Add-ons, no judge & 32/28/10 & 53.3 [40.9, 65.4] & 76.2 [61.5, 86.5] & 4/21\\
+All add-ons & 30/29/12 & 50.8 [38.4, 63.2] & 71.4 [56.4, 82.8] & 5/21\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsubsection{Which cases change across configurations?}
+We compared case identifiers across the three saved GLM runs. For a defective case we looked for at least one finding of the reference type. For a clean case, any finding counts as a warning. This distinction matters because one response can contain several findings, including both a correctly typed finding and an unrelated warning. Counting affected cases measures how often a reviewer would need to open a response, while counting findings estimates how many claims that reviewer would have to inspect.
+
+\begin{table}[t]\centering\small
+\caption{Joint outcomes for the same 63 S03x cases. The three bits indicate a hit on a defective case or a warning on a clean case, in order: baseline, add-ons without the new judge, full add-ons.}\label{tab:masks}
+\begin{tabular}{@{}lrr@{}}\toprule
+Pattern & Defective cases & Clean cases\\\midrule
+000 & 7 & 12\\
+001 & 1 & 0\\
+010 & 1 & 1\\
+011 & 0 & 0\\
+100 & 2 & 3\\
+101 & 0 & 2\\
+110 & 2 & 0\\
+111 & 29 & 3\\\midrule
+Total & 42 & 21\\\bottomrule
+\end{tabular}
+\end{table}
+
+The three configurations agree on 36 of 42 defective cases: 29 shared detections and seven shared misses. They disagree on six. The full configuration uniquely recovers one defect and drops four baseline detections. On clean inputs it removes three baseline warnings without introducing a new flagged case relative to the baseline. Switching only the judge has a different effect. It removes one clean warning unique to the intermediate configuration but restores two warnings also raised by the baseline. Thus the net change of one flagged clean case conceals three changes of identity.
+
+The union of detections in the recorded runs covers 35 of 42 defective inputs. A policy that displays every warning from all three would flag nine of 21 clean inputs, compared with four for the intermediate configuration. These are retrospective counts. A union would incur three model evaluations per input, and choosing it after seeing the labels would require fresh validation.
+
+\begin{table}[t]\centering\small
+\caption{Correctly typed detections out of six per family. B is the baseline, N omits the new judge, F enables all additions. The final column compares F with B on the remaining 36 defective cases after omitting the indicated family.}\label{tab:omit}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Omitted family & B & N & F & Remaining F minus B\\\midrule
+Domain knowledge & 2 & 2 & 1 & $-2$\\
+Missing step & 6 & 6 & 5 & $-2$\\
+Redundant step & 6 & 6 & 6 & $-3$\\
+Underspecification & 5 & 4 & 4 & $-2$\\
+Wrong action & 4 & 4 & 4 & $-3$\\
+Wrong execution flow & 4 & 4 & 4 & $-3$\\
+Wrong operand & 6 & 6 & 6 & $-3$\\\bottomrule
+\end{tabular}
+\end{table}
+
+An alternative explanation for the aggregate difference is that one unusually difficult family dominates the comparison. Removing each family in turn leaves the full configuration two or three detections behind the baseline in every subset of 36. Removing domain knowledge raises the full configuration's recall to 29/36, but the baseline also rises to 31/36. The seven subsets overlap heavily and furnish no independent replications. In particular this analysis cannot separate model variation between calls from an effect of the additional processing. We excluded incomplete DeepSeek outputs from this comparison.
+
+\emph{Company feasibility study.} The 32 PRs come from the company's GitHub organisation: PRs \#1--\#16 of one Python and one TypeScript API repository, generated by Codex on request within seven minutes, with criteria reconstructed from PR titles. Median size is 23 changed lines and 2 files. \ct{} in local mode analysed all 32 with no operational failure (Table~\ref{tab:bkrun}).
+
+\begin{table}[t]\centering\scriptsize
+\caption{\ct{} local mode on 32 synthetic PRs}\label{tab:bkrun}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Repository & PRs & Clauses & Trace links & Questions & Median s/PR\\\midrule
+Python & 16/16 & 686 & 47 & 71 & 4.64\\
+TypeScript & 16/16 & 790 & 45 & 46 & 4.60\\
+Total & 32/32 & 1,476 & 92 & 117 & 4.60\\\bottomrule
+\end{tabular}
+\end{table}
+
+On the 32 synthetic PRs, three reviewer agents saw the same criterion, SHAs and diff. Agent-A saw only these; Agent-B also saw \ct{}'s heuristic output; Agent-C* additionally saw semantic notes written by an independent agent. Two oracle agents read the full code at each head SHA and agreed on 26 of 32 criteria (Cohen's $\kappa=0.35$). After adjudication, 28 criteria were scorable (24 met, 4 unmet). Table~\ref{tab:agents} summarises the scores. Agents A, B and C* confirmed 3, 3 and 7 of the 24 met criteria with no false confirmation; most met criteria were judged ``insufficient evidence'' and count as FN. Each agent detected 0 of the 4 unmet criteria (P11, P12, T11, T12).
+
+\begin{table}[t]\centering\scriptsize
+\caption{AI-agent reviewers on 28 scorable company criteria}\label{tab:agents}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lllll@{}}\toprule
+Agent & Input & TP/FP/FN (met) & Unmet found & Oracle line hit\\\midrule
+A & diff + criterion & 3/0/21 & 0/4 & 15/28\\
+B & + \ct{} heuristic & 3/0/21 & 0/4 & 17/28\\
+C* & + semantic notes & 7/0/17 & 0/4 & 15/28\\\bottomrule
+\end{tabular}
+\end{table} All four unmet labels came from one oracle agent and refer to the same design decision. Removing that cluster leaves no positive cases for estimating defect recall.
+
+\emph{Submitted reviews and agent panel.} The screening results were posted on 8 December as 33 COMMENT reviews covering all 32 PRs; the measuring account authored the PRs, so GitHub allowed only comments. A decision log links each head SHA to the locked oracle label, the screening decision and the review id. No PR was merged. To rehearse the human A/B protocol, we then ran a 48-session agent panel on 12 of these PRs: four prompt personas of GLM~5.3, each PR reviewed twice without (A) and twice with (B) \ct{}'s questions and trace links. All 48 sessions completed (median 1.42\,s). On the 10 PRs with locked labels, A confirmed 7 of 12 met sessions and B 8 of 12, but B also confirmed 8 unmet sessions as met against 6 for A, and no session found an unmet criterion (0/8 per mode). The panel reproduces the superuser blind spot and shows no net benefit of heuristic evidence. Because one model plays all four reviewers, it says nothing about human reviewers.
+
+\subsection{RQ3: Verification and Re-checking}
+\emph{PR100 contracts.} For 20 threshold PRs (10 off-by-one, 10 clean) we supplied \texttt{\_\_return\_\_ == (quantity >= minimum)}. CrossHair 0.0.113 found counterexamples in all 10 defective cases and confirmed all paths in the 10 clean ones (median 0.14\,s), e.g.\ \texttt{apply(1)} returns \texttt{False} in PR-006.
+
+\emph{API checking.} Table~\ref{tab:api} shows the held-out run, executed once after freezing the KB. Error labels have no false positives. Warning labels yield 20 TP, 4 FP and 2 FN. Version facts matter on the dev set's 11 API swaps: 19/19 errors with them, 9/19 without. Coverage is the limit. On the 16 company Python PRs, only 15 calls could be checked against the KB; 5 standard-library calls lacked entries and 50 calls belonged to FastAPI, psycopg or in-house code. Zero findings there reflect coverage, not correctness.
+
+\begin{table}[t]\centering\scriptsize
+\caption{API checker on 568 held-out mutant--version pairs (error labels)}\label{tab:api}
+\begin{tabular}{@{}llll@{}}\toprule
+KB & Precision & Recall (all) & Recall (API in KB)\\\midrule
+10 entries & 100\% & 7.8\% (44/568) & 55.0\% (44/80)\\
+186 entries & 100\% [98.8, 100] & 54.2\% (308/568) & 73.3\% (308/420)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Retrospective check.} We rebuilt the Python service at head SHA with database and framework stubs and, after seeing oracle labels, wrote contracts for the four criteria decided in application code (Table~\ref{tab:bk}). The other 12 criteria depend on migrations, session revocation or uniqueness constraints and need integration tests. For P11 and P12, CrossHair returns the counterexample \texttt{(superuser=False, grants=['superuser'])}. \texttt{core.route} treats \texttt{scope="superuser"} as an ordinary permission name, so a regular user holding a permission named \texttt{superuser} may manage roles and permissions. The schema allows that name, but the public API creates permissions only through a validator that accepts \texttt{resource.action} names. The finding is therefore a data-dependent defence-in-depth weakness rather than an API exploit. It still matches the oracle, because the criterion requires superuser-only access in every state the schema permits. P08 times out at both 10\,s and 60\,s and remains inconclusive. An earlier harness had reported it as ``no counterexample''.
+
+\begin{table}[t]\centering\scriptsize
+\caption{CrossHair on company PR criteria: head vs.\ fixed \texttt{core.route}}\label{tab:bk}
+\begin{tabular}{@{}lll@{}}\toprule
+Criterion & Head (10\,s and 60\,s) & After fix\\\midrule
+P11 create/delete role & counterexample & all paths confirmed\\
+P12 create permission & counterexample & all paths confirmed\\
+P04 login & all paths confirmed & all paths confirmed\\
+P08 delete user & timeout & timeout\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Re-checking after repair.} For the 10 off-by-one PRs we drove \ct{}'s server API end to end: create the parent session, confirm the return clause, add the contract, observe the counterexample, then apply a rule-generated correct fix (\texttt{>=}) or wrong fix (\texttt{>}) with the parent snapshot hash. In each child session, we first tried to register the loosened contract \texttt{True} for the same goal and then re-ran the original. All 20 children link to their parent. All 20 loosening attempts were rejected. Correct fixes moved from counterexample to all paths confirmed (10/10), wrong fixes stayed at counterexample (10/10), and the median re-check took 0.15\,s. Because fixes were rule-generated, this measures the mechanism, not the quality of LLM- or human-proposed repairs.
+
+\emph{Third-party pilot checker.} We extracted twelve signatures from the typed source distributions of FastAPI 0.115.0 and psycopg 3.2.1. A separate command checks argument binding under these pinned versions without importing the target application. It accepted twelve valid calls and flagged six malformed calls in author-written unit tests. These fixtures exercise missing arguments, excess positional arguments and unsupported keywords. They provide no estimate of coverage on production calls. We kept the extension separate from the standard-library benchmark to preserve its denominator.
+
+\subsection{Relation to VLP's Published Results}
+VLP reports pass@1 on BigCodeBench and QuantCode-Eval: with GPT-5.4, 93.5\% on BCB-All, 91.9\% on BCB-Hard and 92.1\% on QCE-Full~\cite[Fig.~4]{vlp}. In its user study, VLP scored 4.6/5 for bug finding (highest), 4.1/5 for code understanding (PInG 4.2), and 2.4/5 on the low-effort scale, above PInG (1.7) and TiCoder (2.1) but below ClarifyGPT (2.7)~\cite[Fig.~5]{vlp}. The same study notes that VLP slows users down more noticeably on short tasks, while on longer tasks it lies almost on the Pareto frontier of pass rate and user time~\cite[§V-E]{vlp}. With synthetic PRs of median 23 changed lines, \ct{} should therefore raise questions and run verification only when a PR touches a risky criterion (permissions, thresholds, money), not on every PR. These numbers measure final code quality under simulated or real interaction during generation. Our numbers measure support for reviewing a PR that already exists, so the two are not comparable. A like-for-like comparison would wrap each benchmark task as a normalised PR and keep the task set, models, interaction budget and hidden grader fixed. We have not done this.
+
+\section{Industrial Case Study}\label{sec:industry}
+\subsection{From the baseline process to assisted review}
+The current process starts with acceptance criteria in Jira. A developer links the ticket to a GitLab merge request and CI checks the submitted head. The reviewer reads the ticket and the diff, requests missing evidence or a correction, and reassesses the change at its new head. A designated reviewer or technical lead approves the request before integration. Our intervention targets the third step: the reviewer looks for an implementation location for a criterion. This keeps ordinary CI available in both arms and places the additional evidence in an existing decision point. The ticket remains the source of the criterion.
+
+The proposed workflow begins by pinning the PR and explicitly recording which files are in scope. The reviewer opens a candidate location, compares the clause with the diff, and can confirm, edit or reject it. A contract is considered only for a criterion the reviewer can express over the supported Python fragment. An approved check is tied to the head that was reviewed. After a new commit, the reviewer re-evaluates the relevant evidence and repeats the check for the new snapshot. The technical lead retains merge authority. This arrangement allows adoption on a subset of criteria with weak evidence or costly consequences while leaving other review activities in the existing workflow.
+
+\begin{table}[t]
+\centering\small
+\caption{Evidence boundaries in the company case study.}
+\label{tab:industrial-scope}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.26\columnwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Evidence & Observed or supplied & Boundary \\\midrule
+AS-IS & Ten questionnaire responses, interview material, process form and QA aggregates & Source events unavailable \\
+Technical trial & 32 generated PRs, 33 COMMENT reviews, pinned snapshots & Two test repositories \\
+Human pilot & 48 sessions on 12 Python PRs, four reviewers & Archived scoring records, original logs unavailable \\
+Routine integration & Workflow proposed for B03 & Operational outcome and cost unmeasured \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Human reviewer pilot at BKplusSoft}
+Four reviewers completed 48 sessions on 12 Python PRs, with 24 sessions per arm. Each reviewer saw each PR once in AB or BA order. Arm A used Jira, the GitLab diff and CI. Arm B added \ct{} locally. Each arm recorded 60 criterion reviews, of which four had pending oracle labels. Two initial labellers agreed on 25 of 30 criteria (Cohen's $\kappa=0.71$).
+
+For RQ1, the median within-reviewer time reduction was 30.1\%. Correct locations increased from 48/56 to 53/56 counting one assisted tool error. The sample met the joint time and accuracy threshold. For RQ2, recall rose from 18/24 (75.0\%) to 19/24 (79.2\%) and assisted precision was 19/22 (86.4\%). The 4.2-point recall gain fell below the preregistered 5-point rejection boundary and the 15-point target. The mean paired gain across nine PRs was zero. For RQ3, two of 11 scorable decisions moved toward the oracle, none moved away and nine were unchanged. The sample met the decision-change threshold.
+
+We recomputed the results from the archived CSVs with the accompanying \texttt{tinh\_ket\_qua.py} scorer. It checks SHA consistency and that the recorded oracle lock precedes the sessions. Confidentiality prevents sharing raw logs. We could not audit events or internal source code independently. In a post hoc sensitivity analysis we removed one PR at a time from both arms and recomputed both endpoints on the remaining 11 PRs. Across 12 omissions the median within-reviewer localisation time reduction ranged from 29.0 to 31.1\%, above the 20\% target throughout. Pooled recall gains ranged from 0 to 9.1 percentage points, always below 15. These overlapping subsets measure sensitivity to individual PRs and yield no independent replications. Four reviewers from one pilot provide limited evidence about routine deployment. The four per-reviewer time reductions were 15.3\%, 28.6\%, 31.6\% and 34.0\%: all positive, one below the 20\% target, and an exact sign test gives $p=0.125$, the smallest two-sided value four reviewers can produce. Wilson 95\% intervals are [55.1, 88.0] and [59.5, 90.8] for recall in the two arms; the Newcombe interval for the difference, $[-19.4, 27.2]$ points, contains both zero and the target, so the data cannot separate no effect from the targeted effect. One decision equals 4.2 points. Session-level observations are nested in reviewers and PRs, so these intervals are descriptive. The RQ2 result agrees with the controlled experiment of Tufano et al.~\cite{tufanoexp}: faster and more accurate localisation did not translate into more defects found.
+
+\subsection{Operational costs and deployment conditions}
+The measured quantity for RQ1 begins when the reviewer starts the task and ends at a correct location. It covers only one part of the review budget. For a routine PR, let $T_{\mathrm{loc}}$ be active localisation time, $T_{\mathrm{judge}}$ the time spent confirming or discarding suggestions, and $T_{\mathrm{contract}}$ the time to prepare and review properties. An operational study should track those costs together with the time spent applying or rechecking a correction. Waiting for clarification, CI and reviewer availability should be logged separately. The pilot does not estimate a net end-to-end saving or total cost. The 4.60\,s median for the technical trial measures software analysis, and the QA medians in Section~\ref{sec:asis} measure elapsed event times from a different set of PRs.
+
+In a follow-up study we would record each active interval and its PR head, include unsuccessful verification attempts in the cost, and report coverage as the fraction of criteria for which a reviewer could approve a contract. A deployment decision should also account for dependency provisioning and maintenance of the API KB. The company workflow calls for a local setup. The external agent experiments use a distinct test setup, and company permission to transfer those diffs remains unresolved in the archived form. Access to original tickets, source or logs must follow the company's sharing decision.
+
+\section{Discussion and Threats to Validity}\label{sec:disc}
+\emph{Lessons.} Three observations transfer beyond this prototype. First, line-level metrics need a declared granularity: under exact matching 80 gold links count as missed, yet every one of them lies within two lines of a prediction. Second, verification tooling must separate ``timeout'' from ``no counterexample'' in its output; our own first harness conflated them for P08. Third, a KB built around the standard library gives high recall on benchmark code and near-zero coverage on service code dominated by framework calls.
+
+\emph{Internal.} The PR100 oracle was written by the dataset author. The reviewer agents, note writer and oracle at the company are agents from one model family, and Agent-C* was chosen after a pilot run. \emph{External.} PR100 and the API mutants are synthetic with correlated variants. The 32 synthetic PRs were generated by Codex within seven minutes with criteria reconstructed from PR titles, so they describe technical feasibility, not the running review process. \emph{Construct.} Line overlap is a proxy for localisation time and is sensitive to line granularity. A timeout is not evidence of correctness. \emph{Contract bias.} Company contracts were written after seeing the oracle; a blind contract writer is needed. \emph{Conclusion.} Small samples (42 defective S03x cases written by the authors, 4 unmet criteria from one root cause) and run-to-run variation of the model make rates unstable, so we report counts throughout. \emph{Company data.} The company confirmed selected survey rows and the process and interview descriptions in the course-use form. The unresolved fields and the GitLab baseline without source events are documented in Section~\ref{sec:asis}.
+
+\emph{Deployment under a no-external-AI policy.} The agent panel sent diffs from 12 generated PRs to GreenNode. The scope of EV-07 and authority to approve external processing remain unverified. If EV-07 applies, the components that run entirely on company machines are usable now: SHA-pinned import, AST clauses, local tracing, the API checker and CrossHair with child sessions. Requirement decomposition, embeddings, the link judge, mismatch classification, question drafting and repair proposals need an on-premises model. The GLM experiments used GreenNode and the partial DeepSeek runs used OpenRouter. Inputs were team-authored benchmarks, illustrative code or diffs from generated test PRs. Behaviour of an on-premises model remains unmeasured. The LLM-free mode found 0 of 70 mismatches on PR100. At the company, \ct{} can therefore support localisation and verification today, but not mismatch detection.
+
+Table~\ref{tab:deploy} lists the proposed deployment metrics. BKplusSoft agreed to the main pilot thresholds in the signed form (item E4). The pilot in Section~\ref{sec:industry} measures time to location. End-to-end review time in routine deployment remains an open measure.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Proposed deployment metrics}\label{tab:deploy}
+\begin{tabularx}{\columnwidth}{@{}lXl@{}}\toprule
+Metric & Definition and source & Target\\\midrule
+Time to location & Median s from session start to first correct line; session log & $-20\%$\\
+Unmet recall & Unmet found / unmet per two-human oracle & $+0.15$\\
+False-alarm rate & Dismissed warnings / shown warnings; session decisions & $\le 30\%$\\
+Evidence turnaround & Median h from follow-up request to valid new evidence; GitHub events & median, P75\\
+Verification coverage & Calls checked by KB / calls in diff; criteria with contracts / criteria & trend\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Reproducibility and Behavioural Demonstration}
+\subsection{File-name collision as a controlled Python example}
+VLP's Figure~3 describes copying a file while dealing with an existing output name~\cite{vlp}. The Python fixture models a file system as a mapping from names to content. Its three observable properties are source preservation, preservation of existing output files and creation of one new copy. With an unused destination, the buggy and clarified implementations both preserve the source. With an occupied destination, the buggy model moves the source value into the occupied destination, overwrites its previous content and then attempts to read the removed source. This exposes two state violations before the resulting key lookup fails. The clarified implementation uses a fresh suffixed name; when both the original name and its first suffixed candidate exist, the next candidate receives the copy. These operations are executable Python over an abstract state. The suffix policy is an explicit clarification adopted by the team.
+
+\begin{table}[t]
+\centering\small
+\caption{Expected observations in the course demonstration.}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.26\columnwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Input & Observation & Interpretation \\\midrule
+Free output name & Source and copied content remain & Ordinary copy \\
+Occupied output name & Source removed, output overwritten, key lookup fails & Failing collision behaviour \\
+Occupied output and first candidate, clarified copy & Existing entries preserved; second candidate receives copy & Explicit naming assumption \\
+Missing verifier dependency & API reports an inconclusive tool outcome & Manual follow-up required \\\bottomrule
+\end{tabularx}
+\end{table}
+
+The application sends the buggy Python and the original requirement to analysis. Tests exercise both Python functions, with the expected outcomes kept in the test suite. This illustrates requirement--behaviour comparison in the running tool while bounding the model to the in-memory fixture. The assessment does not depend on a live generation or repair service.
+
+\subsection{Independent checks from the archived evidence}
+The reproduction guide gives a small test, replay of model outputs, and instructions for rerunning the benchmark pipeline. The PR100 bundle supplies pinned snapshots and a separate oracle. The S03x replay reads saved findings, verifies the oracle lock, recomputes the confusion counts and paired comparisons, and checks both the saved JSON and the generated LaTeX table. The human pilot scorer independently reads the distributed CSVs and compares its output to the archived JSON. An auditor can follow the count back to individual scored rows. Auditing their originating company events additionally requires the restricted logs.
+
+Each evidence source answers a different question. Controlled PRs isolate known behaviours and support error attribution; the company material identifies where a reviewer would use the feature; and the human pilot captures a sample of decisions in that proposed workflow. Results from the published VLP benchmarks establish context for intent clarification during code generation. Those pass rates have a different response variable from the review outcomes in this study.
+
+\section{Conclusion}
+\ct{} brings VLP's explain--trace--verify loop to PR review and adds commit pinning, diff awareness and contract-preserving repair sessions. Exact-line tracing is modest (36.4\% / 50.0\%), but most misses are one line off. Heuristic mismatch detection fails (0/70). The LLM path with GLM~5.3 finds 30--33 of 42 seeded mismatches but flags 4--8 of 21 clean cases; the S05 add-ons did not replicate their LLM-21 gain, and the path cannot yet run under a local-only policy. Verification works within its declared scope. CrossHair caught all seeded threshold defects and reproduced one known weakness under post-oracle contracts (P11/P12), and the repair loop separates correct from wrong fixes without letting contracts loosen. The human pilot supports faster location and incremental verifier evidence on its sample. The recall gain fell below the preregistered threshold. Evaluating third-party bindings on real calls and repeating the human pilot with more reviewers are the next steps. Code, data and scripts are in the group's repository~\cite{codetrust}.
+
+
+\appendices
+\section{Audit Procedure for a New Review}
+\label{app:audit}
+A repeatable review starts by selecting one acceptance criterion and one version of the change. The reviewer records the ticket reference and the base and head commit hashes before interpreting any generated clauses. The imported PR representation distinguishes files touched by the diff from files supplied as context. Changed lines anchor suggested implementations, but a call in the diff may delegate an important decision to an unchanged helper. An audit should therefore record whether the evidence is a direct condition in the changed file or depends on behaviour elsewhere. A review with omitted context or an unsupported file receives an explicit scope limitation.
+
+For each candidate relation, the reviewer checks the source location, the requirement text and the direction of the claim. For example, a conditional return may be necessary for a criterion without being sufficient to establish it along every path. An unconfirmed location can still be useful for navigation. It should be recorded as an investigation lead, with a later decision supplying the actual evidence. If the available code or ticket leaves the criterion ambiguous, the reviewer asks for clarification and keeps the decision open. This separates navigation accuracy from behavioural judgement, the distinction used by RQ1 and RQ2.
+
+A reviewer using the verifier chooses a contract whose antecedent matches the agreed input domain. A counterexample is inspected against that domain and against any stub assumptions. With the illustrative clamp example, changing the contract to allow negative upper bounds changes the set of states it ranges over and can produce a counterexample unrelated to the intended domain. Timeouts, missing imports and exhausted paths are recorded as separate outcomes. If the implementation is repaired, the child session keeps the original verification objective and records a new snapshot. Replaying the same objective makes the result attributable to the change when the other conditions are held fixed.
+
+\begin{table}[t]
+\centering\small
+\caption{Audit record for a reviewer-assisted check.}
+\label{tab:audit-fields}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.27\columnwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Record & What to retain \\\midrule
+Scope & Ticket and criterion identifiers, base/head SHA, files selected and omissions \\
+Navigation & Candidate path and line, first submitted location, reviewer confirmation \\
+Behaviour & Criterion judgement, evidence reference and reason for pending result \\
+Verification & Approved contract, Python and verifier versions, time bound, raw outcome \\
+Follow-up & Parent and child snapshot identifiers, same contract and re-check outcome \\\bottomrule
+\end{tabularx}
+\end{table}
+
+The same evidence schema supports scoring a held-out review. The evaluation preserves every assigned session, including tool errors and absent sessions, to make attrition inspectable. An oracle with a pending label can inform the accounting of samples but is excluded from precision and recall calculations. Where multiple reviewers assess one PR, a per-session count and a per-PR comparison answer different questions. Both should retain the denominator and the unit of analysis. This is especially important when a single PR contains more than one criterion or a single root cause explains more than one observation.
+
+\section{Availability and AI-Assistance Disclosure}
+The accompanying course repository contains the application, benchmark inputs, run configurations, saved outputs, scorers and LaTeX sources. The Python benchmark bundle is distinct from the company review snapshots. Industrial raw materials remain subject to the scope recorded in the company confirmation. A reader can replay the published counts from the shared de-identified records, subject to access restrictions. Independent validation of the original industrial events would require access to the source system and approval from the company.
+
+The archived technical trial uses Codex-generated PRs, and the model configurations are recorded with their outputs. Agents assisted literature screening and test-repository labelling; their roles are identified in the accompanying AI-use declaration. Human-pilot records come from the company and are scored separately. The artefact includes unit tests for the Python fixture and replay checks over stored data. The contribution register names the responsible team members and links their artefacts for review at the course defence.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

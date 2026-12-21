@@ -1,11 +1,11 @@
 r"""Tổng hợp dữ liệu hiện trạng thật từ BKplusSoft thành bảng LaTeX cho báo cáo.
 
-Đầu vào (trong docs/asis_data/, dữ liệu thật đã đối soát từ workbook và phiếu quy trình):
+Đầu vào (trong Industrial_Evaluation/AS-IS/, dữ liệu thật đã đối soát từ workbook và phiếu quy trình):
   survey.csv         10 phiếu tự báo cáo (R01--R10)
   interviews.csv     7 dòng phỏng vấn xác nhận quy trình (I01--I07, R01 & R02)
   process_steps.csv  6 bước quy trình AS-IS (B01--B06, EV-01--EV-06)
   metrics_*.json     đầu ra log GitHub của hai kho pilot
-Đầu ra: output/latex/asis_results.tex (\input vào báo cáo) và docs/asis_data/summary.json
+Đầu ra: Report/LaTeX/asis_results.tex (\input vào báo cáo) và Industrial_Evaluation/AS-IS/summary.json
 Chạy: python3 docs/asis_ingest.py
 """
 import csv, glob, json, statistics
@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / "docs/asis_data"
+D = ROOT / "Industrial_Evaluation/AS-IS"
 
 
 def num(v):
@@ -127,9 +127,9 @@ def main():
 
     out.append(r"\bottomrule\end{tabularx}\end{table}")
 
-    (ROOT / "output/latex/asis_results.tex").write_text("\n".join(out) + "\n")
+    (ROOT / "Report/LaTeX/asis_results.tex").write_text("\n".join(out) + "\n")
     json.dump(summary, open(D / "summary.json", "w"), ensure_ascii=False, indent=1)
-    print("Successfully generated output/latex/asis_results.tex and docs/asis_data/summary.json")
+    print("Successfully generated Report/LaTeX/asis_results.tex and Industrial_Evaluation/AS-IS/summary.json")
 
 
 if __name__ == "__main__":

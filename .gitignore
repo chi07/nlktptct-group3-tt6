@@ -19,13 +19,12 @@ htmlcov/
 .devin/*.local.*
 
 # XeLaTeX intermediates and local copies of the submission PDFs
-/output/latex/report.*
-/output/latex/slides.*
-!/output/latex/report.tex
-!/output/latex/slides.tex
-/output/latex/paper.*
-!/output/latex/paper.tex
+/Report/LaTeX/report.*
+!/Report/LaTeX/report.tex
+/Presentation/Final/LaTeX/slides.*
+!/Presentation/Final/LaTeX/slides.tex
+/Paper/LaTeX/paper.*
+!/Paper/LaTeX/paper.tex
 
 # Local-only
 /.devin/
-/output/Feedback_Prof.docx

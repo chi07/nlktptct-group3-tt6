@@ -21,7 +21,7 @@ pr_id,base_sha,head_sha,ticket_ref,language,difficulty
 Dùng mã bí danh cho reviewer và ticket. Xáo trộn thứ tự bốn bí danh trước khi chạy, ghi cách xáo trộn vào giao thức. Công cụ phân tầng theo ngôn ngữ và độ khó, chia thành hai khối, xuất 48 phiên với hai lượt A và hai lượt B mỗi PR. Kiểm tra danh sách trước khi khóa và cấp cho mỗi reviewer các dòng được phân công. Oracle dùng nơi lưu riêng.
 
 ```sh
-python3 reports/prepare_human_pilot.py approved-prs.csv R01 R02 R03 R04 > assignments.csv
+python3 Experiments/prepare_human_pilot.py approved-prs.csv R01 R02 R03 R04 > assignments.csv
 ```
 
 Ghi kết quả vào biểu mẫu của [giao thức](bkplussoft_human_protocol.md) và áp dụng [kế hoạch phân tích](analysis_plan.md). Kết quả reviewer AI hiện có tiếp tục được báo trong nghiên cứu khả thi. Với dữ liệu người, ghi rõ bao nhiêu phiên được phân công, hoàn tất và chấm được.

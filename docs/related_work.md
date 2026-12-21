@@ -21,7 +21,7 @@ Tiêu chí đưa vào gồm công trình đề xuất hoặc đánh giá phươn
 
 | Công trình | Phương pháp và dữ liệu | Kết quả hoặc đóng góp chính | Áp dụng cho BKplusSoft |
 |---|---|---|---|
-| [VLP](../papers/2607.02333v1.pdf) | AST, top-k và LLM judge, câu hỏi xác nhận, CrossHair. BigCodeBench, QuantCodeEval và nghiên cứu người dùng | Kết hợp diễn giải, truy vết và kiểm chứng | Nền tảng RQ1–RQ3, phân loại theo §IV-C Bảng II |
+| [VLP](../Paper/Supplementary/2607.02333v1.pdf) | AST, top-k và LLM judge, câu hỏi xác nhận, CrossHair. BigCodeBench, QuantCodeEval và nghiên cứu người dùng | Kết hợp diễn giải, truy vết và kiểm chứng | Nền tảng RQ1–RQ3, phân loại theo §IV-C Bảng II |
 | [TiCoder, 2024](https://arxiv.org/abs/2404.10100) | Kiểm thử sinh từ yêu cầu, 15 lập trình viên và đánh giá ngoại tuyến | Hỗ trợ xác nhận ý định bằng ca kiểm thử | Dùng ca biên làm bằng chứng review |
 | [ClarifyGPT, 2024](https://doi.org/10.1145/3660810) | Phát hiện kết quả không nhất quán rồi hỏi làm rõ yêu cầu | Dùng phản hồi để cải thiện yêu cầu trước khi sinh mã | Hỏi về tiêu chí còn mơ hồ trước khi chốt hợp đồng |
 | [PInG, 2025](https://github.com/NecoraNyaru/PInG) | Chú thích từng dòng và tương tác hai chiều | Gắn phản hồi vào vùng mã tương ứng | So sánh mức chi tiết của mệnh đề theo diff |
@@ -50,12 +50,12 @@ Khi cập nhật lượt tìm, lưu từng dòng theo mẫu `ngày | cơ sở d�
 
 ## Rà soát có thể lặp lại trên bộ PDF trong repo
 
-Phạm vi bổ sung là toàn bộ ba PDF trong `papers/` tại lần rà soát ngày 08/12/2026. Đây là rà soát hồ sơ cục bộ. Có 3 tài liệu đầu vào, 0 trùng, 3 giữ. Dùng tiêu chí: mô tả một bước trong luồng CodeTrust hoặc một đối chứng thiết kế liên quan đến sửa mã hay triage theo thay đổi.
+Phạm vi bổ sung là toàn bộ ba PDF trong `Paper/Supplementary/` tại lần rà soát ngày 08/12/2026. Đây là rà soát hồ sơ cục bộ. Có 3 tài liệu đầu vào, 0 trùng, 3 giữ. Dùng tiêu chí: mô tả một bước trong luồng CodeTrust hoặc một đối chứng thiết kế liên quan đến sửa mã hay triage theo thay đổi.
 
 | PDF | Vị trí và nội dung giữ | Quyết định áp dụng |
 |---|---|---|
-| [VLP](../papers/2607.02333v1.pdf) | §IV-B và Bảng I về dịch cú pháp. §IV-C và Bảng II về truy vết và phân loại. §IV-D về verifier. §V-A–F về thiết kế đánh giá. | Nguồn trực tiếp cho chuỗi diễn giải, truy vết, xác nhận và kiểm chứng. Pass@1 chỉ là kết quả tham chiếu của thiết kế sinh mã. |
-| [Tool-Guided Retrieval-Augmented Repair](../papers/2607.21641v1.pdf) | Tóm tắt và phần phương pháp về vòng sửa mã C có tín hiệu công cụ. | Đối chiếu ý tưởng dùng tín hiệu kiểm tra để đề xuất bản sửa. Giữ SHA, diff và hợp đồng cố định khi kiểm tra lại. Giới hạn chuyển giao do ngôn ngữ, nhiệm vụ và đơn vị đo khác nhau. |
-| [HyTri](../papers/3832783.3837467.pdf) | Tóm tắt và phần phương pháp về triage lỗi CI bằng lập luận ngữ nghĩa và quy kết thay đổi. | Đối chiếu cách ưu tiên vị trí thay đổi. Đánh giá riêng việc định vị trong diff và việc kết luận hành vi đáp ứng tiêu chí. |
+| [VLP](../Paper/Supplementary/2607.02333v1.pdf) | §IV-B và Bảng I về dịch cú pháp. §IV-C và Bảng II về truy vết và phân loại. §IV-D về verifier. §V-A–F về thiết kế đánh giá. | Nguồn trực tiếp cho chuỗi diễn giải, truy vết, xác nhận và kiểm chứng. Pass@1 chỉ là kết quả tham chiếu của thiết kế sinh mã. |
+| [Tool-Guided Retrieval-Augmented Repair](../Paper/Supplementary/2607.21641v1.pdf) | Tóm tắt và phần phương pháp về vòng sửa mã C có tín hiệu công cụ. | Đối chiếu ý tưởng dùng tín hiệu kiểm tra để đề xuất bản sửa. Giữ SHA, diff và hợp đồng cố định khi kiểm tra lại. Giới hạn chuyển giao do ngôn ngữ, nhiệm vụ và đơn vị đo khác nhau. |
+| [HyTri](../Paper/Supplementary/3832783.3837467.pdf) | Tóm tắt và phần phương pháp về triage lỗi CI bằng lập luận ngữ nghĩa và quy kết thay đổi. | Đối chiếu cách ưu tiên vị trí thay đổi. Đánh giá riêng việc định vị trong diff và việc kết luận hành vi đáp ứng tiêu chí. |
 
 Các số liệu của nhật ký tìm web cũ chưa đủ để phục dựng từng vòng sàng lọc. Dùng ba PDF trên như bộ nguồn cục bộ đã xác định. Danh sách 12 công trình là rà soát có định hướng bổ sung.

@@ -1,8 +1,0 @@
-# Rà soát độc lập
-
-Từ thư mục gốc chạy `python3 reports/independent_labels.py prepare /tmp/phieu-moi` với thư mục đích chưa tồn tại. Lệnh chỉ đọc bundle, yêu cầu và metadata đầu vào. Không đọc oracle hoặc gọi mô hình. Điều phối viên cấp từng phần cho hai người riêng biệt. Không phát thư mục báo cáo, nhãn cũ hoặc kết quả của người kia. Chỉ cho người có quyền xem nội dung BKplusSoft. Không nhận mã nội bộ qua email.
-
-- **titles.csv** gồm 30 tiêu đề. Ghi include hoặc exclude theo tiêu chí ở docs/lit_search/README.md (mục tiêu chí giữ và lý do loại). Ghi lý do. Khóa phiếu trước khi đối chiếu các lượt agent.
-- **trace.csv** gồm 30 cặp yêu cầu–dòng, ba PR cho mỗi vị trí tác vụ. Mở tệp txt cùng mã và đọc toàn bộ ngữ cảnh. Chọn yes khi chính dòng này thực hiện hoặc trực tiếp vi phạm hành vi yêu cầu, no khi chỉ là dòng lân cận, khai báo hoặc bước không liên quan. Không dùng mẫu này để ước lượng recall toàn tập.
-- **bk.csv** gồm 32 tiêu chí và SHA. Đọc mã tại đúng head trong môi trường được phép. Ghi met, unmet hoặc pending nếu thiếu căn cứ. Ghi đường dẫn, dòng và lý do. Không suy ra nhãn từ tên PR. Nếu viết hợp đồng mù, cấp riêng các tiêu chí Python và mã tại SHA cho người chưa xem oracle hoặc báo cáo. Lưu mã băm hợp đồng và thời điểm trước khi mở nhãn.
-- Điền reviewer bằng một bí danh riêng, decision bằng nhãn trên, reason và date. Giữ nguyên cột gốc. Chấm trước khi thảo luận bằng `python3 reports/independent_labels.py trace A/trace.csv B/trace.csv`. Thay trace bằng titles hoặc bk cho hai bộ còn lại. Thứ tự dòng có thể khác. Kết quả gồm tỷ lệ đếm đồng thuận, phân bố nhãn, Cohen’s κ chưa phân xử và mã bất đồng. pending là một nhãn riêng. κ null khi kỳ vọng đồng thuận bằng 1. Bí danh không chứng thực danh tính, cần đối chiếu với nhật ký nội bộ.

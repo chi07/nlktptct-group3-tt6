@@ -4,7 +4,7 @@ Phạm vi ngày 08/12/2026 gồm tài liệu, khảo sát hiện trạng từ d�
 
 ## Hiện trạng quan sát được
 
-Từ `bkplussoft-pilot-reports/codetrust-pilot-evidence/catalog.json`, lấy toàn bộ 32 bản ghi, không loại dòng. Cửa sổ tạo PR là 09:41:56–09:48:35 ngày 08/12/2026 (UTC+7). Đây là một đợt tạo mẫu trên hai kho API. Trung vị kích thước là 23 dòng thêm cộng xóa và 2 tệp mỗi PR. Tại thời điểm thu thập, 32/32 PR mở, 0/32 có thời điểm merge trong catalog.
+Từ `Industrial_Evaluation/codetrust-pilot-evidence/catalog.json`, lấy toàn bộ 32 bản ghi, không loại dòng. Cửa sổ tạo PR là 09:41:56–09:48:35 ngày 08/12/2026 (UTC+7). Đây là một đợt tạo mẫu trên hai kho API. Trung vị kích thước là 23 dòng thêm cộng xóa và 2 tệp mỗi PR. Tại thời điểm thu thập, 32/32 PR mở, 0/32 có thời điểm merge trong catalog.
 
 | Kho | Số PR | Trung vị dòng thay đổi | Trung vị số tệp |
 |---|---:|---:|---:|
@@ -33,7 +33,7 @@ Môi trường macOS arm64, Python 3.14.7, Node 26.9.0, Git 2.50.1, CrossHair 0.
 | Phép kiểm | Kết quả |
 |---|---|
 | HTTP qua make run | HTTP 200 ở / và /api/sample. |
-| make test với Python trong codetrust/.venv | 160 lượt, 159 đạt, 1 bỏ qua vì Python 3.14 ngoài dải phiên bản khảo sát API. |
+| make test với Python trong Code/.venv | 160 lượt, 159 đạt, 1 bỏ qua vì Python 3.14 ngoài dải phiên bản khảo sát API. |
 | PR100 | RQ1 TP/FP/FN 80/140/80. RQ2 0/20/70. Khớp đầu ra gốc. |
 | CrossHair | 10 counterexample, 10 confirmed_all_paths. Trung vị lượt chạy lại 0,1363 giây so với 0,14045 giây trong lượt gốc. |
 | API held-out | KB 10 mục 44/0/524 và KB 186 mục 308/0/260 theo TP/FP/FN với oracle lưu sẵn. Khớp đầu ra gốc. |
@@ -41,18 +41,18 @@ Môi trường macOS arm64, Python 3.14.7, Node 26.9.0, Git 2.50.1, CrossHair 0.
 | Cú pháp giao diện | node --check đạt. |
 
 ```sh
-make test PYTHON="$PWD/codetrust/.venv/bin/python"
-node --check codetrust/static/app.js
+make test PYTHON="$PWD/Code/.venv/bin/python"
+node --check Code/static/app.js
 PYTHONPATH=codetrust python3 -m benchmark.pr_run /tmp/codetrust-pr100
-PYTHONPATH=codetrust codetrust/.venv/bin/python -m benchmark.pr_contracts /tmp/codetrust-pr100
-(cd codetrust && python3 -m benchmark.api_run --seed-set heldout --out /tmp/codetrust-api-recheck.json)
+PYTHONPATH=codetrust Code/.venv/bin/python -m benchmark.pr_contracts /tmp/codetrust-pr100
+(cd Code && python3 -m benchmark.api_run --seed-set heldout --out /tmp/codetrust-api-recheck.json)
 ```
 
 Bộ API dùng oracle đã lưu cho 4 phiên bản. Python 3.14 dùng để chạy bộ chấm hiện hành. HTTP và CrossHair có thể báo lỗi môi trường trong sandbox giới hạn loopback hoặc tiến trình cô lập.
 
 ## Kiểm tra bổ sung sau phản biện
 
-Chạy `python3 reports/verify_submission_evidence.py` tại thư mục gốc. Script dùng artifact đã lưu và không gửi dữ liệu ra mạng.
+Chạy `python3 Experiments/verify_submission_evidence.py` tại thư mục gốc. Script dùng artifact đã lưu và không gửi dữ liệu ra mạng.
 
 - **Tiêu chí 1.** Đối chiếu trực tiếp Hình 5, trang 8 của VLP. Cột Low effort là VLP 2,4 và PInG 1,7. Điểm 4,2 của PInG thuộc cột Code understanding. Hình 4 đo pass@1 có người dùng mô phỏng và vòng xác nhận/sửa ở §IV-A. Tỷ lệ SGCR đã được bỏ khỏi bản nộp. Dữ liệu truy vấn gồm 2.140 lượt khớp, 354 mục lấy về, 305 tiêu đề khác nhau, 23 mục giữ từ cơ sở dữ liệu và 5 mục bổ sung qua trích dẫn ngược. Cần lưu quyết định nhận/loại của người sàng lọc thứ hai trước khi gọi quy trình này là đã kiểm tra độc lập.
 - **Tiêu chí 2.** Có 16 PR mỗi ngôn ngữ và 14 tiêu chí mỗi ngôn ngữ chấm được theo oracle lưu. Để xác nhận từng bước AS-IS, dùng `asis_interviews.md` và ghi một dòng cho mỗi bước: `step,role,ticket_or_event_ref,window_start,window_end,anonymized_evidence,confirmed_at`. Giữ nguồn tiêu chí dựng từ tên PR riêng với tiêu chí do doanh nghiệp cung cấp. Dữ liệu khảo sát hiện còn trống.

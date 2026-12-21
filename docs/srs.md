@@ -2,13 +2,13 @@
 
 ## Quy tắc nguồn và phạm vi
 
-Đặc tả căn cứ mục IV-B, IV-C, IV-D và Bảng II của papers/2607.02333v1.pdf. CodeTrust hiện là prototype tái tạo một phần. Các yêu cầu triển khai cloud và nghiệp vụ doanh nghiệp trong bản cũ là hướng phát triển, cần được đánh giá sau khi hoàn tất pipeline nghiên cứu.
+Đặc tả căn cứ mục IV-B, IV-C, IV-D và Bảng II của Paper/Supplementary/2607.02333v1.pdf. CodeTrust hiện là prototype tái tạo một phần. Các yêu cầu triển khai cloud và nghiệp vụ doanh nghiệp trong bản cũ là hướng phát triển, cần được đánh giá sau khi hoàn tất pipeline nghiên cứu.
 
 ## Trạng thái thực tế
 
 Trạng thái từng FR, từng mục bài báo và điểm lệch giữa SRS với mã nằm ở [traceability.md](traceability.md). SRS dưới đây mô tả đích; nhiều FR (đăng nhập, cloud, kiểm thử động) chưa triển khai. Checker hiện phân biệt counterexample/confirmed_all_paths/no_counterexample_found/timeout/unsupported/error, cùng not_run ở phiên; không coi kết quả trong bound là chứng minh toàn cục.
 
-S08 đã có luồng đề xuất/diff/apply/reject và snapshot con. Reviewer phải xác nhận/phê duyệt lại trước CrossHair, với mục tiêu kiểm chứng giữ từ cha; contract cũ là bản nháp, assertion mất/đổi ngữ cảnh cần formalization. Phạm vi hiện hành là một hàm đồng bộ cấp module, giới hạn vòng cấu hình; không sửa cây Git. Provenance phân biệt commit nguồn với mã vá. API dùng `/api/reviews/{id}/repair/propose|apply|reject`, `/validation` và `/checks/contract|propose|run`; apply cần approved và expected_snapshot_sha256. Kiểm thử HTTP/UI và CrossHair thật có evidence trong `reports/`; đề xuất bằng LLM thật chưa nghiệm thu, xem đầu `implement_notes.md`.
+S08 đã có luồng đề xuất/diff/apply/reject và snapshot con. Reviewer phải xác nhận/phê duyệt lại trước CrossHair, với mục tiêu kiểm chứng giữ từ cha; contract cũ là bản nháp, assertion mất/đổi ngữ cảnh cần formalization. Phạm vi hiện hành là một hàm đồng bộ cấp module, giới hạn vòng cấu hình; không sửa cây Git. Provenance phân biệt commit nguồn với mã vá. API dùng `/api/reviews/{id}/repair/propose|apply|reject`, `/validation` và `/checks/contract|propose|run`; apply cần approved và expected_snapshot_sha256. Kiểm thử HTTP/UI và CrossHair thật có evidence trong `Experiments/`; đề xuất bằng LLM thật chưa nghiệm thu, xem đầu `implement_notes.md`.
 
 Hai bộ dữ liệu minh họa nhiều tệp ở repo GitHub riêng [Python](https://github.com/chi07/codetrust-python-demo) và [TypeScript](https://github.com/chi07/codetrust-typescript-demo). Mỗi repo có baseline `main`, nhánh `codex/positive-total-validation` và yêu cầu gốc trong `PROMPT.md`.
 
@@ -43,7 +43,7 @@ Kiểm thử phải bao gồm đầu vào trống, prompt thiếu, file trùng, 
 **Trạng thái:** Bản nháp dùng để thảo luận; chưa được BKplusSoft hoặc giảng viên phê duyệt.  
 **Phiên bản:** 0.1  
 **Đề tài:** Xây dựng phần mềm CodeTrust hỗ trợ lập trình viên rà soát và xác nhận mã nguồn do AI tạo ra tại BKplusSoft.  
-**Tài liệu liên quan:** [`plan.md`](plan.md), bài *Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming*.
+**Tài liệu liên quan:** [`plan.md`](../plan.md), bài *Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming*.
 
 ## 1. Mục đích và quy ước
 
@@ -301,4 +301,4 @@ GET /api/sample/figure3 trả payload chuẩn của form phân tích. Payload ch
 
 ## Bằng chứng benchmark sau phản biện
 
-PR100 kiểm tra luồng phân tích snapshot với diff Git cục bộ và SHA xác thực từ bundle, qua cùng `analyze_pr` mà giao diện sử dụng sau khi nhập PR. Tập này bổ sung bằng chứng cho FR-03, FR-04, FR-06 và tạo baseline FR-07. Năm loại ngoài proxy heuristic chưa có số đo trên PR100 với mô hình. Phép thử riêng trên 20 ca ngưỡng đối chiếu FR-10 tại lớp verifier, với hợp đồng từ tiêu chí có sẵn. Kết quả hiện tại và lệnh tái lập nằm ở [PR100](../reports/pr100/README.md). Nghiệm thu triển khai doanh nghiệp vẫn cần [pilot BKplusSoft](../bkplussoft-pilot-reports/codetrust-human-review/) có dữ liệu và người tham gia thật.
+PR100 kiểm tra luồng phân tích snapshot với diff Git cục bộ và SHA xác thực từ bundle, qua cùng `analyze_pr` mà giao diện sử dụng sau khi nhập PR. Tập này bổ sung bằng chứng cho FR-03, FR-04, FR-06 và tạo baseline FR-07. Năm loại ngoài proxy heuristic chưa có số đo trên PR100 với mô hình. Phép thử riêng trên 20 ca ngưỡng đối chiếu FR-10 tại lớp verifier, với hợp đồng từ tiêu chí có sẵn. Kết quả hiện tại và lệnh tái lập nằm ở [PR100](../Experiments/pr100/README.md). Nghiệm thu triển khai doanh nghiệp vẫn cần [pilot BKplusSoft](../Industrial_Evaluation/codetrust-human-review/) có dữ liệu và người tham gia thật.
