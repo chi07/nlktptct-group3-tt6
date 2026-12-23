@@ -34,6 +34,8 @@ def main():
     run("-m", "unittest", "discover", "-s", "tests", "-p", "test_figure3.py", cwd=code)
     run("Experiments/s03x/analyze.py", "--check")
     run("Experiments/pr100/trace_baselines.py", "--check", cwd=ROOT)
+    run("Experiments/trace_language.py", "--check")
+    run("Experiments/industrial_replay/analyze.py", "--check")
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         run("-m", "benchmark.pr_run", tmp, cwd=code)

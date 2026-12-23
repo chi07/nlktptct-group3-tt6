@@ -182,7 +182,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \item Cơ sở tri thức 186 mục, đối chiếu bằng probe CPython 3.9--3.13 và tài liệu.
 \item Lượt khảo sát bác bỏ 6 dữ kiện soạn từ tài liệu, ví dụ \texttt{logging.warn} vẫn còn ở 3.13.
 \item Python 3.13 đổi tham số đầu của \texttt{hashlib.sha256}: lưu chữ ký theo phiên bản.
-\item Độ phủ: 93,9\% stdlib trong mã CodeTrust, 51/68 trên seed held-out, nhưng chỉ 15 lời gọi trên 16 PR Python BKplusSoft (50 lời gọi FastAPI, psycopg, nội bộ).
+\item Độ phủ: 93,9\% stdlib trên bản mã đã lưu, 51/68 trên seed held-out, nhưng chỉ 15 lời gọi trên 16 PR Python BKplusSoft (50 lời gọi FastAPI, psycopg, nội bộ).
 \end{itemize}
 \column{0.46\textwidth}
 \begin{tikzpicture}
@@ -255,15 +255,16 @@ RQ3 & Kiểm tra API và CrossHair tìm được lỗi nào, có tái lập đư
 \small
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Phép đo & TP & FP & FN & Precision & Recall\\\midrule
-RQ1 truy vết (160 chuẩn, 220 dự đoán) & 80 & 140 & 80 & 36,4\% {\tiny[30;43]} & 50,0\% {\tiny[42;58]}\\
+RQ1 mệnh đề AST & 80 & 140 & 80 & 36,4\% {\tiny[30;43]} & 50,0\% {\tiny[42;58]}\\
+RQ1 từ khóa trên dòng diff & 130 & 120 & 30 & 52,0\% & 81,25\%\\
 RQ2 sai lệch, proxy heuristic & 0 & 20 & 70 & 0\% & 0\% {\tiny[0;5]}\\
 RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tiny[72;100]}\\\bottomrule
 \end{tabular}
-\vspace{4mm}
-\begin{itemize}
-\item Khớp đúng dòng: P 36,4\%, R 50\%. Lệch tối đa một dòng: nếu dùng lại dòng gần nhất, P 81,4\%, R 87,5\%. Ghép một-một còn P 54,5\%, R 75\%.
-\item Heuristic chỉ có hai dấu hiệu (yêu cầu hoặc hành vi không truy vết được) và không bắt được ca nào.
-\item CrossHair 0.0.113: trung vị 0,14 giây mỗi lượt, khi hợp đồng đã cho sẵn và đầu vào kiểu \texttt{int}.
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item Dung sai một dòng cho P 81,4\%, R 87,5\% nếu được dùng lại dòng. Ghép một-một cho P 54,5\%, R 75\%.
+\item Proxy heuristic chỉ ánh xạ hai trong bảy loại sai lệch.
+\item CrossHair 0.0.113: trung vị 0,14 giây/lượt với hợp đồng cho sẵn và đầu vào kiểu \texttt{int}.
 \end{itemize}
 \src{\texttt{Experiments/pr100/}; oracle do tác giả tập viết. Khoảng Wilson mô tả tập có biến thể tương quan.}
 \end{frame}
@@ -360,16 +361,25 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Replay bằng chứng sau sàng lọc tại BKplusSoft}
-\small
-\begin{itemize}
-\item Phạm vi cho phép gửi diff ra ngoài chưa được xác nhận.
-\item Sàng lọc từ đầu ra lưu sẵn: 3/32 tiêu chí có bằng chứng, 29/32 cần xem tiếp.
-\item Cả 4 tiêu chí không đạt theo oracle nằm trong nhóm cần xem tiếp; mỗi cấu hình vẫn phát hiện 0/4.
-\item Trung vị xác minh vị trí bằng chứng là 50,8 ms (25 ca). Chưa đo thời gian tới quyết định của reviewer.
-\item Snapshot bàn giao: 32 PR mở, 0 review, 0 merge. Sau đợt nộp 08/12/2026: 33 review COMMENT trên cả 32 PR (rà soát tổng hợp 10/12), chưa có merge. Chuỗi quyết định theo SHA và mã review trong \texttt{decision-log.csv}.
+\begin{frame}{Phân luồng tại B03 trên bằng chứng đã lưu}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}\toprule
+Quy tắc & Kiểm nhanh & Xem đầy đủ & Đạt / Không đạt / Chờ*\\\midrule
+Baseline (32 PR) & 0 & 32 & 0 / 0 / 0\\
+A báo đạt & 5 & 27 & 3 / 0 / 2\\
+B báo đạt & 3 & 29 & 3 / 0 / 0\\
+C* báo đạt & 7 & 25 & 7 / 0 / 0\\
+Cả A/B/C* báo đạt & 3 & 29 & 3 / 0 / 0\\
+Cả bốn phiên panel báo đạt (12 PR) & 4 & 8 & 2 / 2 / 0\\\bottomrule
+\end{tabular}
+
+{\scriptsize * Nhãn oracle trong nhánh kiểm nhanh. Panel chọn 12 PR từ tập 32.}
+\begin{itemize}\footnotesize
+\item B và A/B/C* đưa cùng 3 PR sang kiểm nhanh. Panel cho thấy 2/4 tiêu chí đi nhánh này mang nhãn không đạt dù cả bốn phiên báo đạt.
+\item Nếu 3/32 ca kiểm nhanh tốn nửa công xem đầy đủ, phần việc thêm phải dưới 4,7\% công xem đầy đủ mới tiết kiệm. Đây là giả định chi phí.
+\item Reviewer xác nhận ở B03 và phê duyệt ở B05. Kho thử có 33 COMMENT. Hiệu quả với reviewer người vẫn chưa đo.
 \end{itemize}
-\src{Gói bàn giao BKplusSoft, \texttt{operation-evidence/followup-replay.json} và hai snapshot GitHub}
+\src{\texttt{Experiments/industrial\_replay/} và \texttt{operation-evidence/decision-log.csv}}
 \end{frame}
 
 \begin{frame}{Panel AI trên 12 PR thử nghiệm P/T (48 phiên)}
@@ -377,7 +387,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \begin{itemize}
 \item 4 bí danh R1--R4 (persona trong prompt), mỗi PR 2 lượt A + 2 lượt B; GLM 5.3 qua GreenNode, reasoning low; \textbf{panel agent, không phải reviewer người}.
 \item 48/48 phiên hoàn tất, 0 lỗi, trung vị 1,42 giây; 29 đạt, 19 thiếu bằng chứng, 0 không đạt.
-\item Xác nhận đúng lượt oracle đạt: A 7/12, B 8/12; \textbf{phát hiện lỗi 0/8 mỗi nhánh} --- 14/16 lượt trên 4 PR lỗi kết luận đạt, tái hiện điểm mù \texttt{scope="superuser"}.
+\item Xác nhận đạt: recall A 7/12, B 8/12, precision A 7/13, B 8/16. \textbf{Phát hiện lỗi 0/8 mỗi nhánh} --- 14/16 lượt trên 4 PR lỗi kết luận đạt, tái hiện điểm mù \texttt{scope="superuser"}.
 \item Theo PR: 7/12 PR đồng thuận tuyệt đối 4 phiên; đồng thuận cặp R1--R2 7/12, R3--R4 12/12.
 \item \textbf{Độ nhạy leave-one-out:} bỏ bất kỳ reviewer nào vẫn còn 10--12/12 lượt nhầm. Cả 4 ca lỗi đều thuộc họ \texttt{rbac\_superuser}, nên mẫu chưa cho biết điểm mù có lan sang họ khác.
 \end{itemize}
@@ -393,21 +403,23 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item \textbf{Tám phép kiểm trên hai snapshot.} Giữ $hi\ge0$ theo yêu cầu, bản đầu sai tại $(1,0)$, bản sửa đạt cả hai hậu điều kiện đã thử. Chrome kiểm tra vòng sửa với đề xuất cố định, CrossHair thật và xuất JSON ở phiên con.
 \item \textbf{Bốn lượt đối chứng âm.} Hàm luôn trả 0 vẫn đạt kiểm tra khoảng. Đặc tả đầy đủ phát hiện sai tại $(1,1)$.
 \item \textbf{PR \#11 Python BKplusSoft (64 mệnh đề):} API trả \textbf{HTTP 200}; verifier trả trạng thái thô \textbf{\texttt{error}} (nguyên nhân \texttt{dependency\_error} do thiếu module \texttt{core/user\_crud}) --- tách bạch lỗi môi trường khỏi phản ví dụ thực tế.
-\item \textbf{PR \#11 TypeScript (T11):} Gắn hợp đồng bị API từ chối với \textbf{HTTP 400} (nguyên nhân \texttt{unsupported}) --- xác nhận ranh giới CrossHair chỉ hỗ trợ Python PEP 316.
+\item \textbf{PR \#11 TypeScript (T11):} Gắn hợp đồng bị API từ chối với \textbf{HTTP 400} (nguyên nhân \texttt{unsupported}) --- đường kiểm chứng dùng harness Python/PEP~316.
 \end{itemize}
 \src{\texttt{Experiments/acceptance/} (browser/evidence.json, clamp-contracts.json, acceptance-log-*.json)}
 \end{frame}
 
 \begin{frame}{Truy vết cục bộ phụ thuộc vào từ khóa}
-Cùng 20 hàm Python trả về thuộc tính, mỗi hàm có hai yêu cầu tương đương.
+Cùng 20 hàm Python trả về thuộc tính, so bốn cách ghi tiêu chí trên cùng mã.
 \begin{center}
 \begin{tabular}{lrr}\toprule
 Tiêu chí & Có gợi ý & Đúng dòng ở hạng 1\\\midrule
 Tiếng Việt & 20/20 & 1/20\\
-Tiếng Anh & 20/20 & 20/20\\\bottomrule
+Tiếng Anh & 20/20 & 20/20\\
+Tiếng Việt kèm thuật ngữ đúng & 20/20 & 20/20\\
+Tiếng Việt kèm thuật ngữ lệch & 20/20 & 0/20\\\bottomrule
 \end{tabular}
 \end{center}
-Tên thuộc tính \texttt{price} trùng với từ trong câu “Return the price”. Câu “Trả về giá bán” thiếu từ khóa này. Cần đo thêm trên ticket thực tế.
+Ví dụ “Trả về giá bán (price)”. Đối chứng gán thuật ngữ của ca liền trước. Ở B03, reviewer xác minh chú giải và mở diff để kiểm tra dòng. Đây là phép thử tổng hợp.
 \src{\texttt{Experiments/trace\_language.py}}
 \end{frame}
 

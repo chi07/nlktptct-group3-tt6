@@ -21,6 +21,7 @@ Trước khi phát hành, kiểm tra bản PDF và nguồn khớp, chạy các l
 
 ## Kiểm tra trước khi gắn tag
 
+- Góp ý cho gói 21/12 ghi mốc 23h ngày 24/12, còn Thông báo trong kho ghi 23h ngày 23/12. Bảng trên giữ tên tag dự kiến của Thông báo. Nhóm trưởng điền mốc và tên tag theo chỉ dẫn học phần đã được xác nhận, cùng SHA sau khi chốt bản nộp.
 - Đối chiếu commit lần 3 với bản nhóm đã giao. Giữ tag đã tồn tại nguyên vị trí. Lịch sử cục bộ có commit `fd176fd` trước hạn lần 3; riêng thời gian commit chưa đủ để xác nhận đây là bản đã nộp.
 - Nhóm trưởng chốt các thay đổi cuối trên nhánh chính sau khi kiểm tra quyền và phạm vi chia sẻ. Kiểm tra hai mốc bằng `git rev-parse <tag>^{commit}`. Điền SHA của từng bản vào thông báo sau khi GitHub hiển thị đúng commit.
 - Phạm vi xác nhận BKplusSoft xem ở [đối chiếu phiếu](../Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md). Báo cáo đã cập nhật phiếu ký 23/12, gồm trình diễn có hỗ trợ và đối chiếu C1/C2/C8. Phiếu ký ghi nhận phiên làm việc thực. Quan hệ giữa các phiên trong phiếu và từng dòng CSV chưa xác định trong phạm vi hồ sơ được phép sử dụng. CSV hiện chỉ dùng để thử bộ chấm. Chưa đủ bằng chứng đo tác động với người.

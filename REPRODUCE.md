@@ -23,7 +23,7 @@ Sáu phép kiểm Hình 3 gồm ca thường, ca ghi đè/mất nguồn, bản l
 
 ```sh
 python3 Experiments/s03x/analyze.py --check
-PYTHONPATH=Code .venv/bin/python Experiments/trace_language.py
+.venv/bin/python Experiments/trace_language.py --check
 ```
 
 S03x chấm lại từng finding lưu từ mô hình với oracle đã khóa, tính TP/FP/FN, Wilson và McNemar rồi kiểm tra JSON lẫn bảng LaTeX. Lệnh không gọi mô hình. GLM 5.3 có 63 ca/cấu hình; DeepSeek V4.1 Flash chưa hoàn tất. Xem [cấu hình, lệnh live và sai khác giữa lượt chạy](Experiments/s03x/README.md), [cách dựng prompt](Code/vlp.py) và trường `run` trong từng JSON để biết model/provider và tham số đã lưu. Số lần retry, chi phí và thời gian chỉ báo khi hiện vật gốc có trường tương ứng.
@@ -36,6 +36,7 @@ S03x chấm lại từng finding lưu từ mô hình với oracle đã khóa, t�
 | Vòng sửa phân biệt 10 đúng và 10 sai | [RQ3 repair](Experiments/rq3_repair/results.json), hợp đồng cố định | `Experiments/rq3_repair/run_repair_recheck.py`; đối chứng kỹ thuật |
 | Thử bộ chấm riêng khi có CSV | Dữ liệu kịch bản, loại khỏi kết luận | python3 Experiments/replay_scenario.py, 5 tiêu chí dưới mức tối thiểu 10 |
 | 33 COMMENT; panel agent bỏ sót lỗi | [Log quyết định](Industrial_Evaluation/operation-evidence/) và [phiên agent](Experiments/agent_panel/) | `verify_submission_evidence.py`, `audit_tt6.py`; thử kỹ thuật, tách khỏi pilot người |
+| Phân luồng B03 và độ nhạy trên hai cấu hình lưu | [Đầu vào, giả định và kết quả](Experiments/industrial_replay/README.md) | `python3 Experiments/industrial_replay/analyze.py --check`; ghép mã PR và head SHA, so với oracle ngoại tuyến |
 
 ## 3. Chạy lại toàn phần
 

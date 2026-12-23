@@ -1,5 +1,9 @@
 # Bàn giao CodeTrust
 
+- Phân tích hồ sơ doanh nghiệp bổ sung so sánh chính sách B03 trên 32 PR và panel 12 PR trùng mẫu. B và đồng thuận A/B/C* phân luồng giống nhau. Trên panel, hai trong bốn tiêu chí được đồng thuận báo đạt có nhãn oracle không đạt. Dùng thử có hỗ trợ dẫn biên bản 23/12, hiệu quả với reviewer người ghi NA. [Tái lập](Experiments/industrial_replay/README.md).
+
+- Bản cập nhật theo hai phiếu góp ý đưa baseline từ khóa lên slide PR100, ghi precision ở panel AI và bổ sung phép thử chú giải thuật ngữ tại B03. Trên 20 getter tổng hợp, tiêu chí tiếng Việt đúng hạng nhất 1/20, thêm thuật ngữ đúng đạt 20/20 và dùng thuật ngữ lệch đạt 0/20. Phạm vi kết luận doanh nghiệp là khảo sát, số tổng hợp được dẫn nguồn và dùng thử có hỗ trợ. [Đối chiếu góp ý](REVIEW_RESPONSE.md#nội-dung-chốt-theo-hai-phiếu).
+
 - Bản xử lý góp ý 21/12 đã đồng bộ PDF báo cáo, bài báo, slide và giải trình 48 mã phiên. Đối chứng PR100 cho recall khớp dòng 81,25% với tìm từ khóa trong diff và 50,0% với mệnh đề CodeTrust. Bản sao cài mới cùng máy đạt 187/187 và tái lập offline. Xem [giải trình](REVIEW_RESPONSE.md) và [nghiệm thu](docs/assessment_evidence.md).
 
 - Báo cáo đã làm rõ giới hạn bảo mật: doanh nghiệp bàn giao biên bản xác nhận. Kết quả QA dẫn nguồn theo biên bản, kết quả kỹ thuật truy nguyên từ dữ liệu nhóm, còn CSV RV chỉ phục vụ kiểm tra cách chấm.

@@ -23,11 +23,11 @@ Nhóm 03 · **TT6 CodeTrust** · Học phần IT5440. Nhóm phối hợp với B
 
 | RQ | Bằng chứng chính |
 |---|---|
-| RQ1 · Định vị | PR100 P 36,4%, R 50,0% theo dòng chính xác. |
+| RQ1 · Định vị | PR100 khớp dòng P 36,4%, R 50,0%. Baseline từ khóa trên diff đạt P 52,0%, R 81,25%. |
 | RQ2 · Sai lệch | Heuristic PR100 phát hiện 0/70. |
 | RQ3 · Kiểm chứng | API giữ riêng phát hiện 308/568 lỗi. CrossHair tìm đủ 10 lỗi ngưỡng khi có hợp đồng, không báo nhầm trên 10 bản sạch. |
 
-Chưa có dữ liệu xác thực để đo tác động lên thời gian và quyết định của người rà soát. Hồ sơ A/B chỉ dùng thử bộ chấm. Panel agent đo khả thi kỹ thuật.
+Chưa có dữ liệu xác thực để đo tác động lên thời gian và quyết định của người rà soát. Biên bản 23/12 ghi dùng thử có hỗ trợ trên mẫu của nhóm. Bộ CSV RV dùng thử bộ chấm. Panel A/B với agent đo khả thi kỹ thuật trên kho thử.
 
 ## Rà soát pull request GitHub
 

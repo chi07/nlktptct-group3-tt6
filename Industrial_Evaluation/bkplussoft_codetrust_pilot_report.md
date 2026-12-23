@@ -2,6 +2,10 @@
 
 **BKPLUS-20261208-B · 08/12/2026 · Phân tích tĩnh cục bộ**
 
+Các mục dưới đây giữ số liệu và trạng thái của đợt kỹ thuật 08/12. Hồ sơ dùng thử có hỗ trợ và phạm vi sử dụng dữ liệu được cập nhật riêng trong [biên bản 23/12](Confirmation/BienBan.pdf), tr. 1–4. Quyền xử lý qua dịch vụ ngoài được ghi theo từng kho. Gói hiện tại dùng dữ liệu lưu để tái lập cục bộ.
+
+[Phân tích hồi cứu tại B03](../Experiments/industrial_replay/README.md) so các quy tắc phân luồng trên cùng SHA. Đồng thuận A/B/C* đưa cùng ba PR sang kiểm nhanh như Agent-B. Trên panel 12 PR, cả bốn phiên đồng thuận đạt ở hai tiêu chí mà oracle ghi không đạt. Nhánh kiểm nhanh vì vậy vẫn cần reviewer xác nhận. Phân tích hòa vốn dùng giả định về công thao tác. Chi phí và hiệu quả với reviewer người giữ NA.
+
 ## Tóm tắt kết quả
 
 **Nhãn agent trong báo cáo** — Agent-A, Agent-B và Agent-C*. Đây là nhãn cấu hình, không ứng với vai trò của người trong quy trình review (bản trước dùng nhãn Tác giả PR, Reviewer, Tech Lead; đã bỏ ngày 08/12/2026 để tránh hiểu nhầm là người thật).

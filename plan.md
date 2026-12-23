@@ -2,6 +2,10 @@
 
 ## Đã kiểm chứng
 
+- [x] So sánh phân luồng B03 với baseline xem đầy đủ, phản kiểm bằng panel lưu và tính ngưỡng hòa vốn theo giả định. [Kết quả](Experiments/industrial_replay/README.md).
+
+- [x] Đối chiếu trực tiếp hai phiếu góp ý. Thêm đối chứng chú giải đúng và lệch trên 20 tiêu chí tiếng Việt. Tái lập ngoại tuyến và kiểm thử 187/187 trên cả cây làm việc và bản sao tệp theo dõi cùng máy.
+
 - [x] Đối chiếu góp ý cho gói 21/12, đồng bộ bốn PDF, bổ sung đối chứng truy vết PR100, cài lại và chạy bộ kiểm thử/tái lập trên bản sao nguồn cùng máy.
 
 - [x] Bổ sung phạm vi bằng chứng doanh nghiệp theo biên bản và kiểm tra bản PDF đã biên dịch.
@@ -15,7 +19,7 @@
 
 ## Cần xác nhận cho bản nộp
 
-- [ ] Ghi rõ giới hạn kiểm chứng C7, nguồn CSV RV, số tổng hợp QA và quyền GreenNode theo từng kho trong phạm vi biên bản được bàn giao. Hồ sơ dùng thử và các giá trị C1/C2/C8 đã có phiếu ngày 23/12. Ghi trạng thái thực tế tại [phiếu chốt](docs/submission_it5440.md).
+- [x] Ghi giới hạn kiểm chứng C7, nguồn CSV RV, số tổng hợp QA và quyền GreenNode theo từng kho. Biên bản 23/12 là căn cứ cho dùng thử có hỗ trợ và C1/C2/C8. Xem [đối chiếu hai phiếu](REVIEW_RESPONSE.md#nội-dung-chốt-theo-hai-phiếu).
 - [ ] Thành viên xác nhận từng hiện vật và phiên bản trong [phân công](CONTRIBUTIONS.md). Xác nhận commit, tag và quyền truy cập bản nộp.
 - [ ] Thu nhãn độc lập cho 30 tiêu đề, cặp truy vết PR100 và tiêu chí trên 32 PR. Thực hiện hợp đồng mù và cài thử độc lập. Xem [quy trình rà](Experiments/README.md#rà-soát-độc-lập).
 

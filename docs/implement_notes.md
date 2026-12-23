@@ -1,5 +1,10 @@
 # Ghi chú triển khai CodeTrust
 
+- Replay B03 ghép kết luận đã lưu theo PR và head SHA, rồi đối chiếu oracle đã khóa. VLP §V-E tách chi phí token và thời gian người dùng. Phân tích CodeTrust giữ thời gian máy riêng và chỉ tính điểm hòa vốn với giả định công kiểm đầy đủ/kiểm nhanh. Hai trong bốn tiêu chí panel được đồng thuận báo đạt có nhãn oracle không đạt. Script và số đếm trong [gói phân tích](../Experiments/industrial_replay/README.md).
+
+- Đối chiếu góp ý §5 về giới hạn tiếng Việt và vai trò B03. Thêm hai điều kiện trong `Experiments/trace_language.py` qua cùng điểm vào `server.analyze` ở chế độ cục bộ. Hai điều kiện dùng cùng mã getter và cùng bộ xếp hạng, chỉ khác thuật ngữ kèm tiêu chí. `make reproduce` kiểm bốn số 1/20, 20/20, 20/20, 0/20. Đây là phép thử hậu nghiệm, thuật ngữ đúng được cung cấp và mẫu số là getter tổng hợp. VLP §IV-C dùng truy hồi ngữ nghĩa và phán xét liên kết. Phép đo này kiểm tra phụ thuộc từ vựng của chế độ lexical trong CodeTrust.
+- Kiểm thử bản sửa đạt 187/187 tại gốc và trên bản sao tệp theo dõi cùng máy. Bản sao cài TypeScript từ npm cache ở chế độ offline và dùng interpreter Python đã có ở gốc. `make run` trên cổng 18765 trả HTTP 200 cho giao diện ca Hình 3. Lệnh Node và tái lập đều đạt. Replay API đối chiếu bộ đếm held-out và ghi riêng chênh độ phủ mã nguồn giữa cây hiện hành và bản lưu.
+
 - Góp ý 21/12: thêm baseline truy vết trên diff giữ cùng tokenizer, Jaccard và top-3. Chấm oracle sau dự đoán. Baseline đạt 130/120/30, mệnh đề CodeTrust đạt 80/140/80 TP/FP/FN. Nối phép đo vào make reproduce. Script nghiệm thu mặc định dùng mẫu cục bộ, xác minh phản ví dụ qua HTTP và bỏ qua đề xuất sửa qua mô hình khi chưa bật quyền.
 
 - Báo cáo và phụ lục RV đã cập nhật phạm vi bảo mật theo xác nhận của nhóm. Đã biên dịch lại báo cáo bằng XeLaTeX, kiểm tra trích xuất PDF tại mục hiện trạng, kết luận và phụ lục RV. Không thay đổi dữ liệu hay phép chấm.

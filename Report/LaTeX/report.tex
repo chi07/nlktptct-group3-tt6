@@ -808,6 +808,26 @@ Kiểm chứng & Hợp đồng viết sau khi biết nhãn làm lộ lỗi ở P
 \end{tabularx}
 \end{center}
 
+\paragraph{Chú giải tiêu chí tiếng Việt tại B03.} Nhóm chạy 20 ca hàm đọc thuộc tính trong \path{Experiments/trace_language.py} trên đường phân tích cục bộ, giữ nguyên mã và bộ xếp hạng. Tiếng Việt nguyên văn đúng hạng nhất 1/20. Thêm thuật ngữ tiếng Anh đúng cho 20/20, ngang điều kiện tiếng Anh. Xoay vòng thuật ngữ sang ca liền trước cho 0/20 dù mọi ca vẫn có gợi ý. Ví dụ, reviewer đối chiếu cụm “giá bán” với thuật ngữ \texttt{price} trong từ điển miền, giữ nguyên tiêu chí Jira và ghi chú giải trong phiên review. Khi chưa xác minh được thuật ngữ, reviewer đọc diff và ghi thiếu bằng chứng nếu chưa tìm được dòng. Đây là đối chứng hậu nghiệm cùng khuôn hàm, với thuật ngữ đúng được cung cấp. Chất lượng chọn thuật ngữ, thời gian người dùng và hiệu quả trên ticket thật còn để ngỏ.
+
+\paragraph{So sánh phân luồng hồi cứu tại B03.} Nhóm ghép đầu ra agent với oracle đã khóa theo mã PR và head SHA. Baseline xem đầy đủ cả 32 tiêu chí. Với nhánh kiểm nhanh, reviewer vẫn đối chiếu tiêu chí và dòng mã trước khi kết luận. Kết quả dưới đây là phân luồng giả định từ kết luận agent lưu sẵn.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Điều kiện vào nhánh kiểm nhanh & Kiểm nhanh & Xem đầy đủ & Đạt / không đạt / chờ theo oracle\\\midrule
+Xem đầy đủ tất cả (32 PR) & 0 & 32 & 0 / 0 / 0\\
+A báo đạt & 5 & 27 & 3 / 0 / 2\\
+B báo đạt & 3 & 29 & 3 / 0 / 0\\
+C* báo đạt & 7 & 25 & 7 / 0 / 0\\
+Cả A/B/C* báo đạt & 3 & 29 & 3 / 0 / 0\\
+Cả bốn phiên panel báo đạt (12 PR) & 4 & 8 & 2 / 2 / 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+B và A/B/C* đồng thuận đưa cùng ba tiêu chí sang kiểm nhanh. Khi thử quy tắc đồng thuận trên panel 12 PR chọn từ tập 32, hai trong bốn tiêu chí vào nhánh kiểm nhanh mang nhãn không đạt. Kết quả kiểm tra độ nhạy này dùng tập trùng lặp với mẫu chính và các ca không đạt thuộc cùng họ. B03 giữ xác nhận của reviewer đối với mọi gợi ý. B04 đối chiếu lại khi head SHA đổi. B05 tiếp tục dùng quyền phê duyệt hiện hành. Script và bảng từng PR nằm ở \path{Experiments/industrial_replay/}.
+
+\paragraph{Điểm hòa vốn theo giả định.} Nếu xem đầy đủ tốn $F$, kiểm nhanh tốn $S$ và công cụ thêm $O$ thao tác quy đổi trên mỗi tiêu chí, với $K$ lượt kiểm nhanh trên $N$ tiêu chí thì hòa vốn tại $O=(K/N)(F-S)$. Với $K/N=3/32$, kể cả giả định $S=0$, phần việc thêm tối đa bằng 9,375\% của $F$. Khi $S=F/2$, ngưỡng là 4,6875\%. Các tỷ lệ này dùng để thiết kế phép đo, còn thời lượng và chi phí thực tế của reviewer chưa có trong hồ sơ.
+
 \paragraph{Chi phí triển khai.} Chưa có tổng chi phí vận hành hay thời gian rà soát toàn trình. Khi thử ở B03, ghi riêng thời gian tìm vị trí, thời gian loại gợi ý sai, thời gian chuẩn bị và duyệt hợp đồng, thời gian tái kiểm và thời gian chờ phản hồi. Ghi thêm công cài đặt, cập nhật KB và tỷ lệ tiêu chí có thể kiểm chứng. Các mốc GitLab từ QA dùng mô tả hiện trạng.
 
 Chỉ chạy mã đã được duyệt trong môi trường cô lập theo quy định của doanh nghiệp. Cơ chế giới hạn tài nguyên của \path{Code/verifier.py} phụ thuộc hệ điều hành. Nếu thiếu thư viện, hết giờ hoặc gặp ngôn ngữ chưa hỗ trợ, reviewer chuyển sang kiểm tra thủ công và ghi lý do. Công cụ không tự động phê duyệt hay chặn merge.

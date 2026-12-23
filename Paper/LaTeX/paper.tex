@@ -309,15 +309,38 @@ The proposed workflow begins by pinning the PR and explicitly recording which fi
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.26\columnwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
 Evidence & Observed or supplied & Boundary \\\midrule
 AS-IS & Ten questionnaire responses, interview material, process form and QA aggregates & Source events unavailable \\
+Assisted demonstration & Signed 23 December record and reviewer feedback & Team examples with assistance \\
 Technical trial & 32 generated PRs, 33 COMMENT reviews, pinned snapshots & Two test repositories \\
 Routine integration & Workflow proposed for B03 & Operational outcome and cost unmeasured \\\bottomrule
 \end{tabularx}
 \end{table}
 
+\subsection{Retrospective evaluation of routing at B03}
+We joined archived judgments to the locked oracle by PR and head SHA. Each PR contributes one criterion. If the configured agents reported that the criterion was met, the simulated policy routed it to a short evidence check. The baseline sends every criterion to full review. We count the proposed routes and oracle outcomes. The short check still requires inspection by a reviewer.
+
+\begin{table}[t]
+\centering\small
+\caption{Retrospective routing on test PRs. M/U/P are met, unmet and pending in the short-check group according to the archived oracle.}
+\label{tab:routing}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Policy & Short & Full & M/U/P\\\midrule
+Check all (32 PRs) & 0 & 32 & 0/0/0\\
+A reports met & 5 & 27 & 3/0/2\\
+B reports met & 3 & 29 & 3/0/0\\
+C* reports met & 7 & 25 & 7/0/0\\
+A/B/C* all report met & 3 & 29 & 3/0/0\\
+Panel all report met (12 PRs) & 4 & 8 & 2/2/0\\\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:routing}, unanimity and B route the same three criteria to short checks. All four unmet criteria remain in full review in that replay. Applying unanimity to four saved GLM sessions per PR on the selected 12-PR subset routes two unmet criteria to short checks. This is a stress check on overlapping data and the unmet criteria share one cause. It supports retaining human confirmation even for unanimous agent suggestions. The 33 historical COMMENT records document review activity on test repositories. Human review effort and the consequences of applying these routes were not observed.
+
 \subsection{Operational costs and deployment conditions}
 For a routine PR, let $T_{\mathrm{loc}}$ be active localisation time, $T_{\mathrm{judge}}$ the time spent confirming or discarding suggestions, and $T_{\mathrm{contract}}$ the time to prepare and review properties. An operational study should track those costs together with the time spent applying or rechecking a correction. Waiting for clarification, CI and reviewer availability should be logged separately. The 4.60\,s median for the technical trial measures software analysis, and the QA medians in Section~\ref{sec:asis} measure elapsed event times from a different set of PRs.
 
 In a follow-up study we would record each active interval and its PR head, include unsuccessful verification attempts in the cost, and report coverage as the fraction of criteria for which a reviewer could approve a contract. A deployment decision should also account for dependency provisioning and maintenance of the API KB. The company workflow calls for a local setup. The external agent experiments use a distinct test setup. The signed follow-up gives the repository-specific permission status described in Section~\ref{sec:disc}.
+
+As a sensitivity analysis, let $F$ and $S$ be the assumed active effort for a full and a short check, respectively, and $O$ the extra per-criterion effort. For $K$ short checks out of $N$, break-even requires $O=(K/N)(F-S)$. At $K/N=3/32$ the upper bound is $9.375\%$ of $F$ even with $S=0$. With $S=F/2$ it is $4.6875\%$. These are assumptions for planning a local trial. Neither the software runtime nor the elapsed QA medians measure these inputs.
 
 \section{Discussion and Threats to Validity}\label{sec:disc}
 \emph{Lessons.} Three observations transfer beyond this prototype. First, line-level metrics need a declared granularity: under exact matching 80 gold links count as missed, yet every one of them lies within two lines of a prediction. Second, verification tooling must separate ``timeout'' from ``no counterexample'' in its output; our own first harness conflated them for P08. Third, a KB built around the standard library gives high recall on benchmark code and near-zero coverage on service code dominated by framework calls.
@@ -361,10 +384,10 @@ The application sends the buggy Python and the original requirement to analysis.
 \subsection{Independent checks from the archived evidence}
 The reproduction guide gives a small test, replay of model outputs, and instructions for rerunning the benchmark pipeline. The PR100 bundle supplies pinned snapshots and a separate oracle. The S03x replay reads saved findings, verifies the oracle lock, recomputes the confusion counts and paired comparisons, and checks both the saved JSON and the generated LaTeX table.
 
-In a lexical stress test, we paired Vietnamese and English requests for 20 Python getters. The first suggestion matched the return line for 1/20 Vietnamese and 20/20 English requests. English requests repeated the attribute name verbatim. This vocabulary advantage limits generalisation to routine tickets.
+On 20 Python getters, exact top-1 return-line matches were 1/20 for Vietnamese and 20/20 for English. Adding the correct English term to each Vietnamese request yielded 20/20. A negative control rotated those terms by one position across requests and yielded 0/20, although all requests still received suggestions. All four conditions shared the ranker and candidate code. This post-hoc stress test supplies the correct terms by design. At B03 the reviewer can check glossary hints against the ticket and diff. Reviewer effort and transfer to routine tickets remain unmeasured.
 
 \section{Conclusion}
-\ct{} brings VLP's explain--trace--verify loop to PR review and adds commit pinning, diff awareness and contract-preserving repair sessions. Exact-line tracing is modest (36.4\% / 50.0\%), but most misses are one line off. Heuristic mismatch detection fails (0/70). The LLM path with GLM~5.3 finds 30--33 of 42 seeded mismatches but flags 4--8 of 21 clean cases; the S05 add-ons did not replicate their LLM-21 gain, and the path cannot yet run under a local-only policy. Verification works within its declared scope. CrossHair caught all seeded threshold defects and reproduced one known weakness under post-oracle contracts (P11/P12), and the repair loop separates correct from wrong fixes without letting contracts loosen. We plan to collect consented review events. Code and scripts are in the course repository~\cite{codetrust}.
+\ct{} brings VLP's explain--trace--verify loop to PR review and adds commit pinning, diff awareness and contract-preserving repair sessions. Exact-line AST tracing reaches 36.4\% precision and 50.0\% recall, behind the diff keyword baseline (52.0\% and 81.25\%). Heuristic mismatch detection fails (0/70). The LLM path with GLM~5.3 finds 30--33 of 42 seeded mismatches but flags 4--8 of 21 clean cases; the S05 add-ons did not replicate their LLM-21 gain, and the path cannot yet run under a local-only policy. Verification works within its declared scope. CrossHair caught all seeded threshold defects and reproduced one known weakness under post-oracle contracts (P11/P12), and the repair loop separates correct from wrong fixes without letting contracts loosen. The signed assisted demonstration and the local trials support a feasibility claim. Effects on human review time, decisions and operating costs remain unmeasured. Code and scripts are in the course repository~\cite{codetrust}.
 
 
 \appendices

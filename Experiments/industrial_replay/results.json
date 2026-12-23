@@ -1,0 +1,103 @@
+{
+  "three_agent_runs": {
+    "check_all": {
+      "pr_count": 32,
+      "fast_route": [],
+      "follow_up": 32,
+      "met_in_fast_route": 0,
+      "unmet_in_fast_route": 0,
+      "pending_in_fast_route": 0,
+      "unmet_in_follow_up": 4,
+      "max_overhead_share_of_full_check": 0.0
+    },
+    "A": {
+      "pr_count": 32,
+      "fast_route": [
+        "P02",
+        "P04",
+        "P07",
+        "T02",
+        "T07"
+      ],
+      "follow_up": 27,
+      "met_in_fast_route": 3,
+      "unmet_in_fast_route": 0,
+      "pending_in_fast_route": 2,
+      "unmet_in_follow_up": 4,
+      "max_overhead_share_of_full_check": 0.1562
+    },
+    "B": {
+      "pr_count": 32,
+      "fast_route": [
+        "P04",
+        "P07",
+        "T07"
+      ],
+      "follow_up": 29,
+      "met_in_fast_route": 3,
+      "unmet_in_fast_route": 0,
+      "pending_in_fast_route": 0,
+      "unmet_in_follow_up": 4,
+      "max_overhead_share_of_full_check": 0.0938
+    },
+    "C*": {
+      "pr_count": 32,
+      "fast_route": [
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "follow_up": 25,
+      "met_in_fast_route": 7,
+      "unmet_in_fast_route": 0,
+      "pending_in_fast_route": 0,
+      "unmet_in_follow_up": 4,
+      "max_overhead_share_of_full_check": 0.2188
+    },
+    "unanimous": {
+      "pr_count": 32,
+      "fast_route": [
+        "P04",
+        "P07",
+        "T07"
+      ],
+      "follow_up": 29,
+      "met_in_fast_route": 3,
+      "unmet_in_fast_route": 0,
+      "pending_in_fast_route": 0,
+      "unmet_in_follow_up": 4,
+      "max_overhead_share_of_full_check": 0.0938
+    }
+  },
+  "four_session_panel": {
+    "check_all": {
+      "pr_count": 12,
+      "fast_route": [],
+      "follow_up": 12,
+      "met_in_fast_route": 0,
+      "unmet_in_fast_route": 0,
+      "pending_in_fast_route": 0,
+      "unmet_in_follow_up": 4,
+      "max_overhead_share_of_full_check": 0.0
+    },
+    "unanimous": {
+      "pr_count": 12,
+      "fast_route": [
+        "P04",
+        "P07",
+        "P12",
+        "T12"
+      ],
+      "follow_up": 8,
+      "met_in_fast_route": 2,
+      "unmet_in_fast_route": 2,
+      "pending_in_fast_route": 0,
+      "unmet_in_follow_up": 2,
+      "max_overhead_share_of_full_check": 0.3333
+    }
+  }
+}

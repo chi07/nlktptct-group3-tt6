@@ -2,6 +2,20 @@
 
 Bản này ưu tiên [góp ý cho gói 21/12](GopY_Nhom3_TT6_CodeTrust.docx) và đối chiếu với [phiếu lần 2](DanhGia_Nhom3_TT6_CodeTrust_Lan2.docx). Các biên bản doanh nghiệp được đối chiếu tại chỗ theo phạm vi được duyệt.
 
+## Nội dung chốt theo hai phiếu
+
+Đối với tiêu chí 5, bổ sung [phân tích hồi cứu tại B03](Experiments/industrial_replay/README.md) từ đầu ra đã lưu. B và đồng thuận A/B/C* đưa cùng ba PR sang kiểm nhanh. Trên panel 12 PR chọn từ cùng mẫu, đồng thuận bốn phiên đưa hai tiêu chí có nhãn không đạt vào nhánh này. Kết quả làm rõ lý do giữ xác nhận của reviewer và cho phép tính ngưỡng hòa vốn theo giả định. Bản nộp dùng biên bản hiện có để chứng minh dùng thử có hỗ trợ và giữ số đo hiệu quả với người ở NA.
+
+| Yêu cầu phản biện | Câu trả lời khi bảo vệ | Hiện vật kiểm tra |
+|---|---|---|
+| Góp ý §2 và §3.1 · Nguồn 48 phiên, giờ, mẫu và bộ chấm | Phiếu 23/12 ghi nhận phiên thực. Mô tả kèm CSV gọi đây là kịch bản và hồ sơ thiếu ánh xạ phiên. Chỉ dùng RV để thử bộ chấm. Replay còn 5 tiêu chí RQ3, dưới ngưỡng 10. | [Giải trình PDF](docs/Giai_trinh_TT6.pdf) và [kết quả replay](Experiments/scenario_audit.json) |
+| Lần 2 · AS-IS và quyền dùng dữ liệu | Nhóm lập workbook và phiếu từ nội dung được xác nhận từng phần. C1/C2/C8 đã có lựa chọn trong biên bản 23/12. C7 và nguồn sự kiện QA còn mở. Phạm vi lịch sử GreenNode được ghi theo từng kho. | [Đối chiếu 15/12](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) và [biên bản 23/12](Industrial_Evaluation/Confirmation/BienBan.pdf) tr. 1–4 |
+| Góp ý §4–5 · Giá trị ở B03 khi chạy tại chỗ | Giữ tìm kiếm diff làm điểm bắt đầu. Trên PR100, baseline đạt P 52,0%, R 81,25% khi khớp dòng. Mệnh đề AST đạt P 36,4%, R 50,0%. Chú giải đúng giúp trên phép thử 20 hàm. Chú giải lệch cho 0/20 dù vẫn có gợi ý. Reviewer kiểm tra lại dòng và thuật ngữ. | Slide 13 và 21, [đối chứng PR100](Experiments/pr100/trace_baselines.json), [lệnh tái lập](REPRODUCE.md) |
+| Lần 2 · Hiệu lực RQ3 và phản hồi doanh nghiệp | Phản ví dụ trên mã kho thử xác nhận điều kiện đã biết với hợp đồng viết sau oracle. Biên bản dùng thử ghi thao tác có hỗ trợ trên mẫu nhóm và nhận xét cần kiểm tra lại gợi ý. Hiệu quả đối với reviewer người vẫn để NA. | [Log CrossHair](Experiments/bkplus_crosshair/results_v2.json), biên bản 23/12 tr. 1–2, mục Industrial Case Study |
+| Góp ý §3.4–5 · Phiên bản và đóng góp | Các hiện vật và commit tham chiếu đã có. Từng thành viên xác nhận phần việc của mình. Hai văn bản ghi mốc thời gian khác nhau, nên mốc và tên tag chính thức lấy theo chỉ dẫn học phần đã được xác nhận. | [Bảng phân công](CONTRIBUTIONS.md) và [phiếu chốt](docs/submission_it5440.md) |
+
+Khi bảo vệ, có thể chạy theo thứ tự: `make demo` để xem hành vi khi trùng tên tệp, đối chiếu slide 13 để giải thích baseline, chạy phép thử từ vựng trong REPRODUCE và mở giải trình trang 2 để giải thích vì sao RV chỉ dùng thử bộ chấm. Phần dùng thử tại doanh nghiệp dẫn biên bản đã có. Các câu hỏi còn mở được ghi theo phạm vi có thể kiểm tra tại thời điểm nộp.
+
 Đã đối chiếu bản đánh giá lần 2 lưu nội bộ, gồm bảng so sánh hai lần và câu hỏi ở phần IV. Bản gốc đọc từ lịch sử Git: đợt 1 ngày 07/12, `eddd018:docs/DanhGia_Nhom3_TT6_CodeTrust.docx`; đợt 2, `8d9f6d9:output/Feedback_Prof.docx`. Đối chiếu thêm Hướng dẫn tiểu luận, mục I.4, trang 4–5, từ `5199a12:docs/course/HuongDanTieuLuan 2026.pdf`. Các mục theo thông báo dùng [IT5440_Thong_bao_TT.pdf](IT5440_Thong_bao_TT.pdf). Trạng thái dưới đây phản ánh phạm vi hiện vật có thể kiểm lại.
 
 | Nhận xét | Nội dung xử lý | Minh chứng | Trạng thái |
