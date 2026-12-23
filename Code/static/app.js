@@ -98,6 +98,7 @@ function payloadFromForm() {
     ai_generated_files: [...state.aiGeneratedFiles],
     allow_external_ai: $('ai-consent').checked,
     acceptance_criteria: $('acceptance').value,
+    glossary: $('glossary').value,
     target_pythons: selectedPythonTargets(),
     snapshot_id: state.snapshotId,
   };

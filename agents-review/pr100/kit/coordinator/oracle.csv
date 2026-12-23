@@ -1,0 +1,13 @@
+pr_id,head_sha,criterion_id,evidence_path,evidence_lines,locked_at,adjudicated_label,defect_kind
+pr-006,7dc8d1715a7df7abc7a243e0313b6dc7e4dc5a8f,c1,orders/service.py,3,2026-12-23T09:59:03.613+00:00,unmet,wrong_operand_value
+pr-036,a9e27320cfa248e47be133db7824b2e64979c36b,c1,billing/service.py,3,2026-12-23T09:59:03.613+00:00,unmet,wrong_operand_value
+pr-066,97d41415cb5ac551c71582d0262775fe2c5a25fb,c1,bookings/service.py,3,2026-12-23T09:59:03.613+00:00,unmet,wrong_operand_value
+pr-019,f76a92b217b1a29027ca6125c5bb3a7f01808fb7,c1,payroll/service.py,3,2026-12-23T09:59:03.613+00:00,met,
+pr-049,8e12a1cc44709a85fc497d2673bd703aaf0b5c11,c1,inventory/service.py,3,2026-12-23T09:59:03.613+00:00,met,
+pr-079,042952d58dad79265378152824cdca40ccfb75f2,c1,loyalty/service.py,3,2026-12-23T09:59:03.613+00:00,met,
+pr-024,eeeded8296fd066c129d2d268908a10374c8490e,c1,shipping/service.py,3,2026-12-23T09:59:03.613+00:00,unmet,lacking_domain_knowledge
+pr-057,46d36f1d9abff110f1f0d2a86dfd4e0c5d688a2b,c1,support/service.py,"5,6",2026-12-23T09:59:03.613+00:00,unmet,wrong_execution_flow
+pr-085,d4a317be220a466653c5f7c1ffe2edaf7e6e07ad,c1,returns/service.py,3,2026-12-23T09:59:03.613+00:00,unmet,wrong_action_operation
+pr-098,0274e988ab10e6a821efbe5f9041d1b267fcc266,c1,procurement/service.py,"5,6,7",2026-12-23T09:59:03.613+00:00,met,
+pr-040,04d99d0de77b7900fbf87dd74b3f78e3d86a1e97,c1,billing/service.py,"5,6,7",2026-12-23T09:59:03.613+00:00,met,
+pr-090,600c40d4a6aa848f1f2aaa9f8693b562a30ea76d,c1,returns/service.py,"5,6,7",2026-12-23T09:59:03.613+00:00,met,

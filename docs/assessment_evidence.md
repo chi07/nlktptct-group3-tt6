@@ -66,7 +66,7 @@ Bản sao làm việc đặt trong thư mục mới, lấy toàn bộ tệp đư
 
 | Phép kiểm | Kết quả |
 |---|---|
-| `make test` | 187/187 đạt, Python 3.12.14, khoảng 8 giây trên máy này |
+| `make test` | 191/191 đạt (23/12, thêm từ điển miền), Python 3.12.14, khoảng 8 giây trên máy này |
 | `make run` và gọi `/`, `/api/health` từ loopback | HTTP 200 cả hai, health báo CrossHair khả dụng |
 | `node --check Code/static/app.js` | Mã thoát 0 |
 | `make reproduce` | Hình 3, S03x replay, baseline truy vết PR100, PR100, CrossHair và API held-out khớp. Độ phủ trên checkout hiện hành được ghi NOTE khi khác bản lưu |

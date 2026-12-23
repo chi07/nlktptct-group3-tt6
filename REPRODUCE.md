@@ -26,7 +26,7 @@ python3 Experiments/s03x/analyze.py --check
 .venv/bin/python Experiments/trace_language.py --check
 ```
 
-S03x chấm lại từng finding lưu từ mô hình với oracle đã khóa, tính TP/FP/FN, Wilson và McNemar rồi kiểm tra JSON lẫn bảng LaTeX. Lệnh không gọi mô hình. GLM 5.3 có 63 ca/cấu hình; DeepSeek V4.1 Flash chưa hoàn tất. Xem [cấu hình, lệnh live và sai khác giữa lượt chạy](Experiments/s03x/README.md), [cách dựng prompt](Code/vlp.py) và trường `run` trong từng JSON để biết model/provider và tham số đã lưu. Số lần retry, chi phí và thời gian chỉ báo khi hiện vật gốc có trường tương ứng.
+S03x chấm lại từng finding lưu từ mô hình với oracle đã khóa, tính TP/FP/FN, Wilson và McNemar rồi kiểm tra JSON lẫn bảng LaTeX. `trace_language.py --check` kiểm sáu điều kiện truy vết tiếng Việt, gồm từ điển miền phủ 10/20 cụm (kỳ vọng 10/20) và từ điển lệch (0/20). Lệnh không gọi mô hình. GLM 5.3 có 63 ca/cấu hình; DeepSeek V4.1 Flash chưa hoàn tất. Xem [cấu hình, lệnh live và sai khác giữa lượt chạy](Experiments/s03x/README.md), [cách dựng prompt](Code/vlp.py) và trường `run` trong từng JSON để biết model/provider và tham số đã lưu. Số lần retry, chi phí và thời gian chỉ báo khi hiện vật gốc có trường tương ứng.
 
 | Kết luận/bảng | Dataset và giao thức | Kiểm chứng và trạng thái |
 |---|---|---|

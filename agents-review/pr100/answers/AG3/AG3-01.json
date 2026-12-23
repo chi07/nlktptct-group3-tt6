@@ -1,0 +1,1 @@
+{"evidence": "billing/service.py:5", "verdict": "met", "note": "Empty reference raises ValueError before record is called."}

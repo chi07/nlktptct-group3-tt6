@@ -1,0 +1,1 @@
+{"evidence": "shop/pricing.py:13", "verdict": "unmet", "note": "> 50000 excludes exactly 500.00 from 10%", "contract": {"function": "discount_rate", "post": "__return__ == (10 if subtotal_cents >= 50000 else 5 if subtotal_cents >= 10000 else 0)"}}

@@ -1,0 +1,1 @@
+{"evidence": "shipping/service.py:3", "verdict": "unmet", "note": "Only checks year % 4; ignores Gregorian century rule (1900 would be leap)."}

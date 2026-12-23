@@ -30,3 +30,9 @@
 - [ ] Đo chi phí kiểm tra báo nhầm, thử neo theo AST và đánh giá trong các sprint. Xem [đề cương](Research/BLUEPRINT.md).
 
 - [x] Rà file đã theo dõi, đưa hồ sơ gốc BKplusSoft và bản góp ý về bộ hồ sơ cục bộ. Giữ bảng tổng hợp và mã phục vụ chấm.
+- [x] 23/12: Thêm từ điển miền cục bộ cho truy vết tiêu chí tiếng Việt (`glossary`, giao diện, `Code/tests/test_glossary.py`). `trace_language.py --check`: phủ 10/20 cụm cho 10/20, từ điển lệch 0/20. `make test` 191/191, `make reproduce` khớp.
+- [x] 23/12: Gói pilot người rút gọn trên PR100 cho người tham gia ngoài BKplusSoft (`Experiments/pilot_pr100/`): khóa PR, lịch, oracle và mã băm bộ chấm; script ghi mọi mốc giờ; bước chấm dùng `score_human_pilot.py` đã khóa. Kiểm thử tổng hợp đạt. **Chưa có dữ liệu người tham gia.**
+- [ ] Chạy pilot với 2–4 người ngoài nhóm, chạy `independent_labels.py` cho κ, rồi mới cập nhật báo cáo, bài báo, slide.
+- [x] 23/12: Panel 4 agent (`agents-review/`) trên 12 PR khóa của gói pilot PR100: A và B đều 24/24 đúng dòng và kết luận, κ cặp 1,0 (hiệu ứng trần). Hợp đồng mù: 12/12 phản ví dụ trên PR lỗi, 6/6 báo nhầm trên PR `apply(log, reference)` do tham số không kiểu. Ghi là kết quả agent.
+- [x] 23/12: Tập khó `Experiments/pr_hard/` (12 PR, tự kiểm nhãn bằng phép thử hành vi). Panel 4 agent vẫn 24/24 mỗi chế độ; hợp đồng mù phát hiện thật 8/12, báo nhầm 6/12 do thiếu tiền điều kiện. `pilot.py` nhận `PILOT_CORPUS` để chạy pilot người trên tập này.
+- [x] 23/12: `human-review/`: bộ gửi người review gồm HTML offline ghi giờ bằng trình duyệt, chuỗi băm sự kiện, phiếu κ; `collect.py` gắn cờ (sửa tay, quá nhanh, rời trang, khoảng đều) rồi chấm bằng bộ chấm khóa. Đã thử trên trình duyệt: chuỗi băm khớp, sửa một kết luận bị phát hiện. Chưa có người tham gia.

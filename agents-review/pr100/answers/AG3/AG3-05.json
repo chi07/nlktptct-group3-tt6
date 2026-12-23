@@ -1,0 +1,1 @@
+{"evidence": "inventory/service.py:3", "verdict": "met", "note": "quantity >= 2 is correct at boundary 2 and 1."}

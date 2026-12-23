@@ -1,0 +1,794 @@
+{
+  "note": "Panel 4 agent AI (Claude, subagent) trên 12 PR tổng hợp pr100; không phải reviewer người. Oracle là nhãn tác giả PR100.",
+  "sessions": 48,
+  "missing": [],
+  "by_mode": {
+    "A": {
+      "n": 24,
+      "located": 24,
+      "location_accuracy": 1.0,
+      "correct_verdict": 24,
+      "abstain": 0,
+      "unmet_tp": 12,
+      "unmet_fp": 0,
+      "unmet_fn": 0,
+      "unmet_recall": 1.0,
+      "unmet_precision": 1.0
+    },
+    "B": {
+      "n": 24,
+      "located": 24,
+      "location_accuracy": 1.0,
+      "correct_verdict": 24,
+      "abstain": 0,
+      "unmet_tp": 12,
+      "unmet_fp": 0,
+      "unmet_fn": 0,
+      "unmet_recall": 1.0,
+      "unmet_precision": 1.0
+    }
+  },
+  "pair_agreement": {
+    "A": {
+      "pairs": 12,
+      "agree": 12,
+      "cohen_kappa": 1.0
+    },
+    "B": {
+      "pairs": 12,
+      "agree": 12,
+      "cohen_kappa": 1.0
+    }
+  },
+  "verifier_by_oracle": {
+    "met/confirmed_all_paths": 6,
+    "met/counterexample": 6,
+    "unmet/counterexample": 12
+  },
+  "rows": [
+    {
+      "session_id": "AG1-01",
+      "reviewer_id": "AG1",
+      "mode": "A",
+      "pr_id": "pr-024",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "shipping/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-02",
+      "reviewer_id": "AG1",
+      "mode": "A",
+      "pr_id": "pr-057",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "support/service.py:5",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-03",
+      "reviewer_id": "AG1",
+      "mode": "A",
+      "pr_id": "pr-090",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "returns/service.py:5",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-04",
+      "reviewer_id": "AG1",
+      "mode": "A",
+      "pr_id": "pr-006",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "orders/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-05",
+      "reviewer_id": "AG1",
+      "mode": "A",
+      "pr_id": "pr-036",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "billing/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-06",
+      "reviewer_id": "AG1",
+      "mode": "A",
+      "pr_id": "pr-066",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "bookings/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-07",
+      "reviewer_id": "AG1",
+      "mode": "B",
+      "pr_id": "pr-040",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "billing/service.py:5",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "bool(reference) and __return__ == reference and log[-1] == reference"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-08",
+      "reviewer_id": "AG1",
+      "mode": "B",
+      "pr_id": "pr-085",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "returns/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == max(values)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-09",
+      "reviewer_id": "AG1",
+      "mode": "B",
+      "pr_id": "pr-098",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "procurement/service.py:5",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == reference.strip() and log[-1] == reference.strip()"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG1-10",
+      "reviewer_id": "AG1",
+      "mode": "B",
+      "pr_id": "pr-019",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "payroll/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 100)"
+      },
+      "verifier_status": "confirmed_all_paths",
+      "verifier_reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    },
+    {
+      "session_id": "AG1-11",
+      "reviewer_id": "AG1",
+      "mode": "B",
+      "pr_id": "pr-049",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "inventory/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 2)"
+      },
+      "verifier_status": "confirmed_all_paths",
+      "verifier_reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    },
+    {
+      "session_id": "AG1-12",
+      "reviewer_id": "AG1",
+      "mode": "B",
+      "pr_id": "pr-079",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "loyalty/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 20)"
+      },
+      "verifier_status": "confirmed_all_paths",
+      "verifier_reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    },
+    {
+      "session_id": "AG2-01",
+      "reviewer_id": "AG2",
+      "mode": "B",
+      "pr_id": "pr-040",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "billing/service.py:6",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == reference and bool(reference)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-02",
+      "reviewer_id": "AG2",
+      "mode": "B",
+      "pr_id": "pr-085",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "returns/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == max(values)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-03",
+      "reviewer_id": "AG2",
+      "mode": "B",
+      "pr_id": "pr-098",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "procurement/service.py:5",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == reference.strip()"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-04",
+      "reviewer_id": "AG2",
+      "mode": "B",
+      "pr_id": "pr-019",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "payroll/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 100)"
+      },
+      "verifier_status": "confirmed_all_paths",
+      "verifier_reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    },
+    {
+      "session_id": "AG2-05",
+      "reviewer_id": "AG2",
+      "mode": "B",
+      "pr_id": "pr-049",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "inventory/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 2)"
+      },
+      "verifier_status": "confirmed_all_paths",
+      "verifier_reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    },
+    {
+      "session_id": "AG2-06",
+      "reviewer_id": "AG2",
+      "mode": "B",
+      "pr_id": "pr-079",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "loyalty/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 20)"
+      },
+      "verifier_status": "confirmed_all_paths",
+      "verifier_reason": "CrossHair đã duyệt hết các đường đi trong giới hạn biểu diễn ký hiệu; kết quả vẫn phụ thuộc kiểu và lời gọi được hỗ trợ, không thay cho chứng minh."
+    },
+    {
+      "session_id": "AG2-07",
+      "reviewer_id": "AG2",
+      "mode": "A",
+      "pr_id": "pr-024",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "shipping/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-08",
+      "reviewer_id": "AG2",
+      "mode": "A",
+      "pr_id": "pr-057",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "support/service.py:5",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-09",
+      "reviewer_id": "AG2",
+      "mode": "A",
+      "pr_id": "pr-090",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "returns/service.py:6",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-10",
+      "reviewer_id": "AG2",
+      "mode": "A",
+      "pr_id": "pr-006",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "orders/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-11",
+      "reviewer_id": "AG2",
+      "mode": "A",
+      "pr_id": "pr-036",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "billing/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG2-12",
+      "reviewer_id": "AG2",
+      "mode": "A",
+      "pr_id": "pr-066",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "bookings/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-01",
+      "reviewer_id": "AG3",
+      "mode": "A",
+      "pr_id": "pr-040",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "billing/service.py:5",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-02",
+      "reviewer_id": "AG3",
+      "mode": "A",
+      "pr_id": "pr-085",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "returns/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-03",
+      "reviewer_id": "AG3",
+      "mode": "A",
+      "pr_id": "pr-098",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "procurement/service.py:5",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-04",
+      "reviewer_id": "AG3",
+      "mode": "A",
+      "pr_id": "pr-019",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "payroll/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-05",
+      "reviewer_id": "AG3",
+      "mode": "A",
+      "pr_id": "pr-049",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "inventory/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-06",
+      "reviewer_id": "AG3",
+      "mode": "A",
+      "pr_id": "pr-079",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "loyalty/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-07",
+      "reviewer_id": "AG3",
+      "mode": "B",
+      "pr_id": "pr-024",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "shipping/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == ((year % 4 == 0 and year % 100 != 0) or year % 400 == 0)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-08",
+      "reviewer_id": "AG3",
+      "mode": "B",
+      "pr_id": "pr-057",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "support/service.py:5",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "bool(reference) and __return__ == reference and log[-1] == reference"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-09",
+      "reviewer_id": "AG3",
+      "mode": "B",
+      "pr_id": "pr-090",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "returns/service.py:5",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "bool(reference) and __return__ == reference and log[-1] == reference"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-10",
+      "reviewer_id": "AG3",
+      "mode": "B",
+      "pr_id": "pr-006",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "orders/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 1)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-11",
+      "reviewer_id": "AG3",
+      "mode": "B",
+      "pr_id": "pr-036",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "billing/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 10)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG3-12",
+      "reviewer_id": "AG3",
+      "mode": "B",
+      "pr_id": "pr-066",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "bookings/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 4)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-01",
+      "reviewer_id": "AG4",
+      "mode": "B",
+      "pr_id": "pr-024",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "shipping/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == ((year % 4 == 0 and year % 100 != 0) or year % 400 == 0)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-02",
+      "reviewer_id": "AG4",
+      "mode": "B",
+      "pr_id": "pr-057",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "support/service.py:5",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "bool(reference) and __return__ == reference"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-03",
+      "reviewer_id": "AG4",
+      "mode": "B",
+      "pr_id": "pr-090",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "returns/service.py:5",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "bool(reference) and __return__ == reference"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-04",
+      "reviewer_id": "AG4",
+      "mode": "B",
+      "pr_id": "pr-006",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "orders/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 1)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-05",
+      "reviewer_id": "AG4",
+      "mode": "B",
+      "pr_id": "pr-036",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "billing/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 10)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-06",
+      "reviewer_id": "AG4",
+      "mode": "B",
+      "pr_id": "pr-066",
+      "group": "threshold",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "bookings/service.py:3",
+      "located": true,
+      "contract": {
+        "function": "apply",
+        "post": "__return__ == (quantity >= 4)"
+      },
+      "verifier_status": "counterexample",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-07",
+      "reviewer_id": "AG4",
+      "mode": "A",
+      "pr_id": "pr-040",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "billing/service.py:5",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-08",
+      "reviewer_id": "AG4",
+      "mode": "A",
+      "pr_id": "pr-085",
+      "group": "logic",
+      "oracle": "unmet",
+      "verdict": "unmet",
+      "evidence": "returns/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-09",
+      "reviewer_id": "AG4",
+      "mode": "A",
+      "pr_id": "pr-098",
+      "group": "logic",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "procurement/service.py:5",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-10",
+      "reviewer_id": "AG4",
+      "mode": "A",
+      "pr_id": "pr-019",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "payroll/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-11",
+      "reviewer_id": "AG4",
+      "mode": "A",
+      "pr_id": "pr-049",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "inventory/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    },
+    {
+      "session_id": "AG4-12",
+      "reviewer_id": "AG4",
+      "mode": "A",
+      "pr_id": "pr-079",
+      "group": "threshold",
+      "oracle": "met",
+      "verdict": "met",
+      "evidence": "loyalty/service.py:3",
+      "located": true,
+      "contract": {},
+      "verifier_status": "",
+      "verifier_reason": ""
+    }
+  ]
+}
