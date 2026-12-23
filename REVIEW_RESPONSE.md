@@ -1,5 +1,7 @@
 # Giải trình góp ý IT5440
 
+**Đối chiếu bản góp ý về gói 21/12:** đã đọc trực tiếp `GopY_Nhom3_TT6_CodeTrust.docx` trong Downloads và lập [bảng đối chiếu từng mục](docs/feedback_crosscheck_2026-12-23.md). Các PDF hiện tại đã rút kết luận từ pilot RV, khai báo sai lệch giao thức và có phép thử 20 cặp Việt–Anh. Chứng cứ gửi giải trình, phản hồi cấp phép, xác nhận cá nhân, nhãn người độc lập, cài máy sạch và SHA/tag bản nộp vẫn chưa đủ. Không đồng nhất “đã có biểu mẫu” với “đã nghiệm thu”.
+
 Đã đối chiếu bản đánh giá lần 2 lưu nội bộ, gồm bảng so sánh hai lần và câu hỏi ở phần IV. Bản gốc đọc từ lịch sử Git: đợt 1 ngày 07/12, `eddd018:docs/DanhGia_Nhom3_TT6_CodeTrust.docx`; đợt 2, `8d9f6d9:output/Feedback_Prof.docx`. Đối chiếu thêm Hướng dẫn tiểu luận, mục I.4, trang 4–5, từ `5199a12:docs/course/HuongDanTieuLuan 2026.pdf`. Các mục theo thông báo dùng [IT5440_Thong_bao_TT.pdf](IT5440_Thong_bao_TT.pdf). Trạng thái dưới đây phản ánh phạm vi hiện vật có thể kiểm lại.
 
 | Nhận xét | Nội dung xử lý | Minh chứng | Trạng thái |
