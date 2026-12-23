@@ -68,3 +68,17 @@ Repo nhóm chứa ứng dụng. Mã minh họa nhiều tệp được duy trì t
 | `Code/` | Máy chủ Python, pipeline VLP, giao diện, ca tái tạo và kiểm thử |
 | [Demo Python](https://github.com/chi07/codetrust-python-demo) | [So sánh nhánh demo với main](https://github.com/chi07/codetrust-python-demo/compare/main...codex%2Fpositive-total-validation?expand=1) |
 | [Demo TypeScript](https://github.com/chi07/codetrust-typescript-demo) | [So sánh nhánh demo với main](https://github.com/chi07/codetrust-typescript-demo/compare/main...codex%2Fpositive-total-validation?expand=1) |
+
+## Triết lý và phương pháp
+
+Nhóm áp dụng Design Science Research trong hệ hình thực dụng. Công cụ được thiết kế để hỗ trợ một quyết định của reviewer và được đánh giá theo khả năng tạo bằng chứng cho quyết định đó. Theo Peffers và cộng sự, nhóm đi từ xác định vấn đề (khung phỏng vấn hiện trạng), mục tiêu (ba RQ), thiết kế (chuyển VLP sang diff và SHA), trình diễn (demo Python và TypeScript), đánh giá (PR100, S03 và S06), đến truyền đạt (báo cáo và slide). Phiếu BKplusSoft xác nhận một phần hồ sơ hiện trạng. [Phương pháp DSR](https://doi.org/10.2753/MIS0742-1222240302)
+
+Lớp đánh giá định lượng theo hướng thực chứng, với giả thuyết có thể bị bác bỏ, định nghĩa TP/FP/FN và oracle giữ riêng. Khoảng tin cậy sẽ xét tính phụ thuộc giữa lượt review của một người và giữa các lượt dùng cùng PR. Với CrossHair, phạm vi kết luận gắn với hợp đồng, giả định đầu vào và giới hạn chạy. Phân tích chủ đề phỏng vấn sẽ giúp giải thích tình huống sử dụng, mức nhiễu và chi phí vận hành.
+
+## Đóng góp có bằng chứng
+
+1. **C1, RQ1/RQ2.** Chuyển truy vết theo ý định sang thay đổi PR. Mệnh đề gắn với SHA base/head và vùng diff. Demo và PR100 cung cấp ca đối chiếu để kiểm tra liên kết.
+2. **C2, RQ3.** Kiểm tra API Python theo phiên bản. S06 dùng oracle chạy thật, tập held-out và ablation. Kết quả khảo sát CPython đã bác bỏ sáu dữ kiện soạn tay trước khi chốt 186 mục.
+3. **C3, RQ3.** Lưu phiên sửa và xác nhận lại để chạy cùng hợp đồng trên mã mới. Ca clamp minh họa phản ví dụ trước sửa và trạng thái `confirmed_all_paths` sau sửa. PR100 bổ sung ca ngưỡng để đo checker trên nhiều SHA.
+4. **C4, RQ1/RQ2.** S05 tách tiêu chí “mã liên quan đến hành vi này” khỏi “mã triển khai đúng”. Judge hỏi câu thứ hai có thể bỏ liên kết chính tới mã lỗi. Đây là quan sát thiết kế, cần so sánh hai cách hỏi trên cùng corpus để ước lượng ảnh hưởng.
+5. **C5, cả ba RQ.** Đóng gói bộ tái lập 100 cặp Git, nhãn chấm đích, kết quả thô theo SHA và giao thức chuyển sang pilot có người tham gia.

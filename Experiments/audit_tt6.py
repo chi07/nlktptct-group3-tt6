@@ -1,4 +1,5 @@
 """Recompute the four evidence checks from the frozen TT6 submission."""
+import argparse
 import csv
 import json
 import statistics
@@ -101,7 +102,14 @@ def panel():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local-survey", action="store_true", help="audit the locally retained survey workbook")
+    args = parser.parse_args()
     search_depth()
     screening()
-    survey()
+    if args.local_survey:
+        try:
+            survey()
+        except FileNotFoundError:
+            parser.error("The original survey workbook is required for --local-survey.")
     panel()

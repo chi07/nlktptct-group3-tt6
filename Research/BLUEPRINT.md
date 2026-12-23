@@ -2,11 +2,11 @@
 
 ## 1. Kết quả kế thừa
 
-Giữ mô hình AST → mệnh đề → truy vết tiêu chí → xác nhận người → kiểm chứng, cùng cơ chế gắn base/head SHA và chạy lại hợp đồng khi tạo phiên con. Giữ PR100, S03x, phép đo API held-out và giao thức A/B làm mốc kỹ thuật. CSV pilot BKplusSoft cho tín hiệu định vị nhanh hơn và hai quyết định được đổi đúng sau verifier. Recall tăng 4,2 điểm phần trăm, dưới ngưỡng đã khóa. Các tín hiệu thuộc mẫu bốn reviewer và 12 PR Python; chúng định hướng nghiên cứu tiếp về tác động theo nhóm PR.
+Giữ mô hình AST → mệnh đề → truy vết tiêu chí → xác nhận người → kiểm chứng, cùng cơ chế gắn base/head SHA và chạy lại hợp đồng khi tạo phiên con. Giữ PR100, S03x, phép đo API held-out và giao thức A/B làm mốc kỹ thuật. Dữ liệu RV hiện chỉ phục vụ kiểm tra bộ chấm. Tác động lên người rà soát cần được đo bằng một đợt thu thập có thể xác minh.
 
 ## 2. Hạn chế
 
-Truy vết keyword báo dư, nhất là khi chỉ một câu yêu cầu tương ứng nhiều mệnh đề. Heuristic bỏ toàn bộ lỗi trong phép chấm PR100. S03x dùng dữ liệu tự soạn và chưa đo đầy đủ độ biến thiên theo lượt. CrossHair chỉ bao phủ thuộc tính có thể hình thức hóa trong Python; mô phỏng CSDL làm thay đổi miền trạng thái. Hợp đồng cho P11/P12 được dựng sau khi thấy nhãn. Trên pilot người hiện có, log gốc và SHA nội bộ chưa được đối chiếu độc lập; bốn reviewer chưa đủ để suy rộng sang nhóm hoặc sprint khác.
+Truy vết keyword báo dư, nhất là khi chỉ một câu yêu cầu tương ứng nhiều mệnh đề. Heuristic bỏ toàn bộ lỗi trong phép chấm PR100. S03x dùng dữ liệu tự soạn và chưa đo đầy đủ độ biến thiên theo lượt. CrossHair chỉ bao phủ thuộc tính có thể hình thức hóa trong Python; mô phỏng CSDL làm thay đổi miền trạng thái. Hợp đồng cho P11/P12 được dựng sau khi thấy nhãn. Một đợt đánh giá với người cần đối chiếu log gốc và SHA, đồng thời lấy mẫu phù hợp với phạm vi kết luận.
 
 ## 3. Câu hỏi và đóng góp dự kiến
 

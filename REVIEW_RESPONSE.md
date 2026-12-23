@@ -1,6 +1,6 @@
 # Giải trình góp ý IT5440
 
-Đã đối chiếu [bản đánh giá lần 2](DanhGia_Nhom3_TT6_CodeTrust_Lan2.docx), gồm bảng so sánh hai lần và câu hỏi ở phần IV. Bản gốc đọc từ lịch sử Git: đợt 1 ngày 07/12, `eddd018:docs/DanhGia_Nhom3_TT6_CodeTrust.docx`; đợt 2, `8d9f6d9:output/Feedback_Prof.docx`. Đối chiếu thêm Hướng dẫn tiểu luận, mục I.4, trang 4–5, từ `5199a12:docs/course/HuongDanTieuLuan 2026.pdf`. Các mục theo thông báo dùng [IT5440_Thong_bao_TT.pdf](IT5440_Thong_bao_TT.pdf). Trạng thái dưới đây phản ánh phạm vi hiện vật có thể kiểm lại.
+Đã đối chiếu bản đánh giá lần 2 lưu nội bộ, gồm bảng so sánh hai lần và câu hỏi ở phần IV. Bản gốc đọc từ lịch sử Git: đợt 1 ngày 07/12, `eddd018:docs/DanhGia_Nhom3_TT6_CodeTrust.docx`; đợt 2, `8d9f6d9:output/Feedback_Prof.docx`. Đối chiếu thêm Hướng dẫn tiểu luận, mục I.4, trang 4–5, từ `5199a12:docs/course/HuongDanTieuLuan 2026.pdf`. Các mục theo thông báo dùng [IT5440_Thong_bao_TT.pdf](IT5440_Thong_bao_TT.pdf). Trạng thái dưới đây phản ánh phạm vi hiện vật có thể kiểm lại.
 
 | Nhận xét | Nội dung xử lý | Minh chứng | Trạng thái |
 |---|---|---|---|
@@ -15,7 +15,7 @@
 | Đ2 · Quyền gửi diff qua GreenNode | Tách panel agent khỏi pilot cục bộ, ghi rõ ô cấp phép còn trống | [Phạm vi xác nhận trang 5](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) | Mở; không suy diễn quyền |
 | Đ2 · Thiếu khai báo AI và người rà | Liệt kê công cụ, việc AI hỗ trợ, phép kiểm và đầu mối | [AI_USAGE](AI_USAGE.md), [CONTRIBUTIONS](CONTRIBUTIONS.md) | Có khai báo; xác nhận từng thành viên còn mở |
 | Đ2 · P11/P12 hợp đồng viết sau oracle | Giới hạn kết luận vào tái kiểm một lỗi đã biết trên harness | [Bài báo RQ3](Paper/LaTeX/paper.tex), [log v2](Experiments/bkplus_crosshair/results_v2.json) | Có giới hạn; hợp đồng mù còn mở |
-| Đ2 · Rà người với oracle, truy vết và tài liệu; lặp S03x | Tạo phiếu rà, đối soát bằng chạy offline; tách lượt DeepSeek dang dở | [Rà độc lập](Experiments/README_independent.md), [S03x](Experiments/s03x/README.md) | Chờ người và hạn mức được duyệt |
+| Đ2 · Rà người với oracle, truy vết và tài liệu; lặp S03x | Tạo phiếu rà, đối soát bằng chạy offline; tách lượt DeepSeek dang dở | [Rà độc lập](Experiments/README.md#rà-soát-độc-lập), [S03x](Experiments/s03x/README.md) | Chờ người và hạn mức được duyệt |
 | Đ2 · Tệp phụ lỗi thời, bản Anh ngắn; Docker | Chỉ mục bàn giao, tài liệu cài đặt và bản thảo mở rộng; giữ Dockerfile đang dùng | [README](README.md), [INSTALL](INSTALL.md), [bản Anh](Paper/Manuscript.pdf) | Có bản bàn giao; cần người ngoài nhóm cài thử |
 | Thông báo §3–4 và §5.3 · V1.0, ba ca chạy thử, live/replay và Hình 3 | Viết hướng dẫn cài, chạy, đối chiếu bảng offline; thêm đường mở Hình 3 từ giao diện | [USAGE](USAGE.md), [REPRODUCE](REPRODUCE.md), [mã fixture](Code/reproduction/figure3.py) | Có lệnh và tiêu chí đối chiếu |
 | Thông báo §6–10 · Điều hướng, đóng góp, đề xuất tiếp | Dùng README làm chỉ mục, dùng hiện vật tại đường dẫn hiện hành; ghi hồ sơ cần chốt | [README](README.md), [Research Blueprint](Research/BLUEPRINT.md) | Bàn giao cục bộ; chốt phiên bản, quyền truy cập và gửi thông báo còn mở |

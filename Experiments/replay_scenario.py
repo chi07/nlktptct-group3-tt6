@@ -86,6 +86,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare with the archived scenario diagnostics")
     args = parser.parse_args()
+    if not DATA.is_dir():
+        parser.error("The original RV CSVs are kept locally and are required for this optional audit.")
     observed = audit()
     print(json.dumps(observed, indent=2))
     if args.check:

@@ -31,3 +31,15 @@ htmlcov/
 
 # Local BKplusSoft signing packet and returned copies
 /Industrial_Evaluation/Confirmation/BKplusSoft-local/
+
+# Original feedback and restricted company evidence kept at the original local paths
+/DanhGia_Nhom3_TT6_CodeTrust_Lan2.docx
+/GopY_Nhom3_TT6_CodeTrust.docx
+/Industrial_Evaluation/Confirmation/RaSoatNoiBo.pdf
+/Industrial_Evaluation/Confirmation/XacNhanBKplus.pdf
+/Industrial_Evaluation/Survey/02_Mau_quy_trinh_hien_tai_da_dien.docx
+/Industrial_Evaluation/Survey/Ket_qua_khao_sat_hien_trang_PR_BKplusSoft.xlsx
+/Industrial_Evaluation/AS-IS/interviews.csv
+/Industrial_Evaluation/AS-IS/process_steps.csv
+/Industrial_Evaluation/AS-IS/survey.csv
+/Industrial_Evaluation/codetrust-human-review/

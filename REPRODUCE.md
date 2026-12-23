@@ -53,3 +53,7 @@ PYTHONPATH=Code .venv/bin/python -m benchmark.pr_contracts "$run_dir"
 Chạy `python3 Experiments/replay_scenario.py --check`. Lệnh đọc CSV tại chỗ, thử mọi thứ tự bí danh, so lịch và giờ, đếm khoảng khóa oracle, kiểm tra nhãn gốc và chấm lại sau khi đổi 11 verdict pending thành abstain trong bộ nhớ. Xem [phụ lục giải trình](docs/Giai_trinh_TT6.pdf) và [mốc so sánh](Experiments/scenario_audit.json).
 
 Mã thoát 0 chỉ xác nhận tái hiện các sai khác đã ghi, gồm ít nhất 40/48 phiên khác lịch sinh và 5 tiêu chí RQ3 đủ dữ liệu. Nếu kết quả thay đổi, kiểm tra từng đầu vào trước khi cập nhật mốc. Không dùng kết quả này để xác nhận người tham gia. Lệnh nằm ngoài `make reproduce`.
+
+## Đối chiếu hồ sơ gốc tại máy được cấp quyền
+
+Lệnh kiểm toán mặc định dùng dữ liệu trong bản pull. Trên máy có workbook gốc, thêm `--local-survey` vào lệnh `python3 Experiments/audit_tt6.py` để tính lại khảo sát. Kiểm toán RV là phép thử riêng cần CSV gốc. Bản pull có [tóm tắt phép đối chiếu](Experiments/scenario_audit.json) và [giải trình](docs/Giai_trinh_TT6.pdf).
