@@ -28,3 +28,6 @@ htmlcov/
 
 # Local-only
 /.devin/
+
+# Local BKplusSoft signing packet and returned copies
+/Industrial_Evaluation/Confirmation/BKplusSoft-local/

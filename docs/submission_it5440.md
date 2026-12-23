@@ -16,14 +16,14 @@
 
 Bảy thư mục theo §6 chứa các hiện vật chính thức và được nối từ README gốc. Từ gốc repository, chạy `make pdf` để biên dịch ba tài liệu từ vị trí mới. [Slide tiến độ](../Presentation/README.md) được khôi phục từ commit `eddd018`. Hồ sơ báo cáo hiện có PDF và nguồn LaTeX. Bản DOCX đồng bộ còn thiếu.
 
-Trước khi phát hành, kiểm tra bản PDF và nguồn khớp, chạy các lệnh ở REPRODUCE, soát quyền truy cập giảng viên và kiểm tra phạm vi tài liệu được chia sẻ. Giữ tài liệu doanh nghiệp có dữ liệu cá nhân hoặc quyền hạn chế trong hồ sơ gửi riêng. Log gốc pilot nằm ngoài phạm vi bàn giao vì bảo mật. Ghi rõ phạm vi GreenNode, rà độc lập của thành viên và phần chạy live còn mở. Công bố khoa học cần giảng viên thống nhất theo thông báo §2.
+Trước khi phát hành, kiểm tra bản PDF và nguồn khớp, chạy các lệnh ở REPRODUCE, soát quyền truy cập giảng viên và kiểm tra phạm vi tài liệu được chia sẻ. Giữ tài liệu doanh nghiệp có dữ liệu cá nhân hoặc quyền hạn chế trong hồ sơ gửi riêng. Chưa xác minh log gốc. Có thể xin log ẩn danh qua kênh riêng. Ghi rõ phạm vi GreenNode, rà độc lập của thành viên và phần chạy live còn mở. Công bố khoa học cần giảng viên thống nhất theo thông báo §2.
 
 
 ## Kiểm tra trước khi gắn tag
 
 - Đối chiếu commit lần 3 với bản nhóm đã giao. Giữ tag đã tồn tại nguyên vị trí. Lịch sử cục bộ có commit `fd176fd` trước hạn lần 3; riêng thời gian commit chưa đủ để xác nhận đây là bản đã nộp.
 - Nhóm trưởng chốt các thay đổi cuối trên nhánh chính sau khi kiểm tra quyền và phạm vi chia sẻ. Kiểm tra hai mốc bằng `git rev-parse <tag>^{commit}`. Điền SHA của từng bản vào thông báo sau khi GitHub hiển thị đúng commit.
-- Phạm vi xác nhận BKplusSoft xem ở [đối chiếu phiếu](../Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md). Dữ liệu CSV pilot có thể kiểm lại phép chấm. Quyền xử lý ngoài và log gốc vẫn cần xác minh.
+- Phạm vi xác nhận BKplusSoft xem ở [đối chiếu phiếu](../Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md). CSV chưa xác thực chỉ dùng làm kịch bản thử bộ chấm. Chưa đo tác động với người.
 
 ## Đối chiếu thang điểm §10
 
@@ -38,3 +38,13 @@ Trước khi phát hành, kiểm tra bản PDF và nguồn khớp, chạy các l
 | Bài báo · 1,0 | [Bản PDF tiếng Anh và nguồn](../Paper/README.md) | Giảng viên duyệt nội dung và phạm vi công bố |
 | Toàn vẹn, truy xuất bằng chứng · 0,5 | [Bảng giải trình](../REVIEW_RESPONSE.md), [kiểm toán phép tính](../Experiments/verify_submission_evidence.py), [khai báo AI](../AI_USAGE.md) | Chốt SHA, tag và quyền truy cập của bản nộp |
 | Năng lực bảo vệ và giải trình · 1,0 | [Phân công](../CONTRIBUTIONS.md), [câu hỏi bảo vệ](../REVIEW_RESPONSE.md#phần-iv-của-phiếu-lần-2--các-câu-hỏi-khi-bảo-vệ), [slide](../Presentation/README.md) | Từng thành viên diễn giải và xác nhận hiện vật phụ trách |
+
+## Theo dõi hồ sơ bổ sung
+
+| Hồ sơ | Ngày gửi thực tế | Người nhận và phản hồi |
+|---|---|---|
+| [Giải trình cho thầy](Giai_trinh_TT6.pdf) | Chờ nhóm ký | Chưa ghi nhận |
+| Nhận xét và quyền | Chưa gửi | Chờ đại diện có thẩm quyền |
+| Đối chiếu nguồn | Chưa gửi | Chờ minh chứng |
+
+Thông báo trong kho ghi 23/12, góp ý riêng ghi 24/12 lúc 23h. Xác nhận hạn, học hàm và tên tag với giảng viên trước khi chốt.

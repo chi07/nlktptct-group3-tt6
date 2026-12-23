@@ -688,6 +688,8 @@ Từ gốc kho, chạy `python3 Industrial_Evaluation/codetrust-human-review/Cod
 - [x] Đọc lại bản scan `Industrial_Evaluation/Confirmation/XacNhanBKplus.pdf` trang 2–3. S01, S04, S07, S08, S09, S10, S12 ghi xác nhận. C1, C2, C8 ghi "đồng ý và xác nhận" nhưng không chọn số nên giữ số phiếu từng người và đánh dấu chưa chốt. C7 ghi ngày gửi 24/11, duyệt 20/11, sớm hơn ngày phỏng vấn. G1, G2 theo báo cáo QA, nguồn log để "không có".
 - [x] `docs/asis_ingest.py` ghi trạng thái từng dòng; báo cáo đưa lại Bảng 3.1 (`asis_results.tex`) với trạng thái theo phiếu. Bổ sung C7 vào báo cáo, bài ngắn, slide và `confirmation_2026-12-15.md`.
 - [x] Sửa mâu thuẫn: phụ lục tái lập (bộ chấm pilot không còn "chỉ có dữ liệu dựng"; 185 kiểm thử, 184 đạt, 1 bỏ qua ngày 16/12), biên bản đối chiếu (pilot người đến sau phiếu). Tóm tắt báo cáo, bài ngắn, slide ghi pilot 48 phiên là số liệu công ty gửi, chưa có log gốc.
+> **Đính chính 23/12.** Dòng lịch sử bên dưới đã được thay thế. JSON khớp với script kèm CSV, lịch và cách chọn phiên B khác giao thức. Xem `docs/Giai_trinh_TT6.pdf`.
+
 - [x] Tái tính pilot bằng `tinh_ket_qua.py`: 30,1%, 32,8%, 2/11, κ = 0,71 khớp JSON. Pilot dùng 12 PR GitLab, Jira, AB/BA, khớp giao thức 14/12.
 - [x] XeLaTeX: báo cáo 45 trang, slide 23 trang, bài ngắn 8 trang, không còn tham chiếu thiếu. `make test` 185 lượt (1 bỏ qua), `node --check`, `verify_submission_evidence.py`, 10 mã băm giao thức đạt.
 - [ ] Việc cần người trong nhóm: điền `Reference/Literature_Review/human_screening_blank.csv`, gán nhãn độc lập PR100/32 PR, hợp đồng mù. Hỏi lại BKplusSoft C1, C2, C7, C8 và bảng cấp phép EV-07.
@@ -730,3 +732,20 @@ Từ gốc kho, chạy `python3 Industrial_Evaluation/codetrust-human-review/Cod
 - [x] Chuyển tệp thật từ `papers`, `codetrust`, `reports`, `output` và `bkplussoft-pilot-reports` sang thư mục bàn giao. Hồ sơ khảo sát, AS-IS và xác nhận nằm dưới `Industrial_Evaluation/`. Tài liệu sàng lọc nằm ở `Reference/Literature_Review/`.
 - [x] Kiểm tra các chỉ mục, ba endpoint, cú pháp JS, 186 ca đạt và một ca bỏ qua. `make reproduce` khớp đầu ra lưu. `make pdf` biên dịch từ ba thư mục nguồn mới.
 - [x] Bảo toàn nội dung các tệp khóa và digest. Cập nhật đường dẫn của các script đã chuyển trong danh sách checksum và ghi đính chính.
+
+## 23/12/2026 — Đính chính theo góp ý TT6
+
+- [x] Rút kết luận về người ở ba PDF và README. Phụ lục ghi sai lệch giao thức. Experiments/replay_scenario.py dùng bộ chấm đăng ký, chỉ 5/10 tối thiểu, 2 đổi đúng, 3 giữ nguyên. Chi tiết ở docs/Giai_trinh_TT6.pdf.
+- [x] Đối chiếu VLP §IV-B–D và Bảng II. Đo riêng truy vết từ khóa cục bộ bằng Experiments/trace_language.py, 1/20 Việt và 20/20 Anh đúng hạng đầu khi tên thuộc tính là từ tiếng Anh. Không dùng tỷ lệ này để dự báo trên PR thật.
+- [x] Python 3.12, CrossHair 0.0.113, make test 187/187, API mẫu HTTP 200, node --check Code/static/app.js, make pdf và make reproduce đạt. Độ phủ trên mã hiện hành khác bản lưu, tập API held-out khớp. Lệnh chính đã tách kịch bản CSV.
+- [ ] Chữ ký, log và quyền GreenNode, rà độc lập 30 tiêu đề và nhãn PR100, cài thử độc lập, xác nhận đóng góp, SHA và tag cuối. Xem docs/submission_it5440.md.
+
+- Đã dựng Industrial_Evaluation/Confirmation/BKplusSoft-local/Dung_thu_CodeTrust.pdf, hướng dẫn và biên bản trống theo USAGE.md (PR mẫu, kiểm chứng). Chỉ ghi nhận trải nghiệm, chưa thu dữ liệu. Giao thức 14/12 yêu cầu tối thiểu 2 reviewer, 12 PR thật và 24 phiên để xét ngưỡng A/B.
+
+## 23/12/2026 — Kiểm tra lịch RV sau phản biện
+
+- [x] Đối chiếu §2 và §5 của bản đăng ký với CSV, giả định prs.csv là đầu vào lập lịch. Cả 24 hoán vị cho ít nhất 40/48 phiên khác lịch. Sau đổi 11 verdict, RQ3 còn 5 tiêu chí. Xem docs/Giai_trinh_TT6.pdf tr.2 và Experiments/scenario_audit.json. Chỉ dùng để kiểm tra bộ chấm.
+- [x] python3 Experiments/replay_scenario.py --check khớp. 10 hash giao thức khớp. 19 test Experiments và 187 test ứng dụng đạt. make reproduce khớp các trường kiểm tra, có NOTE về độ phủ mã. node --check Code/static/app.js và make pdf đạt. Đã đối chiếu giới hạn đo truy vết và minh họa VLP Hình 3 tr.5.
+- [ ] Chờ lịch gốc, nguồn sự kiện, hồ sơ bàn giao, người duyệt thay đổi và quyền sử dụng. Không dùng CSV để kết luận hiệu quả trên người.
+
+- Bộ mẫu 23/12 trong Industrial_Evaluation/Confirmation/BKplusSoft-local/Ho_so_BKplusSoft.docx gồm bốn phiếu và trang kiểm tra thời gian. PDF cùng tên chỉ gồm bốn phiếu. Kiem_tra_noi_bo.pdf dùng riêng cho nhóm. Các mốc ví dụ chưa phải dữ liệu thực tế.

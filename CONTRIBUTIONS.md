@@ -11,3 +11,17 @@ Bảng theo phân công ở Phụ lục báo cáo và kế hoạch nhóm. Cột 
 | Lê Tuấn Đạt | 20252796M | [Verifier và cô lập](Code/verifier.py), [đối chứng hợp đồng](Experiments/bkplus_crosshair/). |
 | Bùi Tú Hoàng | 20252581M | [Vòng sửa và dấu vết hợp đồng](Code/repair.py), [nghiệm thu tái kiểm](Experiments/rq3_repair/). |
 | Lê Xuân Lợi | 20252781M | [Giao diện và điều hướng bằng chứng](Code/static/app.js), [kiểm thử trình duyệt](Code/tests/browser_repair.cjs). |
+
+## Xác nhận cá nhân cho bản sửa 23/12
+
+Mốc đối chiếu chung 983e0f7 là cây trước đợt sửa. Mỗi người ghi phiên bản đã xem, tệp hoặc commit do mình thực hiện, kết quả rà và ngày. Các đầu mối dưới đây là đề xuất rà soát, chưa xác nhận tác giả.
+
+| Thành viên | Tệp cần rà thêm | Phiên bản, kết quả và ngày xác nhận |
+|---|---|---|
+| Phạm Văn Chí | Hồ sơ CSV, docs/Giai_trinh_TT6.pdf, Paper/LaTeX/paper.tex | Chờ |
+| Trần Duy Mẫn | Code/gitlab_pr.py, Reference/Literature_Review/ | Chờ |
+| Nguyễn Minh Phương | Code/benchmark/pr_corpus.py và oracle PR100 | Chờ |
+| Nguyễn Nhật Minh | Experiments/s06_results.md | Chờ |
+| Lê Tuấn Đạt | Code/Dockerfile và Code/verifier.py | Chờ |
+| Bùi Tú Hoàng | Code/repair.py và Experiments/rq3_repair/ | Chờ |
+| Lê Xuân Lợi | Presentation/Final/LaTeX/slides.tex và Code/static/app.js | Chờ |

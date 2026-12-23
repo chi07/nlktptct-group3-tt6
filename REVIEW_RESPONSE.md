@@ -9,7 +9,8 @@
 | Đ1 · Slide chưa trả lời theo RQ, quá dài phần VLP, nhãn ngôn ngữ chưa rõ | Dẫn kết quả theo RQ, kết luận từng RQ, tách AST TypeScript khỏi verifier Python | [Slide](Presentation/Final/Slides.pdf), [USAGE](USAGE.md) | Có |
 | Đ1 · Chưa nêu triết lý và đóng góp kiểm chứng | Nêu DSR, chỉ số, benchmark và đóng góp gắn với RQ | [Báo cáo Chương 1](Report/Bao_cao_tieu_luan.pdf), [REPRODUCE](REPRODUCE.md) | Có |
 | Đ1 · Gỡ Pass@1 mô phỏng và nhãn GPT/Opus sai | Chỉ dẫn số VLP từ Hình 4 với GPT-5.4/DeepSeek V4 Flash; CodeTrust dùng phép đo review riêng | [Phần kết quả VLP trên slide](Presentation/Final/Slides.pdf) | Có |
-| Đ1/Đ2 · Thiếu pilot người | Dữ liệu 48 phiên, 4 reviewer, 12 PR Python. RQ2 dưới ngưỡng đã khóa; báo RQ1/RQ3 theo mẫu | [CSV và bộ chấm](Industrial_Evaluation/codetrust-human-review/Codetrust_RQ3/) | Tái tính được; log gốc hạn chế |
+| Đ1/Đ2 · Thiếu pilot người | CSV chưa xác thực chỉ dùng làm kịch bản thử bộ chấm. Chưa đo tác động với người. | [Giải trình](docs/Giai_trinh_TT6.pdf) | Đã rút kết luận về người. Chờ chứng cứ nguồn và bàn giao |
+| Lịch và bộ chấm RV | Lịch cân bằng nhưng khác ít nhất 40/48 phiên so với lịch sinh. Sau ánh xạ 11 verdict, còn 5 tiêu chí RQ3 đủ dữ liệu. | [Phép kiểm](Experiments/replay_scenario.py), [kết quả](Experiments/scenario_audit.json) | Đã đối chiếu. Chưa có hồ sơ duyệt sai lệch |
 | Đ2 · Workbook dựng bằng script, lệch nguồn và ngày | Phiếu xác nhận ghi công ty cấp nội dung, nhóm lập tệp; liệt kê trường xác nhận và trường còn chờ | [Đối chiếu phiếu và C1–C8](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) | Một phần. Loại các trường chưa phân giải khỏi căn cứ kết luận hiệu quả |
 | Đ2 · Quyền gửi diff qua GreenNode | Tách panel agent khỏi pilot cục bộ, ghi rõ ô cấp phép còn trống | [Phạm vi xác nhận trang 5](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) | Mở; không suy diễn quyền |
 | Đ2 · Thiếu khai báo AI và người rà | Liệt kê công cụ, việc AI hỗ trợ, phép kiểm và đầu mối | [AI_USAGE](AI_USAGE.md), [CONTRIBUTIONS](CONTRIBUTIONS.md) | Có khai báo; xác nhận từng thành viên còn mở |
@@ -30,14 +31,14 @@
 | EV-07 cần mô hình cỡ nào? | Chưa có phép đo để chốt cấu hình LLM nội bộ. Demo cục bộ chạy quy tắc và hợp đồng. Replay đọc đầu ra đã lưu. |
 | Từng người chứng minh phần việc thế nào? | Mở [bảng phân công](CONTRIBUTIONS.md), chỉ tệp đầu vào, diễn giải một kết quả và trình bày một giới hạn do chính mình kiểm tra. |
 
-BKplusSoft không cung cấp log gốc vì bảo mật theo thông tin nhóm nhận được. Các mốc QA chỉ làm bối cảnh. [Phép thử bỏ từng PR](Experiments/stats/pr_sensitivity.py) kiểm tra độ nhạy của kết luận từ CSV. Không có xác nhận bổ sung về tính đầy đủ của sự kiện. Xem slide 21 và mục pilot người trong báo cáo.
+Hai mốc QA chỉ mô tả hiện trạng. Nhóm cần log ẩn danh và bằng chứng bàn giao để xác minh nguồn.
 
 ## Hạng mục cần chốt từ Phần III của phiếu lần 2
 
 | Ưu tiên | Hạng mục cần chốt | Bằng chứng đủ để đóng |
 |---|---|---|
 | P0 | Nguồn gốc AS-IS và phạm vi pilot | Xác nhận được người nhận, kênh chuyển, trường còn chênh và quyền dùng từng minh chứng. Phiếu 15/12 xác nhận từng phần. Log gốc pilot chưa đối chiếu độc lập. Các mốc QA 4,2 giờ và 18,5 giờ chỉ làm bối cảnh. |
-| P0 | 48 phiên A/B của reviewer người | Có CSV và bộ chấm cho bốn reviewer, 12 PR, 48 phiên. RQ1 giảm trung vị 30,1%, RQ2 tăng 4,2 điểm phần trăm dưới ngưỡng, RQ3 đổi đúng 2/11 quyết định. Cần đối chiếu log gốc hoặc xác nhận chính thức về cách ghi sự kiện trước khi mở rộng kết luận. |
+| P0 | Kiểm tra giao thức A/B | Chỉ 5 tiêu chí đủ điều kiện, dưới mức 10. Rút kết luận về người. | [Chấm lại](Experiments/replay_scenario.py) |
 | P1 | Rà độc lập truy vết và oracle | Một người ngoài nhóm biên soạn tập dữ liệu gán lại 20–30 liên kết PR100 và một bộ nhãn độc lập cho 32 PR. Lưu dữ liệu gán nhãn và báo κ người–người. |
 | P1 | Sàng lọc tài liệu | Một thành viên điền 30 tiêu đề trong [phiếu rà người](Reference/Literature_Review/human_screening_blank.csv), kèm quyết định và lý do. |
 | P1 | CrossHair với hợp đồng mù | Người viết hợp đồng nhận tiêu chí, mã và phạm vi hỗ trợ. Oracle được giữ riêng cho đến khi khóa hợp đồng và kết quả. |
