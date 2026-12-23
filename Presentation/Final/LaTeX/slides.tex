@@ -84,7 +84,7 @@ HyTri (triage CI) & không & commit & không & không\\
 \vspace{1mm}
 {\tiny $^*$Kiểm chứng: thực thi ký hiệu tìm phản ví dụ (CrossHair trong VLP/CodeTrust); TiCoder dùng test tương tác. SGCR neo nhận xét vào đặc tả; Pilot dùng tên PR và head SHA, đợt tới dùng ticket. Phân tích lai: tĩnh chỉ \emph{nơi} cần xem, động cho \emph{bằng chứng}, LLM chỉ \emph{gợi ý}; Tool-Guided Repair giảm lỗi bảo mật CodeLlama 7B từ 49\% xuống 19\% (5.000 tác vụ C).}
 \end{columns}
-\src{\texttt{docs/lit\_search/} (11 truy vấn; Q10--Q11 do agent Claude lọc); agent Devin rà 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; top 25 tìm lại 31/31 bài; Sriram và cs., arXiv:2607.21641; Broide và cs., ASE '26}
+\src{\path{Reference/Literature_Review/} (11 truy vấn; Q10--Q11 do agent Claude lọc); agent Devin rà 30 tiêu đề, đồng thuận 19/30, phân xử thêm 8; top 25 tìm lại 31/31 bài; Sriram và cs., arXiv:2607.21641; Broide và cs., ASE '26}
 \end{frame}
 
 \begin{frame}{VLP: diễn giải, truy vết, kiểm chứng}
@@ -208,17 +208,17 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 Hoạt động & Trạng thái\\\midrule
 Xác định vấn đề & Kế hoạch khảo sát\\
 Đặt mục tiêu & đã có\\
-Thiết kế, phát triển & đã có, 175 đạt, 6 bỏ qua\\
+Thiết kế, phát triển & 187/187 kiểm thử đạt\\
 Trình diễn & đã có\\
 Đánh giá & 32 PR, 48 phiên AI\\
 Truyền đạt & đã có\\\bottomrule
 \end{tabular}
 \column{0.46\textwidth}
-\textbf{Ngưỡng đề xuất (B so với A)}
+\textbf{Mục tiêu với người (chưa đo)}
 \begin{itemize}\scriptsize
 \item RQ1: thời gian tới vị trí đúng giảm ít nhất 20\%. Tỷ lệ đúng không giảm.
 \item RQ2: recall tiêu chí không đạt tăng ít nhất 0,15, precision từ 0,7. Lớp dương là tiêu chí không đạt.
-\item RQ3: verifier đổi đúng ít nhất 1/10 quyết định, không đổi sai.
+\item RQ3: ít nhất 10 tiêu chí có hợp đồng đủ dữ liệu. Đổi đúng ít nhất 1/10, không đổi sai.
 \end{itemize}
 {\scriptsize\color{gray}Phiếu 15/12 ghi ý kiến thuận; phạm vi cấp phép EV-07 và log gốc còn mở.}
 \end{columns}
@@ -230,7 +230,7 @@ Phiếu ngày 15/12/2026 xác nhận BKplusSoft cung cấp nội dung để nhó
 \end{block}
 \begin{itemize}
 \item Hai mốc GitLab dẫn theo báo cáo QA. Chưa có log gốc để tính lại. C1, C2, C8 chưa chốt số; C7 ngày duyệt (20/11) sớm hơn ngày phỏng vấn (24/11).
-\item Pilot tại BKplusSoft gồm 4 reviewer, 12 PR và 48 phiên A/B (số liệu công ty gửi, chưa có log gốc).
+\item Chưa có dữ liệu xác thực để đo tác động lên thời gian và quyết định của người rà soát.
 \item Phạm vi EV-07 và quyền gửi diff 12 PR qua GreenNode chưa được xác nhận cho từng kho.
 \end{itemize}
 \end{frame}
@@ -289,7 +289,7 @@ RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tin
 \item LLM-21 (sáng 14/12): pipeline chung 10/15/4, add-on 12/11/2 (TP/FP/FN).
 \item Chạy lại 21 ca đó: 12/11/2 và 11/14/3. Cùng cấu hình, hai lượt lệch tới 2 TP, 4 FP: \textbf{lợi thế add-on không lặp lại}.
 \item Judge quan hệ S05 không tăng phát hiện: 1 ca so với 3 ca ($p=0{,}63$, McNemar).
-\item Ca sạch bị báo: 8/21, giảm còn 4--5/21 nhờ phân rã và gộp trùng ($p=0{,}25$).
+\item Ca sạch bị báo theo cấu hình: 8/21, 4/21 và 5/21 ($p=0{,}25$).
 \item Khó nhất: thiếu kiến thức miền (2/6 ca lỗi).
 \item DeepSeek V4.1 Flash: 27/63 ca rồi OpenRouter trả HTTP 402; chưa so mô hình.
 \end{itemize}
@@ -330,10 +330,10 @@ Tiêu chí không đạt & 0/0/4 & 0/4 & --\\\bottomrule
 \scriptsize
 \begin{tabular}{@{}lp{3.1cm}l@{}}\toprule
 PR & Hậu điều kiện & Head / sau sửa\\\midrule
-P11 role & được phép $\Rightarrow$ superuser & phản ví dụ / sạch\\
-P12 permission & được phép $\Rightarrow$ superuser & phản ví dụ / sạch\\
+P11 role & được phép $\Rightarrow$ superuser & phản ví dụ / đạt\\
+P12 permission & được phép $\Rightarrow$ superuser & phản ví dụ / đạt\\
 P08 xóa user & được phép $\Rightarrow$ superuser hoặc \texttt{users.delete} & hết giờ 10 s, 60 s\\
-P04 đăng nhập & token $\Leftrightarrow$ active, không ban, mật khẩu đúng & sạch / sạch\\\bottomrule
+P04 đăng nhập & token $\Leftrightarrow$ active, không ban, mật khẩu đúng & đạt / đạt\\\bottomrule
 \end{tabular}
 \vspace{2mm}
 
@@ -341,13 +341,13 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \column{0.38\textwidth}
 \footnotesize
 \begin{itemize}
-\item Hợp đồng viết sau khi biết oracle, chỉ xác nhận lỗi đã biết. P08 hết giờ.
-\item Sửa \texttt{core.route}: cùng hợp đồng chuyển 3/3 phản ví dụ thành sạch.
+\item “Đạt” là \texttt{confirmed\_all\_paths} trong mô hình đã kiểm tra. P08 chưa kết luận.
+\item Sửa \texttt{core.route}: 3/3 hàm từng có phản ví dụ đều đạt khi kiểm tra lại.
 \item 4/16 tiêu chí Python viết được hợp đồng; 12 còn lại phụ thuộc CSDL, migration, session.
 \item Giới hạn: hợp đồng viết sau khi biết oracle; CSDL là stub; T11, T12 là TypeScript.
 \end{itemize}
 \end{columns}
-\src{\texttt{Experiments/bkplus\_crosshair/results\_v2.json}; mã dựng lại từ snapshot CodeTrust tại head SHA; sạch = duyệt hết đường đi trong giới hạn}
+\src{\texttt{Experiments/bkplus\_crosshair/results\_v2.json}; mã dựng lại từ snapshot CodeTrust tại head SHA}
 \end{frame}
 
 \begin{frame}{Đọc kết quả BKplusSoft thế nào}
@@ -372,7 +372,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \src{Gói bàn giao BKplusSoft, \texttt{operation-evidence/followup-replay.json} và hai snapshot GitHub}
 \end{frame}
 
-\begin{frame}{Panel agent 48 phiên trên 12 PR pilot}
+\begin{frame}{Panel AI trên 12 PR thử nghiệm P/T (48 phiên)}
 \small
 \begin{itemize}
 \item 4 bí danh R1--R4 (persona trong prompt), mỗi PR 2 lượt A + 2 lượt B; GLM 5.3 qua GreenNode, reasoning low; \textbf{panel agent, không phải reviewer người}.
@@ -398,18 +398,17 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \src{\texttt{Experiments/acceptance/} (browser/evidence.json, clamp-contracts.json, acceptance-log-*.json)}
 \end{frame}
 
-\begin{frame}{Kết quả pilot với reviewer tại BKplusSoft}
-\small
-CSV do BKplusSoft cung cấp ghi 48 phiên trên 12 PR Python với bốn reviewer. Mỗi nhánh có 24 phiên. Chưa đối chiếu được log gốc.
-\begin{itemize}
-\item \textbf{RQ1 đạt ngưỡng.} Thời gian định vị giảm trung vị 30,1\%. Nhánh A đúng 48/56 lượt, B đúng 53/56 khi tính cả một lỗi công cụ.
-\item \textbf{RQ2 dưới ngưỡng.} Recall tăng từ 18/24 lên 19/24 (+4,2 điểm phần trăm, mục tiêu +15). Precision nhánh B là 19/22 (86,4\%).
-\item \textbf{RQ3 đạt ngưỡng.} Trong 11 tiêu chí đủ điều kiện chấm, 2 quyết định đổi đúng, 0 đổi sai, 9 giữ nguyên.
-\end{itemize}
-Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết quả tính lại từ CSV. BKplusSoft giữ kín log gốc vì bảo mật.
-
-{\footnotesize Mức chắc chắn: bốn reviewer giảm 15,3--34,0\% (một người dưới 20\%), kiểm định dấu $p=0{,}125$. Bỏ lần lượt từng PR (hậu kiểm), mức giảm thời gian vẫn đạt 29,0--31,1\%. Recall tăng 0--9,1 điểm, cả 12 lượt đều dưới mục tiêu.}
-\src{\texttt{Codetrust\_RQ3/ket\_qua/ket\_qua\_pilot.json} và \texttt{Experiments/stats/pr\_sensitivity.py}}
+\begin{frame}{Truy vết cục bộ phụ thuộc vào từ khóa}
+Cùng 20 hàm Python trả về thuộc tính, mỗi hàm có hai yêu cầu tương đương.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Tiêu chí & Có gợi ý & Đúng dòng ở hạng 1\\\midrule
+Tiếng Việt & 20/20 & 1/20\\
+Tiếng Anh & 20/20 & 20/20\\\bottomrule
+\end{tabular}
+\end{center}
+Tên thuộc tính \texttt{price} trùng với từ trong câu “Return the price”. Câu “Trả về giá bán” thiếu từ khóa này. Cần đo thêm trên ticket thực tế.
+\src{\texttt{Experiments/trace\_language.py}}
 \end{frame}
 
 \begin{frame}{Kết luận và bước tiếp theo}
@@ -424,14 +423,14 @@ Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết
 \textbf{Chưa đạt}
 \begin{itemize}\small
 \item Heuristic bỏ sót 70/70 lỗi PR100; Agent-A/B/C* bỏ sót 4/4 lỗi pilot.
-\item Pilot người tăng recall 4,2 điểm phần trăm, dưới ngưỡng RQ2.
+\item Chưa đo tác động lên quyết định của người rà soát.
 \end{itemize}
 \column{0.46\textwidth}
 \textbf{Đề xuất tại BKplusSoft}
 \begin{itemize}\small
 \item B03--B05: gợi ý bằng chứng. Reviewer quyết định, công cụ không tự chặn merge.
-\item Đối chiếu log GitLab gốc của baseline và pilot người.
-\item Pilot người đạt ngưỡng RQ1 và RQ3 trong mẫu.
+\item Đối chiếu log GitLab với số tổng hợp của QA.
+\item Khóa nhãn và ghi nhận phiên theo SHA khi có sự đồng ý.
 \item Đo thời gian review toàn trình và kiểm tra độ lặp lại trên mẫu lớn hơn.
 \end{itemize}
 \end{columns}
@@ -447,7 +446,7 @@ Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết
 \end{itemize}
 Ứng dụng phân tích AST Python và gắn vị trí mệnh đề. Fixture mô phỏng trạng thái tệp bằng dictionary. Hậu tố là quy tắc nhóm thêm để minh họa yêu cầu đã làm rõ.
 \par\medskip
-\texttt{?sample=figure3} trên máy chủ cục bộ. Bốn phép thử trong \texttt{test\_figure3.py}.
+\texttt{?sample=figure3} trên máy chủ cục bộ. Sáu phép thử trong \texttt{test\_figure3.py}.
 \src{Thông báo IT5440 §5.3; VLP Hình 3; \texttt{Code/reproduction/figure3.py}}
 \end{frame}
 
@@ -457,7 +456,7 @@ Hai lượt gán nhãn đồng thuận 25/30 tiêu chí ($\kappa=0{,}71$). Kết
 \vspace{6mm}
 {\large Hỏi đáp\par}
 \vspace{1cm}
-{\small\color{gray}Tái lập: \texttt{make run} · \texttt{make test} · \texttt{Experiments/pr100/README.md} · \texttt{Experiments/rq3\_repair/} · \texttt{Experiments/stats/}}
+{\small\color{gray}Tái lập: \texttt{make run} · \texttt{make test} · \texttt{make reproduce}\\Panel AI: \texttt{python3 Experiments/audit\_tt6.py}}
 \end{frame}
 
 \end{document}

@@ -16,7 +16,7 @@ Từ gốc repository, biên dịch lại bộ chính thức bằng lệnh sau.
 make pdf
 ```
 
-Bản 16/12 cập nhật kết quả thực nghiệm A/B tại BKplusSoft với 48 phiên, 4 reviewer và 12 PR. [Dữ liệu, báo cáo thực nghiệm và bộ chấm](../../Industrial_Evaluation/codetrust-human-review/Codetrust_RQ3/).
+Đính chính bản 16/12. CSV chưa xác thực chỉ dùng làm kịch bản thử bộ chấm. Chưa đo tác động với người. [Giải trình](../../docs/Giai_trinh_TT6.pdf).
 
 Bản 15/12 dùng XeLaTeX, chuyển phần hiện trạng thành kế hoạch và thêm khai báo AI ở Phụ lục A.
 

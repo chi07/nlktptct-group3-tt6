@@ -1,0 +1,39 @@
+{
+  "scope": "unverified_scenario_only",
+  "reviewer_orders": 24,
+  "minimum_schedule_differences": 40,
+  "sessions": 48,
+  "rows": 120,
+  "start_mismatches": 0,
+  "lock_gap_seconds": {
+    "181.0": 17,
+    "3419.0": 1
+  },
+  "raw_error": "Invalid verdict RV-27-06",
+  "verdicts_mapped": 11,
+  "tool_errors": {
+    "session_status": 0,
+    "location_status": 1,
+    "verifier_status": 1
+  },
+  "different_primary_prs": [
+    "!1928",
+    "!1971",
+    "!1996",
+    "!2014",
+    "!2042",
+    "!2063",
+    "!2091"
+  ],
+  "primary_status": {
+    "counterexample": 2,
+    "no_counterexample_found": 3,
+    "not_run": 7
+  },
+  "rq3_distinct": {
+    "corrected": 2,
+    "unchanged": 3
+  },
+  "rq3_n": 5,
+  "rq3_minimum_sample_met": false
+}

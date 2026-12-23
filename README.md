@@ -23,11 +23,11 @@ Nhóm 03 · **TT6 CodeTrust** · Học phần IT5440. Nhóm phối hợp với B
 
 | RQ | Bằng chứng chính |
 |---|---|
-| RQ1 · Định vị | PR100 P 36,4%, R 50,0% theo dòng chính xác. Pilot người báo giảm trung vị 30,1% thời gian tới vị trí đúng. |
-| RQ2 · Sai lệch | Heuristic PR100 phát hiện 0/70. Pilot người tăng recall 4,2 điểm phần trăm, dưới ngưỡng đã khóa. |
-| RQ3 · Kiểm chứng | API giữ riêng phát hiện 308/568 lỗi. Trong pilot người, verifier đổi đúng 2/11 quyết định đủ điều kiện. |
+| RQ1 · Định vị | PR100 P 36,4%, R 50,0% theo dòng chính xác. |
+| RQ2 · Sai lệch | Heuristic PR100 phát hiện 0/70. |
+| RQ3 · Kiểm chứng | API giữ riêng phát hiện 308/568 lỗi. CrossHair tìm đủ 10 lỗi ngưỡng khi có hợp đồng, không báo nhầm trên 10 bản sạch. |
 
-Pilot A/B được tái tính từ CSV công ty cung cấp (4 reviewer, 12 PR và 48 phiên). Việc đối chiếu độc lập log gốc còn mở. Panel agent và số công bố của VLP có phạm vi riêng. Parser hỗ trợ Python và TypeScript; kiểm tra API và CrossHair tập trung vào Python. Trạng thái live phụ thuộc dịch vụ và quyền sử dụng dữ liệu. Replay hoạt động với kết quả đã lưu.
+Chưa có dữ liệu xác thực để đo tác động lên thời gian và quyết định của người rà soát. Hồ sơ A/B chỉ dùng thử bộ chấm. Panel agent đo khả thi kỹ thuật.
 
 ## Rà soát pull request GitHub
 

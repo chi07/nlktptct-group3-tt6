@@ -1,0 +1,53 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec,xcolor}
+\setmainfont{Times New Roman}
+\definecolor{ink}{HTML}{153F56}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\topic}[1]{\par{\bfseries\color{ink}#1}\par}
+\begin{document}
+{\color{ink}\bfseries IT5440 \quad / \quad NHÓM 03 \quad / \quad TT6 \hfill 23/12/2026}\par
+{\color{ink}\hrule}
+\bigskip
+{\LARGE\bfseries Giải trình về hồ sơ 48 phiên CodeTrust}
+
+Kính gửi Thầy phụ trách học phần IT5440,
+
+Nhóm xin đính chính cách diễn giải bộ CSV trong thư mục Codetrust\_RQ3. Bản trước dùng kết quả tính từ CSV để trả lời các câu hỏi về người rà soát. Hồ sơ hiện có chưa đủ để xác minh nguồn sự kiện. Nhóm rút các kết luận về thời gian, recall và thay đổi quyết định của người dùng khỏi báo cáo, bài báo, slide và README. Phụ lục chỉ dùng bộ dữ liệu này như một kịch bản thử bộ chấm.
+\topic{1. Mô tả và bàn giao dữ liệu}
+Phần đầu tệp tinh\_ket\_qua.py gọi CSV là đầu vào của kịch bản giả định. Tựa ReportCodeTrust.pdf cũng nhắc đến kịch bản. Nhóm chưa xác minh được người viết, ngày lập và biên bản bàn giao. Cần đối chiếu danh mục tệp với người tạo và người chuyển trước khi xác định nguồn.
+\topic{2. Mốc thời gian}
+Đối chiếu theo mã phiên giữa phan\_cong.csv và sessions.csv cho thấy cả 48 giờ bắt đầu trùng lịch đến từng giây. Khi sắp xếp locked\_at trong từng PR ở oracle.csv, 17/18 khoảng cách là 181 giây, khoảng còn lại là 3.419 giây. CSV chưa phân biệt được thời điểm thao tác với mốc điền theo lịch. Cần log đã che nội dung mã để kiểm tra.
+\topic{3. Trình tự tổ chức}
+Lịch ghi phiên đầu lúc 09:03:02 ngày 15/12. Phiếu cùng ngày mới đề nghị bố trí người và PR. Ngày ký chưa cho biết thứ tự hai sự kiện. Nhóm chưa có đầu mối xác nhận giờ bố trí và thời điểm bắt đầu thực tế.
+\topic{4. Cách chọn PR}
+Cả 12 PR có tiêu chí AC-LIMIT về số dư. Với !1847, PDF tr.3 ghi BKPLUS-OPS-318, CSV ghi CTX-OPS-318. Nhóm chưa có bảng ánh xạ, người chọn và bằng chứng cho thấy đây là PR thường kỳ. Nhóm đã chuẩn bị phiếu đối chiếu riêng gửi BKplusSoft.
+\topic{5. Sai lệch giao thức}
+Bản trước dùng script kèm CSV để tái tạo bảng tổng hợp. Nhóm chưa có căn cứ cho việc thay bộ chấm đã đăng ký. Chạy lại score\_human\_pilot.py qua replay\_scenario.py, đổi 11 verdict pending thành abstain và giữ nguyên oracle, chỉ còn 5 tiêu chí theo phiên B chính (2 đổi đúng, 0 đổi sai, 3 giữ nguyên). Mức tối thiểu là 10. Nhóm rút nhận định đạt ngưỡng RQ3.
+\par\medskip
+\textbf{Người xác nhận thay mặt nhóm} \dotfill\quad Ngày \dotfill
+\newpage
+{\LARGE\bfseries Phụ lục đối chiếu lịch và bộ chấm}
+
+\topic{Phạm vi}
+Bộ RV gồm 120 dòng tiêu chí của 48 phiên trên 12 PR Python. Kết quả dưới đây chỉ mô tả CSV. Panel AI với bốn vai R1–R4 trên các PR mã P/T là một thí nghiệm riêng.
+
+\topic{1. Lịch phân công}
+Theo mục 2 bản đăng ký, nhóm dùng hàm assignments trong prepare\_human\_pilot.py với prs.csv. Thử cả 24 thứ tự của bốn bí danh, ghép bằng session\_id và so mọi trường do hàm sinh, không so giờ hẹn. Dù mỗi PR có hai lượt A và hai lượt B, lịch khớp nhất vẫn khác 40/48 phiên. Ví dụ với thứ tự RV-64, RV-39, RV-82, RV-27, phiên RV-64-02 dự kiến nhận !1928, còn phan\_cong.csv ghi !1874. Cần lịch đã duyệt, đầu vào lúc lập lịch và nhật ký thay đổi.
+
+\topic{2. Nhãn và lỗi công cụ}
+Bộ chấm đăng ký từ chối verdict pending ở RV-27-06, AC-NET (sessions.csv dòng 16). Bước chuyển nhãn chỉ áp dụng cho verdict. Hai trường quyết định trước và sau không có pending.
+
+Dòng 10 ghi lỗi định vị, dòng 60 ghi lỗi verifier. Cả hai phiên đều complete. Script kèm CSV loại lỗi định vị khi tính 53/55, còn bộ chấm đăng ký xét lỗi ở cấp phiên nên ghi 53/56. Cần đối chiếu nhật ký từng thành phần trước khi giải thích khác biệt.
+
+\topic{3. Chọn phiên B chính}
+Script kèm CSV chọn theo giờ bắt đầu, cho 2 đổi đúng và 9 giữ nguyên. Mục 5 của bản đăng ký chọn thứ tự phân công nhỏ nhất, hòa thì xét mã reviewer, không thay phiên thiếu dữ liệu. Hai quy tắc chọn khác nhau ở !1928, !1971, !1996, !2014, !2042, !2063 và !2091. Ví dụ với !1928, theo giờ là RV-27-03, theo đăng ký là RV-82-01.
+
+Cả bảy phiên chính này ghi not\_run. Năm tiêu chí còn lại dưới ngưỡng tối thiểu 10. Việc chấm lại không xác nhận nguồn dữ liệu hoặc lý do đổi lịch.
+
+\topic{4. Kiểm tra tại chỗ}
+Từ gốc kho có CSV được cấp quyền, chạy\\
+\texttt{python3 Experiments/replay\_scenario.py --check}
+
+Lệnh so các chỉ số với Experiments/scenario\_audit.json. Bản khóa và dữ liệu đầu vào được giữ nguyên. Nhóm chưa có căn cứ xác nhận người quyết định, thời điểm và lý do sai lệch.
+\end{document}

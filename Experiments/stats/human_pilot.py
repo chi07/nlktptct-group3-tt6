@@ -1,4 +1,4 @@
-"""Khoảng tin cậy và kiểm định mô tả cho pilot người 48 phiên (dữ liệu BKplusSoft gửi).
+"""Thống kê lịch sử cho kịch bản RV chưa xác thực. Không dùng để suy luận về người.
 Đọc ket_qua_pilot.json do tinh_ket_qua.py sinh. Không đổi ngưỡng đã đăng ký ngày 14/12/2026.
 Chạy: python3 Experiments/stats/human_pilot.py  -> Experiments/stats/human_pilot.json"""
 import json, math

@@ -1,4 +1,4 @@
-"""Exploratory delete-one-PR analysis. No network, no identifiers in output."""
+"""Unverified RV scenario only. Exploratory delete-one-PR analysis. No network, no identifiers in output."""
 import csv
 from pathlib import Path
 from statistics import median

@@ -33,8 +33,6 @@ def main():
     code = ROOT / "Code"
     run("-m", "unittest", "discover", "-s", "tests", "-p", "test_figure3.py", cwd=code)
     run("Experiments/s03x/analyze.py", "--check")
-    run("Industrial_Evaluation/codetrust-human-review/Codetrust_RQ3/tinh_ket_qua.py", "--check")
-    run("Experiments/stats/pr_sensitivity.py")
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         run("-m", "benchmark.pr_run", tmp, cwd=code)
