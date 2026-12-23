@@ -1,5 +1,7 @@
 # Giải trình góp ý IT5440
 
+Bản này ưu tiên [góp ý cho gói 21/12](GopY_Nhom3_TT6_CodeTrust.docx) và đối chiếu với [phiếu lần 2](DanhGia_Nhom3_TT6_CodeTrust_Lan2.docx). Các biên bản doanh nghiệp được đối chiếu tại chỗ theo phạm vi được duyệt.
+
 Đã đối chiếu bản đánh giá lần 2 lưu nội bộ, gồm bảng so sánh hai lần và câu hỏi ở phần IV. Bản gốc đọc từ lịch sử Git: đợt 1 ngày 07/12, `eddd018:docs/DanhGia_Nhom3_TT6_CodeTrust.docx`; đợt 2, `8d9f6d9:output/Feedback_Prof.docx`. Đối chiếu thêm Hướng dẫn tiểu luận, mục I.4, trang 4–5, từ `5199a12:docs/course/HuongDanTieuLuan 2026.pdf`. Các mục theo thông báo dùng [IT5440_Thong_bao_TT.pdf](IT5440_Thong_bao_TT.pdf). Trạng thái dưới đây phản ánh phạm vi hiện vật có thể kiểm lại.
 
 | Nhận xét | Nội dung xử lý | Minh chứng | Trạng thái |
@@ -9,10 +11,10 @@
 | Đ1 · Slide chưa trả lời theo RQ, quá dài phần VLP, nhãn ngôn ngữ chưa rõ | Dẫn kết quả theo RQ, kết luận từng RQ, tách AST TypeScript khỏi verifier Python | [Slide](Presentation/Final/Slides.pdf), [USAGE](USAGE.md) | Có |
 | Đ1 · Chưa nêu triết lý và đóng góp kiểm chứng | Nêu DSR, chỉ số, benchmark và đóng góp gắn với RQ | [Báo cáo Chương 1](Report/Bao_cao_tieu_luan.pdf), [REPRODUCE](REPRODUCE.md) | Có |
 | Đ1 · Gỡ Pass@1 mô phỏng và nhãn GPT/Opus sai | Chỉ dẫn số VLP từ Hình 4 với GPT-5.4/DeepSeek V4 Flash; CodeTrust dùng phép đo review riêng | [Phần kết quả VLP trên slide](Presentation/Final/Slides.pdf) | Có |
-| Đ1/Đ2 · Thiếu pilot người | CSV chưa xác thực chỉ dùng làm kịch bản thử bộ chấm. Chưa đo tác động với người. | [Giải trình](docs/Giai_trinh_TT6.pdf) | Đã rút kết luận về người. Chờ chứng cứ nguồn và bàn giao |
+| Đ1/Đ2 · Thiếu pilot người | CSV chưa xác thực chỉ dùng làm kịch bản thử bộ chấm. Chưa đo tác động với người. | [Giải trình](docs/Giai_trinh_TT6.pdf) | Đã rút kết luận về người. Nguồn CSV chưa phân giải trong phạm vi biên bản được bàn giao |
 | Lịch và bộ chấm RV | Lịch cân bằng nhưng khác ít nhất 40/48 phiên so với lịch sinh. Sau ánh xạ 11 verdict, còn 5 tiêu chí RQ3 đủ dữ liệu. | [Phép kiểm](Experiments/replay_scenario.py), [kết quả](Experiments/scenario_audit.json) | Đã đối chiếu. Chưa có hồ sơ duyệt sai lệch |
 | Đ2 · Workbook dựng bằng script, lệch nguồn và ngày | Phiếu xác nhận ghi công ty cấp nội dung, nhóm lập tệp; liệt kê trường xác nhận và trường còn chờ | [Đối chiếu phiếu và C1–C8](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) | Một phần. Loại các trường chưa phân giải khỏi căn cứ kết luận hiệu quả |
-| Đ2 · Quyền gửi diff qua GreenNode | Tách panel agent khỏi pilot cục bộ, ghi rõ ô cấp phép còn trống | [Phạm vi xác nhận trang 5](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) | Mở; không suy diễn quyền |
+| Đ2 · Quyền gửi diff qua GreenNode | Tách panel agent khỏi pilot cục bộ. Phiếu 23/12 ghi EV-07 cho cả hai kho, đánh dấu quyền lịch sử của Python, để trống TypeScript | [Phạm vi xác nhận trang 5](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md) | Mở; không suy diễn quyền |
 | Đ2 · Thiếu khai báo AI và người rà | Liệt kê công cụ, việc AI hỗ trợ, phép kiểm và đầu mối | [AI_USAGE](AI_USAGE.md), [CONTRIBUTIONS](CONTRIBUTIONS.md) | Có khai báo; xác nhận từng thành viên còn mở |
 | Đ2 · P11/P12 hợp đồng viết sau oracle | Giới hạn kết luận vào tái kiểm một lỗi đã biết trên harness | [Bài báo RQ3](Paper/LaTeX/paper.tex), [log v2](Experiments/bkplus_crosshair/results_v2.json) | Có giới hạn; hợp đồng mù còn mở |
 | Đ2 · Rà người với oracle, truy vết và tài liệu; lặp S03x | Tạo phiếu rà, đối soát bằng chạy offline; tách lượt DeepSeek dang dở | [Rà độc lập](Experiments/README.md#rà-soát-độc-lập), [S03x](Experiments/s03x/README.md) | Chờ người và hạn mức được duyệt |
@@ -25,13 +27,13 @@
 | Câu hỏi | Trả lời trong giới hạn bằng chứng |
 |---|---|
 | Ai nhận tệp, vì sao metadata gần mẫu trắng, ai phỏng vấn? | TL-01/TL-02 ghi doanh nghiệp cấp nội dung để nhóm lập tệp. Metadata phản ánh khâu lập tệp. Chưa xác minh được người nhận, kênh chuyển hay trình tự từng phút. Giữ nguyên dữ liệu phỏng vấn và đánh dấu chênh ngày C7. |
-| Ai tạo kho, ai cho phép gửi diff? | Tổ chức sở hữu kho không chứng minh ai tạo kho hoặc ai cho phép. Trang 5 chưa xác nhận quyền gửi ra ngoài. Chỉ trình diễn cục bộ trên mẫu. |
+| Ai tạo kho, ai cho phép gửi diff? | Tổ chức sở hữu kho không chứng minh ai tạo kho hoặc ai cho phép. Phiếu 15/12 để trống bảng quyền. Phiếu 23/12 đánh dấu Python được phép ở thời điểm chuyển và để trống ô tương ứng cho TypeScript. Trình diễn và tái lập chạy cục bộ. |
 | Nếu bỏ bốn lỗi cùng họ? | Không còn tiêu chí dương để ước lượng recall trong tập 32 PR. Bằng chứng còn lại về truy vết và khả năng vận hành không chứng minh phát hiện lỗi mới. Pilot người có mẫu và oracle riêng. |
 | P11/P12 có bắt được khi viết mù? | Chưa biết. Hợp đồng viết sau oracle chỉ kiểm tra lại điều kiện đã biết. |
 | EV-07 cần mô hình cỡ nào? | Chưa có phép đo để chốt cấu hình LLM nội bộ. Demo cục bộ chạy quy tắc và hợp đồng. Replay đọc đầu ra đã lưu. |
 | Từng người chứng minh phần việc thế nào? | Mở [bảng phân công](CONTRIBUTIONS.md), chỉ tệp đầu vào, diễn giải một kết quả và trình bày một giới hạn do chính mình kiểm tra. |
 
-Hai mốc QA chỉ mô tả hiện trạng. Nhóm cần log ẩn danh và bằng chứng bàn giao để xác minh nguồn.
+Hai mốc QA chỉ mô tả hiện trạng. Phạm vi bảo mật giới hạn hồ sơ doanh nghiệp ở biên bản. Nhóm giữ các số này dưới nhãn số liệu tổng hợp QA và ghi riêng phần có thể tái lập từ hiện vật kỹ thuật.
 
 ## Hạng mục cần chốt từ Phần III của phiếu lần 2
 
@@ -44,3 +46,17 @@ Hai mốc QA chỉ mô tả hiện trạng. Nhóm cần log ẩn danh và bằng
 | P1 | CrossHair với hợp đồng mù | Người viết hợp đồng nhận tiêu chí, mã và phạm vi hỗ trợ. Oracle được giữ riêng cho đến khi khóa hợp đồng và kết quả. |
 | P1 | S03x và DeepSeek | Khi có quyền gọi API và hạn mức, chạy ít nhất ba lượt cho từng cấu hình, lưu metadata, báo dao động và hoàn tất các lượt DeepSeek còn thiếu. |
 | P2 | Cài đặt độc lập, Docker và mở rộng KB | Có hướng dẫn, Dockerfile và bản thảo tiếng Anh 10 trang. Bằng chứng còn thiếu gồm nhật ký cài đặt của người ngoài nhóm và phép đo KB ngoài thư viện chuẩn. |
+
+
+## Đối chiếu góp ý cho gói 21/12
+
+| Mục thầy yêu cầu | Cách xử lý trong bản nộp | Trạng thái |
+|---|---|---|
+| §2 · Nguồn 48 phiên, mốc giờ, chọn PR và mã ticket | Trả lời bốn điểm trong [giải trình riêng](docs/Giai_trinh_TT6.pdf). Biên bản ghi phiên thực, trong khi tài liệu kèm CSV gọi là kịch bản. Số tính từ CSV đặt ở phụ lục thử bộ chấm. | Bản giải trình đã chuẩn bị. Nhóm trưởng xác nhận và gửi theo kênh học phần. |
+| §3.1 · Sai lệch giao thức | Báo cáo nêu cả hai script, chuyển 11 verdict `pending` thành `abstain` trong replay và giữ nguyên oracle. RQ3 còn 5 tiêu chí, gồm 2 đổi đúng, 0 đổi sai, 3 giữ nguyên. | Có thể chạy `python3 Experiments/replay_scenario.py --check` tại máy có hồ sơ. |
+| §3.2 · Lệnh tái lập trên bản tải mới | Chuẩn hóa `PYTHONPATH=Code`, cài npm từ thư mục `Code/`, chạy từ bản sao nguồn ở thư mục mới với venv mới và dữ liệu lưu. | Xem [cài đặt](INSTALL.md) và [tái lập](REPRODUCE.md). |
+| §3.3 · Nhận xét, công bố và GreenNode | Phân biệt phiếu 15/12 và 23/12. Biên bản mới ghi nhận dùng thử, phạm vi công bố và quyền theo kho. Chỉ chạy offline cho đợt xác minh này. | Phạm vi công bố và xử lý từng kho do nhóm trưởng đối chiếu theo biên bản trước phát hành. |
+| §3.4–5 · Đóng góp và mốc nộp | Thêm phiên bản tham chiếu và đầu mối theo từng hiện vật trong [phân công](CONTRIBUTIONS.md). [Phiếu chốt](docs/submission_it5440.md) giữ phần tên tag đang chờ xác nhận. | Từng thành viên tự xác nhận. Tag và SHA chốt sau khi duyệt bản nộp. |
+| §4 · Đồng bộ câu trả lời và kiểm thử | Báo cáo, bài báo và slide tách ba RQ, số kỹ thuật, phản hồi doanh nghiệp, panel agent và RV. Sáu phép thử Hình 3 và 187 kiểm thử ở cấu hình nghiệm thu. Tài liệu không còn dẫn DOI thầy nêu cần loại. | Đã sửa bộ nguồn và dựng lại PDF. |
+| §5 · Truy vết tiếng Việt và giá trị ở B03 | Stress test 20 cặp Việt/Anh cho 1/20 và 20/20 đúng hạng 1. Đối chứng mới trên 100 PR cho baseline diff 130/120/30 và CodeTrust 80/140/80 khi khớp dòng. | [Đối chứng PR100](Experiments/pr100/README.md). Giữ tìm kiếm diff trong quy trình và dùng AST để đọc ngữ cảnh, chuẩn bị hợp đồng. |
+| §5–6 · Rà độc lập, thử người và lặp mô hình | Phiếu sàng lọc, giao thức và công cụ chấm sẵn. Có bằng chứng cài lại trên bản sao nguồn cùng máy. | Cần người rà độc lập, reviewer tham gia và quyền/hạn mức cho lượt live. |

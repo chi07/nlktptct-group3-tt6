@@ -41,10 +41,10 @@ Môi trường macOS arm64, Python 3.14.7, Node 26.9.0, Git 2.50.1, CrossHair 0.
 | Cú pháp giao diện | node --check đạt. |
 
 ```sh
-make test PYTHON="$PWD/Code/.venv/bin/python"
+make test PYTHON="$PWD/.venv/bin/python"
 node --check Code/static/app.js
-PYTHONPATH=codetrust python3 -m benchmark.pr_run /tmp/codetrust-pr100
-PYTHONPATH=codetrust Code/.venv/bin/python -m benchmark.pr_contracts /tmp/codetrust-pr100
+PYTHONPATH=Code python3 -m benchmark.pr_run /tmp/codetrust-pr100
+PYTHONPATH=Code .venv/bin/python -m benchmark.pr_contracts /tmp/codetrust-pr100
 (cd Code && python3 -m benchmark.api_run --seed-set heldout --out /tmp/codetrust-api-recheck.json)
 ```
 
@@ -58,3 +58,22 @@ Chạy `python3 Experiments/verify_submission_evidence.py` tại thư mục gố
 - **Tiêu chí 2.** Có 16 PR mỗi ngôn ngữ và 14 tiêu chí mỗi ngôn ngữ chấm được theo oracle lưu. Để xác nhận từng bước AS-IS, dùng `asis_interviews.md` và ghi một dòng cho mỗi bước: `step,role,ticket_or_event_ref,window_start,window_end,anonymized_evidence,confirmed_at`. Giữ nguồn tiêu chí dựng từ tên PR riêng với tiêu chí do doanh nghiệp cung cấp. Dữ liệu khảo sát hiện còn trống.
 - **Tiêu chí 3.** Đếm lại đúng bộ ba tiêu chí, đường dẫn, dòng trên từng PR. Trong 28 PR có oracle, B khớp cả 15 PR A đã khớp, thêm P09 và T09, còn 11 PR cả hai không khớp. Python từ 8/14 lên 9/14 và TypeScript từ 7/14 lên 8/14. C* khớp cùng 15 PR với A. Hai ca tăng thêm cùng tiêu chí quản lý trạng thái người dùng. Các số này đo khớp vị trí, chưa có số đo thời gian reviewer.
 - **Tiêu chí 4.** PR100 gồm 10 bối cảnh nghiệp vụ, mỗi bối cảnh có cùng 8 TP, 14 FP và 8 FN ở RQ1. Loại lần lượt từng bối cảnh giữ nguyên precision 36,4% và recall 50,0%. Tính ổn định này phản ánh cấu trúc ca lặp. Đợt tiếp theo cần khóa trước giao thức, tránh đếm các bản chuyển ngôn ngữ của cùng một tiêu chí là những vấn đề độc lập, và báo riêng kết luận định vị với kết luận hành vi.
+
+
+## Kiểm tra bản nộp sau góp ý ngày 21/12
+
+Bản sao làm việc đặt trong thư mục mới, lấy toàn bộ tệp được Git theo dõi và thêm hai hiện vật đối chứng RQ1 của bản sửa. Tạo virtualenv Python 3.12.14 mới, cài CrossHair 0.0.113 và các phụ thuộc từ gói wheel trong cache bằng `pip --no-index`. Cài lại TypeScript theo lockfile bằng `(cd Code && npm ci --offline)` trên Node 26.9.0 / npm 11.19.1. Đây là phép kiểm bản sao nguồn cùng máy.
+
+| Phép kiểm | Kết quả |
+|---|---|
+| `make test` | 187/187 đạt, Python 3.12.14, khoảng 8 giây trên máy này |
+| `make run` và gọi `/`, `/api/health` từ loopback | HTTP 200 cả hai, health báo CrossHair khả dụng |
+| `node --check Code/static/app.js` | Mã thoát 0 |
+| `make reproduce` | Hình 3, S03x replay, baseline truy vết PR100, PR100, CrossHair và API held-out khớp. Độ phủ trên checkout hiện hành được ghi NOTE khi khác bản lưu |
+| `Experiments/acceptance/run_acceptance.py` ở mặc định cục bộ | Nhập mẫu HTTP 200, phân tích 201, thêm hợp đồng 201, chạy kiểm tra 200 với `counterexample`, ghi `repair_skipped` |
+| `Experiments/acceptance/check_clamp.py` | Tái thực thi hợp đồng và đối chiếu snapshot lưu |
+| `Experiments/trace_language.py` | 1/20 đúng hạng 1 tiếng Việt, 20/20 tiếng Anh |
+| `Experiments/replay_scenario.py --check` tại máy có hồ sơ RV | 5 tiêu chí RQ3 chấm được, dưới mẫu tối thiểu 10 |
+| `make pdf` | Dựng lại báo cáo, bài báo và slide. Giải trình được biên dịch riêng bằng XeLaTeX |
+
+Mốc này kiểm tra kỹ thuật và tái lập cục bộ. Bằng chứng cài đặt trên máy riêng của người ngoài nhóm và kết quả pilot người vẫn được theo dõi riêng.

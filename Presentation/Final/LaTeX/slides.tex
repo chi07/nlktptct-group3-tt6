@@ -206,7 +206,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 \scriptsize
 \begin{tabular}{@{}ll@{}}\toprule
 Hoạt động & Trạng thái\\\midrule
-Xác định vấn đề & Kế hoạch khảo sát\\
+Xác định vấn đề & Khảo sát và xác nhận AS-IS\\
 Đặt mục tiêu & đã có\\
 Thiết kế, phát triển & 187/187 kiểm thử đạt\\
 Trình diễn & đã có\\
@@ -220,18 +220,18 @@ Truyền đạt & đã có\\\bottomrule
 \item RQ2: recall tiêu chí không đạt tăng ít nhất 0,15, precision từ 0,7. Lớp dương là tiêu chí không đạt.
 \item RQ3: ít nhất 10 tiêu chí có hợp đồng đủ dữ liệu. Đổi đúng ít nhất 1/10, không đổi sai.
 \end{itemize}
-{\scriptsize\color{gray}Phiếu 15/12 ghi ý kiến thuận; phạm vi cấp phép EV-07 và log gốc còn mở.}
+{\scriptsize\color{gray}Hồ sơ doanh nghiệp được bàn giao dưới dạng biên bản vì yêu cầu bảo mật.}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Xác nhận hiện trạng và kế hoạch thử nghiệm}
+\begin{frame}{BKplusSoft: hiện trạng, dùng thử và phạm vi bằng chứng}
 \begin{block}{Trạng thái bằng chứng}
 Phiếu ngày 15/12/2026 xác nhận BKplusSoft cung cấp nội dung để nhóm lập TL-01 và TL-02. Công ty xác nhận bảy dòng khảo sát và đồng ý với mô tả quy trình, phỏng vấn.
 \end{block}
 \begin{itemize}
-\item Hai mốc GitLab dẫn theo báo cáo QA. Chưa có log gốc để tính lại. C1, C2, C8 chưa chốt số; C7 ngày duyệt (20/11) sớm hơn ngày phỏng vấn (24/11).
-\item Chưa có dữ liệu xác thực để đo tác động lên thời gian và quyết định của người rà soát.
-\item Phạm vi EV-07 và quyền gửi diff 12 PR qua GreenNode chưa được xác nhận cho từng kho.
+\item Biên bản 23/12 chốt C1: 9/10 dùng Jira; C2: 6/10 báo mức mã AI 26--50\%; C8: 4 cấm, 3 có điều kiện, 3 chưa rõ. Trình tự C7 còn điểm chênh.
+\item Biên bản ghi dùng thử có hỗ trợ trên mẫu của nhóm. Mốc GitLab là số tổng hợp QA. Tác động đến reviewer trong vận hành chưa được định lượng.
+\item EV-07 áp dụng cho cả hai kho. Phiếu ghi quyền lịch sử cho Python; ô TypeScript để trống. Tái lập ở chế độ cục bộ.
 \end{itemize}
 \end{frame}
 
@@ -291,7 +291,7 @@ RQ3 CrossHair, 10 lỗi ngưỡng + 10 sạch & 10 & 0 & 0 & 100\% & 100\% {\tin
 \item Judge quan hệ S05 không tăng phát hiện: 1 ca so với 3 ca ($p=0{,}63$, McNemar).
 \item Ca sạch bị báo theo cấu hình: 8/21, 4/21 và 5/21 ($p=0{,}25$).
 \item Khó nhất: thiếu kiến thức miền (2/6 ca lỗi).
-\item DeepSeek V4.1 Flash: 27/63 ca rồi OpenRouter trả HTTP 402; chưa so mô hình.
+\item DeepSeek V4.1 Flash hoàn tất 27/63, 12/63, 5/63 ca theo ba cấu hình; chưa đủ để so mô hình.
 \end{itemize}
 \end{columns}
 \src{\texttt{Experiments/s03x/results.json}, \texttt{Experiments/benchmark\_llm\_glm-5.3*.json}; embedding lexical}
@@ -356,7 +356,7 @@ Phản ví dụ: \texttt{superuser=False, grants=['superuser']}. \texttt{scope="
 \item Agent-B giữ 15 vị trí đúng của Agent-A và thêm P09, T09. Cả hai xác nhận cùng 3/24 tiêu chí đạt. Agent-C* xác nhận thêm 4.
 \item Bốn tiêu chí không đạt ở P11, P12, T11, T12 là cùng một vấn đề: điều kiện chỉ superuser chưa được bảo đảm ở mọi trạng thái schema cho phép. Cả Agent-A, Agent-B và Agent-C* đều bỏ sót.
 \item Agent cùng họ mô hình, mỗi cấu hình một agent. Chưa thể quy toàn bộ chênh lệch cho thông tin bổ sung.
-\item Agent-C* được chọn làm nhánh chính sau lượt chạy thăm dò. Kết quả reviewer người được trình bày ở slide riêng.
+\item Agent-C* được chọn làm nhánh chính sau lượt chạy thăm dò. Bộ RV chỉ dùng để kiểm tra bộ chấm. Panel trên slide 19 dùng agent.
 \end{itemize}
 \end{frame}
 
@@ -414,22 +414,22 @@ Tên thuộc tính \texttt{price} trùng với từ trong câu “Return the pri
 \begin{frame}{Kết luận và bước tiếp theo}
 \begin{columns}[T]
 \column{0.5\textwidth}
-\textbf{Đã dùng được}
+\textbf{Câu trả lời theo RQ}
 \begin{itemize}\small
-\item Snapshot theo SHA, mệnh đề AST Python/TypeScript gắn dòng diff.
-\item API held-out: phát hiện 308/568 lỗi (54,2\%), precision lỗi 100\%.
-\item Phiên con chạy lại đúng hợp đồng: tách 10 bản sửa đúng khỏi 10 bản sửa sai, chặn 20/20 lần nới hợp đồng.
+\item RQ1: recall đúng dòng 50\%; baseline từ khóa trên diff đạt 81,25\% (PR100).
+\item RQ2: heuristic 0/70 trên PR100; GLM tìm 33/42 lỗi S03x ở cấu hình chung.
+\item RQ3: CrossHair bắt 10/10 lỗi ngưỡng với hợp đồng đã cho; API bắt 308/568 lỗi held-out.
 \end{itemize}
 \textbf{Chưa đạt}
 \begin{itemize}\small
-\item Heuristic bỏ sót 70/70 lỗi PR100; Agent-A/B/C* bỏ sót 4/4 lỗi pilot.
+\item Agent-A/B/C* bỏ sót 4/4 tiêu chí không đạt trên kho thử.
 \item Chưa đo tác động lên quyết định của người rà soát.
 \end{itemize}
 \column{0.46\textwidth}
 \textbf{Đề xuất tại BKplusSoft}
 \begin{itemize}\small
 \item B03--B05: gợi ý bằng chứng. Reviewer quyết định, công cụ không tự chặn merge.
-\item Đối chiếu log GitLab với số tổng hợp của QA.
+\item Đợt đo tiếp theo có thể tổng hợp tại chỗ nếu doanh nghiệp duyệt.
 \item Khóa nhãn và ghi nhận phiên theo SHA khi có sự đồng ý.
 \item Đo thời gian review toàn trình và kiểm tra độ lặp lại trên mẫu lớn hơn.
 \end{itemize}

@@ -40,7 +40,7 @@ Hướng dẫn điền form có sẵn cho [demo Python](demo_python.md) và [dem
 
 ## Rà soát TypeScript
 
-Cài Node.js và chạy `npm ci --prefix Code` từ thư mục gốc. CodeTrust nhận tệp `.ts` từ pull request GitHub. Parser trích mô tả và vị trí từ AST, hỗ trợ luồng truy vết và xác nhận hiện có. CrossHair và kiểm tra API thư viện chuẩn vẫn dành cho Python.
+Cài Node.js và chạy `(cd Code && npm ci)` từ thư mục gốc. CodeTrust nhận tệp `.ts` từ pull request GitHub. Parser trích mô tả và vị trí từ AST, hỗ trợ luồng truy vết và xác nhận hiện có. CrossHair và kiểm tra API thư viện chuẩn vẫn dành cho Python.
 
 ## Chạy ứng dụng
 

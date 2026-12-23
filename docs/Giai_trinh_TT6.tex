@@ -15,13 +15,13 @@ Kính gửi Thầy phụ trách học phần IT5440,
 
 Nhóm xin đính chính cách diễn giải bộ CSV trong thư mục Codetrust\_RQ3. Bản trước dùng kết quả tính từ CSV để trả lời các câu hỏi về người rà soát. Hồ sơ hiện có chưa đủ để xác minh nguồn sự kiện. Nhóm rút các kết luận về thời gian, recall và thay đổi quyết định của người dùng khỏi báo cáo, bài báo, slide và README. Phụ lục chỉ dùng bộ dữ liệu này như một kịch bản thử bộ chấm.
 \topic{1. Mô tả và bàn giao dữ liệu}
-Phần đầu tệp tinh\_ket\_qua.py gọi CSV là đầu vào của kịch bản giả định. Tựa ReportCodeTrust.pdf cũng nhắc đến kịch bản. Nhóm chưa xác minh được người viết, ngày lập và biên bản bàn giao. Cần đối chiếu danh mục tệp với người tạo và người chuyển trước khi xác định nguồn.
+Phần đầu tệp tinh\_ket\_qua.py gọi CSV là đầu vào của kịch bản giả định. Tựa ReportCodeTrust.pdf cũng nhắc đến kịch bản. Phiếu ký ngày 23/12, trang 4, đánh dấu phiên làm việc thực. Do yêu cầu bảo mật, doanh nghiệp chỉ bàn giao biên bản. Danh mục, phiên bản và mã hồ sơ của CSV chưa được nối với từng phiên trong phiếu. Hồ sơ hiện có chưa xác định được tác giả và ngày lập của mô tả kịch bản.
 \topic{2. Mốc thời gian}
-Đối chiếu theo mã phiên giữa phan\_cong.csv và sessions.csv cho thấy cả 48 giờ bắt đầu trùng lịch đến từng giây. Khi sắp xếp locked\_at trong từng PR ở oracle.csv, 17/18 khoảng cách là 181 giây, khoảng còn lại là 3.419 giây. CSV chưa phân biệt được thời điểm thao tác với mốc điền theo lịch. Cần log đã che nội dung mã để kiểm tra.
+Đối chiếu theo mã phiên giữa phan\_cong.csv và sessions.csv cho thấy cả 48 giờ bắt đầu trùng lịch đến từng giây. Khi sắp xếp locked\_at trong từng PR ở oracle.csv, 17/18 khoảng cách là 181 giây, khoảng còn lại là 3.419 giây. Phiếu 23/12 ghi mốc giờ được nhập tay. Các giá trị trong CSV cho thấy sự trùng khớp giữa hai trường giờ, còn thời điểm thao tác thực tế chưa xác định được từ biên bản.
 \topic{3. Trình tự tổ chức}
-Lịch ghi phiên đầu lúc 09:03:02 ngày 15/12. Phiếu cùng ngày mới đề nghị bố trí người và PR. Ngày ký chưa cho biết thứ tự hai sự kiện. Nhóm chưa có đầu mối xác nhận giờ bố trí và thời điểm bắt đầu thực tế.
+Lịch ghi phiên đầu lúc 09:03:02 ngày 15/12. Phiếu cùng ngày mới đề nghị bố trí người và PR. Ngày ký chưa cho biết thứ tự hai sự kiện. Biên bản không ghi trình tự bố trí và thời điểm bắt đầu đủ chi tiết để phân giải điểm này.
 \topic{4. Cách chọn PR}
-Cả 12 PR có tiêu chí AC-LIMIT về số dư. Với !1847, PDF tr.3 ghi BKPLUS-OPS-318, CSV ghi CTX-OPS-318. Nhóm chưa có bảng ánh xạ, người chọn và bằng chứng cho thấy đây là PR thường kỳ. Nhóm đã chuẩn bị phiếu đối chiếu riêng gửi BKplusSoft.
+Cả 12 PR có tiêu chí AC-LIMIT về số dư. Với !1847, PDF tr.3 ghi BKPLUS-OPS-318, CSV ghi CTX-OPS-318. Biên bản bàn giao chưa xác định được người chọn, ánh xạ hai mã và nguồn lấy mẫu. Vì vậy các PR này chỉ xuất hiện trong phần đối chiếu CSV.
 \topic{5. Sai lệch giao thức}
 Bản trước dùng script kèm CSV để tái tạo bảng tổng hợp. Nhóm chưa có căn cứ cho việc thay bộ chấm đã đăng ký. Chạy lại score\_human\_pilot.py qua replay\_scenario.py, đổi 11 verdict pending thành abstain và giữ nguyên oracle, chỉ còn 5 tiêu chí theo phiên B chính (2 đổi đúng, 0 đổi sai, 3 giữ nguyên). Mức tối thiểu là 10. Nhóm rút nhận định đạt ngưỡng RQ3.
 \par\medskip
@@ -33,12 +33,12 @@ Bản trước dùng script kèm CSV để tái tạo bảng tổng hợp. Nhóm
 Bộ RV gồm 120 dòng tiêu chí của 48 phiên trên 12 PR Python. Kết quả dưới đây chỉ mô tả CSV. Panel AI với bốn vai R1–R4 trên các PR mã P/T là một thí nghiệm riêng.
 
 \topic{1. Lịch phân công}
-Theo mục 2 bản đăng ký, nhóm dùng hàm assignments trong prepare\_human\_pilot.py với prs.csv. Thử cả 24 thứ tự của bốn bí danh, ghép bằng session\_id và so mọi trường do hàm sinh, không so giờ hẹn. Dù mỗi PR có hai lượt A và hai lượt B, lịch khớp nhất vẫn khác 40/48 phiên. Ví dụ với thứ tự RV-64, RV-39, RV-82, RV-27, phiên RV-64-02 dự kiến nhận !1928, còn phan\_cong.csv ghi !1874. Cần lịch đã duyệt, đầu vào lúc lập lịch và nhật ký thay đổi.
+Theo mục 2 bản đăng ký, nhóm dùng hàm assignments trong prepare\_human\_pilot.py với prs.csv. Thử cả 24 thứ tự của bốn bí danh, ghép bằng session\_id và so mọi trường do hàm sinh, không so giờ hẹn. Dù mỗi PR có hai lượt A và hai lượt B, lịch khớp nhất vẫn khác 40/48 phiên. Ví dụ với thứ tự RV-64, RV-39, RV-82, RV-27, phiên RV-64-02 dự kiến nhận !1928, còn phan\_cong.csv ghi !1874. Kết quả cho biết lịch trong CSV khác đầu ra có thể tái tạo từ đầu vào và script đã lưu.
 
 \topic{2. Nhãn và lỗi công cụ}
 Bộ chấm đăng ký từ chối verdict pending ở RV-27-06, AC-NET (sessions.csv dòng 16). Bước chuyển nhãn chỉ áp dụng cho verdict. Hai trường quyết định trước và sau không có pending.
 
-Dòng 10 ghi lỗi định vị, dòng 60 ghi lỗi verifier. Cả hai phiên đều complete. Script kèm CSV loại lỗi định vị khi tính 53/55, còn bộ chấm đăng ký xét lỗi ở cấp phiên nên ghi 53/56. Cần đối chiếu nhật ký từng thành phần trước khi giải thích khác biệt.
+Dòng 10 ghi lỗi định vị, dòng 60 ghi lỗi verifier. Cả hai phiên đều complete. Script kèm CSV loại lỗi định vị khi tính 53/55, còn bộ chấm đăng ký xét lỗi ở cấp phiên nên ghi 53/56. Hai mẫu số phản ánh hai quy tắc xử lý lỗi đang áp dụng cho dữ liệu lưu.
 
 \topic{3. Chọn phiên B chính}
 Script kèm CSV chọn theo giờ bắt đầu, cho 2 đổi đúng và 9 giữ nguyên. Mục 5 của bản đăng ký chọn thứ tự phân công nhỏ nhất, hòa thì xét mã reviewer, không thay phiên thiếu dữ liệu. Hai quy tắc chọn khác nhau ở !1928, !1971, !1996, !2014, !2042, !2063 và !2091. Ví dụ với !1928, theo giờ là RV-27-03, theo đăng ký là RV-82-01.

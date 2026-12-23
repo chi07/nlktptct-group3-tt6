@@ -498,7 +498,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
             result = subprocess.run(["node", str(parser)], input=json.dumps(typescript_files),
                                     text=True, capture_output=True, timeout=15, check=True)
         except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
-            raise ValueError("Không chạy được parser TypeScript. Kiểm tra Node.js, npm ci --prefix Code và giới hạn phân tích.") from exc
+            raise ValueError("Không chạy được parser TypeScript. Kiểm tra Node.js, chạy npm ci trong thư mục Code và kiểm tra giới hạn phân tích.") from exc
         description = json.loads(result.stdout)
         if "error" in description:
             raise ValueError(description["error"])

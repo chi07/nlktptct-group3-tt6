@@ -1,9 +1,14 @@
 # Bàn giao CodeTrust
 
+- Bản xử lý góp ý 21/12 đã đồng bộ PDF báo cáo, bài báo, slide và giải trình 48 mã phiên. Đối chứng PR100 cho recall khớp dòng 81,25% với tìm từ khóa trong diff và 50,0% với mệnh đề CodeTrust. Bản sao cài mới cùng máy đạt 187/187 và tái lập offline. Xem [giải trình](REVIEW_RESPONSE.md) và [nghiệm thu](docs/assessment_evidence.md).
+
+- Báo cáo đã làm rõ giới hạn bảo mật: doanh nghiệp bàn giao biên bản xác nhận. Kết quả QA dẫn nguồn theo biên bản, kết quả kỹ thuật truy nguyên từ dữ liệu nhóm, còn CSV RV chỉ phục vụ kiểm tra cách chấm.
+
 CodeTrust chuyển phương pháp VLP sang rà soát PR theo base/head SHA và vùng diff. Luồng hiện tại gồm AST, mệnh đề, truy vết, xác nhận của người rà soát và kiểm chứng. Sau khi sửa, phiên con chạy lại cùng hợp đồng. Xem [đóng góp](README.md#đóng-góp-có-bằng-chứng), [đặc tả](docs/srs.md) và [ghi chú triển khai](docs/implement_notes.md).
 
 - [README](README.md) dẫn tới PDF báo cáo, bài báo, slide, khảo sát và hướng dẫn chạy.
 - [REPRODUCE](REPRODUCE.md) và [gói thực nghiệm](Experiments/README.md) là điểm vào để kiểm tra các phép đo.
+- [Báo cáo tiểu luận](Report/Bao_cao_tieu_luan.pdf) đã cập nhật hồ sơ ký ngày 23/12, kết luận RQ và phụ lục đối chiếu RV. Nguồn ở [LaTeX](Report/LaTeX/report.tex).
 - [Giải trình](docs/Giai_trinh_TT6.pdf) ghi kết quả xác minh hồ sơ RV. CSV chỉ dùng thử bộ chấm.
 - [Phiếu chốt bản nộp](docs/submission_it5440.md) ghi các mục cần xác nhận. Mẫu ký và bản nhận về nằm trong thư mục cục bộ `Industrial_Evaluation/Confirmation/BKplusSoft-local/` được Git bỏ qua.
 

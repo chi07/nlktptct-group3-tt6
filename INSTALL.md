@@ -7,7 +7,7 @@ git clone https://github.com/chi07/nlktptct-group3-tt6.git
 cd nlktptct-group3-tt6
 python3 -m venv .venv
 .venv/bin/python -m pip install -r Code/requirements-verifier.txt
-npm ci --prefix Code
+(cd Code && npm ci)
 make test
 node --check Code/static/app.js
 make run

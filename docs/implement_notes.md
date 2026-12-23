@@ -1,5 +1,9 @@
 # Ghi chú triển khai CodeTrust
 
+- Góp ý 21/12: thêm baseline truy vết trên diff giữ cùng tokenizer, Jaccard và top-3. Chấm oracle sau dự đoán. Baseline đạt 130/120/30, mệnh đề CodeTrust đạt 80/140/80 TP/FP/FN. Nối phép đo vào make reproduce. Script nghiệm thu mặc định dùng mẫu cục bộ, xác minh phản ví dụ qua HTTP và bỏ qua đề xuất sửa qua mô hình khi chưa bật quyền.
+
+- Báo cáo và phụ lục RV đã cập nhật phạm vi bảo mật theo xác nhận của nhóm. Đã biên dịch lại báo cáo bằng XeLaTeX, kiểm tra trích xuất PDF tại mục hiện trạng, kết luận và phụ lục RV. Không thay đổi dữ liệu hay phép chấm.
+
 | Thành phần | Đối chiếu VLP và bằng chứng |
 |---|---|
 | Mệnh đề, truy vết và câu hỏi | VLP §IV-B–D, Bảng II. CodeTrust neo vào SHA và vùng diff. [Ma trận truy vết](traceability.md), [PR100](../Experiments/pr100/README.md) |
@@ -14,6 +18,8 @@
 - S06 phát hiện 308/568 lỗi held-out. CrossHair bắt 10/10 lỗi ngưỡng với hợp đồng cho sẵn. Timeout và lỗi môi trường là trạng thái riêng. [Hồ sơ đo và điều kiện](assessment_evidence.md)
 - RV ghi 48 phiên chưa xác thực. Với giả định `prs.csv` là đầu vào lập lịch, cả 24 hoán vị bí danh cho ít nhất 40/48 phiên khác lịch. Sau chuẩn hóa 11 verdict, bộ chấm đăng ký còn 5 tiêu chí RQ3 (2 đổi đúng, 3 giữ nguyên), dưới mức tối thiểu 10. [Giải trình](Giai_trinh_TT6.pdf), [bản kiểm toán](../Experiments/scenario_audit.json)
 - Nhật ký nghiệm thu trước đợt dọn Markdown ghi 187 kiểm thử ứng dụng và 19 kiểm thử thực nghiệm đạt. `make reproduce` khớp các trường đánh giá, có ghi chú về chênh lệch độ phủ mã hiện hành. Xem [lệnh tái lập](../REPRODUCE.md).
+
+- Báo cáo đọc cùng phiếu ký ngày 23/12, PDF tr. 1–4. Phiếu ghi trình diễn có hỗ trợ và xác nhận C1/C2/C8. Hồ sơ RV có hai mô tả về nguồn cần đối chiếu với bản bàn giao và log theo phiên. Báo cáo giới hạn CSV ở phép thử bộ chấm. Bảng AS-IS và script sinh bảng dùng cùng ghi chú xác nhận.
 
 Các nhật ký mốc cũ có trong lịch sử Git. Kế hoạch hiện hành ở [plan.md](../plan.md).
 

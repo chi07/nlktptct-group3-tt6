@@ -12,8 +12,8 @@ Nhóm chạy CodeTrust và CrossHair cục bộ và lưu số đo của từng l
 Từ thư mục gốc, dùng thư mục kết quả mới để thuận tiện đối soát. CrossHair cần môi trường chạy bộ cô lập hỗ trợ.
 
 ```sh
-PYTHONPATH=codetrust python3 -m benchmark.pr_run /tmp/codetrust-pr100
-PYTHONPATH=codetrust python3 -m benchmark.pr_contracts /tmp/codetrust-pr100
+PYTHONPATH=Code python3 -m benchmark.pr_run /tmp/codetrust-pr100
+PYTHONPATH=Code python3 -m benchmark.pr_contracts /tmp/codetrust-pr100
 git clone Experiments/pr100/pr100.bundle /tmp/codetrust-pr-review
 git -C /tmp/codetrust-pr-review diff main origin/pr-006
 ```
@@ -31,3 +31,7 @@ git -C /tmp/codetrust-pr-review diff main origin/pr-006
 ## Phân tích ghép riêng từng dòng
 
 Chạy `python3 Experiments/pr100/matching.py` tại gốc để sinh `matching.json` từ local.json và oracle.json. Ghép tăng dần theo dòng trong cùng PR, yêu cầu và tệp. complete đếm PR phủ đủ chuẩn, exact_sets còn yêu cầu không có dự đoán thừa, none là không có cặp nào. Đây là phân tích bổ sung sau khi xem kết quả. Khớp chính xác vẫn là chỉ số chính.
+
+## Đối chứng với tìm kiếm từ khóa trong diff
+
+`python3 Experiments/pr100/trace_baselines.py --check` chạy lại trên bundle và đối chiếu từng dòng dự đoán với `trace_baselines.json`. Hai baseline dùng cùng tokenizer, Jaccard và tối đa ba dòng cho mỗi tiêu chí. Một baseline chỉ xét dòng thay đổi ở head, baseline còn lại xét mọi dòng trong các tệp thay đổi. Cả hai đạt 130/120/30 TP/FP/FN (precision 52,0%, recall 81,25%), so với 80/140/80 của CodeTrust. Đây là đối chứng hậu nghiệm trên PR100 với oracle của tác giả tập. Chỉ số khớp dòng không đo khả năng đọc hiểu hoặc thời gian của reviewer.

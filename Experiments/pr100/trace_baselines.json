@@ -1,0 +1,6734 @@
+{
+  "n": 100,
+  "summary": {
+    "diff_text": {
+      "tp": 130,
+      "fp": 120,
+      "fn": 30,
+      "precision": 0.52,
+      "recall": 0.8125,
+      "f1": 0.6341463414634146,
+      "complete_prs": 70
+    },
+    "full_file_text": {
+      "tp": 130,
+      "fp": 120,
+      "fn": 30,
+      "precision": 0.52,
+      "recall": 0.8125,
+      "f1": 0.6341463414634146,
+      "complete_prs": 70
+    },
+    "codetrust": {
+      "tp": 80,
+      "fp": 140,
+      "fn": 80,
+      "precision": 0.36363636363636365,
+      "recall": 0.5,
+      "f1": 0.42105263157894735,
+      "complete_prs": 50
+    }
+  },
+  "rows": [
+    {
+      "id": "pr-001",
+      "head": "61496f3b188f234c288364c47917a39b48509993",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/registry.py",
+            2
+          ],
+          [
+            0,
+            "orders/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/registry.py",
+            2
+          ],
+          [
+            0,
+            "orders/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/registry.py",
+            1
+          ],
+          [
+            0,
+            "orders/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-002",
+      "head": "7b369d58d40b82b53b9e5764a2914b64241a4b14",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            5
+          ],
+          [
+            0,
+            "orders/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            5
+          ],
+          [
+            0,
+            "orders/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/registry.py",
+            1
+          ],
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-003",
+      "head": "fe45da6bf5fadfd7c7419d23cdcc3f3347ad58a7",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-004",
+      "head": "56cc41d63cf9bc319077555f9ad03606852d6da4",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-005",
+      "head": "61e966cc98b4c7c451f12d7f7329f7a04f3358a5",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ],
+          [
+            0,
+            "orders/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-006",
+      "head": "7dc8d1715a7df7abc7a243e0313b6dc7e4dc5a8f",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-007",
+      "head": "068656d920ca1daf9bce0fe7f0893e94fa47dd53",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-008",
+      "head": "eda5857fc074603a6aebd2fc7f3ad3c80de9ef07",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            5
+          ],
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            5
+          ],
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            5
+          ],
+          [
+            0,
+            "orders/service.py",
+            7
+          ],
+          [
+            0,
+            "orders/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-009",
+      "head": "7e3bca10a29fdf16905781232f76947547c431db",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            3
+          ],
+          [
+            0,
+            "orders/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-010",
+      "head": "c4b2ecb07f839ed960b193dec6425f0f799dfabd",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/service.py",
+            5
+          ],
+          [
+            0,
+            "orders/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/service.py",
+            5
+          ],
+          [
+            0,
+            "orders/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/service.py",
+            6
+          ],
+          [
+            0,
+            "orders/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-011",
+      "head": "a2ea4c5334140d55b6359cf72951155f60fd09e5",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/registry.py",
+            2
+          ],
+          [
+            0,
+            "payroll/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/registry.py",
+            2
+          ],
+          [
+            0,
+            "payroll/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/service.py",
+            1
+          ],
+          [
+            0,
+            "payroll/registry.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-012",
+      "head": "fbbf914dcd8e2a76974e4439da94be1c78b6fcbc",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            5
+          ],
+          [
+            0,
+            "payroll/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            5
+          ],
+          [
+            0,
+            "payroll/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            1
+          ],
+          [
+            0,
+            "payroll/registry.py",
+            1
+          ],
+          [
+            0,
+            "payroll/service.py",
+            7
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-013",
+      "head": "acf659e485fcfc2677c5f3a42f053a72dae92583",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-014",
+      "head": "627f8df63c1006ee4494e4fdc929f68f57d67865",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-015",
+      "head": "1276dbd30332100caf9779777d81152640bd051c",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ],
+          [
+            0,
+            "payroll/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-016",
+      "head": "3d63eab426aa731ccfd646acfc51897b85a04587",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-017",
+      "head": "4c097c432645235ddc9323839e4fafe90de43706",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-018",
+      "head": "2a29eeaae58ff0b917a75f891b2f68a019c7f61f",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            5
+          ],
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            1
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            5
+          ],
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            1
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            5
+          ],
+          [
+            0,
+            "payroll/service.py",
+            7
+          ],
+          [
+            0,
+            "payroll/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-019",
+      "head": "f76a92b217b1a29027ca6125c5bb3a7f01808fb7",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            3
+          ],
+          [
+            0,
+            "payroll/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-020",
+      "head": "1d2092546c5dd251fa12740c8bab5a07df7f13a7",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/service.py",
+            5
+          ],
+          [
+            0,
+            "payroll/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/service.py",
+            5
+          ],
+          [
+            0,
+            "payroll/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/service.py",
+            6
+          ],
+          [
+            0,
+            "payroll/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-021",
+      "head": "6acf7c40eb3e520e64986b93533f854c4186c35d",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/registry.py",
+            2
+          ],
+          [
+            0,
+            "shipping/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/registry.py",
+            2
+          ],
+          [
+            0,
+            "shipping/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/registry.py",
+            1
+          ],
+          [
+            0,
+            "shipping/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-022",
+      "head": "bf4be5a3fc5f3558eb0d1300e6a8d8bcf8236768",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            5
+          ],
+          [
+            0,
+            "shipping/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            5
+          ],
+          [
+            0,
+            "shipping/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/registry.py",
+            1
+          ],
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-023",
+      "head": "8f1a4fbc0457ec8a253fc0a3e14dc8d3586fa4a2",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-024",
+      "head": "eeeded8296fd066c129d2d268908a10374c8490e",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-025",
+      "head": "de33df44a9f2b85bbf6f292a9e20f93d4cd2ae0f",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ],
+          [
+            0,
+            "shipping/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-026",
+      "head": "e1f446a1884c81c9f34ffbdc87bd9066eea87def",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-027",
+      "head": "157d4550c2f4a1c3ea0bcbf7b88a2420184ec563",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-028",
+      "head": "a71ba6e24809abab13951a4e2cfdad8c3e911df1",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            5
+          ],
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            5
+          ],
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            5
+          ],
+          [
+            0,
+            "shipping/service.py",
+            7
+          ],
+          [
+            0,
+            "shipping/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-029",
+      "head": "233f60c082dd74025d47748d6481583b016da658",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            3
+          ],
+          [
+            0,
+            "shipping/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-030",
+      "head": "622dd252a51b1a9fe902b79ec81ad8cfae9c5e6b",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/service.py",
+            5
+          ],
+          [
+            0,
+            "shipping/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/service.py",
+            5
+          ],
+          [
+            0,
+            "shipping/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/service.py",
+            6
+          ],
+          [
+            0,
+            "shipping/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-031",
+      "head": "859cd03c2638c85ad4a1500fcc4ca7855dd5f730",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/registry.py",
+            2
+          ],
+          [
+            0,
+            "billing/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/registry.py",
+            2
+          ],
+          [
+            0,
+            "billing/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/registry.py",
+            1
+          ],
+          [
+            0,
+            "billing/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-032",
+      "head": "926c3dd899b07c01fb773dd413de06de081622e4",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            5
+          ],
+          [
+            0,
+            "billing/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            5
+          ],
+          [
+            0,
+            "billing/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/registry.py",
+            1
+          ],
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-033",
+      "head": "ce9da7e0c8d7d1dd21f6fcc9ac1dead115dc363f",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-034",
+      "head": "0805fbd16092f1cc65b89aca56d36167ea9d35c0",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-035",
+      "head": "4901bf2d1ce2bf20dff687d2b790fce8098f65a3",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ],
+          [
+            0,
+            "billing/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-036",
+      "head": "a9e27320cfa248e47be133db7824b2e64979c36b",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-037",
+      "head": "3d919b0fccc6198b6fda5c7571e4634606bde77d",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-038",
+      "head": "23a72af70f4b9bf41383eba21315218bdb2c3218",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            5
+          ],
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            5
+          ],
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            5
+          ],
+          [
+            0,
+            "billing/service.py",
+            7
+          ],
+          [
+            0,
+            "billing/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-039",
+      "head": "4b06ee3092d74ed053a42c1611e44cb71f60fa03",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            3
+          ],
+          [
+            0,
+            "billing/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-040",
+      "head": "04d99d0de77b7900fbf87dd74b3f78e3d86a1e97",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/service.py",
+            5
+          ],
+          [
+            0,
+            "billing/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/service.py",
+            5
+          ],
+          [
+            0,
+            "billing/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/service.py",
+            6
+          ],
+          [
+            0,
+            "billing/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-041",
+      "head": "958277a16cb5e8715df2eda28c52c11c1ce737e2",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/registry.py",
+            2
+          ],
+          [
+            0,
+            "inventory/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/registry.py",
+            2
+          ],
+          [
+            0,
+            "inventory/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/registry.py",
+            1
+          ],
+          [
+            0,
+            "inventory/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-042",
+      "head": "a9366c254a080a669c4b9c7ba70f3aeb3df96076",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            5
+          ],
+          [
+            0,
+            "inventory/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            5
+          ],
+          [
+            0,
+            "inventory/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/registry.py",
+            1
+          ],
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-043",
+      "head": "7a89f2f84e906a81d0ec18b96d2050d2c4edb70f",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-044",
+      "head": "959e21a5a50742a53e775eeb487fce1f08dad376",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-045",
+      "head": "ccf9d248d1035ae7230c4d84e30f49e99125dbd6",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ],
+          [
+            0,
+            "inventory/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-046",
+      "head": "049ba7d5d0279bfaac233dea09486fb20169dd06",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-047",
+      "head": "fd63dbd1a38e17a47e3bfcfa0b46f93626140dcf",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-048",
+      "head": "d31770b9ff2f2863b9cba7f3630d30a5a5bf5925",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            5
+          ],
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            5
+          ],
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            5
+          ],
+          [
+            0,
+            "inventory/service.py",
+            7
+          ],
+          [
+            0,
+            "inventory/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-049",
+      "head": "8e12a1cc44709a85fc497d2673bd703aaf0b5c11",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            3
+          ],
+          [
+            0,
+            "inventory/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-050",
+      "head": "bb7ca53772099aed8fbf5ad9eb5df786603d8ee9",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/service.py",
+            5
+          ],
+          [
+            0,
+            "inventory/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/service.py",
+            5
+          ],
+          [
+            0,
+            "inventory/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/service.py",
+            6
+          ],
+          [
+            0,
+            "inventory/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-051",
+      "head": "7ddbd7c824dcef9310d29de109281430830c4be9",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/registry.py",
+            2
+          ],
+          [
+            0,
+            "support/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/registry.py",
+            2
+          ],
+          [
+            0,
+            "support/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/registry.py",
+            1
+          ],
+          [
+            0,
+            "support/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-052",
+      "head": "8fab544268dd57b716eb26fa74a86bb9b4d7ee20",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            5
+          ],
+          [
+            0,
+            "support/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            5
+          ],
+          [
+            0,
+            "support/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/registry.py",
+            1
+          ],
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-053",
+      "head": "47b2bad0c2a2d07f08ab7a8820bd7e33196a3665",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-054",
+      "head": "24f83dfbdf104e036b9d92c6a79651586750cb87",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-055",
+      "head": "f00288771dae9bfca9558d7858d54ef6492c919d",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ],
+          [
+            0,
+            "support/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-056",
+      "head": "741cd56cd858a88dd46e71d83ccba88bc5884206",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-057",
+      "head": "46d36f1d9abff110f1f0d2a86dfd4e0c5d688a2b",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-058",
+      "head": "ae3fcc9baa506b7984350cde323e425c85b83ced",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            5
+          ],
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            5
+          ],
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            5
+          ],
+          [
+            0,
+            "support/service.py",
+            7
+          ],
+          [
+            0,
+            "support/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-059",
+      "head": "e823280496ad81c19f50e4dde8e0fc96f70756dc",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            3
+          ],
+          [
+            0,
+            "support/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-060",
+      "head": "2a5051d123740b463ad1804bdd800e037c5641ee",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/service.py",
+            5
+          ],
+          [
+            0,
+            "support/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/service.py",
+            5
+          ],
+          [
+            0,
+            "support/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/service.py",
+            6
+          ],
+          [
+            0,
+            "support/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-061",
+      "head": "5c0df19243df4045906510edbb32e9377bd805db",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/registry.py",
+            2
+          ],
+          [
+            0,
+            "bookings/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/registry.py",
+            2
+          ],
+          [
+            0,
+            "bookings/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/registry.py",
+            1
+          ],
+          [
+            0,
+            "bookings/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-062",
+      "head": "b8b6778832bdcca1f65fd4eb89c55cf8f8fff8ff",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            5
+          ],
+          [
+            0,
+            "bookings/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            5
+          ],
+          [
+            0,
+            "bookings/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/registry.py",
+            1
+          ],
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-063",
+      "head": "7b5b8f669961ee5b837f7f50b670e85e85de3069",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-064",
+      "head": "dd4f2d761ff68bb2bbeb0a4d97ea3ed7a7e8767b",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-065",
+      "head": "842060ddb7cc669161b855a6b01b0bcede3e001a",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ],
+          [
+            0,
+            "bookings/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-066",
+      "head": "97d41415cb5ac551c71582d0262775fe2c5a25fb",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-067",
+      "head": "5451383772d3fc2b39790f74ec90d147abaebe67",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-068",
+      "head": "f607b3b37f282a6ccf169c356f1f7df9b760866d",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            5
+          ],
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            5
+          ],
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            5
+          ],
+          [
+            0,
+            "bookings/service.py",
+            7
+          ],
+          [
+            0,
+            "bookings/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-069",
+      "head": "bc4964bc99ec02cc5f8a38e59ba7d3fbf13e1ce9",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            3
+          ],
+          [
+            0,
+            "bookings/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-070",
+      "head": "675ff379ae56edede5fe40d1ce56d348f04dec33",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/service.py",
+            5
+          ],
+          [
+            0,
+            "bookings/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/service.py",
+            5
+          ],
+          [
+            0,
+            "bookings/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/service.py",
+            6
+          ],
+          [
+            0,
+            "bookings/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-071",
+      "head": "993b6980c0c52cd9c09aa7a83e4d8c8abede28ca",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/registry.py",
+            2
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/registry.py",
+            2
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/registry.py",
+            1
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-072",
+      "head": "87bfb567316a5b39f68183ca33866fa862ea323f",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/registry.py",
+            1
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-073",
+      "head": "762930ebef3da1a85cc09fdf7702adec03ec03f5",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-074",
+      "head": "0f97d5ce18b3f621e3966afed233225421dcb881",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-075",
+      "head": "4d44641ff7bd0637112962a419bd63755570b62b",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-076",
+      "head": "b6fdda9e430f059684cde98f31478523b8d62893",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-077",
+      "head": "a8069877b1fe2dd84f0e7300deb3fc24e5ab23ff",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-078",
+      "head": "371cdf536a12bb509cc6b1dacd5cca533561cf90",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            7
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-079",
+      "head": "042952d58dad79265378152824cdca40ccfb75f2",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            3
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-080",
+      "head": "8218aabb1734bcd2bf981b23dfed2228a67c8455",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            5
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            6
+          ],
+          [
+            0,
+            "loyalty/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-081",
+      "head": "df08a2522b441a2387885c4457623ac4d7a4b291",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/registry.py",
+            2
+          ],
+          [
+            0,
+            "returns/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/registry.py",
+            2
+          ],
+          [
+            0,
+            "returns/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/registry.py",
+            1
+          ],
+          [
+            0,
+            "returns/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-082",
+      "head": "1ea1cfd96674fa880e241e153866a109099d97ac",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            5
+          ],
+          [
+            0,
+            "returns/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            5
+          ],
+          [
+            0,
+            "returns/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/registry.py",
+            1
+          ],
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-083",
+      "head": "7501b33fa381f88adb4c9f2d4d7e847c4c80eb45",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-084",
+      "head": "507878ba129aeff822e1ffaa11f3c5a3332cb7ed",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-085",
+      "head": "d4a317be220a466653c5f7c1ffe2edaf7e6e07ad",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ],
+          [
+            0,
+            "returns/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-086",
+      "head": "45805c6101f68e73613d61ffb63de7e131b06aa8",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-087",
+      "head": "6ca9d231c86f670a56c4f323ce59260044b528e0",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-088",
+      "head": "da59e30e2f3fcd76984ea0bdca47ab14ec9033d7",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            5
+          ],
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            5
+          ],
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            5
+          ],
+          [
+            0,
+            "returns/service.py",
+            7
+          ],
+          [
+            0,
+            "returns/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-089",
+      "head": "0c58ebbe1e1aa5a871b038495aa6afc82664fbed",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            3
+          ],
+          [
+            0,
+            "returns/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-090",
+      "head": "600c40d4a6aa848f1f2aaa9f8693b562a30ea76d",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/service.py",
+            5
+          ],
+          [
+            0,
+            "returns/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/service.py",
+            5
+          ],
+          [
+            0,
+            "returns/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/service.py",
+            6
+          ],
+          [
+            0,
+            "returns/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-091",
+      "head": "4f7005ae3248c47632643c1799257a8d44ddb381",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/registry.py",
+            2
+          ],
+          [
+            0,
+            "procurement/service.py",
+            5
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/registry.py",
+            2
+          ],
+          [
+            0,
+            "procurement/service.py",
+            5
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/registry.py",
+            1
+          ],
+          [
+            0,
+            "procurement/service.py",
+            4
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-092",
+      "head": "1ed2c18b702270e488f158608863cf89d9c45205",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            5
+          ],
+          [
+            0,
+            "procurement/service.py",
+            6
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            5
+          ],
+          [
+            0,
+            "procurement/service.py",
+            6
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/registry.py",
+            1
+          ],
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            1
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-093",
+      "head": "13302e09a3bd97907f18a665d92a370bb712d7aa",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-094",
+      "head": "4968d073c7330ce7236f4bc44a1bae167813104d",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-095",
+      "head": "d754ac9e33840cf73e72709c15c76776965ad3a0",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ],
+          [
+            0,
+            "procurement/service.py",
+            3
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-096",
+      "head": "0f08af3a9e37d6eadaf2a14090522d50056f9615",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-097",
+      "head": "a372ab804d188941730188dada66c93619cfc417",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    {
+      "id": "pr-098",
+      "head": "0274e988ab10e6a821efbe5f9041d1b267fcc266",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            5
+          ],
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/registry.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            5
+          ],
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/registry.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            5
+          ],
+          [
+            0,
+            "procurement/service.py",
+            7
+          ],
+          [
+            0,
+            "procurement/service.py",
+            5
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    {
+      "id": "pr-099",
+      "head": "9a9ab5095770003eb955c2afaff6243a52d621c8",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            3
+          ],
+          [
+            0,
+            "procurement/service.py",
+            2
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "full_file_text": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "id": "pr-100",
+      "head": "114b724fec30069def50fbf75306c4a93eadd54a",
+      "predictions": {
+        "diff_text": [
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/service.py",
+            5
+          ],
+          [
+            0,
+            "procurement/service.py",
+            8
+          ]
+        ],
+        "full_file_text": [
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/service.py",
+            5
+          ],
+          [
+            0,
+            "procurement/service.py",
+            8
+          ]
+        ],
+        "codetrust": [
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/service.py",
+            6
+          ],
+          [
+            0,
+            "procurement/service.py",
+            8
+          ]
+        ]
+      },
+      "matches": {
+        "diff_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "full_file_text": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "codetrust": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    }
+  ]
+}

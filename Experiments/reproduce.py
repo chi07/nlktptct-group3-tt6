@@ -33,6 +33,7 @@ def main():
     code = ROOT / "Code"
     run("-m", "unittest", "discover", "-s", "tests", "-p", "test_figure3.py", cwd=code)
     run("Experiments/s03x/analyze.py", "--check")
+    run("Experiments/pr100/trace_baselines.py", "--check", cwd=ROOT)
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         run("-m", "benchmark.pr_run", tmp, cwd=code)

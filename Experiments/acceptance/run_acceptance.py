@@ -1,18 +1,9 @@
 #!/usr/bin/env python3
-"""Log nghiệm thu đầu-cuối qua giao diện HTTP của CodeTrust (TC3).
+"""Exercise the HTTP review workflow and record check results.
 
-Chạy luồng reviewer thật trên một PR thật của BKplusSoft:
-  nhập PR từ GitHub -> phân tích -> xác nhận mệnh đề ->
-  đề xuất kiểm tra -> phê duyệt -> chạy CrossHair -> ghi log.
-
-Cần CODETRUST_GITHUB_TOKEN (hoặc GITHUB_TOKEN) có quyền đọc kho.
-prompt_source=unavailable vì prompt gốc của PR Codex không lưu trong snapshot.
-Bước đề xuất sửa gọi GLM 5.3 qua GreenNode (OPENAI_BASE_URL/OPENAI_MODEL/
-OPENAI_API_KEY trong Code/.env, reasoning effort low). Ở chế độ github,
-mã PR chỉ được gửi tới mô hình ngoài khi đặt ACCEPT_ALLOW_EXTERNAL_AI=1
-(chính sách EV-07 của BKplusSoft); mặc định bỏ qua vòng sửa.
-
-Ghi: acceptance-log.json (máy đọc) và acceptance-log.md (người đọc).
+The default uses the local clamp sample. Set ACCEPT_MODE=github for an
+authorized GitHub import. External repair calls require explicit opt-in
+with ACCEPT_ALLOW_EXTERNAL_AI=1 in either mode.
 """
 import json
 import os
@@ -28,8 +19,9 @@ PORT = int(os.environ.get("CODETRUST_ACCEPT_PORT", "8017"))
 BASE = f"http://127.0.0.1:{PORT}"
 PR = os.environ.get("ACCEPT_PR", "11")
 REPO = os.environ.get("ACCEPT_REPO", "BKplusSoftInc/api-python-codebase")
-MODE = os.environ.get("ACCEPT_MODE", "github")  # github | sample
-ALLOW_EXTERNAL_AI = MODE == "sample" or os.environ.get("ACCEPT_ALLOW_EXTERNAL_AI") == "1"
+MODE = os.environ.get("ACCEPT_MODE", "sample")  # github | sample
+ALLOW_EXTERNAL_AI = os.environ.get("ACCEPT_ALLOW_EXTERNAL_AI") == "1"
+OUTPUT = Path(os.environ.get("ACCEPT_OUTPUT_DIR", str(HERE)))
 LLM_BASE_URL = os.environ.get("ACCEPT_LLM_BASE_URL", "https://tokenplan.api.greennode.ai/v1")
 LLM_MODEL = os.environ.get("ACCEPT_LLM_MODEL", "z-ai/glm-5.3")
 CRITERION = os.environ.get(
@@ -102,6 +94,8 @@ def brief(resp):
 
 
 def main():
+    if MODE not in {"sample", "github"}:
+        raise SystemExit("ACCEPT_MODE phải là sample hoặc github.")
     token = (os.environ.get("CODETRUST_GITHUB_TOKEN")
              or os.environ.get("GITHUB_TOKEN", "")).strip()
     env = {**os.environ, "CODETRUST_GITHUB_TOKEN": token,
@@ -125,7 +119,8 @@ def main():
                               .stdout.strip() if shutil.which("crosshair")
                               else "not-on-PATH")}
     log = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-           "repo": REPO, "pr": PR, "criterion": CRITERION, "env": env_info,
+           "mode": MODE, "repo": REPO if MODE == "github" else None,
+           "pr": PR if MODE == "github" else None, "criterion": CRITERION, "env": env_info,
            "llm": {"base_url": LLM_BASE_URL, "model": LLM_MODEL,
                    "reasoning_effort": env["OPENAI_REASONING_EFFORT"],
                    "external_ai_allowed": ALLOW_EXTERNAL_AI},
@@ -219,7 +214,7 @@ def main():
               if (c.get("result") or {}).get("status") == "counterexample"]
         if ce and not ALLOW_EXTERNAL_AI:
             log["steps"].append({"step": "repair_skipped", "http": "-", "ms": 0,
-                                 "response": {"status": "bỏ qua: không gửi mã PR tới AI ngoài (EV-07)"}})
+                                 "response": {"status": "bỏ qua: chưa bật ACCEPT_ALLOW_EXTERNAL_AI"}})
         if ce and ALLOW_EXTERNAL_AI:
             s = call("POST", f"/api/reviews/{rid}/repair/propose", {
                 "check_id": ce[0], "allow_external_ai": True,
@@ -275,7 +270,8 @@ def main():
         except Exception:
             proc.kill()
 
-    (HERE / "acceptance-log.json").write_text(
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT / "acceptance-log.json").write_text(
         json.dumps(log, ensure_ascii=False, indent=1))
     lines = ["# Log nghiệm thu đầu-cuối CodeTrust", "",
              f"- Thời điểm: {log['at']}",
@@ -304,7 +300,7 @@ def main():
         lines.append(f"| {s['step']} `{s.get('statement_id','')}` "
                      f"| {s['http']} | {s['ms']} | {out} |")
     lines += ["", f"Kết quả CrossHair cuối: `{json.dumps(log.get('crosshair_final'), ensure_ascii=False)}`", ""]
-    (HERE / "acceptance-log.md").write_text("\n".join(lines))
+    (OUTPUT / "acceptance-log.md").write_text("\n".join(lines))
     print(json.dumps({s["step"]: s["http"] for s in log["steps"]},
                      ensure_ascii=False))
     print(f"crosshair: {json.dumps(log.get('crosshair_final'), ensure_ascii=False)}")

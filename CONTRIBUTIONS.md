@@ -25,3 +25,19 @@ Mốc đối chiếu chung 983e0f7 là cây trước đợt sửa. Mỗi ngườ
 | Lê Tuấn Đạt | Code/Dockerfile và Code/verifier.py | Chờ |
 | Bùi Tú Hoàng | Code/repair.py và Experiments/rq3_repair/ | Chờ |
 | Lê Xuân Lợi | Presentation/Final/LaTeX/slides.tex và Code/static/app.js | Chờ |
+
+
+### Phiên bản tham chiếu để đối chiếu hiện vật
+
+Các mã dưới đây dùng để mở hiện vật đã có trong Git. Bảng xác nhận cá nhân phía trên do từng thành viên điền.
+
+| Hiện vật | Đầu mối theo phần việc | Phiên bản có thể mở |
+|---|---|---|
+| Giao thức và dữ liệu pilot | Phạm Văn Chí | `4b0691b:docs/preregistration_2026-12-14.md`, `334b61c:Industrial_Evaluation/codetrust-ai-comparison/` |
+| Truy vết, GitLab và tổng quan | Trần Duy Mẫn | `334b61c:Code/vlp.py`, `334b61c:Code/gitlab_pr.py`, `334b61c:Reference/Literature_Review/` |
+| Tập PR100 và oracle | Nguyễn Minh Phương | `334b61c:Code/benchmark/pr_corpus.py`, `334b61c:Code/benchmark/pr_oracle.py` |
+| Kiểm tra API và bộ đo | Nguyễn Nhật Minh | `334b61c:Code/apikb.py`, `334b61c:Experiments/s06_results.md` |
+| Verifier và Docker | Lê Tuấn Đạt | `334b61c:Code/verifier.py`, `334b61c:Code/Dockerfile` |
+| Vòng sửa và hợp đồng giữ nguyên | Bùi Tú Hoàng | `334b61c:Code/repair.py`, `334b61c:Experiments/rq3_repair/` |
+| Giao diện và slide | Lê Xuân Lợi | `334b61c:Code/static/app.js`, `8cf6608:Presentation/Final/LaTeX/slides.tex` |
+| Bản thảo tiếng Anh | Phạm Văn Chí điều phối, các thành viên đối soát theo vai trò | `8cf6608:Paper/LaTeX/paper.tex` |

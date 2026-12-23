@@ -9,7 +9,7 @@ import snapshot
 
 @unittest.skipUnless(shutil.which("node") and
                      (Path(server.__file__).parent / "node_modules/typescript").is_dir(),
-                     "Run npm ci --prefix Code to test TypeScript")
+                     "Run npm ci from the Code directory to test TypeScript")
 class TypeScriptTests(unittest.TestCase):
     def test_imported_typescript_review(self):
         source = "export async function total(x: number): Promise<number> {\n  if (x < 0) throw Error('negative');\n  return await Promise.resolve(x);\n}"

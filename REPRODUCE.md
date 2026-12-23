@@ -6,7 +6,7 @@ Chạy từ gốc repository. Mặc định dùng dữ liệu lưu, không cần
 
 Sau khi cài theo INSTALL, chạy `make reproduce` từ gốc. [Bộ điều phối](Experiments/reproduce.py) dừng khi có sai lệch, dùng thư mục tạm cho kết quả mới và không ghi đè bảng gốc. Cần Git và CrossHair có thể tạo tiến trình con. Không gọi LLM.
 
-- Kiểm tra Hình 3 và chấm lại S03x từ đầu ra lưu.
+- Kiểm tra Hình 3, chấm lại S03x từ đầu ra lưu và chạy đối chứng RQ1 giữa tìm từ khóa trên diff với truy vết mệnh đề AST.
 - So PR100 theo số PR, truy vết, sai lệch và loại lỗi. So CrossHair theo số lượng từng trạng thái. So API theo toàn bộ kết quả trên tập held-out cố định, kể cả độ phủ seed. Riêng độ phủ trên mã CodeTrust thay đổi theo phiên bản nên được báo NOTE khi lệch. Với KB đầy đủ, bản lưu là 772/822 và lượt kiểm tra bổ sung là 977/1042. 308/568 lỗi phát hiện trên bộ cố định vẫn khớp.
 
 ## 1. Kiểm tra nhỏ

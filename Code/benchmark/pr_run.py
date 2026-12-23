@@ -1,5 +1,5 @@
 """Build and evaluate 100 synthetic PRs. Run from the repository root:
-PYTHONPATH=codetrust python3 -m benchmark.pr_run Experiments/pr100
+PYTHONPATH=Code python3 -m benchmark.pr_run Experiments/pr100
 """
 
 import argparse
