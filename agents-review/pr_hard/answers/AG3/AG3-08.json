@@ -1,0 +1,1 @@
+{"evidence": "shop/tickets.py:5", "verdict": "met", "note": "key (-priority, created_at), stable sort", "contract": {"function": "queue", "post": "all((a[0] > b[0]) or (a[0] == b[0] and a[1] <= b[1]) for a, b in zip(__return__, __return__[1:]))"}}

@@ -1,0 +1,1 @@
+{"evidence": "billing/service.py:3", "verdict": "unmet", "note": "Uses >= 11; quantity 10 wrongly returns False."}

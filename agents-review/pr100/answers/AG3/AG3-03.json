@@ -1,0 +1,1 @@
+{"evidence": "procurement/service.py:5", "verdict": "met", "note": "Reference stripped before record and the stripped value is returned."}

@@ -1,0 +1,1 @@
+{"evidence": "shop/tickets.py:5", "verdict": "met", "note": "key (-priority, created_at) is correct"}

@@ -1,0 +1,1 @@
+{"evidence": "shop/tickets.py:5", "verdict": "met", "note": "key (-priority, created_at)", "contract": {"function": "queue", "post": "__return__==sorted(tickets,key=lambda t:(-t[0],t[1]))"}}

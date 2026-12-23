@@ -1,0 +1,1 @@
+{"evidence": "shop/tax.py:12", "verdict": "unmet", "note": "round() is banker's rounding: taxable 45 -> round(4.5)=4, not 5"}

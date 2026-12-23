@@ -1,0 +1,1 @@
+{"evidence": "returns/service.py:6", "verdict": "met", "note": "Validates before record, raises ValueError."}

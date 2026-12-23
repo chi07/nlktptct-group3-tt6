@@ -1,0 +1,1 @@
+{"evidence": "shop/contacts.py:11", "verdict": "unmet", "note": "overwrites with last occurrence's spelling, not first", "contract": {"function": "unique_emails", "post": "__return__ == [e for i, e in enumerate(emails) if e.lower() not in [x.lower() for x in emails[:i]]]"}}

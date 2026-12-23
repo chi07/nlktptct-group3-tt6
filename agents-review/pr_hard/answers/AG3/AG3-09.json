@@ -1,0 +1,1 @@
+{"evidence": "shop/refunds.py:19", "verdict": "met", "note": "days <= 30 and not final_sale; negative rejected", "contract": {"function": "can_refund", "post": "__return__ == (0 <= request_day - bought_day <= 30 and not final_sale)"}}

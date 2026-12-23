@@ -1,0 +1,1 @@
+{"evidence": "bookings/service.py:3", "verdict": "unmet", "note": "Threshold off by one: quantity 4 returns False.", "contract": {"function": "apply", "post": "__return__ == (quantity >= 4)"}}

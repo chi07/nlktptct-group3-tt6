@@ -1,0 +1,1 @@
+{"evidence": "payroll/service.py:3", "verdict": "met", "note": "Returns quantity >= 100 as required."}
