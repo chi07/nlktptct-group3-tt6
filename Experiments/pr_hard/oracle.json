@@ -1,0 +1,154 @@
+[
+  {
+    "id": "h01",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "shop/pricing.py",
+        13
+      ]
+    ]
+  },
+  {
+    "id": "h02",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shop/refunds.py",
+        19
+      ]
+    ]
+  },
+  {
+    "id": "h03",
+    "kind": "wrong_operand_value",
+    "trace_targets": [
+      [
+        0,
+        "shop/listing.py",
+        13
+      ]
+    ]
+  },
+  {
+    "id": "h04",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "shop/orders.py",
+        11
+      ]
+    ]
+  },
+  {
+    "id": "h05",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shop/splits.py",
+        13
+      ],
+      [
+        0,
+        "shop/splits.py",
+        14
+      ]
+    ]
+  },
+  {
+    "id": "h06",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shop/delivery.py",
+        12
+      ],
+      [
+        0,
+        "shop/delivery.py",
+        13
+      ]
+    ]
+  },
+  {
+    "id": "h07",
+    "kind": "wrong_action_operation",
+    "trace_targets": [
+      [
+        0,
+        "shop/contacts.py",
+        11
+      ]
+    ]
+  },
+  {
+    "id": "h08",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shop/customers.py",
+        8
+      ],
+      [
+        0,
+        "shop/customers.py",
+        9
+      ]
+    ]
+  },
+  {
+    "id": "h09",
+    "kind": "wrong_execution_flow",
+    "trace_targets": [
+      [
+        0,
+        "shop/inventory.py",
+        13
+      ],
+      [
+        0,
+        "shop/inventory.py",
+        14
+      ]
+    ]
+  },
+  {
+    "id": "h10",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shop/carts.py",
+        7
+      ]
+    ]
+  },
+  {
+    "id": "h11",
+    "kind": "lacking_domain_knowledge",
+    "trace_targets": [
+      [
+        0,
+        "shop/tax.py",
+        12
+      ]
+    ]
+  },
+  {
+    "id": "h12",
+    "kind": null,
+    "trace_targets": [
+      [
+        0,
+        "shop/tickets.py",
+        5
+      ]
+    ]
+  }
+]

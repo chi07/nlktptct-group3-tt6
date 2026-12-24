@@ -1,0 +1,328 @@
+{
+  "R1": {
+    "file": "ket_qua_R1.json",
+    "flags": [],
+    "sessions": {
+      "R1-01": {
+        "total_seconds": 33.812,
+        "locate_seconds": 33.144,
+        "away_seconds": 0.2,
+        "flags": []
+      },
+      "R1-02": {
+        "total_seconds": 7.213,
+        "locate_seconds": 1.838,
+        "away_seconds": 0.0,
+        "flags": [
+          "too_fast"
+        ]
+      },
+      "R1-03": {
+        "total_seconds": 142.416,
+        "locate_seconds": 141.074,
+        "away_seconds": 61.4,
+        "flags": [
+          "left_page"
+        ]
+      },
+      "R1-04": {
+        "total_seconds": 30.376,
+        "locate_seconds": 28.879,
+        "away_seconds": 15.7,
+        "flags": []
+      },
+      "R1-05": {
+        "total_seconds": 28.109,
+        "locate_seconds": 26.354,
+        "away_seconds": 12.8,
+        "flags": []
+      },
+      "R1-06": {
+        "total_seconds": 24.283,
+        "locate_seconds": 23.07,
+        "away_seconds": 10.6,
+        "flags": []
+      },
+      "R1-07": {
+        "total_seconds": 48.376,
+        "locate_seconds": 47.116,
+        "away_seconds": 15.3,
+        "flags": []
+      },
+      "R1-08": {
+        "total_seconds": 38.835,
+        "locate_seconds": 37.788,
+        "away_seconds": 11.5,
+        "flags": []
+      },
+      "R1-09": {
+        "total_seconds": 43.347,
+        "locate_seconds": 41.813,
+        "away_seconds": 18.5,
+        "flags": []
+      },
+      "R1-10": {
+        "total_seconds": 41.579,
+        "locate_seconds": 40.588,
+        "away_seconds": 14.5,
+        "flags": []
+      },
+      "R1-11": {
+        "total_seconds": 36.888,
+        "locate_seconds": 35.617,
+        "away_seconds": 14.3,
+        "flags": []
+      },
+      "R1-12": {
+        "total_seconds": 48.809,
+        "locate_seconds": 44.283,
+        "away_seconds": 11.9,
+        "flags": []
+      }
+    }
+  },
+  "R2": {
+    "file": "ket_qua_R2.json",
+    "flags": [],
+    "sessions": {
+      "R2-01": {
+        "total_seconds": 44.037,
+        "locate_seconds": 42.777,
+        "away_seconds": 13.0,
+        "flags": []
+      },
+      "R2-02": {
+        "total_seconds": 48.613,
+        "locate_seconds": 47.375,
+        "away_seconds": 15.6,
+        "flags": []
+      },
+      "R2-03": {
+        "total_seconds": 82.717,
+        "locate_seconds": 81.641,
+        "away_seconds": 45.9,
+        "flags": [
+          "left_page"
+        ]
+      },
+      "R2-04": {
+        "total_seconds": 50.55,
+        "locate_seconds": 49.736,
+        "away_seconds": 13.3,
+        "flags": []
+      },
+      "R2-05": {
+        "total_seconds": 254.504,
+        "locate_seconds": 251.811,
+        "away_seconds": 15.5,
+        "flags": []
+      },
+      "R2-06": {
+        "total_seconds": 42.767,
+        "locate_seconds": 41.413,
+        "away_seconds": 13.0,
+        "flags": []
+      },
+      "R2-07": {
+        "total_seconds": 25.716,
+        "locate_seconds": 24.736,
+        "away_seconds": 11.8,
+        "flags": []
+      },
+      "R2-08": {
+        "total_seconds": 22.33,
+        "locate_seconds": 21.072,
+        "away_seconds": 10.3,
+        "flags": []
+      },
+      "R2-09": {
+        "total_seconds": 25.571,
+        "locate_seconds": 24.421,
+        "away_seconds": 11.0,
+        "flags": []
+      },
+      "R2-10": {
+        "total_seconds": 24.438,
+        "locate_seconds": 23.287,
+        "away_seconds": 10.2,
+        "flags": []
+      },
+      "R2-11": {
+        "total_seconds": 27.71,
+        "locate_seconds": 26.725,
+        "away_seconds": 15.8,
+        "flags": []
+      },
+      "R2-12": {
+        "total_seconds": 24.38,
+        "locate_seconds": 23.042,
+        "away_seconds": 10.7,
+        "flags": []
+      }
+    }
+  },
+  "R3": {
+    "file": "ket_qua_R3.json",
+    "flags": [],
+    "sessions": {
+      "R3-01": {
+        "total_seconds": 29.021,
+        "locate_seconds": 27.658,
+        "away_seconds": 14.9,
+        "flags": []
+      },
+      "R3-02": {
+        "total_seconds": 37.345,
+        "locate_seconds": 36.065,
+        "away_seconds": 23.7,
+        "flags": []
+      },
+      "R3-03": {
+        "total_seconds": 30.825,
+        "locate_seconds": 29.134,
+        "away_seconds": 10.1,
+        "flags": []
+      },
+      "R3-04": {
+        "total_seconds": 26.267,
+        "locate_seconds": 25.33,
+        "away_seconds": 13.2,
+        "flags": []
+      },
+      "R3-05": {
+        "total_seconds": 29.592,
+        "locate_seconds": 28.621,
+        "away_seconds": 14.0,
+        "flags": []
+      },
+      "R3-06": {
+        "total_seconds": 21.688,
+        "locate_seconds": 20.65,
+        "away_seconds": 10.4,
+        "flags": []
+      },
+      "R3-07": {
+        "total_seconds": 63.375,
+        "locate_seconds": 62.429,
+        "away_seconds": 14.9,
+        "flags": []
+      },
+      "R3-08": {
+        "total_seconds": 34.734,
+        "locate_seconds": 33.462,
+        "away_seconds": 12.8,
+        "flags": []
+      },
+      "R3-09": {
+        "total_seconds": 50.85,
+        "locate_seconds": 49.403,
+        "away_seconds": 18.1,
+        "flags": []
+      },
+      "R3-10": {
+        "total_seconds": 43.813,
+        "locate_seconds": 38.7,
+        "away_seconds": 13.3,
+        "flags": []
+      },
+      "R3-11": {
+        "total_seconds": 37.338,
+        "locate_seconds": 35.862,
+        "away_seconds": 12.9,
+        "flags": []
+      },
+      "R3-12": {
+        "total_seconds": 51.826,
+        "locate_seconds": 50.87,
+        "away_seconds": 22.7,
+        "flags": []
+      }
+    }
+  },
+  "R4": {
+    "file": "ket_qua_R4.json",
+    "flags": [],
+    "sessions": {
+      "R4-01": {
+        "total_seconds": 94.177,
+        "locate_seconds": 85.526,
+        "away_seconds": 72.2,
+        "flags": [
+          "left_page"
+        ]
+      },
+      "R4-02": {
+        "total_seconds": 24.737,
+        "locate_seconds": 24.058,
+        "away_seconds": 17.6,
+        "flags": []
+      },
+      "R4-03": {
+        "total_seconds": 46.571,
+        "locate_seconds": 45.3,
+        "away_seconds": 39.1,
+        "flags": [
+          "left_page"
+        ]
+      },
+      "R4-04": {
+        "total_seconds": 32.284,
+        "locate_seconds": 31.212,
+        "away_seconds": 19.6,
+        "flags": []
+      },
+      "R4-05": {
+        "total_seconds": 46.988,
+        "locate_seconds": 45.733,
+        "away_seconds": 39.1,
+        "flags": [
+          "left_page"
+        ]
+      },
+      "R4-06": {
+        "total_seconds": 223.412,
+        "locate_seconds": 222.191,
+        "away_seconds": 215.8,
+        "flags": [
+          "left_page"
+        ]
+      },
+      "R4-07": {
+        "total_seconds": 37.249,
+        "locate_seconds": 35.833,
+        "away_seconds": 17.7,
+        "flags": []
+      },
+      "R4-08": {
+        "total_seconds": 33.488,
+        "locate_seconds": 32.179,
+        "away_seconds": 16.7,
+        "flags": []
+      },
+      "R4-09": {
+        "total_seconds": 20.43,
+        "locate_seconds": 19.434,
+        "away_seconds": 8.1,
+        "flags": []
+      },
+      "R4-10": {
+        "total_seconds": 24.175,
+        "locate_seconds": 23.174,
+        "away_seconds": 11.8,
+        "flags": []
+      },
+      "R4-11": {
+        "total_seconds": 21.188,
+        "locate_seconds": 19.829,
+        "away_seconds": 9.2,
+        "flags": []
+      },
+      "R4-12": {
+        "total_seconds": 29.934,
+        "locate_seconds": 22.362,
+        "away_seconds": 11.8,
+        "flags": []
+      }
+    }
+  }
+}

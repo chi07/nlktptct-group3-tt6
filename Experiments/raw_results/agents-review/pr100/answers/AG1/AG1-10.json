@@ -1,0 +1,1 @@
+{"evidence": "payroll/service.py:3", "verdict": "met", "note": "Returns quantity >= 100 exactly.", "contract": {"function": "apply", "post": "__return__ == (quantity >= 100)"}}

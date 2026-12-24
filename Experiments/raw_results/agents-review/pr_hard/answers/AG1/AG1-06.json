@@ -1,0 +1,1 @@
+{"evidence": "shop/inventory.py:14", "verdict": "unmet", "note": "mutates stock per line before checking later lines; not atomic"}

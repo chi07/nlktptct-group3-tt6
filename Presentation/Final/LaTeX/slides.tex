@@ -208,7 +208,7 @@ CodeTrust giữ lõi của VLP và thêm ba thứ: snapshot theo SHA base/head, 
 Hoạt động & Trạng thái\\\midrule
 Xác định vấn đề & Khảo sát và xác nhận AS-IS\\
 Đặt mục tiêu & đã có\\
-Thiết kế, phát triển & 187/187 kiểm thử đạt\\
+Thiết kế, phát triển & 191/191 kiểm thử đạt\\
 Trình diễn & đã có\\
 Đánh giá & 32 PR, 48 phiên AI\\
 Truyền đạt & đã có\\\bottomrule
@@ -416,10 +416,12 @@ Tiêu chí & Có gợi ý & Đúng dòng ở hạng 1\\\midrule
 Tiếng Việt & 20/20 & 1/20\\
 Tiếng Anh & 20/20 & 20/20\\
 Tiếng Việt kèm thuật ngữ đúng & 20/20 & 20/20\\
-Tiếng Việt kèm thuật ngữ lệch & 20/20 & 0/20\\\bottomrule
+Tiếng Việt kèm thuật ngữ lệch & 20/20 & 0/20\\\midrule
+Từ điển miền phủ 10/20 cụm & 20/20 & 10/20\\
+Từ điển miền xoay vòng (lệch) & 20/20 & 0/20\\\bottomrule
 \end{tabular}
 \end{center}
-Ví dụ “Trả về giá bán (price)”. Đối chứng gán thuật ngữ của ca liền trước. Ở B03, reviewer xác minh chú giải và mở diff để kiểm tra dòng. Đây là phép thử tổng hợp.
+Từ điển miền chạy cục bộ; liên kết ghi \texttt{glossary\_terms} để reviewer kiểm lại. Chỉ cụm được phủ mới có lợi, từ điển sai dẫn tới dòng sai. Phép thử tổng hợp.
 \src{\texttt{Experiments/trace\_language.py}}
 \end{frame}
 

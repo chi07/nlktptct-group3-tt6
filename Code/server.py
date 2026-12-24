@@ -39,6 +39,7 @@ REVIEWS: dict[str, dict[str, Any]] = {}
 SNAPSHOTS: dict[str, dict[str, Any]] = {}
 MAX_SNAPSHOTS = 20
 TEXT_LIMITS = {"repository": 300, "acceptance_criteria": 4_000}
+GLOSSARY_LIMIT = 8_000
 LOCK = threading.Lock()
 
 
@@ -46,6 +47,36 @@ def words(text: str) -> set[str]:
     """Lowercase word set; snake_case and camelCase identifiers are split so `order_total` matches "order total"."""
     text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
     return {word.lower() for word in re.findall(r"[^\W_]{3,}", text)}
+
+
+def parse_glossary(raw: Any) -> list[tuple[str, set[str]]]:
+    """Parse "cụm từ = term" lines (or a dict) into (normalized phrase, code words) pairs."""
+    if raw in (None, ""):
+        return []
+    if isinstance(raw, dict):
+        pairs = list(raw.items())
+    elif isinstance(raw, str):
+        if len(raw) > GLOSSARY_LIMIT:
+            raise ValueError("Từ điển miền quá dài.")
+        pairs = [line.split("=", 1) for line in raw.splitlines() if "=" in line]
+    else:
+        raise ValueError("Từ điển miền không hợp lệ.")
+    entries = []
+    for phrase, term in pairs:
+        phrase, terms = " ".join(str(phrase).lower().split()), words(str(term))
+        if phrase and terms:
+            entries.append((phrase, terms))
+    return entries
+
+
+def _phrase(text: str) -> str:
+    return " " + " ".join(re.findall(r"[^\W_]+", text.lower())) + " "
+
+
+def glossary_words(requirement: str, glossary: list[tuple[str, set[str]]]) -> set[str]:
+    """Code words for glossary phrases that occur as whole phrases in the requirement."""
+    text = _phrase(requirement)
+    return {term for phrase, terms in glossary if _phrase(phrase) in text for term in terms}
 
 
 BINARY_OPERATORS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.FloorDiv: "//", ast.Mod: "%", ast.Pow: "**", ast.MatMult: "@",
@@ -419,7 +450,7 @@ def analyze_pr(payload: dict[str, Any]) -> dict[str, Any]:
     if not imported or imported["kind"] not in IMPORTED_KINDS | {"sample_pr"}:
         raise ValueError("Cần tải pull request GitHub, merge request GitLab hoặc PR mẫu trước khi phân tích.")
     inputs = {key: payload[key] for key in (
-        "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria", "allow_external_ai", "target_pythons",
+        "prompt", "prompt_source", "ai_generated_files", "acceptance_criteria", "allow_external_ai", "target_pythons", "glossary",
     ) if key in payload}
     return analyze({
         **inputs, "snapshot_id": imported["id"], "files": imported["files"], "title": imported["title"],
@@ -432,6 +463,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
     allow_external_ai = payload.get("allow_external_ai", False)
     ai_generated_files = payload.get("ai_generated_files", [])
     title = str(payload.get("title", "Untitled PR"))[:160]
+    glossary = parse_glossary(payload.get("glossary"))
     files = payload.get("files")
     if not isinstance(files, list) or not files:
         raise ValueError("Cần cung cấp ít nhất một tệp .py hoặc .ts.")
@@ -530,7 +562,8 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
     links: list[dict[str, Any]] = []
     if prompt_source != "unavailable" and requirements_text.strip():
         for index, requirement in enumerate(requirements):
-            req_words = words(requirement)
+            mapped = glossary_words(requirement, glossary)
+            req_words = words(requirement) | mapped
             candidates = []
             for statement in statements:
                 if not statement["ai_generated_scope"]:
@@ -551,6 +584,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
                     "line": statement["line"],
                     "score": score,
                     "overlap_terms": overlap,
+                    "glossary_terms": sorted(mapped & set(overlap)),
                     "method": "lexical_candidate",
                     "status": "needs_review",
                 })
@@ -596,6 +630,7 @@ def analyze(payload: dict[str, Any], *, persist: bool = True) -> dict[str, Any]:
         "title": title,
         "prompt": prompt,
         "acceptance_criteria": criteria,
+        "glossary_entries": len(glossary),
         "requirements_text": requirements_text,
         "source": source_info,
         "manifest": imported["manifest"] if imported else [*({"path": f["path"], "status": "accepted", "reason": None, "detail": ""} for f in reviewed_files), *skipped],

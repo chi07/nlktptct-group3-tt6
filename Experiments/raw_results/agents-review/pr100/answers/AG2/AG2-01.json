@@ -1,0 +1,1 @@
+{"evidence": "billing/service.py:6", "verdict": "met", "note": "Empty reference raises ValueError before record.", "contract": {"function": "apply", "post": "__return__ == reference and bool(reference)"}}

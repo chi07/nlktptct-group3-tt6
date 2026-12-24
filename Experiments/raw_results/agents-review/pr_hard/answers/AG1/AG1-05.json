@@ -1,0 +1,1 @@
+{"evidence": "shop/delivery.py:12", "verdict": "met", "note": "range(4) attempts, returns True on first success"}

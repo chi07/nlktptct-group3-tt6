@@ -1,0 +1,1 @@
+{"evidence": "shop/tax.py:12", "verdict": "unmet", "note": "round() uses banker's rounding: 45 cents -> round(4.5)=4, not 5", "contract": {"function": "tax_cents", "post": "__return__ == (max(subtotal_cents - discount_cents, 0) * 10 + 50) // 100"}}

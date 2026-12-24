@@ -1,0 +1,1 @@
+{"evidence": "shop/customers.py:8", "verdict": "met", "note": "decrement only when before birthday; birthday counts"}

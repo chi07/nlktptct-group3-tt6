@@ -1,0 +1,1 @@
+{"evidence": "shop/pricing.py:13", "verdict": "unmet", "note": "> 50000 excludes exactly 500.00; gets 5% instead of 10%"}

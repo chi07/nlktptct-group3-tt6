@@ -1,5 +1,7 @@
 # Thực nghiệm và tái lập
 
+- [Panel agent trên PR100 và PR-hard](raw_results/agents-review/README.md)
+
 - [Quy trình chạy lại và đối chiếu bảng](../REPRODUCE.md)
 - [PR100, manifest, dữ liệu, oracle và baseline](pr100/README.md)
 - [S03x, phản hồi lưu và cấu hình](s03x/README.md)

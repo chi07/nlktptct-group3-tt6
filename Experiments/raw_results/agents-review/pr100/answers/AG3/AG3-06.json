@@ -1,0 +1,1 @@
+{"evidence": "loyalty/service.py:3", "verdict": "met", "note": "quantity >= 20 is correct at boundary 20 and 19."}

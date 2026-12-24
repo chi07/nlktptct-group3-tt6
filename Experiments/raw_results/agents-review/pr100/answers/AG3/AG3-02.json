@@ -1,0 +1,1 @@
+{"evidence": "returns/service.py:3", "verdict": "unmet", "note": "Uses min instead of max; returns lowest value, e.g. [1,5] -> 1."}

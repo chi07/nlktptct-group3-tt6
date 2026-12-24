@@ -1,0 +1,1 @@
+{"evidence": "shop/orders.py:11", "verdict": "unmet", "note": "precedence: is_admin or (...) lets admin cancel an already cancelled order"}

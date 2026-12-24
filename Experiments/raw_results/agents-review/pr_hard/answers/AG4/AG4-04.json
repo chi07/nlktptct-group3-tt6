@@ -1,0 +1,1 @@
+{"evidence": "shop/listing.py:13", "verdict": "unmet", "note": "start=number*size skips page 1; should be (number-1)*size", "contract": {"function": "page", "post": "__return__ == items[(number-1)*size:number*size]"}}

@@ -1,0 +1,1 @@
+{"evidence": "shop/delivery.py:12", "verdict": "met", "note": "range(4) tries, returns True on first success", "contract": {"function": "send_with_retry", "post": "isinstance(__return__, bool)"}}

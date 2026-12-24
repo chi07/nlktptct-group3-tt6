@@ -1,0 +1,1 @@
+{"evidence": "shop/customers.py:8", "verdict": "met", "note": "tuple comparison; birthday day counts as completed"}
