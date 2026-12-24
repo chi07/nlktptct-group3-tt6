@@ -4,7 +4,7 @@ Bảng theo phân công ở Phụ lục báo cáo và kế hoạch nhóm. Cột 
 
 | Thành viên | MSHV | Phần việc và hiện vật |
 |---|---|---|
-| Phạm Văn Chí | 20252776M | Trưởng nhóm, điều phối nghiên cứu và tích hợp. [Báo cáo](Report/LaTeX/report.tex), [giao thức](docs/preregistration_2026-12-14.md), [đối chiếu xác nhận](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md). |
+| Phạm Văn Chí | 20252776M | Trưởng nhóm (`chi07`), trực tiếp phát triển và rà soát tính năng CodeTrust. Tích hợp từ điển thuật ngữ vào máy chủ và giao diện, bổ sung kiểm thử (`eb2585c`). Rà soát hướng dẫn xử lý lỗi TypeScript và lệnh tái lập PR100 (`e1c39c2`). [Báo cáo](Report/LaTeX/report.tex), [giao thức](docs/preregistration_2026-12-14.md), [đối chiếu xác nhận](Industrial_Evaluation/AS-IS/confirmation_2026-12-15.md). |
 | Trần Duy Mẫn | 20252638M | [Phân rã và truy vết](Code/vlp.py), [cấu hình và kết quả S03x](Experiments/s03x/README.md). |
 | Nguyễn Minh Phương | 20252637M | [Corpus S03x](Code/benchmark/cases_s03x.py), [oracle](Code/benchmark/oracle_s03x.py), [chấm và phân tích](Experiments/s03x/analyze.py). |
 | Nguyễn Nhật Minh | 20252093M | [KB và kiểm tra API](Code/apikb.py), [đánh giá S06](Experiments/s06_results.md). |
