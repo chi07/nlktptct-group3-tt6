@@ -1,1 +1,0 @@
-{"evidence": "inventory/service.py:3", "verdict": "met", "note": "Returns quantity >= 2 as required."}

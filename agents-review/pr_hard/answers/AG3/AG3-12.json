@@ -1,1 +1,0 @@
-{"evidence": "shop/inventory.py:14", "verdict": "unmet", "note": "mutates stock per line before later line fails; stock not unchanged on ValueError", "contract": {"function": "reserve", "post": "__return__ is None"}}

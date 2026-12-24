@@ -1,1 +1,0 @@
-{"evidence": "shop/carts.py:7", "verdict": "met", "note": "new dict/list literal each call", "contract": {"function": "new_cart", "post": "__return__ == {'items': [], 'coupon': None}"}}

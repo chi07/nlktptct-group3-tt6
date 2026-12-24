@@ -1,1 +1,0 @@
-{"evidence": "shop/orders.py:11", "verdict": "unmet", "note": "precedence: admin can cancel an already cancelled order", "contract": {"function": "can_cancel", "post": "__return__ == ((is_admin or user_id == owner_id) and status != 'cancelled')"}}

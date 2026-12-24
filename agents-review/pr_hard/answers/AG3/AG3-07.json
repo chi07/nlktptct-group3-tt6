@@ -1,1 +1,0 @@
-{"evidence": "shop/splits.py:14", "verdict": "met", "note": "divmod; extra cents on earliest parts, sum exact", "contract": {"function": "split", "post": "len(__return__) == parts and sum(__return__) == amount_cents and max(__return__) - min(__return__) <= 1 and __return__ == sorted(__return__, reverse=True)"}}

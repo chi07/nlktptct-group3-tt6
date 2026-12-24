@@ -1,1 +1,0 @@
-{"evidence": "support/service.py:5", "verdict": "unmet", "note": "record is called before the empty check, so empty reference is logged before ValueError.", "contract": {"function": "apply", "post": "bool(reference) and __return__ == reference and log[-1] == reference"}}

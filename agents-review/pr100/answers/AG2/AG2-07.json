@@ -1,1 +1,0 @@
-{"evidence": "shipping/service.py:3", "verdict": "unmet", "note": "Ignores 100/400 Gregorian rules."}

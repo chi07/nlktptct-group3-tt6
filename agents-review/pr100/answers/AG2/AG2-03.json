@@ -1,1 +1,0 @@
-{"evidence": "procurement/service.py:5", "verdict": "met", "note": "Strips before recording and returns stripped value.", "contract": {"function": "apply", "post": "__return__ == reference.strip()"}}

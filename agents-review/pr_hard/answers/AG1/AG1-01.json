@@ -1,1 +1,0 @@
-{"evidence": "shop/splits.py:14", "verdict": "met", "note": "divmod; extra cents on earliest indices, sum exact, diff<=1"}

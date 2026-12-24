@@ -1,1 +1,0 @@
-{"evidence": "shipping/service.py:3", "verdict": "unmet", "note": "Only checks year % 4; misses Gregorian century rule (divisible by 100 but not 400).", "contract": {"function": "apply", "post": "__return__ == ((year % 4 == 0 and year % 100 != 0) or year % 400 == 0)"}}

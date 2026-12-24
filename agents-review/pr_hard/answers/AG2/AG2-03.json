@@ -1,1 +1,0 @@
-{"evidence": "shop/customers.py:8", "verdict": "met", "note": "decrements only if before birthday; birthday counts", "contract": {"function": "age_on", "post": "__return__ == on_year - birth_year - (1 if (on_month, on_day) < (birth_month, birth_day) else 0)"}}

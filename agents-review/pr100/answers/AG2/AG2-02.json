@@ -1,1 +1,0 @@
-{"evidence": "returns/service.py:3", "verdict": "unmet", "note": "Uses min instead of max.", "contract": {"function": "apply", "post": "__return__ == max(values)"}}

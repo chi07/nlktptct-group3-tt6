@@ -1,1 +1,0 @@
-{"evidence": "bookings/service.py:3", "verdict": "unmet", "note": "Uses >= 5; quantity 4 wrongly rejected.", "contract": {"function": "apply", "post": "__return__ == (quantity >= 4)"}}

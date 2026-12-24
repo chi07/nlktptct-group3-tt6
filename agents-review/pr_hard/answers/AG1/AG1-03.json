@@ -1,1 +1,0 @@
-{"evidence": "shop/refunds.py:19", "verdict": "met", "note": "days<=30 inclusive, not final_sale, negative rejected"}

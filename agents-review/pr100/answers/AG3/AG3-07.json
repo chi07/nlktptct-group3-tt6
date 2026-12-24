@@ -1,1 +1,0 @@
-{"evidence": "shipping/service.py:3", "verdict": "unmet", "note": "Ignores century rule: 1900 returns True but is not a leap year.", "contract": {"function": "apply", "post": "__return__ == ((year % 4 == 0 and year % 100 != 0) or year % 400 == 0)"}}

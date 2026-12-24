@@ -1,1 +1,0 @@
-{"evidence": "shop/listing.py:13", "verdict": "unmet", "note": "start should be (number-1)*size; page 1 skips first page"}
