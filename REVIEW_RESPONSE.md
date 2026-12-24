@@ -74,3 +74,15 @@ Hai mốc QA chỉ mô tả hiện trạng. Phạm vi bảo mật giới hạn h
 | §4 · Đồng bộ câu trả lời và kiểm thử | Báo cáo, bài báo và slide tách ba RQ, số kỹ thuật, phản hồi doanh nghiệp, panel agent và RV. Sáu phép thử Hình 3 và 187 kiểm thử ở cấu hình nghiệm thu. Tài liệu không còn dẫn DOI thầy nêu cần loại. | Đã sửa bộ nguồn và dựng lại PDF. |
 | §5 · Truy vết tiếng Việt và giá trị ở B03 | Stress test 20 cặp Việt/Anh cho 1/20 và 20/20 đúng hạng 1. Đối chứng mới trên 100 PR cho baseline diff 130/120/30 và CodeTrust 80/140/80 khi khớp dòng. | [Đối chứng PR100](Experiments/pr100/README.md). Giữ tìm kiếm diff trong quy trình và dùng AST để đọc ngữ cảnh, chuẩn bị hợp đồng. |
 | §5–6 · Rà độc lập, thử người và lặp mô hình | Phiếu sàng lọc, giao thức và công cụ chấm sẵn. Có bằng chứng cài lại trên bản sao nguồn cùng máy. | Cần người rà độc lập, reviewer tham gia và quyền/hạn mức cho lượt live. |
+
+## Đối chiếu lại theo phiếu đánh giá lần 2
+
+| Tiêu chí | Lần 2 | Ước lượng hiện tại | Căn cứ |
+|---|---:|---:|---|
+| 1. Tài liệu và ứng dụng | 8,0 | 8,5 | Mở rộng tìm kiếm, hồ sơ truy vấn và sàng lọc. Phiếu sàng lọc độc lập bằng người còn hạn chế. |
+| 2. RQ và hiện trạng | 6,0 | 8,0 | Hai phiếu xác nhận và đối chiếu 15/12, 23/12, đã chọn C1/C2/C8. Nguồn mốc QA và C7 còn giới hạn. |
+| 3. Trình bày theo RQ, thử công cụ | 8,5 | 9,0 | Báo cáo theo RQ, kết quả benchmark và buổi dùng thử có biên bản. |
+| 4. Đóng góp và phương pháp đo | 8,0 | 8,5 | Đối chứng, oracle khóa, công bố kết quả âm tính. RQ3 người thiếu dữ liệu trước–sau. |
+| 5. Triển khai, hiệu quả, hoàn thiện và bài báo | 5,5 | 8,0 | Dùng thử có hỗ trợ ngày 23/12 và kết quả PR-hard ngày 24/12. Bộ PR-hard là ca tổng hợp và chưa có bằng chứng hiệu quả trên PR thường kỳ. |
+
+Trung bình tham khảo 8,4/10 nếu dùng trọng số đều như bảng lần 2. Đây là tự đánh giá của nhóm. Đối chiếu theo hồ sơ đã nhận, không phụ thuộc phản hồi bổ sung từ BKplusSoft.

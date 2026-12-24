@@ -1,7 +1,7 @@
 """Gom bộ gửi người review: một tệp HTML offline cho mỗi người và phiếu κ trống.
 
-Run: .venv/bin/python human-review/build.py RV1 RV2 [RV3 RV4]
-Tạo human-review/coordinator/ (GIỮ LẠI, có oracle) và human-review/send/<bí danh>/ (gửi đi).
+Run: .venv/bin/python Industrial_Evaluation/Pilot/human-review/build.py RV1 RV2 [RV3 RV4]
+Tạo Industrial_Evaluation/Pilot/human-review/coordinator/ (GIỮ LẠI, có oracle) và Industrial_Evaluation/Pilot/human-review/send/<bí danh>/ (gửi đi).
 Mặc định dùng tập khó Experiments/pr_hard; đặt PILOT_CORPUS để đổi tập.
 """
 import io
@@ -15,7 +15,7 @@ import tempfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__import__("os").environ.get("HUMAN_REVIEW_OUT", Path(__file__).resolve().parent))
 os.environ.setdefault("PILOT_CORPUS", str(ROOT / "Experiments/pr_hard"))
 sys.path[:0] = [str(ROOT / "Experiments/pilot_pr100"), str(ROOT / "Experiments"), str(ROOT / "Code")]
@@ -40,7 +40,7 @@ Phần thứ hai (nếu được nhờ): điền cột `reviewer`, `decision`, `
 
 def main(aliases):
     if (HERE / "coordinator").exists():
-        raise SystemExit("human-review/coordinator đã tồn tại; bộ đã được khóa. Xóa thủ công nếu thật sự muốn dựng lại.")
+        raise SystemExit("Industrial_Evaluation/Pilot/human-review/coordinator đã tồn tại; bộ đã được khóa. Xóa thủ công nếu thật sự muốn dựng lại.")
     kit = HERE / "coordinator" / "kit"
     pilot.build(kit, aliases)
     kit_id = secrets.token_hex(8)
@@ -74,7 +74,7 @@ def main(aliases):
             for name in ("titles.csv", "trace.csv"):
                 shutil.copy(labels / name, out / name)
     (HERE / "coordinator" / "kit_id.txt").write_text(kit_id + "\n")
-    print(f"Đã tạo human-review/send/ cho {', '.join(aliases)}. Commit human-review/coordinator/kit/coordinator/LOCK.json trước khi gửi.")
+    print(f"Đã tạo gói cho {', '.join(aliases)} tại {HERE / 'send'}. Khóa {kit / 'coordinator/LOCK.json'} trước khi gửi.")
 
 
 if __name__ == "__main__":

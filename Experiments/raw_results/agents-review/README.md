@@ -1,6 +1,6 @@
 # Panel 4 agent rà soát trước (agents-review)
 
-**Đây là kết quả của agent AI, không phải reviewer người.** Không dùng để điền sẵn phiếu cho người, vì làm vậy làm mất tính độc lập của κ và của lượt A. Người tham gia dùng gói trống tại [`Experiments/pilot_pr100/`](../Experiments/pilot_pr100/README.md).
+**Đây là kết quả của agent AI, không phải reviewer người.** Không dùng để điền sẵn phiếu cho người, vì làm vậy làm mất tính độc lập của κ và của lượt A. Người tham gia dùng gói trống tại [`Experiments/pilot_pr100/`](../../pilot_pr100/README.md).
 
 ## Thiết kế
 
@@ -39,10 +39,12 @@ Kết luận: agent vẫn ở mức trần dù tập khó hơn, nên panel agent
 - **Hợp đồng mù:** bắt đủ lỗi khi tiêu chí là hàm thuần trên số nguyên, nhưng báo nhầm khi tham số không có kiểu và hợp đồng thiếu tiền điều kiện. Người viết hợp đồng cần thêm điều kiện đầu vào hoặc mã cần chú thích kiểu.
 - Oracle là nhãn tác giả PR100. Kết quả mô tả tập này và không thay cho phép đo với người.
 
+Các gói đã phát trong `packets/` giữ đường dẫn ghi kết quả ở thời điểm chạy. Các tệp trả lời tương ứng nằm trong `<tập>/answers/` ngay tại đây.
+
 ## Tái lập
 
 ```sh
-.venv/bin/python agents-review/score.py                                                  # PR100
-PILOT_CORPUS=Experiments/pr_hard PILOT_RUN=pr_hard .venv/bin/python agents-review/score.py   # PR-hard
+.venv/bin/python Experiments/raw_results/agents-review/score.py                                                  # PR100
+PILOT_CORPUS=Experiments/pr_hard PILOT_RUN=pr_hard .venv/bin/python Experiments/raw_results/agents-review/score.py   # PR-hard
 python3 Experiments/pr_hard/build_corpus.py   # dựng lại tập khó và tự kiểm nhãn
 ```

@@ -1,8 +1,8 @@
 """Build blind review packets for the 4-agent panel from the PR100 pilot kit.
 
 Packets hold only the criterion, changed files, diff and (mode B) local CodeTrust output.
-The oracle stays in agents-review/kit/coordinator and is never copied into a packet.
-Run: PILOT_CORPUS=Experiments/pr_hard PILOT_RUN=pr_hard .venv/bin/python agents-review/prepare.py
+The oracle stays in Experiments/raw_results/agents-review/<run>/kit/coordinator and is never copied into a packet.
+Run: PILOT_CORPUS=Experiments/pr_hard PILOT_RUN=pr_hard .venv/bin/python Experiments/raw_results/agents-review/prepare.py
 """
 import csv
 import io
@@ -14,7 +14,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-ROOT = BASE.parent
+ROOT = BASE.parents[2]
 sys.path[:0] = [str(ROOT / "Experiments/pilot_pr100"), str(ROOT / "Experiments"), str(ROOT / "Code")]
 import os  # noqa: E402
 import pilot  # noqa: E402
@@ -37,7 +37,7 @@ ANSWER = """Ghi câu trả lời vào `{answer}` đúng một đối tượng JS
 def main():
     kit = HERE / "kit"
     if kit.exists():
-        raise SystemExit("agents-review/kit đã tồn tại; xóa thủ công nếu muốn dựng lại.")
+        raise SystemExit(f"{kit.relative_to(ROOT)} đã tồn tại; xóa thủ công nếu muốn dựng lại.")
     pilot.build(kit, AGENTS)
     schedule = pilot.read_csv(kit / "coordinator/schedule.csv")
     criteria = {r["pr_id"]: r for r in pilot.read_csv(kit / "coordinator/criteria.csv")}
@@ -57,13 +57,13 @@ def main():
                      if row["mode"] == "B" else "")
             folder = HERE / "packets" / row["reviewer_id"]
             folder.mkdir(parents=True, exist_ok=True)
-            answer = f"agents-review/{RUN}/answers/{row['reviewer_id']}/{row['session_id']}.json"
+            answer = f"{HERE.relative_to(ROOT)}/answers/{row['reviewer_id']}/{row['session_id']}.json"
             (folder / f"{row['session_id']}.md").write_text(
                 f"# Phiên {row['session_id']} · chế độ {row['mode']}\n\nVai trò: {PERSONAS[row['reviewer_id']]}\n\n"
                 f"## Tiêu chí\n{criteria[row['pr_id']]['criterion']}\n\n## Tệp thay đổi (số dòng ở đầu)\n{files}\n\n"
                 f"## Diff\n```diff\n{git('diff', row['base_sha'], row['head_sha'])}```\n{tool}\n"
                 + ANSWER.format(answer=answer, extra=extra), encoding="utf-8")
-    print(f"Đã tạo {len(schedule)} gói trong agents-review/packets/")
+    print(f"Đã tạo {len(schedule)} gói trong {HERE.relative_to(ROOT)}/packets/")
 
 
 if __name__ == "__main__":

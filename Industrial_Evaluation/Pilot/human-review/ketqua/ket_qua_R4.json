@@ -1,0 +1,1047 @@
+{
+ "kit": {
+  "kit_id": "7e5920513dae7c1b",
+  "alias": "R4",
+  "corpus": "pr_hard"
+ },
+ "events": [
+  {
+   "i": 0,
+   "event": "page_load",
+   "at": "2026-12-24T08:07:59.317Z",
+   "t": 76.90000000596046,
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+   "open_session": null,
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "3a3ab17a0b6c12703d2d092a11161be6d7a4760b07ecac00fa862e63a8c547a9"
+  },
+  {
+   "i": 1,
+   "event": "start",
+   "at": "2026-12-24T08:08:01.563Z",
+   "t": 2322.6000000089407,
+   "session_id": "R4-01",
+   "prev": "3a3ab17a0b6c12703d2d092a11161be6d7a4760b07ecac00fa862e63a8c547a9",
+   "hash": "7ee6bc073537426ab0e92685408535e314648fc7affa4c13dc1b9d3894fc82f4"
+  },
+  {
+   "i": 2,
+   "event": "blur",
+   "at": "2026-12-24T08:08:05.720Z",
+   "t": 6479.5,
+   "session_id": "R4-01",
+   "prev": "7ee6bc073537426ab0e92685408535e314648fc7affa4c13dc1b9d3894fc82f4",
+   "hash": "70f1637e00869fcf975e3897d81abff608510be7beaf6a7e1bcf287c9e5d4281"
+  },
+  {
+   "i": 3,
+   "event": "focus",
+   "at": "2026-12-24T08:08:10.369Z",
+   "t": 11128.20000000298,
+   "session_id": "R4-01",
+   "prev": "70f1637e00869fcf975e3897d81abff608510be7beaf6a7e1bcf287c9e5d4281",
+   "hash": "1b877797bdabf1e7b38890e46d450825a0111dfcbd0fd53b1a3e3f25b235f9de"
+  },
+  {
+   "i": 4,
+   "event": "blur",
+   "at": "2026-12-24T08:08:15.350Z",
+   "t": 16109.20000000298,
+   "session_id": "R4-01",
+   "prev": "1b877797bdabf1e7b38890e46d450825a0111dfcbd0fd53b1a3e3f25b235f9de",
+   "hash": "14f4307231c11403950406181680b7bd2fd7c37bda7697188a5ae3d8d33aa1d2"
+  },
+  {
+   "i": 5,
+   "event": "hidden",
+   "at": "2026-12-24T08:08:18.114Z",
+   "t": 18873.40000000596,
+   "session_id": "R4-01",
+   "prev": "14f4307231c11403950406181680b7bd2fd7c37bda7697188a5ae3d8d33aa1d2",
+   "hash": "6e7285caab45692f409dfb6bc330a8fa7eeecd9367d3929850a81a23cdf53a1a"
+  },
+  {
+   "i": 6,
+   "event": "visible",
+   "at": "2026-12-24T08:08:29.972Z",
+   "t": 30731.70000000298,
+   "session_id": "R4-01",
+   "prev": "6e7285caab45692f409dfb6bc330a8fa7eeecd9367d3929850a81a23cdf53a1a",
+   "hash": "7b3e8a28e0e254f8b717e70b37da5cfbc998b2b8ae317945d78eb7a520aab9cb"
+  },
+  {
+   "i": 7,
+   "event": "focus",
+   "at": "2026-12-24T08:08:29.972Z",
+   "t": 30731.90000000596,
+   "session_id": "R4-01",
+   "prev": "7b3e8a28e0e254f8b717e70b37da5cfbc998b2b8ae317945d78eb7a520aab9cb",
+   "hash": "c7bd8a7b3fc67149264144293fc49bd5243cd5f9c19cbc34b73f44b70a97306f"
+  },
+  {
+   "i": 8,
+   "event": "blur",
+   "at": "2026-12-24T08:08:32.156Z",
+   "t": 32915.60000000894,
+   "session_id": "R4-01",
+   "prev": "c7bd8a7b3fc67149264144293fc49bd5243cd5f9c19cbc34b73f44b70a97306f",
+   "hash": "5b0c0df7ce274689901d783e0fa4c391d20c4d13cf8bd5946ada369ef2ccb17e"
+  },
+  {
+   "i": 9,
+   "event": "hidden",
+   "at": "2026-12-24T08:08:34.586Z",
+   "t": 35345.20000000298,
+   "session_id": "R4-01",
+   "prev": "5b0c0df7ce274689901d783e0fa4c391d20c4d13cf8bd5946ada369ef2ccb17e",
+   "hash": "97111e48d071c8913a2a91de4293eaeb77d1733831a87d7e6b9973ba0e703387"
+  },
+  {
+   "i": 10,
+   "event": "visible",
+   "at": "2026-12-24T08:09:25.089Z",
+   "t": 85848.70000000298,
+   "session_id": "R4-01",
+   "prev": "97111e48d071c8913a2a91de4293eaeb77d1733831a87d7e6b9973ba0e703387",
+   "hash": "e464330e7c2c8bc5d52b04a8593c71054ae71ad0b5783298e6535215780eec8d"
+  },
+  {
+   "i": 11,
+   "event": "focus",
+   "at": "2026-12-24T08:09:25.089Z",
+   "t": 85849,
+   "session_id": "R4-01",
+   "prev": "e464330e7c2c8bc5d52b04a8593c71054ae71ad0b5783298e6535215780eec8d",
+   "hash": "4c729772f9971c76a1a8e7770ad9148d0d252b4f7fc1f6238fdade91b93984cc"
+  },
+  {
+   "i": 12,
+   "event": "locate",
+   "at": "2026-12-24T08:09:27.089Z",
+   "t": 87848.80000001192,
+   "session_id": "R4-01",
+   "value": "shop/splits.py:14",
+   "prev": "4c729772f9971c76a1a8e7770ad9148d0d252b4f7fc1f6238fdade91b93984cc",
+   "hash": "77765a99386f6667daa99c693cf901d4bd26613652cf25bb1bf265291adef4f5"
+  },
+  {
+   "i": 13,
+   "event": "verdict",
+   "at": "2026-12-24T08:09:35.740Z",
+   "t": 96499.20000000298,
+   "session_id": "R4-01",
+   "value": "met",
+   "prev": "77765a99386f6667daa99c693cf901d4bd26613652cf25bb1bf265291adef4f5",
+   "hash": "31df9be6ae094fb3d7060678b14dfaa9d08b589be28f69910e5bb3ba337a95db"
+  },
+  {
+   "i": 14,
+   "event": "end",
+   "at": "2026-12-24T08:09:35.740Z",
+   "t": 96499.70000000298,
+   "session_id": "R4-01",
+   "prev": "31df9be6ae094fb3d7060678b14dfaa9d08b589be28f69910e5bb3ba337a95db",
+   "hash": "512b65cfc697edc1bb5bc983af0e6b65d246eed31b11ef83e7a03f39a38f16fe"
+  },
+  {
+   "i": 15,
+   "event": "start",
+   "at": "2026-12-24T08:09:37.423Z",
+   "t": 98182.20000000298,
+   "session_id": "R4-02",
+   "prev": "512b65cfc697edc1bb5bc983af0e6b65d246eed31b11ef83e7a03f39a38f16fe",
+   "hash": "9eccbbde519f5ae7aafbda089585776ce7301a093d30f95c19253afa3faf18f1"
+  },
+  {
+   "i": 16,
+   "event": "blur",
+   "at": "2026-12-24T08:09:41.005Z",
+   "t": 101764.20000000298,
+   "session_id": "R4-02",
+   "prev": "9eccbbde519f5ae7aafbda089585776ce7301a093d30f95c19253afa3faf18f1",
+   "hash": "f2b20215b5059a0d7532c92de1bc1f148456bafcae9a93566b4eb4a4389afc89"
+  },
+  {
+   "i": 17,
+   "event": "hidden",
+   "at": "2026-12-24T08:09:42.509Z",
+   "t": 103268.60000000894,
+   "session_id": "R4-02",
+   "prev": "f2b20215b5059a0d7532c92de1bc1f148456bafcae9a93566b4eb4a4389afc89",
+   "hash": "dc78e2cee7ffc4a6ada8f0cf180c805e3dca0cb57179a092e95b7f9158d0c193"
+  },
+  {
+   "i": 18,
+   "event": "visible",
+   "at": "2026-12-24T08:09:58.581Z",
+   "t": 119340.30000001192,
+   "session_id": "R4-02",
+   "prev": "dc78e2cee7ffc4a6ada8f0cf180c805e3dca0cb57179a092e95b7f9158d0c193",
+   "hash": "99a29a5a6fdd7bc1b7fe8db77cb46f89f95b9ce4c65495753740d73bc6eb1400"
+  },
+  {
+   "i": 19,
+   "event": "focus",
+   "at": "2026-12-24T08:09:58.582Z",
+   "t": 119341.10000000894,
+   "session_id": "R4-02",
+   "prev": "99a29a5a6fdd7bc1b7fe8db77cb46f89f95b9ce4c65495753740d73bc6eb1400",
+   "hash": "9985b3c79da98a95a93767d2dde10448f192f79d92402df6bbd6727bfaa41ccb"
+  },
+  {
+   "i": 20,
+   "event": "locate",
+   "at": "2026-12-24T08:10:01.481Z",
+   "t": 122240.5,
+   "session_id": "R4-02",
+   "value": "shop/tickets.py:5",
+   "prev": "9985b3c79da98a95a93767d2dde10448f192f79d92402df6bbd6727bfaa41ccb",
+   "hash": "2e913767fe1a8318bb7b9f47b36606c3e05e41d6146064e9bd3e7a6d1935dca7"
+  },
+  {
+   "i": 21,
+   "event": "verdict",
+   "at": "2026-12-24T08:10:02.160Z",
+   "t": 122919.20000000298,
+   "session_id": "R4-02",
+   "value": "met",
+   "prev": "2e913767fe1a8318bb7b9f47b36606c3e05e41d6146064e9bd3e7a6d1935dca7",
+   "hash": "4fad77d0341a9f4305fe0103be2c179a10f7b646bba7bf9a53ab868862f5f353"
+  },
+  {
+   "i": 22,
+   "event": "end",
+   "at": "2026-12-24T08:10:02.160Z",
+   "t": 122919.60000000894,
+   "session_id": "R4-02",
+   "prev": "4fad77d0341a9f4305fe0103be2c179a10f7b646bba7bf9a53ab868862f5f353",
+   "hash": "556f72d76f2b85bb0f9b8b758e8c25ebf8b68b5b9ca23596173df110d65e5ee8"
+  },
+  {
+   "i": 23,
+   "event": "start",
+   "at": "2026-12-24T08:10:04.431Z",
+   "t": 125190.30000001192,
+   "session_id": "R4-03",
+   "prev": "556f72d76f2b85bb0f9b8b758e8c25ebf8b68b5b9ca23596173df110d65e5ee8",
+   "hash": "726a4b726f192c0bcb9d4830d57e2ff834a69610d2e7bd4d1decd873fb3138e4"
+  },
+  {
+   "i": 24,
+   "event": "blur",
+   "at": "2026-12-24T08:10:07.313Z",
+   "t": 128072.90000000596,
+   "session_id": "R4-03",
+   "prev": "726a4b726f192c0bcb9d4830d57e2ff834a69610d2e7bd4d1decd873fb3138e4",
+   "hash": "953a3d18c54ed9062c1941114d4f0671c53254f2a5854e564b94c112df1970d9"
+  },
+  {
+   "i": 25,
+   "event": "hidden",
+   "at": "2026-12-24T08:10:08.832Z",
+   "t": 129591.20000000298,
+   "session_id": "R4-03",
+   "prev": "953a3d18c54ed9062c1941114d4f0671c53254f2a5854e564b94c112df1970d9",
+   "hash": "2feae87484b7b3aa9e05f8b173ffef1fa07713f902ca01c70a01424105935da6"
+  },
+  {
+   "i": 26,
+   "event": "visible",
+   "at": "2026-12-24T08:10:46.425Z",
+   "t": 167184.10000000894,
+   "session_id": "R4-03",
+   "prev": "2feae87484b7b3aa9e05f8b173ffef1fa07713f902ca01c70a01424105935da6",
+   "hash": "afbfad5539691ac00c30505f826b98f10d7c48e7b8673018eb81bd2ffefe1197"
+  },
+  {
+   "i": 27,
+   "event": "focus",
+   "at": "2026-12-24T08:10:46.425Z",
+   "t": 167184.5,
+   "session_id": "R4-03",
+   "prev": "afbfad5539691ac00c30505f826b98f10d7c48e7b8673018eb81bd2ffefe1197",
+   "hash": "13eab715ea1d41c3963824ce018f19bb16f0bfef3d3e8b3bbb2e26d096bffffe"
+  },
+  {
+   "i": 28,
+   "event": "locate",
+   "at": "2026-12-24T08:10:49.731Z",
+   "t": 170490.30000001192,
+   "session_id": "R4-03",
+   "value": "shop/refunds.py:19",
+   "prev": "13eab715ea1d41c3963824ce018f19bb16f0bfef3d3e8b3bbb2e26d096bffffe",
+   "hash": "9cf3788e4077d3e4d0a598619ea29e23cc4aa50a81744d1942eb76e17d4b8e9f"
+  },
+  {
+   "i": 29,
+   "event": "verdict",
+   "at": "2026-12-24T08:10:51.001Z",
+   "t": 171761,
+   "session_id": "R4-03",
+   "value": "met",
+   "prev": "9cf3788e4077d3e4d0a598619ea29e23cc4aa50a81744d1942eb76e17d4b8e9f",
+   "hash": "311b70283625dbf757291cb751f57d345b0df80eba1cb06d39afcc818acdf32f"
+  },
+  {
+   "i": 30,
+   "event": "end",
+   "at": "2026-12-24T08:10:51.002Z",
+   "t": 171761.60000000894,
+   "session_id": "R4-03",
+   "prev": "311b70283625dbf757291cb751f57d345b0df80eba1cb06d39afcc818acdf32f",
+   "hash": "d3a4c1e5ce98bbd1fac614c55e30f207fec598f5bb65f7d75503e4279eb76acb"
+  },
+  {
+   "i": 31,
+   "event": "start",
+   "at": "2026-12-24T08:10:52.443Z",
+   "t": 173202.30000001192,
+   "session_id": "R4-04",
+   "prev": "d3a4c1e5ce98bbd1fac614c55e30f207fec598f5bb65f7d75503e4279eb76acb",
+   "hash": "22ac0c5de78cb762c374c7e9d9f03af0a72e9fec569ef2dc58d7549c3977c66a"
+  },
+  {
+   "i": 32,
+   "event": "blur",
+   "at": "2026-12-24T08:11:02.171Z",
+   "t": 182930.40000000596,
+   "session_id": "R4-04",
+   "prev": "22ac0c5de78cb762c374c7e9d9f03af0a72e9fec569ef2dc58d7549c3977c66a",
+   "hash": "b85c0e0306d0d0ec599be8ec8b4306597967c2a9c79b074a1d9e22a1612b7755"
+  },
+  {
+   "i": 33,
+   "event": "hidden",
+   "at": "2026-12-24T08:11:04.540Z",
+   "t": 185299.90000000596,
+   "session_id": "R4-04",
+   "prev": "b85c0e0306d0d0ec599be8ec8b4306597967c2a9c79b074a1d9e22a1612b7755",
+   "hash": "c597ae8f37bc3634ff7cf6aa67731526878f2126d5ee4c1d0f6ab36c327e25cc"
+  },
+  {
+   "i": 34,
+   "event": "visible",
+   "at": "2026-12-24T08:11:21.813Z",
+   "t": 202572.70000000298,
+   "session_id": "R4-04",
+   "prev": "c597ae8f37bc3634ff7cf6aa67731526878f2126d5ee4c1d0f6ab36c327e25cc",
+   "hash": "c7776af4ba0b27ba1343a9b41e8731d2cf0cc9ccd678ac56791214289dfb5bda"
+  },
+  {
+   "i": 35,
+   "event": "focus",
+   "at": "2026-12-24T08:11:21.814Z",
+   "t": 202574,
+   "session_id": "R4-04",
+   "prev": "c7776af4ba0b27ba1343a9b41e8731d2cf0cc9ccd678ac56791214289dfb5bda",
+   "hash": "1caadf669626e1f0c6fd0c0fc40ddcc322e63e46c5a6ebb1d63884f1c4f580cc"
+  },
+  {
+   "i": 36,
+   "event": "locate",
+   "at": "2026-12-24T08:11:23.655Z",
+   "t": 204414.40000000596,
+   "session_id": "R4-04",
+   "value": "shop/listing.py:13",
+   "prev": "1caadf669626e1f0c6fd0c0fc40ddcc322e63e46c5a6ebb1d63884f1c4f580cc",
+   "hash": "2fa2affcfdf964eeae39f9261a169b86d2e565e5adbb6ff7224a1c381f3a8bd4"
+  },
+  {
+   "i": 37,
+   "event": "verdict",
+   "at": "2026-12-24T08:11:24.726Z",
+   "t": 205485.60000000894,
+   "session_id": "R4-04",
+   "value": "unmet",
+   "prev": "2fa2affcfdf964eeae39f9261a169b86d2e565e5adbb6ff7224a1c381f3a8bd4",
+   "hash": "9fea75f319e4379910cb546302115465bbe16f1d3bb122a4d61d00c8574c6060"
+  },
+  {
+   "i": 38,
+   "event": "end",
+   "at": "2026-12-24T08:11:24.727Z",
+   "t": 205486.20000000298,
+   "session_id": "R4-04",
+   "prev": "9fea75f319e4379910cb546302115465bbe16f1d3bb122a4d61d00c8574c6060",
+   "hash": "02d377acebc488ed82f752fd692872f668c14c217a69d61557707fb6ed6f7383"
+  },
+  {
+   "i": 39,
+   "event": "start",
+   "at": "2026-12-24T08:11:26.447Z",
+   "t": 207206.5,
+   "session_id": "R4-05",
+   "prev": "02d377acebc488ed82f752fd692872f668c14c217a69d61557707fb6ed6f7383",
+   "hash": "005a2459e6fe7e81c8529becac6f50f7e4763e47e013ce7ef362c05dd55c37e6"
+  },
+  {
+   "i": 40,
+   "event": "blur",
+   "at": "2026-12-24T08:11:30.473Z",
+   "t": 211232.30000001192,
+   "session_id": "R4-05",
+   "prev": "005a2459e6fe7e81c8529becac6f50f7e4763e47e013ce7ef362c05dd55c37e6",
+   "hash": "2321e083f13426addd4b684e3332d7ae293332f0d273bc4bb20fd03ab4e8b583"
+  },
+  {
+   "i": 41,
+   "event": "hidden",
+   "at": "2026-12-24T08:11:31.983Z",
+   "t": 212742.90000000596,
+   "session_id": "R4-05",
+   "prev": "2321e083f13426addd4b684e3332d7ae293332f0d273bc4bb20fd03ab4e8b583",
+   "hash": "2aacc4c177603bca780b135d83b1d0a30b04f558f238821380591a6ff884ac84"
+  },
+  {
+   "i": 42,
+   "event": "visible",
+   "at": "2026-12-24T08:12:09.544Z",
+   "t": 250303.5,
+   "session_id": "R4-05",
+   "prev": "2aacc4c177603bca780b135d83b1d0a30b04f558f238821380591a6ff884ac84",
+   "hash": "712c3794101b9c07a92fcbbc0f8858f40a6aa13cf46794d9e0cac6b032ab2ebe"
+  },
+  {
+   "i": 43,
+   "event": "focus",
+   "at": "2026-12-24T08:12:09.545Z",
+   "t": 250304.5,
+   "session_id": "R4-05",
+   "prev": "712c3794101b9c07a92fcbbc0f8858f40a6aa13cf46794d9e0cac6b032ab2ebe",
+   "hash": "e448ad052a582e74dcf4a8346cae55f31646d6ee3ac15fcbe478cfe5b8c5e3b4"
+  },
+  {
+   "i": 44,
+   "event": "locate",
+   "at": "2026-12-24T08:12:12.180Z",
+   "t": 252939.40000000596,
+   "session_id": "R4-05",
+   "value": "shop/delivery.py:12",
+   "prev": "e448ad052a582e74dcf4a8346cae55f31646d6ee3ac15fcbe478cfe5b8c5e3b4",
+   "hash": "7dd9691f1ee604d8b53637d66a1fb29b0fd836bbccfc49438a44d932f74d8953"
+  },
+  {
+   "i": 45,
+   "event": "verdict",
+   "at": "2026-12-24T08:12:13.434Z",
+   "t": 254193.70000000298,
+   "session_id": "R4-05",
+   "value": "met",
+   "prev": "7dd9691f1ee604d8b53637d66a1fb29b0fd836bbccfc49438a44d932f74d8953",
+   "hash": "449867c63b55a0429ec0aaefd53ae75f945b46ca2bc0f19037f900afcb3f3a01"
+  },
+  {
+   "i": 46,
+   "event": "end",
+   "at": "2026-12-24T08:12:13.435Z",
+   "t": 254194.5,
+   "session_id": "R4-05",
+   "prev": "449867c63b55a0429ec0aaefd53ae75f945b46ca2bc0f19037f900afcb3f3a01",
+   "hash": "b7a80b453d2db1db36cbd4e2fa7b0cc9886a4e5f4fd09291a4b0cac7fc45fe03"
+  },
+  {
+   "i": 47,
+   "event": "start",
+   "at": "2026-12-24T08:12:14.912Z",
+   "t": 255672,
+   "session_id": "R4-06",
+   "prev": "b7a80b453d2db1db36cbd4e2fa7b0cc9886a4e5f4fd09291a4b0cac7fc45fe03",
+   "hash": "0c5711e1b968346f4f54c5b8ae581aa4608f903be7559a6121552f09610a8099"
+  },
+  {
+   "i": 48,
+   "event": "blur",
+   "at": "2026-12-24T08:12:18.482Z",
+   "t": 259241.60000000894,
+   "session_id": "R4-06",
+   "prev": "0c5711e1b968346f4f54c5b8ae581aa4608f903be7559a6121552f09610a8099",
+   "hash": "b2ad25bcecb1557928f72402734cb7a828f69e1de2d572ade0c5567b8432b294"
+  },
+  {
+   "i": 49,
+   "event": "hidden",
+   "at": "2026-12-24T08:12:20.025Z",
+   "t": 260784.80000001192,
+   "session_id": "R4-06",
+   "prev": "b2ad25bcecb1557928f72402734cb7a828f69e1de2d572ade0c5567b8432b294",
+   "hash": "0dd9e38223d96eac9850fdb02f33919615fe42d64936223761b15f577da703fe"
+  },
+  {
+   "i": 50,
+   "event": "visible",
+   "at": "2026-12-24T08:15:54.329Z",
+   "t": 475088.700000003,
+   "session_id": "R4-06",
+   "prev": "0dd9e38223d96eac9850fdb02f33919615fe42d64936223761b15f577da703fe",
+   "hash": "1521f71da9e00ab82e531efbdfb46acbbb406f65f77f23df37dc240636e8e61d"
+  },
+  {
+   "i": 51,
+   "event": "focus",
+   "at": "2026-12-24T08:15:54.330Z",
+   "t": 475089.5,
+   "session_id": "R4-06",
+   "prev": "1521f71da9e00ab82e531efbdfb46acbbb406f65f77f23df37dc240636e8e61d",
+   "hash": "4bcc648375c1efcb48f5b49e089f1e3a56166a801ce9fd5b02959545b5b36898"
+  },
+  {
+   "i": 52,
+   "event": "locate",
+   "at": "2026-12-24T08:15:57.103Z",
+   "t": 477862.200000003,
+   "session_id": "R4-06",
+   "value": "shop/inventory.py:14",
+   "prev": "4bcc648375c1efcb48f5b49e089f1e3a56166a801ce9fd5b02959545b5b36898",
+   "hash": "169786b096cd391455d3dbb95549ed10b9a853223937562958183d6998be9669"
+  },
+  {
+   "i": 53,
+   "event": "verdict",
+   "at": "2026-12-24T08:15:58.324Z",
+   "t": 479083.200000003,
+   "session_id": "R4-06",
+   "value": "unmet",
+   "prev": "169786b096cd391455d3dbb95549ed10b9a853223937562958183d6998be9669",
+   "hash": "eefa7cc1969b4ee60a43c9d72393a9ac3011df3c9ce19753a75e70fc86b1b973"
+  },
+  {
+   "i": 54,
+   "event": "end",
+   "at": "2026-12-24T08:15:58.324Z",
+   "t": 479083.90000000596,
+   "session_id": "R4-06",
+   "prev": "eefa7cc1969b4ee60a43c9d72393a9ac3011df3c9ce19753a75e70fc86b1b973",
+   "hash": "374303d203a8ba5f62b1ecf75234a76b5ddb3f6f80a8436942d8c464f4594dde"
+  },
+  {
+   "i": 55,
+   "event": "start",
+   "at": "2026-12-24T08:16:00.178Z",
+   "t": 480937.200000003,
+   "session_id": "R4-07",
+   "prev": "374303d203a8ba5f62b1ecf75234a76b5ddb3f6f80a8436942d8c464f4594dde",
+   "hash": "398ac99939ab6034c24d152d4878d36aad7fedcf307987ceb8e20eef1e821522"
+  },
+  {
+   "i": 56,
+   "event": "blur",
+   "at": "2026-12-24T08:16:12.817Z",
+   "t": 493576.700000003,
+   "session_id": "R4-07",
+   "prev": "398ac99939ab6034c24d152d4878d36aad7fedcf307987ceb8e20eef1e821522",
+   "hash": "b9aa4ebf8d2d8bf9bde1b10cf69093c6dacf6b253f41f062e4f51578a0a3397f"
+  },
+  {
+   "i": 57,
+   "event": "hidden",
+   "at": "2026-12-24T08:16:14.252Z",
+   "t": 495011.10000000894,
+   "session_id": "R4-07",
+   "prev": "b9aa4ebf8d2d8bf9bde1b10cf69093c6dacf6b253f41f062e4f51578a0a3397f",
+   "hash": "d4b100e0fc252f2fe1bccb8184e51ed3b8a8d0136815acabf151d7e0318aa754"
+  },
+  {
+   "i": 58,
+   "event": "visible",
+   "at": "2026-12-24T08:16:30.531Z",
+   "t": 511290.700000003,
+   "session_id": "R4-07",
+   "prev": "d4b100e0fc252f2fe1bccb8184e51ed3b8a8d0136815acabf151d7e0318aa754",
+   "hash": "8518a791dcb88f8d4fd11ab4907a6d1709196f5e28916367890dfe16b82fd669"
+  },
+  {
+   "i": 59,
+   "event": "focus",
+   "at": "2026-12-24T08:16:30.532Z",
+   "t": 511291.200000003,
+   "session_id": "R4-07",
+   "prev": "8518a791dcb88f8d4fd11ab4907a6d1709196f5e28916367890dfe16b82fd669",
+   "hash": "7ac2fcf5775c92eb13516fb5410c9744b76f5cb011303169985503e7eea044b6"
+  },
+  {
+   "i": 60,
+   "event": "locate",
+   "at": "2026-12-24T08:16:36.011Z",
+   "t": 516770.3000000119,
+   "session_id": "R4-07",
+   "value": "shop/tax.py:12",
+   "prev": "7ac2fcf5775c92eb13516fb5410c9744b76f5cb011303169985503e7eea044b6",
+   "hash": "288e9deba944ed7abde0376696166c2a6cff60372c1bc31b0d2b8a2fd466e197"
+  },
+  {
+   "i": 61,
+   "event": "verdict",
+   "at": "2026-12-24T08:16:37.427Z",
+   "t": 518186.40000000596,
+   "session_id": "R4-07",
+   "value": "unmet",
+   "prev": "288e9deba944ed7abde0376696166c2a6cff60372c1bc31b0d2b8a2fd466e197",
+   "hash": "d638e94bd0dc6e8cc662c2c1375274e7d52d1db5dcd16af19ed0c711da75b14b"
+  },
+  {
+   "i": 62,
+   "event": "end",
+   "at": "2026-12-24T08:16:37.427Z",
+   "t": 518186.700000003,
+   "session_id": "R4-07",
+   "prev": "d638e94bd0dc6e8cc662c2c1375274e7d52d1db5dcd16af19ed0c711da75b14b",
+   "hash": "198b3bb1daa5310f6221fb555b4eaab14b118b39b6c04acdbfa7f5c7cfaf8258"
+  },
+  {
+   "i": 63,
+   "event": "start",
+   "at": "2026-12-24T08:16:46.923Z",
+   "t": 527682.900000006,
+   "session_id": "R4-08",
+   "prev": "198b3bb1daa5310f6221fb555b4eaab14b118b39b6c04acdbfa7f5c7cfaf8258",
+   "hash": "4bb8e503e3d782a14d2c191085c175f4789a6079ff7ed46b4014c0ad200321c9"
+  },
+  {
+   "i": 64,
+   "event": "blur",
+   "at": "2026-12-24T08:17:00.492Z",
+   "t": 541251.200000003,
+   "session_id": "R4-08",
+   "prev": "4bb8e503e3d782a14d2c191085c175f4789a6079ff7ed46b4014c0ad200321c9",
+   "hash": "d45284c78ba8f6a528f312d73dc2ce58f04e170a90f17bb0a764f045e8afa441"
+  },
+  {
+   "i": 65,
+   "event": "hidden",
+   "at": "2026-12-24T08:17:00.493Z",
+   "t": 541252.200000003,
+   "session_id": "R4-08",
+   "prev": "d45284c78ba8f6a528f312d73dc2ce58f04e170a90f17bb0a764f045e8afa441",
+   "hash": "81cddd70885c6560a0c7c53cb9ea96d195e32257fba1f76019e36fea0c7123e1"
+  },
+  {
+   "i": 66,
+   "event": "visible",
+   "at": "2026-12-24T08:17:17.229Z",
+   "t": 557988.5,
+   "session_id": "R4-08",
+   "prev": "81cddd70885c6560a0c7c53cb9ea96d195e32257fba1f76019e36fea0c7123e1",
+   "hash": "ef6b812733c4c8f0cc00235efad1c14e1065ba396a9fc89781309570cfc7dff8"
+  },
+  {
+   "i": 67,
+   "event": "focus",
+   "at": "2026-12-24T08:17:17.229Z",
+   "t": 557989,
+   "session_id": "R4-08",
+   "prev": "ef6b812733c4c8f0cc00235efad1c14e1065ba396a9fc89781309570cfc7dff8",
+   "hash": "9ecc14aef699b1398cd1f0e6e0bf899cb4c813e6227e41e8c43a31d50961e7a1"
+  },
+  {
+   "i": 68,
+   "event": "locate",
+   "at": "2026-12-24T08:17:19.102Z",
+   "t": 559861.400000006,
+   "session_id": "R4-08",
+   "value": "shop/pricing.py:13",
+   "prev": "9ecc14aef699b1398cd1f0e6e0bf899cb4c813e6227e41e8c43a31d50961e7a1",
+   "hash": "d0ae2721e35d51a279f5f3f8dc01d6817382a896f5a610ce5cd553c2e71d4438"
+  },
+  {
+   "i": 69,
+   "event": "verdict",
+   "at": "2026-12-24T08:17:20.411Z",
+   "t": 561170.3000000119,
+   "session_id": "R4-08",
+   "value": "unmet",
+   "prev": "d0ae2721e35d51a279f5f3f8dc01d6817382a896f5a610ce5cd553c2e71d4438",
+   "hash": "314343699276e3f6cc4a1596d581a6bcffca0d3b882c459931837f62da14b27c"
+  },
+  {
+   "i": 70,
+   "event": "end",
+   "at": "2026-12-24T08:17:20.411Z",
+   "t": 561170.900000006,
+   "session_id": "R4-08",
+   "prev": "314343699276e3f6cc4a1596d581a6bcffca0d3b882c459931837f62da14b27c",
+   "hash": "05b69ee6db64deb54090065f186980c392a6bb23467367c49c72d2f509f0e473"
+  },
+  {
+   "i": 71,
+   "event": "start",
+   "at": "2026-12-24T08:17:21.660Z",
+   "t": 562419.8000000119,
+   "session_id": "R4-09",
+   "prev": "05b69ee6db64deb54090065f186980c392a6bb23467367c49c72d2f509f0e473",
+   "hash": "0bb3a5051f92a147540ee97fb8e9cf51220547b8d2e4105e031d8ff10cd673c4"
+  },
+  {
+   "i": 72,
+   "event": "blur",
+   "at": "2026-12-24T08:17:31.156Z",
+   "t": 571915.8000000119,
+   "session_id": "R4-09",
+   "prev": "0bb3a5051f92a147540ee97fb8e9cf51220547b8d2e4105e031d8ff10cd673c4",
+   "hash": "64626a57b523f5c08fc0556c128b76eac540ca25ded4d11dbb2dd8ecd5bd7963"
+  },
+  {
+   "i": 73,
+   "event": "hidden",
+   "at": "2026-12-24T08:17:31.157Z",
+   "t": 571916.400000006,
+   "session_id": "R4-09",
+   "prev": "64626a57b523f5c08fc0556c128b76eac540ca25ded4d11dbb2dd8ecd5bd7963",
+   "hash": "5e9f73defaf0b3f933cdbb1ef799dc694d3bf242564cc57f3780bcac59c6a16c"
+  },
+  {
+   "i": 74,
+   "event": "visible",
+   "at": "2026-12-24T08:17:39.282Z",
+   "t": 580041.700000003,
+   "session_id": "R4-09",
+   "prev": "5e9f73defaf0b3f933cdbb1ef799dc694d3bf242564cc57f3780bcac59c6a16c",
+   "hash": "36556114f653266c422c3270cd1190e0949d5692b45e081aa02150287686141d"
+  },
+  {
+   "i": 75,
+   "event": "focus",
+   "at": "2026-12-24T08:17:39.283Z",
+   "t": 580042.5,
+   "session_id": "R4-09",
+   "prev": "36556114f653266c422c3270cd1190e0949d5692b45e081aa02150287686141d",
+   "hash": "7aea36328a1a4985caa9d88d15c413bb887dc31662e5727939284e7549e06681"
+  },
+  {
+   "i": 76,
+   "event": "locate",
+   "at": "2026-12-24T08:17:41.094Z",
+   "t": 581853.400000006,
+   "session_id": "R4-09",
+   "value": "shop/customers.py:8",
+   "prev": "7aea36328a1a4985caa9d88d15c413bb887dc31662e5727939284e7549e06681",
+   "hash": "6a755e2fbdbc351f56593262e6d9d29aac88385aee71d4ade9a2aaeb5e9ff509"
+  },
+  {
+   "i": 77,
+   "event": "verdict",
+   "at": "2026-12-24T08:17:42.089Z",
+   "t": 582848.900000006,
+   "session_id": "R4-09",
+   "value": "met",
+   "prev": "6a755e2fbdbc351f56593262e6d9d29aac88385aee71d4ade9a2aaeb5e9ff509",
+   "hash": "e60141f5f82f952aa5f1c04e1f5d28e781e33b0e19b68cb1d37cb86f68c4e891"
+  },
+  {
+   "i": 78,
+   "event": "end",
+   "at": "2026-12-24T08:17:42.090Z",
+   "t": 582849.700000003,
+   "session_id": "R4-09",
+   "prev": "e60141f5f82f952aa5f1c04e1f5d28e781e33b0e19b68cb1d37cb86f68c4e891",
+   "hash": "184adc33802c47ec3755fd430dc1eab956308c6761a9d248eb9695649c30156d"
+  },
+  {
+   "i": 79,
+   "event": "start",
+   "at": "2026-12-24T08:17:43.356Z",
+   "t": 584115.200000003,
+   "session_id": "R4-10",
+   "prev": "184adc33802c47ec3755fd430dc1eab956308c6761a9d248eb9695649c30156d",
+   "hash": "790fd5432daad9c1505b8e391f1d572cda8486d3acfc7eeeb2ba62bcb3d69152"
+  },
+  {
+   "i": 80,
+   "event": "blur",
+   "at": "2026-12-24T08:17:52.620Z",
+   "t": 593379.8000000119,
+   "session_id": "R4-10",
+   "prev": "790fd5432daad9c1505b8e391f1d572cda8486d3acfc7eeeb2ba62bcb3d69152",
+   "hash": "edc18554a65349f8df31c745fb36120106edcff128e43557a1d65e43a2cd832e"
+  },
+  {
+   "i": 81,
+   "event": "hidden",
+   "at": "2026-12-24T08:17:52.621Z",
+   "t": 593381,
+   "session_id": "R4-10",
+   "prev": "edc18554a65349f8df31c745fb36120106edcff128e43557a1d65e43a2cd832e",
+   "hash": "49d3e6a517b6ca1ea3c7c3736cf4541f33994ca66f85dbb69791b655032bf9b3"
+  },
+  {
+   "i": 82,
+   "event": "visible",
+   "at": "2026-12-24T08:18:04.454Z",
+   "t": 605213.8000000119,
+   "session_id": "R4-10",
+   "prev": "49d3e6a517b6ca1ea3c7c3736cf4541f33994ca66f85dbb69791b655032bf9b3",
+   "hash": "3438b952b4e952a39792a3b903864a71d0a7560a5bece3a378bfd8ee156f9cc8"
+  },
+  {
+   "i": 83,
+   "event": "focus",
+   "at": "2026-12-24T08:18:04.455Z",
+   "t": 605214.3000000119,
+   "session_id": "R4-10",
+   "prev": "3438b952b4e952a39792a3b903864a71d0a7560a5bece3a378bfd8ee156f9cc8",
+   "hash": "c7cb6b04f6c5b3d631dba50c6fdd0e403db332cec91e7c533a6cb504575e1934"
+  },
+  {
+   "i": 84,
+   "event": "locate",
+   "at": "2026-12-24T08:18:06.530Z",
+   "t": 607289.900000006,
+   "session_id": "R4-10",
+   "value": "shop/orders.py:11",
+   "prev": "c7cb6b04f6c5b3d631dba50c6fdd0e403db332cec91e7c533a6cb504575e1934",
+   "hash": "99f9a9803b095ec17f632ed55b3701d3d236485ed29db365b55ea534f4326dac"
+  },
+  {
+   "i": 85,
+   "event": "verdict",
+   "at": "2026-12-24T08:18:07.530Z",
+   "t": 608289.900000006,
+   "session_id": "R4-10",
+   "value": "unmet",
+   "prev": "99f9a9803b095ec17f632ed55b3701d3d236485ed29db365b55ea534f4326dac",
+   "hash": "6d9db91ebf1a6c849851aa772de4679f6337dda7f323fd2e1ed1840eca0a05e8"
+  },
+  {
+   "i": 86,
+   "event": "end",
+   "at": "2026-12-24T08:18:07.531Z",
+   "t": 608290.200000003,
+   "session_id": "R4-10",
+   "prev": "6d9db91ebf1a6c849851aa772de4679f6337dda7f323fd2e1ed1840eca0a05e8",
+   "hash": "ab17352f78d4938bcdba923d24ea6e0f8548d95fa1c49373d61f15b3d3334797"
+  },
+  {
+   "i": 87,
+   "event": "start",
+   "at": "2026-12-24T08:18:08.889Z",
+   "t": 609648.200000003,
+   "session_id": "R4-11",
+   "prev": "ab17352f78d4938bcdba923d24ea6e0f8548d95fa1c49373d61f15b3d3334797",
+   "hash": "419824de993da07c45c973751431f6fc05c8b77fdaa855379e42dd5683ddb294"
+  },
+  {
+   "i": 88,
+   "event": "blur",
+   "at": "2026-12-24T08:18:17.535Z",
+   "t": 618294.8000000119,
+   "session_id": "R4-11",
+   "prev": "419824de993da07c45c973751431f6fc05c8b77fdaa855379e42dd5683ddb294",
+   "hash": "d7c1b6ba46898e37b1d54aed844c06258044f2d632e0674cd83a5184deb58ec9"
+  },
+  {
+   "i": 89,
+   "event": "hidden",
+   "at": "2026-12-24T08:18:17.536Z",
+   "t": 618295.6000000089,
+   "session_id": "R4-11",
+   "prev": "d7c1b6ba46898e37b1d54aed844c06258044f2d632e0674cd83a5184deb58ec9",
+   "hash": "212dbf699820dcd840e62d217e7329fc293683cbb8d046812501c42f8ceec425"
+  },
+  {
+   "i": 90,
+   "event": "visible",
+   "at": "2026-12-24T08:18:26.703Z",
+   "t": 627462.6000000089,
+   "session_id": "R4-11",
+   "prev": "212dbf699820dcd840e62d217e7329fc293683cbb8d046812501c42f8ceec425",
+   "hash": "732b3c571f815df38b771e6a2062456e173a13e8f4df1fced56301e1ef2809b7"
+  },
+  {
+   "i": 91,
+   "event": "focus",
+   "at": "2026-12-24T08:18:26.703Z",
+   "t": 627463,
+   "session_id": "R4-11",
+   "prev": "732b3c571f815df38b771e6a2062456e173a13e8f4df1fced56301e1ef2809b7",
+   "hash": "68cd43daad86ba6d523235ef4aba6daebbb6adba39b11d747c99a213bdad43e5"
+  },
+  {
+   "i": 92,
+   "event": "locate",
+   "at": "2026-12-24T08:18:28.718Z",
+   "t": 629477.6000000089,
+   "session_id": "R4-11",
+   "value": "shop/contacts.py:11",
+   "prev": "68cd43daad86ba6d523235ef4aba6daebbb6adba39b11d747c99a213bdad43e5",
+   "hash": "1c8e791bbc742b57720c6035ad4e71632a14ff564e5d6da1220ce0db409cbe1a"
+  },
+  {
+   "i": 93,
+   "event": "verdict",
+   "at": "2026-12-24T08:18:30.076Z",
+   "t": 630835.8000000119,
+   "session_id": "R4-11",
+   "value": "unmet",
+   "prev": "1c8e791bbc742b57720c6035ad4e71632a14ff564e5d6da1220ce0db409cbe1a",
+   "hash": "0754bdea4762705be9334301949c34752c0a6cea1218604bed662a78c753272b"
+  },
+  {
+   "i": 94,
+   "event": "end",
+   "at": "2026-12-24T08:18:30.077Z",
+   "t": 630836.400000006,
+   "session_id": "R4-11",
+   "prev": "0754bdea4762705be9334301949c34752c0a6cea1218604bed662a78c753272b",
+   "hash": "80fa7f52d494bb85aa24a50a90b1a903b402d884315cb81263d790e93cb926c5"
+  },
+  {
+   "i": 95,
+   "event": "start",
+   "at": "2026-12-24T08:18:31.322Z",
+   "t": 632081.1000000089,
+   "session_id": "R4-12",
+   "prev": "80fa7f52d494bb85aa24a50a90b1a903b402d884315cb81263d790e93cb926c5",
+   "hash": "6d4816ecd6a576a251dbcc6cbacb3c1a9edd641d863d14dd3fb972370c2ad662"
+  },
+  {
+   "i": 96,
+   "event": "blur",
+   "at": "2026-12-24T08:18:41.098Z",
+   "t": 641858.1000000089,
+   "session_id": "R4-12",
+   "prev": "6d4816ecd6a576a251dbcc6cbacb3c1a9edd641d863d14dd3fb972370c2ad662",
+   "hash": "1811f605d35ad473f4f0213eaeba561604c6d84403fb72799d5a093c1660a891"
+  },
+  {
+   "i": 97,
+   "event": "hidden",
+   "at": "2026-12-24T08:18:41.099Z",
+   "t": 641859.1000000089,
+   "session_id": "R4-12",
+   "prev": "1811f605d35ad473f4f0213eaeba561604c6d84403fb72799d5a093c1660a891",
+   "hash": "f4963839bd5c06fb4e4b506dff423e59ff028ceccfe7ea801d9245a679127fc7"
+  },
+  {
+   "i": 98,
+   "event": "visible",
+   "at": "2026-12-24T08:18:51.238Z",
+   "t": 651997.700000003,
+   "session_id": "R4-12",
+   "prev": "f4963839bd5c06fb4e4b506dff423e59ff028ceccfe7ea801d9245a679127fc7",
+   "hash": "4485d4051e91ad7fda26ed2023da733cef5ca7ea15657827174da4dadfb0e39e"
+  },
+  {
+   "i": 99,
+   "event": "focus",
+   "at": "2026-12-24T08:18:51.238Z",
+   "t": 651998,
+   "session_id": "R4-12",
+   "prev": "4485d4051e91ad7fda26ed2023da733cef5ca7ea15657827174da4dadfb0e39e",
+   "hash": "356b833fcc3182fa9fc0692d1e188c1ceb0f2f16d7deedb6ad98f221f245b0e8"
+  },
+  {
+   "i": 100,
+   "event": "locate",
+   "at": "2026-12-24T08:18:53.684Z",
+   "t": 654443.6000000089,
+   "session_id": "R4-12",
+   "value": "shop/carts.py:7",
+   "prev": "356b833fcc3182fa9fc0692d1e188c1ceb0f2f16d7deedb6ad98f221f245b0e8",
+   "hash": "f9e9b96c5b8be959ee888a0dfcdf9ef0b888833d550006d2f6bbe6adbb98ddb3"
+  },
+  {
+   "i": 101,
+   "event": "export",
+   "at": "2026-12-24T08:18:55.013Z",
+   "t": 655772.5,
+   "prev": "f9e9b96c5b8be959ee888a0dfcdf9ef0b888833d550006d2f6bbe6adbb98ddb3",
+   "hash": "5ce6ffa226039ef7e668667759ffd6082f0ebe973feca3206af6d22434ccb30e"
+  },
+  {
+   "i": 102,
+   "event": "blur",
+   "at": "2026-12-24T08:18:55.286Z",
+   "t": 656045.200000003,
+   "session_id": "R4-12",
+   "prev": "5ce6ffa226039ef7e668667759ffd6082f0ebe973feca3206af6d22434ccb30e",
+   "hash": "a5e6d7a8d8ccf7cb946360269ae42c9cbd62beac622ea251458753de3abb4e9a"
+  },
+  {
+   "i": 103,
+   "event": "focus",
+   "at": "2026-12-24T08:18:56.900Z",
+   "t": 657660,
+   "session_id": "R4-12",
+   "prev": "a5e6d7a8d8ccf7cb946360269ae42c9cbd62beac622ea251458753de3abb4e9a",
+   "hash": "5c7da0c76c0b78f627f99e8beb85fae5227e7055d178487ae781c5564711057d"
+  },
+  {
+   "i": 104,
+   "event": "verdict",
+   "at": "2026-12-24T08:19:01.255Z",
+   "t": 662014.8000000119,
+   "session_id": "R4-12",
+   "value": "met",
+   "prev": "5c7da0c76c0b78f627f99e8beb85fae5227e7055d178487ae781c5564711057d",
+   "hash": "c31fba6d1fcd8da210944a0c2c1f96b28204468f8369b2772350406c291b0cad"
+  },
+  {
+   "i": 105,
+   "event": "end",
+   "at": "2026-12-24T08:19:01.256Z",
+   "t": 662015.400000006,
+   "session_id": "R4-12",
+   "prev": "c31fba6d1fcd8da210944a0c2c1f96b28204468f8369b2772350406c291b0cad",
+   "hash": "22fbee441c080d7859a2ff3d1ab72138720523e94db91b7bf0abdf6f0a9025b9"
+  },
+  {
+   "i": 106,
+   "event": "export",
+   "at": "2026-12-24T08:19:02.530Z",
+   "t": 663289.700000003,
+   "prev": "22fbee441c080d7859a2ff3d1ab72138720523e94db91b7bf0abdf6f0a9025b9",
+   "hash": "76ee1ce6887c8f13168634de9e82809892a9bca257b8c441d0d7e49bc342d2d4"
+  }
+ ],
+ "answers": {
+  "R4-01": {
+   "evidence": "shop/splits.py:14",
+   "verdict": "met"
+  },
+  "R4-02": {
+   "evidence": "shop/tickets.py:5",
+   "verdict": "met"
+  },
+  "R4-03": {
+   "evidence": "shop/refunds.py:19",
+   "verdict": "met"
+  },
+  "R4-04": {
+   "evidence": "shop/listing.py:13",
+   "verdict": "unmet"
+  },
+  "R4-05": {
+   "evidence": "shop/delivery.py:12",
+   "verdict": "met"
+  },
+  "R4-06": {
+   "evidence": "shop/inventory.py:14",
+   "verdict": "unmet"
+  },
+  "R4-07": {
+   "evidence": "shop/tax.py:12",
+   "verdict": "unmet"
+  },
+  "R4-08": {
+   "evidence": "shop/pricing.py:13",
+   "verdict": "unmet"
+  },
+  "R4-09": {
+   "evidence": "shop/customers.py:8",
+   "verdict": "met"
+  },
+  "R4-10": {
+   "evidence": "shop/orders.py:11",
+   "verdict": "unmet"
+  },
+  "R4-11": {
+   "evidence": "shop/contacts.py:11",
+   "verdict": "unmet"
+  },
+  "R4-12": {
+   "evidence": "shop/carts.py:7",
+   "verdict": "met"
+  }
+ },
+ "last_hash": "76ee1ce6887c8f13168634de9e82809892a9bca257b8c441d0d7e49bc342d2d4",
+ "open": null
+}

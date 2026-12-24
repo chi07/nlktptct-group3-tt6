@@ -1,6 +1,6 @@
-"""Kiểm tra và chấm các tệp ket_qua_*.json đặt trong human-review/received/.
+"""Kiểm tra và chấm các tệp ket_qua_*.json đặt trong Industrial_Evaluation/Pilot/human-review/ketqua/ (bản gốc, không sửa).
 
-Run: .venv/bin/python human-review/collect.py
+Run: .venv/bin/python Industrial_Evaluation/Pilot/human-review/collect.py
 Ghi received/checks.json (cờ bất thường theo phiên) và received/result.json (bộ chấm đã khóa).
 Mốc giờ lấy từ sự kiện trình duyệt, không từ số người tham gia tự khai.
 """
@@ -10,14 +10,14 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__import__("os").environ.get("HUMAN_REVIEW_OUT", Path(__file__).resolve().parent))
 sys.path[:0] = [str(ROOT / "Experiments/pilot_pr100"), str(ROOT / "Experiments")]
 import pilot  # noqa: E402
 from score_human_pilot import score  # noqa: E402
 
-MIN_SECONDS = 15
-AWAY_FLAG_SECONDS = 30
+MIN_SECONDS = 10
+AWAY_FLAG_SECONDS = 20
 UNIFORM_SPREAD_SECONDS = 2
 
 
@@ -75,7 +75,7 @@ def main():
             raise SystemExit(f"{name} đã thay đổi sau khi khóa.")
     schedule = pilot.read_csv(coordinator / "schedule.csv")
     checks, observed = {}, {}
-    for path in sorted((HERE / "received").glob("ket_qua_*.json")):
+    for path in sorted((HERE / "ketqua").glob("ket_qua_*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         alias = data["kit"]["alias"]
         file_flags = []

@@ -1,5 +1,5 @@
 """Score the 4-agent panel against the locked PR100 oracle. Agent output only; not human data.
-Run: .venv/bin/python agents-review/score.py   (writes agents-review/result.json)
+Run: .venv/bin/python Experiments/raw_results/agents-review/score.py   (writes <run>/result.json beside this script)
 """
 import json
 import subprocess
@@ -9,7 +9,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-sys.path[:0] = [str(BASE.parent / "Experiments/pilot_pr100"), str(BASE.parent / "Code")]
+ROOT = BASE.parents[2]
+sys.path[:0] = [str(ROOT / "Experiments/pilot_pr100"), str(ROOT / "Code")]
 import os  # noqa: E402
 import pilot  # noqa: E402
 
