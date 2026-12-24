@@ -40,3 +40,5 @@ Bản pull chạy kiểm toán kỹ thuật mặc định mà không cần workb
 - Kiểm tra 12 ca PR-hard và chạy lại bộ thu. Báo cáo ghi thời lượng 7,213–254,504 giây và phân biệt cờ log với kết quả chấm. Ngưỡng 10 giây chưa được hiệu chỉnh.
 
 - Bản báo cáo dùng biên bản BKplusSoft 23/12 và kết quả PR-hard 24/12 theo phạm vi từng minh chứng. RQ3 người chưa đủ dữ liệu. Bảng tự đánh giá theo năm tiêu chí của phiếu lần 2 nằm ở REVIEW_RESPONSE.md.
+
+- Đối chiếu commit eb2585c và e1c39c2 của chi07, cập nhật phụ lục báo cáo và CONTRIBUTIONS.md về phần phát triển, kiểm thử và rà soát tính năng của Phạm Văn Chí.
